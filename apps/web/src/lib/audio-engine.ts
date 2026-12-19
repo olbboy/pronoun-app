@@ -52,7 +52,7 @@ class PhonicsAudioEngine {
   async loadManifest(): Promise<AudioManifest | null> {
     if (this.manifest) return this.manifest;
     if (!this.manifestPromise) {
-      this.manifestPromise = fetch('/audio/manifest.json')
+      this.manifestPromise = fetch('/audio/manifest.json', { cache: 'no-cache' })
         .then((res) => (res.ok ? (res.json() as Promise<AudioManifest>) : null))
         .then((data) => {
           this.manifest = data;

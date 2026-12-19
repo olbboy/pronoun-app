@@ -5,6 +5,7 @@ build/
 .dev.vars
 .env
 .env.local
+cache/
 .DS_Store
 qa-artifacts/
 render-check/

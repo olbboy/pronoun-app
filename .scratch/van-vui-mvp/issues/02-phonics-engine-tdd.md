@@ -4,8 +4,8 @@
 
 **Blocked by:** 01: Governance, Research Artifacts & Eval Decision Database
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] All SGK edge-case spelling tests pass (`giếng, gì, gìn, quạt, quyển, mướp, cặp, kiến, ghế, nghệ, áo, yên`)
-- [ ] `blendSyllable` enforces orthography & checked-rime rules with child-friendly Vietnamese explanations
-- [ ] `pnpm --filter @vanvui/phonics-engine test` and `pnpm --filter @vanvui/shared-contracts typecheck` pass
+- [x] All SGK edge-case spelling tests pass (`giếng, gì, gìn, quạt, quyển, mướp, cặp, kiến, ghế, nghệ, áo, yên`)
+- [x] `blendSyllable` enforces orthography & checked-rime rules with child-friendly Vietnamese explanations
+- [x] `pnpm --filter @vanvui/phonics-engine test` and `pnpm --filter @vanvui/shared-contracts typecheck` pass

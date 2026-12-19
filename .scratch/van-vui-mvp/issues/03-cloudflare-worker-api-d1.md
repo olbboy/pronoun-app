@@ -4,8 +4,8 @@
 
 **Blocked by:** 02: Vietnamese SGK Phonics Engine & Shared Contracts (TDD)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Indexed D1 migration applies cleanly locally (`wrangler d1 migrations apply --local`)
-- [ ] Full HTTP seam Vitest suite passes covering validation, idempotent sync, custom words, and dashboard queries
-- [ ] `pnpm --filter @vanvui/api typecheck && pnpm --filter @vanvui/api test` passes
+- [x] Indexed D1 migration applies cleanly locally (`wrangler d1 migrations apply --local`)
+- [x] Full HTTP seam Vitest suite passes covering validation, idempotent sync, custom words, and dashboard queries
+- [x] `pnpm --filter @vanvui/api typecheck && pnpm --filter @vanvui/api test` passes

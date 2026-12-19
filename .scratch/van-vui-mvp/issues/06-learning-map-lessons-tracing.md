@@ -4,8 +4,8 @@
 
 **Blocked by:** 05: Frontend Design System, shadcn/ui, Landing & Onboarding
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] All 5 exercise types work smoothly with touch targets ≥ 56–72px and immediate audio feedback
-- [ ] Tracing canvas uses `touch-action: none` and forgiving stroke tolerance
-- [ ] Completing a lesson awards stars, updates mastery, and dispatches batched sync to `apps/api`
+- [x] All 5 exercise types work smoothly with touch targets ≥ 56–72px and immediate audio feedback
+- [x] Tracing canvas uses `touch-action: none` and forgiving stroke tolerance
+- [x] Completing a lesson awards stars, updates mastery, and dispatches batched sync to `apps/api`

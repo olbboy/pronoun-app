@@ -4,8 +4,8 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** in-progress
+**Status:** done
 
-- [ ] Domain glossary (`GLOSSARY.md`) and 4 ADRs written without implementation leakage
-- [ ] Deep research packet, verification log, essential questions charter, and Mobbin study saved under `plans/reports/`
-- [ ] `node scripts/eval-db.mjs verify` passes with matching SQLite and CSV rows
+- [x] Domain glossary (`GLOSSARY.md`) and 4 ADRs written without implementation leakage
+- [x] Deep research packet, verification log, essential questions charter, and Mobbin study saved under `plans/reports/`
+- [x] `node scripts/eval-db.mjs verify` passes with matching SQLite and CSV rows

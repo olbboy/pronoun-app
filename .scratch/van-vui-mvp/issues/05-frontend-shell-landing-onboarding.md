@@ -4,8 +4,8 @@
 
 **Blocked by:** 03: Cloudflare Worker Backend API & Indexed D1 Layer, 04: Bespoke Gouache Illustrations & Pre-rendered Vietnamese Phonics Audio
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Every UI feature evaluated in `docs/ui-so-chon-skill-audit.md`
-- [ ] Landing page hero loads with live interactive syllable blender and zero fake proof
-- [ ] 3-step onboarding creates child profile + anonymous Family Sync Code and routes to Learning Map
+- [x] Every UI feature evaluated in `docs/ui-so-chon-skill-audit.md`
+- [x] Landing page hero loads with live interactive syllable blender and zero fake proof
+- [x] 3-step onboarding creates child profile + anonymous Family Sync Code and routes to Learning Map

@@ -4,8 +4,8 @@
 
 **Blocked by:** 07: Blending Stage Sandbox, Tone Pitch Playground, Letter Garden & Parent Corner
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm qa:visual` all pass with exit code 0
-- [ ] Minimum 2 visual critique-fix-recheck rounds logged with rubric score ≥ 22/24 and zero items < 2
-- [ ] Zero horizontal overflow at 375px, fonts verified loaded, zero console/network errors, zero orphan processes
+- [x] `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm qa:visual` all pass with exit code 0
+- [x] Minimum 2 visual critique-fix-recheck rounds logged with rubric score ≥ 22/24 and zero items < 2
+- [x] Zero horizontal overflow at 375px, fonts verified loaded, zero console/network errors, zero orphan processes

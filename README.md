@@ -11,7 +11,7 @@
 │  apps/web (Cloudflare Workers Static Assets — UNLIMITED) │
 │  React 19 · Vite 6 · Tailwind v4 · shadcn/ui · GSAP · PWA│
 │  + 20 tranh gouache WebP (440 KB)                        │
-│  + 135 file âm thanh neural vi-VN-HoaiMyNeural (2.02 MB) │
+│  + 135 file âm thanh Vbee HN Ngọc Lan (1.45 MB, cache)   │
 │  + Offline-first localStorage + Batched Sync Queue       │
 └───────────────────────────┬──────────────────────────────┘
                             │ REST /api/v1/* (JSON + Zod)
@@ -64,6 +64,11 @@ pnpm dev:api
 
 # 4. Mở terminal thứ hai chạy Frontend (port 5173, tự proxy /api -> 8787)
 pnpm dev:web
+
+# (Tùy chọn) Sinh lại 135 clip âm thanh đánh vần bằng Vbee hoặc VieNeu-TTS
+cp .env.example .env        # Điền VBEE_APP_ID / VBEE_API_TOKEN hoặc VIENEU_PYTHON
+pnpm audio:gen -- --force   # Mặc định theo TTS_ENGINE trong .env (vbee | vieneu | edge)
+pnpm audio:gen -- --engine=vieneu --voice="Ngọc Huyền" --force
 ```
 
 ---

@@ -4,8 +4,8 @@
 
 **Blocked by:** 02: Vietnamese SGK Phonics Engine & Shared Contracts (TDD)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Cohesive gouache illustrations generated and optimized under `apps/web/public/illustrations/`
-- [ ] Vietnamese phonics MP3 clips + `manifest.json` generated under `apps/web/public/audio/` (<5 MB total)
-- [ ] Sample MP3 streams verified non-empty via `ffprobe`
+- [x] Cohesive gouache illustrations generated and optimized under `apps/web/public/illustrations/`
+- [x] Vietnamese phonics MP3 clips + `manifest.json` generated under `apps/web/public/audio/` (<5 MB total)
+- [x] Sample MP3 streams verified non-empty via `ffprobe`

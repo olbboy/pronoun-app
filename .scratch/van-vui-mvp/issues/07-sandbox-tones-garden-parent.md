@@ -4,8 +4,8 @@
 
 **Blocked by:** 06: Learning Map, 5-Type Micro-Lesson Runner & Letter Tracing Canvas
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Bàn Ghép Vần handles `c/k/q`, `g/gh`, `ng/ngh` auto-magic explanations and checked-rime rules live
-- [ ] Tone Playground animates acoustic pitch contour with marimba glide + Vietnamese voice
-- [ ] Parent Corner persists custom family words and settings to local Cloudflare D1
+- [x] Bàn Ghép Vần handles `c/k/q`, `g/gh`, `ng/ngh` auto-magic explanations and checked-rime rules live
+- [x] Tone Playground animates acoustic pitch contour with marimba glide + Vietnamese voice
+- [x] Parent Corner persists custom family words and settings to local Cloudflare D1
