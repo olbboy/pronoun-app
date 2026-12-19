@@ -1,0 +1,143 @@
+import { describe, expect, it } from 'vitest';
+import {
+  applyToneToSyllable,
+  blendSyllable,
+  computeNextMastery,
+  generateLessonExercises,
+  getCurriculumStages,
+  getDigraphCatalog,
+  getLetterCatalog,
+  getRimeCatalog,
+  getToneCatalog,
+  spellRime,
+  spellSyllable,
+} from '../src/index.ts';
+
+describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () => {
+  it('exposes exactly 29 letters, 11 digraphs, 6 tones, and 115+ rimes', () => {
+    expect(getLetterCatalog()).toHaveLength(29);
+    expect(getDigraphCatalog()).toHaveLength(11);
+    expect(getToneCatalog()).toHaveLength(6);
+    expect(getRimeCatalog().length).toBeGreaterThanOrEqual(115);
+  });
+
+  it('spells simple syllables and tones using pedagogical phonemes (not letter names)', () => {
+    expect(spellSyllable('dê').ttsText).toBe('dờ ê dê.');
+    expect(spellSyllable('bò').ttsText).toBe('bờ o bo. huyền bò.');
+    expect(spellSyllable('cá').ttsText).toBe('cờ a ca. sắc cá.');
+    expect(spellSyllable('chó').ttsText).toBe('chờ o cho. sắc chó.');
+  });
+
+  it('spells compound rimes and checked syllables with sắc on rime and toneless base', () => {
+    expect(spellSyllable('mướp').ttsText).toBe('ư ơ pờ ướp. mờ ướp mướp. sắc mướp.');
+    expect(spellSyllable('bước').ttsText).toBe('ư ơ cờ ước. bờ ước bước. sắc bước.');
+    expect(spellSyllable('cặp').ttsText).toBe('á pờ ắp. cờ ắp cắp. nặng cặp.');
+    expect(spellSyllable('hồng').ttsText).toBe('ô ngờ ông. hờ ông hông. huyền hồng.');
+    expect(spellSyllable('chuông').ttsText).toBe('u ô ngờ uông. chờ uông chuông.');
+  });
+
+  it('handles mandatory gi + i / iê orthographic elision rules', () => {
+    expect(spellSyllable('giếng').ttsText).toBe('i ê ngờ iêng. giờ iêng giêng. sắc giếng.');
+    expect(spellSyllable('giết').ttsText).toBe('i ê tờ iết. giờ iết giết. sắc giết.');
+    expect(spellSyllable('giếc').ttsText).toBe('i ê cờ iếc. giờ iếc giếc. sắc giếc.');
+    expect(spellSyllable('gì').ttsText).toBe('giờ i gi. huyền gì.');
+    expect(spellSyllable('gìn').ttsText).toBe('i nờ in. giờ in gin. huyền gìn.');
+    expect(spellSyllable('giữ').ttsText).toBe('giờ ư giư. ngã giữ.');
+  });
+
+  it('handles qu, k, gh, ngh orthographic rules accurately', () => {
+    expect(spellSyllable('quạt').ttsText).toBe('a tờ át. quờ át quát. nặng quạt.');
+    expect(spellSyllable('quê').ttsText).toBe('quờ ê quê.');
+    expect(spellSyllable('quyển').ttsText).toBe('u i ê nờ uyên. quờ uyên quyên. hỏi quyển.');
+    expect(spellSyllable('kiến').ttsText).toBe('i ê nờ iên. ca iên kiên. sắc kiến.');
+    expect(spellSyllable('ghế').ttsText).toBe('gờ ê ghê. sắc ghế.');
+    expect(spellSyllable('nghệ').ttsText).toBe('ngờ ê nghê. nặng nghệ.');
+  });
+
+  it('handles onsetless syllables and rime spelling directly', () => {
+    expect(spellSyllable('yên').ttsText).toBe('i ê nờ yên.');
+    expect(spellSyllable('áo').ttsText).toBe('a o ao. sắc áo.');
+    expect(spellRime('ươp').ttsText).toBe('ư ơ pờ ướp.');
+    expect(spellRime('ong').ttsText).toBe('o ngờ ong.');
+    expect(spellRime('uyêt').ttsText).toBe('u i ê tờ uyết.');
+    expect(spellRime('ach').ttsText).toBe('a chờ ách.');
+  });
+
+  it('places modern SGK tones accurately on diphthongs and glides (kiểu mới) and parses both old/new spellings', () => {
+    expect(applyToneToSyllable('hoa', 'huyen')).toBe('hoà');
+    expect(applyToneToSyllable('khoe', 'hoi')).toBe('khoẻ');
+    expect(applyToneToSyllable('thuy', 'hoi')).toBe('thuỷ');
+    expect(applyToneToSyllable('bươi', 'hoi')).toBe('bưởi');
+    expect(applyToneToSyllable('chuôi', 'sac')).toBe('chuối');
+    expect(applyToneToSyllable('quyên', 'hoi')).toBe('quyển');
+    // Both old and new spelling inputs decompose identically for parents
+    expect(spellSyllable('hòa').rime).toBe('oa');
+    expect(spellSyllable('hoà').rime).toBe('oa');
+    expect(spellSyllable('hòa').tone).toBe('huyen');
+  });
+
+  it('blends syllables and provides warm magic orthography auto-fixes for c/k, g/gh, ng/ngh', () => {
+    const ce = blendSyllable('c', 'e', 'hoi');
+    expect(ce.valid).toBe(true);
+    if (ce.valid) {
+      expect(ce.word).toBe('kẻ');
+      expect(ce.autoFixed?.ruleCode).toBe('c_to_k');
+      expect(ce.autoFixed?.kidExplanation).toContain('k');
+    }
+
+    const ge = blendSyllable('g', 'ê', 'sac');
+    expect(ge.valid).toBe(true);
+    if (ge.valid) {
+      expect(ge.word).toBe('ghế');
+      expect(ge.autoFixed?.ruleCode).toBe('g_to_gh');
+    }
+
+    const ngi = blendSyllable('ng', 'i', 'hoi');
+    expect(ngi.valid).toBe(true);
+    if (ngi.valid) {
+      expect(ngi.word).toBe('nghỉ');
+      expect(ngi.autoFixed?.ruleCode).toBe('ng_to_ngh');
+    }
+
+    const gieng = blendSyllable('gi', 'iêng', 'sac');
+    expect(gieng.valid).toBe(true);
+    if (gieng.valid) {
+      expect(gieng.word).toBe('giếng');
+      expect(gieng.spelling.ttsText).toBe('i ê ngờ iêng. giờ iêng giêng. sắc giếng.');
+    }
+  });
+
+  it('rejects non-sắc/nặng tones on checked rimes with a helpful kid hint', () => {
+    const invalid = blendSyllable('c', 'ăp', 'huyen');
+    expect(invalid.valid).toBe(false);
+    if (!invalid.valid) {
+      expect(invalid.reason).toBe('checked_rime_invalid_tone');
+      expect(invalid.suggestedTone).toBe('sac');
+      expect(invalid.kidHint).toContain('sắc');
+    }
+  });
+
+  it('generates 5-step multi-sensory lesson exercises and advances Leitner mastery', () => {
+    const stages = getCurriculumStages();
+    expect(stages).toHaveLength(5);
+
+    const exercises = generateLessonExercises('stage-1-1', '3-4');
+    expect(exercises).toHaveLength(5);
+    expect(exercises.map((e) => e.kind)).toEqual([
+      'listen_pick',
+      'blend_build',
+      'tone_match',
+      'trace_letter',
+      'word_story',
+    ]);
+
+    const now = '2026-12-20T02:00:00.000Z';
+    const box2 = computeNextMastery(undefined, 'a', 'letter', true, now);
+    expect(box2.box).toBe(2);
+    expect(box2.correctCount).toBe(1);
+
+    const dropped = computeNextMastery(box2, 'a', 'letter', false, now);
+    expect(dropped.box).toBe(1);
+    expect(dropped.attemptCount).toBe(2);
+  });
+});

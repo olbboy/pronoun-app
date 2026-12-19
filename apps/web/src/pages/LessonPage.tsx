@@ -1,0 +1,605 @@
+import { LetterTracingCanvas } from '@/components/games/LetterTracingCanvas';
+import { getBuddyMeta, IllustrationFrame } from '@/components/phonics/IllustrationCard';
+import { PhonemeTile } from '@/components/phonics/PhonemeTile';
+import { ToneContourChip } from '@/components/phonics/ToneContourChip';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Progress } from '@/components/ui/progress';
+import { audioEngine } from '@/lib/audio-engine';
+import { useAppStore } from '@/lib/store';
+import { cn } from '@/lib/utils';
+import {
+  applyToneToSyllable,
+  blendSyllable,
+  findLessonById,
+  findWordItem,
+  generateLessonExercises,
+  TONE_CATALOG,
+  type AgeBand,
+  type ExerciseItem,
+  type ToneId,
+} from '@vanvui/phonics-engine';
+import type { MasteryRecord } from '@vanvui/shared-contracts';
+import { ArrowRight, CheckCircle2, Sparkles, Star, Volume2, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+
+type FeedbackState =
+  | { kind: 'idle' }
+  | { kind: 'correct'; message: string }
+  | { kind: 'hint'; message: string };
+
+export function LessonPage() {
+  const { lessonId = 'stage-1-1' } = useParams();
+  const navigate = useNavigate();
+  const { state, recordLessonCompleted } = useAppStore();
+
+  const ageBand: AgeBand =
+    (state.profile?.ageYears ?? 4) <= 4 ? '3-4' : state.profile?.ageYears === 5 ? '4-5' : '5-6';
+
+  const lesson = useMemo(() => findLessonById(lessonId) ?? findLessonById('stage-1-1')!, [lessonId]);
+  const exercises = useMemo(() => generateLessonExercises(lesson.id, ageBand), [lesson.id, ageBand]);
+  const buddy = getBuddyMeta(state.profile?.avatarId);
+
+  const [index, setIndex] = useState(0);
+  const [feedback, setFeedback] = useState<FeedbackState>({ kind: 'idle' });
+  const [mistakes, setMistakes] = useState(0);
+  const [finished, setFinished] = useState(false);
+  const [wiggleKey, setWiggleKey] = useState<string | null>(null);
+  const startedAtRef = useRef(Date.now());
+  const practicedRef = useRef<Array<{ key: string; type: MasteryRecord['itemType']; correct: boolean }>>([]);
+
+  // Local state for Blend Build exercise
+  const [pickOnset, setPickOnset] = useState<string | null>(null);
+  const [pickRime, setPickRime] = useState<string | null>(null);
+  const [pickTone, setPickTone] = useState<ToneId>('ngang');
+  const [traceDone, setTraceDone] = useState(false);
+
+  const current: ExerciseItem | undefined = exercises[index];
+
+  useEffect(() => {
+    setIndex(0);
+    setFeedback({ kind: 'idle' });
+    setMistakes(0);
+    setFinished(false);
+    startedAtRef.current = Date.now();
+    practicedRef.current = [];
+  }, [lesson.id]);
+
+  // Reset per-exercise state when advancing
+  useEffect(() => {
+    setFeedback({ kind: 'idle' });
+    setPickOnset(null);
+    setPickRime(null);
+    setPickTone('ngang');
+    setTraceDone(false);
+  }, [index, lesson.id]);
+
+  function speakCurrentPrompt() {
+    if (!current) return;
+    if (current.kind === 'listen_pick') {
+      void audioEngine.playClipOrSpeak(current.targetAudioKey, current.spokenPrompt);
+    } else if (current.kind === 'blend_build') {
+      const item = findWordItem(current.targetWord);
+      void audioEngine.playClipOrSpeak(item ? `spell/${item.slug}` : null, current.spelling.ttsText);
+    } else if (current.kind === 'tone_match') {
+      const item = findWordItem(current.targetWord);
+      void audioEngine.playClipOrSpeak(item ? `words/${item.slug}` : null, current.targetWord);
+    } else if (current.kind === 'trace_letter') {
+      void audioEngine.playClipOrSpeak(`letters/${current.letter.id}`, current.letter.isolatedSpeech);
+    } else if (current.kind === 'word_story') {
+      void audioEngine.playClipOrSpeak(`spell/${current.wordItem.slug}`, current.spelling.ttsText);
+    }
+  }
+
+  function triggerCorrect(message: string, itemKey: string, itemType: MasteryRecord['itemType']) {
+    audioEngine.playCelebrationChime();
+    void audioEngine.playClipOrSpeak('praise/great', 'Giỏi quá bé ơi!');
+    practicedRef.current.push({ key: itemKey, type: itemType, correct: true });
+    setFeedback({ kind: 'correct', message });
+  }
+
+  function triggerHint(message: string, itemKey: string, itemType: MasteryRecord['itemType'], badKey: string) {
+    setMistakes((m) => m + 1);
+    setWiggleKey(badKey);
+    window.setTimeout(() => setWiggleKey(null), 320);
+    audioEngine.playWoodTap(220);
+    void audioEngine.playClipOrSpeak('praise/retry', 'Gần đúng rồi, bé nghe lại cùng Gà Nắng nhé!');
+    practicedRef.current.push({ key: itemKey, type: itemType, correct: false });
+    setFeedback({ kind: 'hint', message });
+  }
+
+  function handleCheckBlend() {
+    if (!current || current.kind !== 'blend_build') return;
+    const toneToUse = current.requireTone ? pickTone : 'ngang';
+    const blended = blendSyllable(pickOnset, pickRime ?? '', toneToUse);
+    if (blended.valid && blended.word === current.targetWord) {
+      triggerCorrect(
+        `Tuyệt vời! Bé đã ghép đúng tiếng "${current.targetWord}" (${current.spelling.displayText})!`,
+        current.targetWord,
+        'word'
+      );
+    } else {
+      triggerHint(
+        `Gần đúng rồi! Tiếng "${current.targetWord}" gồm âm đầu "${current.spelling.onset ?? ''}" và vần "${current.spelling.rime}" nhé.`,
+        current.targetWord,
+        'word',
+        'blend-check'
+      );
+    }
+  }
+
+  async function handleNext() {
+    if (index + 1 < exercises.length) {
+      setIndex((i) => i + 1);
+      return;
+    }
+
+    const durationSec = Math.max(15, Math.round((Date.now() - startedAtRef.current) / 1000));
+    const accuracyPct = Math.max(60, Math.round(((exercises.length - Math.min(mistakes, 3)) / exercises.length) * 100));
+    const starsEarned = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1;
+
+    setFinished(true);
+    audioEngine.playCelebrationChime();
+    void audioEngine.playClipOrSpeak('praise/awesome', 'Tuyệt vời lắm!');
+
+    await recordLessonCompleted({
+      lessonId: lesson.id,
+      starsEarned,
+      accuracyPct,
+      durationSec,
+      practicedItems: practicedRef.current,
+      wordsPracticed: lesson.targetWords,
+    });
+  }
+
+  if (finished) {
+    const starsEarned = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1;
+    return (
+      <div className="flex min-h-dvh items-center justify-center bg-background bg-paper-dots px-4 py-10">
+        <Card className="w-full max-w-lg p-7 text-center sm:p-10">
+          <img
+            src={buddy.image}
+            alt={buddy.name}
+            className="mx-auto h-28 w-28 rounded-3xl object-cover shadow-craft-md outline outline-1 -outline-offset-1 outline-black/10"
+          />
+          <Badge variant="bamboo" className="mt-5">
+            Hoàn thành bài học!
+          </Badge>
+          <h1 className="mt-3 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
+            Bé {state.profile?.displayName ?? 'yêu'} giỏi quá!
+          </h1>
+          <p className="mt-2 text-base text-muted-foreground">
+            Bé vừa chinh phục <strong className="text-foreground">{lesson.title}</strong> ({lesson.targetWords.join(' · ')}).
+          </p>
+
+          <div className="mt-6 flex items-center justify-center gap-3">
+            {[1, 2, 3].map((n) => (
+              <div
+                key={n}
+                className={cn(
+                  'flex h-16 w-16 items-center justify-center rounded-2xl',
+                  n <= starsEarned ? 'bg-honey-soft text-honey' : 'bg-muted text-border'
+                )}
+              >
+                <Star className={cn('h-9 w-9', n <= starsEarned && 'fill-current')} />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-3">
+            <div className="rounded-2xl bg-muted/70 p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Sao thưởng</p>
+              <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-honey-ink">
+                +{starsEarned} sao
+              </p>
+            </div>
+            <div className="rounded-2xl bg-muted/70 p-4">
+              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Từ đã đánh vần</p>
+              <p className="mt-1 font-display text-2xl font-extrabold tabular-nums text-bamboo-ink">
+                {lesson.targetWords.length} tiếng
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <Button asChild variant="bamboo" size="lg" className="flex-1">
+              <Link to="/hoc">
+                <span>Về Lộ trình học</span>
+                <ArrowRight className="h-5 w-5" />
+              </Link>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/ghep-van">Chơi Bàn Ghép Vần</Link>
+            </Button>
+          </div>
+        </Card>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-background text-foreground">
+      {/* Mobbin Duolingo Single-Question Header: X exit + Segmented Progress + Speaker */}
+      <header className="sticky top-0 z-20 border-b border-border/70 bg-background/94 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-3xl items-center gap-3 px-4 sm:px-6">
+          <Button
+            type="button"
+            variant="outline"
+            size="icon"
+            onClick={() => navigate('/hoc')}
+            aria-label="Thoát bài học"
+          >
+            <X className="h-5 w-5" />
+          </Button>
+
+          <div className="flex-1">
+            <Progress
+              value={Math.max(
+                10,
+                ((index + (feedback.kind === 'correct' ? 1 : 0)) / exercises.length) * 100
+              )}
+            />
+          </div>
+
+          <span className="font-display text-sm font-bold tabular-nums text-muted-foreground">
+            {index + 1}/{exercises.length}
+          </span>
+        </div>
+      </header>
+
+      {/* Main Single-Focus Exercise Viewport */}
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-36 pt-6 sm:px-6">
+        {current?.kind === 'listen_pick' ? (
+          <div className="space-y-7 text-center">
+            <div className="flex flex-col items-center gap-3">
+              <img
+                src={buddy.image}
+                alt={buddy.name}
+                className="h-20 w-20 rounded-3xl object-cover shadow-craft-sm outline outline-1 -outline-offset-1 outline-black/10"
+              />
+              <Badge variant="ocean">Bước 1 · Nghe & Chọn</Badge>
+              <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{current.promptText}</h1>
+              <Button
+                type="button"
+                variant="honey"
+                size="lg"
+                onClick={speakCurrentPrompt}
+                className="mt-2 min-h-16 rounded-3xl px-8"
+              >
+                <Volume2 className="h-6 w-6" />
+                <span>Nghe giọng đọc</span>
+              </Button>
+            </div>
+
+            <div className="mx-auto grid max-w-xl grid-cols-3 gap-3.5 sm:gap-5">
+              {current.options.map((opt) => (
+                <PhonemeTile
+                  key={opt.value}
+                  label={opt.label}
+                  sublabel={state.settings.showPhoneticHints ? opt.hint : undefined}
+                  roleType={opt.role}
+                  size="xl"
+                  className={cn(wiggleKey === opt.value && 'animate-wiggle')}
+                  disabled={feedback.kind === 'correct'}
+                  onClick={() => {
+                    if (opt.value === current.targetValue) {
+                      triggerCorrect(`Đúng rồi! Đây là "${opt.label}" (${opt.hint ?? ''})!`, opt.value, 'letter');
+                    } else {
+                      triggerHint(
+                        `Đó là "${opt.label}" rồi. Bé bấm loa nghe lại và tìm đúng ô nhé!`,
+                        current.targetValue,
+                        'letter',
+                        opt.value
+                      );
+                    }
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        ) : current?.kind === 'blend_build' ? (
+          <div className="space-y-6">
+            <div className="text-center">
+              <Badge variant="default">Bước 2 · Ghép Tiếng</Badge>
+              <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
+                Bé hãy ghép tiếng <span className="text-coral">“{current.targetWord}”</span> nhé!
+              </h1>
+              <div className="mt-3 flex justify-center">
+                <Button type="button" variant="outline" size="sm" onClick={speakCurrentPrompt}>
+                  <Volume2 className="h-4 w-4 text-coral" />
+                  <span>Nghe đánh vần mẫu</span>
+                </Button>
+              </div>
+            </div>
+
+            {/* Target Blending Rail */}
+            <Card className="p-5">
+              <div className="flex flex-wrap items-center justify-center gap-3">
+                <div className="flex min-h-16 min-w-16 items-center justify-center rounded-2xl border-2 border-dashed border-ocean/40 bg-ocean-soft/60 px-4 font-display text-3xl font-extrabold text-ocean-ink">
+                  {pickOnset ?? '?'}
+                </div>
+                <span className="font-display text-2xl font-bold text-muted-foreground">+</span>
+                <div className="flex min-h-16 min-w-16 items-center justify-center rounded-2xl border-2 border-dashed border-coral/40 bg-coral-soft/60 px-4 font-display text-3xl font-extrabold text-coral-ink">
+                  {pickRime ?? '?'}
+                </div>
+                {current.requireTone ? (
+                  <>
+                    <span className="font-display text-2xl font-bold text-muted-foreground">+</span>
+                    <div className="flex min-h-16 min-w-20 items-center justify-center rounded-2xl border-2 border-dashed border-honey/55 bg-honey-soft/70 px-3 font-display text-base font-extrabold text-honey-ink">
+                      {TONE_CATALOG.find((t) => t.id === pickTone)?.shortName}
+                    </div>
+                  </>
+                ) : null}
+              </div>
+            </Card>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="rounded-2xl bg-card p-4 shadow-craft-sm">
+                <p className="mb-2.5 font-display text-xs font-bold uppercase tracking-wider text-ocean-ink">
+                  Chọn Âm đầu
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {current.onsetOptions.map((o) => (
+                    <PhonemeTile
+                      key={o}
+                      label={o}
+                      roleType={o.length > 1 ? 'digraph' : 'consonant'}
+                      size="lg"
+                      selected={pickOnset === o}
+                      onClick={() => {
+                        audioEngine.playWoodTap(430);
+                        setPickOnset(o);
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+
+              <div className="rounded-2xl bg-card p-4 shadow-craft-sm">
+                <p className="mb-2.5 font-display text-xs font-bold uppercase tracking-wider text-coral-ink">
+                  Chọn Vần
+                </p>
+                <div className="flex flex-wrap gap-2.5">
+                  {current.rimeOptions.map((r) => (
+                    <PhonemeTile
+                      key={r}
+                      label={r}
+                      roleType="vowel"
+                      size="lg"
+                      selected={pickRime === r}
+                      onClick={() => {
+                        audioEngine.playWoodTap(520);
+                        setPickRime(r);
+                      }}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {current.requireTone ? (
+              <div className="rounded-2xl bg-card p-4 shadow-craft-sm">
+                <p className="mb-2.5 font-display text-xs font-bold uppercase tracking-wider text-honey-ink">
+                  Chọn Thanh điệu
+                </p>
+                <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+                  {current.toneOptions.map((tid) => {
+                    const t = TONE_CATALOG.find((item) => item.id === tid)!;
+                    return (
+                      <ToneContourChip
+                        key={tid}
+                        tone={t}
+                        compact
+                        selected={pickTone === tid}
+                        onClick={() => {
+                          audioEngine.playToneContour(tid);
+                          setPickTone(tid);
+                        }}
+                      />
+                    );
+                  })}
+                </div>
+              </div>
+            ) : null}
+
+            {feedback.kind !== 'correct' ? (
+              <div className="flex justify-center">
+                <Button
+                  type="button"
+                  size="kid"
+                  variant="default"
+                  disabled={!pickOnset || !pickRime}
+                  onClick={handleCheckBlend}
+                  className={cn(wiggleKey === 'blend-check' && 'animate-wiggle')}
+                >
+                  <Sparkles className="h-5 w-5" />
+                  <span>Kiểm tra tiếng vừa ghép</span>
+                </Button>
+              </div>
+            ) : null}
+          </div>
+        ) : current?.kind === 'tone_match' ? (
+          <div className="space-y-7 text-center">
+            <div>
+              <Badge variant="honey">Bước 3 · Dấu Thanh Kỳ Diệu</Badge>
+              <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
+                Tiếng <span className="text-coral">“{current.targetWord}”</span> mang dấu thanh nào nhỉ?
+              </h1>
+              <div className="mt-4 flex justify-center">
+                <Button type="button" variant="honey" size="lg" onClick={speakCurrentPrompt}>
+                  <Volume2 className="h-5 w-5" />
+                  <span>Nghe tiếng “{current.targetWord}”</span>
+                </Button>
+              </div>
+            </div>
+
+            <div className="mx-auto grid max-w-xl grid-cols-2 gap-3.5 sm:grid-cols-3">
+              {current.toneChoices.map((tid) => {
+                const t = TONE_CATALOG.find((item) => item.id === tid)!;
+                const preview = applyToneToSyllable(current.baseWord, tid);
+                return (
+                  <ToneContourChip
+                    key={tid}
+                    tone={t}
+                    exampleOverride={preview}
+                    selected={feedback.kind === 'correct' && tid === current.targetTone}
+                    onClick={() => {
+                      audioEngine.playToneContour(tid);
+                      if (tid === current.targetTone) {
+                        triggerCorrect(
+                          `Chính xác! Tiếng "${current.targetWord}" mang ${t.name.toLowerCase()} (${t.metaphor.toLowerCase()}).`,
+                          tid,
+                          'tone'
+                        );
+                      } else {
+                        triggerHint(
+                          `Ô vừa rồi là "${preview}" (${t.name.toLowerCase()}). Bé nghe lại tiếng "${current.targetWord}" nhé!`,
+                          current.targetTone,
+                          'tone',
+                          tid
+                        );
+                      }
+                    }}
+                  />
+                );
+              })}
+            </div>
+          </div>
+        ) : current?.kind === 'trace_letter' ? (
+          <div className="space-y-6 text-center">
+            <div>
+              <Badge variant="bamboo">Bước 4 · Tập Tô Nét Đơn</Badge>
+              <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
+                Bé dùng ngón tay tô theo chấm xanh tạo {current.letter.isolatedSpeech} nhé!
+              </h1>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Ví dụ: <strong className="text-foreground">{current.letter.exampleWord}</strong> — {current.letter.exampleGloss}
+              </p>
+            </div>
+
+            <LetterTracingCanvas
+              letter={current.letter}
+              onComplete={() => {
+                setTraceDone(true);
+                triggerCorrect(
+                  `Nét chữ "${current.letter.letter}" của bé tròn trịa quá!`,
+                  current.letter.letter,
+                  'letter'
+                );
+              }}
+            />
+
+            {!traceDone && feedback.kind !== 'correct' ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setTraceDone(true);
+                  triggerCorrect(
+                    `Bé đã làm quen nét chữ "${current.letter.letter}" xong rồi!`,
+                    current.letter.letter,
+                    'letter'
+                  );
+                }}
+                className="min-h-11 text-sm font-bold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline cursor-pointer"
+              >
+                Bé 3 tuổi có thể bỏ qua bước tô nét để sang truyện tranh →
+              </button>
+            ) : null}
+          </div>
+        ) : current?.kind === 'word_story' ? (
+          <div className="space-y-6 text-center">
+            <Badge variant="plum">Bước 5 · Truyện Tranh Từ Vựng</Badge>
+
+            <Card className="mx-auto max-w-lg overflow-hidden p-6">
+              <IllustrationFrame
+                illustrationKey={current.wordItem.illustrationKey}
+                alt={current.wordItem.meaning}
+                priority
+                className="mx-auto h-52 w-52 rounded-3xl"
+              />
+              <h1 className="mt-5 font-display text-5xl font-extrabold text-coral">
+                {current.wordItem.word}
+              </h1>
+              <p className="mt-2 font-display text-base font-bold text-ocean-ink">
+                {current.spelling.displayText}
+              </p>
+              <p className="mt-3 text-base text-foreground">{current.wordItem.sentence}</p>
+
+              <div className="mt-5 flex flex-wrap justify-center gap-3">
+                <Button type="button" variant="honey" size="lg" onClick={speakCurrentPrompt}>
+                  <Volume2 className="h-5 w-5" />
+                  <span>Nghe đánh vần</span>
+                </Button>
+                <Button
+                  type="button"
+                  variant="bamboo"
+                  size="lg"
+                  onClick={() => {
+                    practicedRef.current.push({
+                      key: current.wordItem.word,
+                      type: 'word',
+                      correct: true,
+                    });
+                    void handleNext();
+                  }}
+                >
+                  <CheckCircle2 className="h-5 w-5" />
+                  <span>Hoàn thành bài học</span>
+                </Button>
+              </div>
+            </Card>
+          </div>
+        ) : null}
+      </main>
+
+      {/* Mobbin Duolingo Slide-Up Bottom Feedback Banner (Zero disruptive popups!) */}
+      {feedback.kind !== 'idle' ? (
+        <div
+          role="status"
+          className={cn(
+            'fixed inset-x-0 bottom-0 z-30 border-t-2 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-craft-lg transition-transform duration-200',
+            feedback.kind === 'correct'
+              ? 'border-bamboo/35 bg-bamboo-soft text-bamboo-ink'
+              : 'border-honey/45 bg-honey-soft text-honey-ink'
+          )}
+        >
+          <div className="mx-auto flex max-w-3xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              {feedback.kind === 'correct' ? (
+                <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-bamboo" />
+              ) : (
+                <Sparkles className="mt-0.5 h-6 w-6 shrink-0 text-coral" />
+              )}
+              <div>
+                <p className="font-display text-lg font-extrabold text-foreground">
+                  {feedback.kind === 'correct' ? 'Giỏi quá bé ơi!' : 'Thử thêm lần nữa nhé!'}
+                </p>
+                <p className="text-sm font-semibold">{feedback.message}</p>
+              </div>
+            </div>
+
+            {feedback.kind === 'correct' ? (
+              <Button type="button" variant="bamboo" size="lg" className="w-full sm:w-auto" onClick={() => void handleNext()}>
+                <span>Tiếp tục</span>
+                <ArrowRight className="h-5 w-5" />
+              </Button>
+            ) : (
+              <Button
+                type="button"
+                variant="outline"
+                size="default"
+                className="w-full sm:w-auto"
+                onClick={speakCurrentPrompt}
+              >
+                <Volume2 className="h-4 w-4" />
+                <span>Nghe lại</span>
+              </Button>
+            )}
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

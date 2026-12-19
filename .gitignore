@@ -1,0 +1,14 @@
+node_modules/
+dist/
+build/
+.wrangler/
+.dev.vars
+.env
+.env.local
+.DS_Store
+qa-artifacts/
+render-check/
+test-results/
+playwright-report/
+coverage/
+*.log

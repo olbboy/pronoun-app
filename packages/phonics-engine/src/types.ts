@@ -1,0 +1,200 @@
+export type ToneId = 'ngang' | 'huyen' | 'sac' | 'hoi' | 'nga' | 'nang';
+
+export type PhonemeRole = 'vowel' | 'consonant' | 'digraph' | 'tone';
+
+export type AgeBand = '3-4' | '4-5' | '5-6';
+
+export interface LetterEntry {
+  id: string;
+  letter: string;
+  uppercase: string;
+  phoneme: string;
+  isolatedSpeech: string;
+  role: 'vowel' | 'consonant';
+  stage: number;
+  exampleWord: string;
+  exampleGloss: string;
+  illustrationKey?: string;
+  /** Normalized SVG path(s) inside a 0..100 viewBox for guided letter tracing */
+  traceStrokes: string[];
+  /** Start point [x, y] in 0..100 coordinates for the first stroke */
+  traceStart: [number, number];
+}
+
+export interface DigraphEntry {
+  id: string;
+  digraph: string;
+  uppercase: string;
+  phoneme: string;
+  isolatedSpeech: string;
+  stage: number;
+  exampleWord: string;
+  exampleGloss: string;
+  illustrationKey?: string;
+  orthographyNote?: string;
+}
+
+export interface ToneEntry {
+  id: ToneId;
+  name: string;
+  shortName: string;
+  symbol: string;
+  spokenName: string;
+  metaphor: string;
+  kidAction: string;
+  exampleSyllable: string;
+  /** Normalized SVG polyline curve in 0..100 x 0..60 for pitch visualization */
+  contourPath: string;
+  /** Frequency contour (Hz) for Web Audio marimba pitch glide */
+  pitchHz: [number, number, number];
+}
+
+export interface RimeEntry {
+  id: string;
+  rime: string;
+  family: 'simple' | 'coda' | 'diphthong' | 'glide';
+  stage: number;
+  isChecked: boolean;
+  spokenRime: string;
+  displayText: string;
+  ttsText: string;
+  exampleWord: string;
+}
+
+export interface SpellingStep {
+  kind: 'rime_part' | 'rime_blend' | 'onset' | 'base_blend' | 'tone' | 'final_word';
+  text: string;
+  spoken: string;
+  role: PhonemeRole | 'syllable';
+}
+
+export interface RimeSpelling {
+  rime: string;
+  components: string[];
+  spokenRime: string;
+  isChecked: boolean;
+  displayText: string;
+  ttsText: string;
+}
+
+export interface SyllableSpelling {
+  raw: string;
+  onset: string | null;
+  onsetPhonetic: string | null;
+  rime: string;
+  rimeParts: string[];
+  spokenRime: string;
+  tonelessBase: string;
+  tone: ToneId;
+  isChecked: boolean;
+  steps: SpellingStep[];
+  displayText: string;
+  ttsText: string;
+  orthographyRule?: string;
+}
+
+export interface BlendAutoFix {
+  originalOnset: string;
+  fixedOnset: string;
+  ruleCode: 'c_to_k' | 'k_to_c' | 'g_to_gh' | 'gh_to_g' | 'ng_to_ngh' | 'ngh_to_ng' | 'q_to_qu';
+  kidExplanation: string;
+}
+
+export type BlendResult =
+  | {
+      valid: true;
+      word: string;
+      spelling: SyllableSpelling;
+      autoFixed?: BlendAutoFix;
+    }
+  | {
+      valid: false;
+      reason: 'checked_rime_invalid_tone' | 'empty_rime' | 'invalid_combination';
+      kidHint: string;
+      suggestedTone?: ToneId;
+    };
+
+export interface WordItem {
+  slug: string;
+  word: string;
+  category: 'Gia đình' | 'Động vật' | 'Thiên nhiên' | 'Đồ vật' | 'Thức ăn';
+  meaning: string;
+  sentence: string;
+  stage: number;
+  ageBand: AgeBand;
+  illustrationKey?: string;
+}
+
+export interface MicroLesson {
+  id: string;
+  stageId: number;
+  order: number;
+  title: string;
+  subtitle: string;
+  focusPhonemes: string[];
+  targetWords: string[];
+  traceLetter: string;
+  recommendedAges: AgeBand[];
+}
+
+export interface LearningStage {
+  id: number;
+  slug: string;
+  title: string;
+  subtitle: string;
+  ageHint: string;
+  accentToken: 'coral' | 'ocean' | 'honey' | 'bamboo' | 'plum';
+  guidebookSummary: string;
+  guidebookTips: string[];
+  lessons: MicroLesson[];
+}
+
+export interface MasteryState {
+  itemKey: string;
+  itemType: 'letter' | 'digraph' | 'tone' | 'rime' | 'word';
+  box: 1 | 2 | 3 | 4 | 5;
+  correctCount: number;
+  attemptCount: number;
+  nextReviewAt: string;
+  updatedAt: string;
+}
+
+export type ExerciseItem =
+  | {
+      id: string;
+      kind: 'listen_pick';
+      promptText: string;
+      spokenPrompt: string;
+      targetAudioKey: string;
+      targetValue: string;
+      options: Array<{ value: string; label: string; role: PhonemeRole; hint?: string }>;
+    }
+  | {
+      id: string;
+      kind: 'blend_build';
+      targetWord: string;
+      spelling: SyllableSpelling;
+      onsetOptions: string[];
+      rimeOptions: string[];
+      toneOptions: ToneId[];
+      requireTone: boolean;
+    }
+  | {
+      id: string;
+      kind: 'tone_match';
+      baseWord: string;
+      targetWord: string;
+      targetTone: ToneId;
+      toneChoices: ToneId[];
+    }
+  | {
+      id: string;
+      kind: 'trace_letter';
+      letter: LetterEntry;
+    }
+  | {
+      id: string;
+      kind: 'word_story';
+      wordItem: WordItem;
+      spelling: SyllableSpelling;
+    };

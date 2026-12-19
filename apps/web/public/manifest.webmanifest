@@ -1,0 +1,17 @@
+{
+  "name": "Vần Vui — Ngôi Làng Đánh Vần",
+  "short_name": "Vần Vui",
+  "description": "Ứng dụng học đánh vần Tiếng Việt chuẩn SGK cho trẻ 3–6 tuổi",
+  "start_url": "/hoc",
+  "display": "standalone",
+  "background_color": "#FDFBF6",
+  "theme_color": "#FDFBF6",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

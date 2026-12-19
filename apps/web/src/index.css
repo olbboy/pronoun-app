@@ -1,0 +1,285 @@
+@import "tailwindcss";
+
+:root {
+  /* Sunlit Montessori Paper & Warm Ink (OKLCH) */
+  --background: oklch(0.986 0.011 85);
+  --foreground: oklch(0.235 0.025 55);
+  --card: oklch(0.996 0.005 85);
+  --card-foreground: oklch(0.235 0.025 55);
+  --popover: oklch(0.997 0.004 85);
+  --popover-foreground: oklch(0.235 0.025 55);
+  --muted: oklch(0.955 0.015 82);
+  --muted-foreground: oklch(0.455 0.022 55);
+  --border: oklch(0.89 0.018 78);
+  --input: oklch(0.875 0.018 78);
+  --ring: oklch(0.56 0.16 28);
+
+  /* Brand & Montessori Semantic Phoneme Roles */
+  --primary: oklch(0.575 0.178 28);
+  --primary-foreground: oklch(0.995 0.004 85);
+  --secondary: oklch(0.95 0.018 82);
+  --secondary-foreground: oklch(0.26 0.026 55);
+  --accent: oklch(0.945 0.032 82);
+  --accent-foreground: oklch(0.25 0.03 55);
+  --destructive: oklch(0.56 0.19 25);
+  --destructive-foreground: oklch(0.995 0.004 85);
+
+  /* Montessori Vowel (Coral / Terracotta) */
+  --coral: oklch(0.585 0.175 28);
+  --coral-soft: oklch(0.948 0.032 30);
+  --coral-ink: oklch(0.42 0.155 26);
+  --coral-lip: oklch(0.47 0.165 26);
+
+  /* Montessori Consonant (Cerulean Ocean) */
+  --ocean: oklch(0.51 0.152 246);
+  --ocean-soft: oklch(0.942 0.028 242);
+  --ocean-ink: oklch(0.35 0.13 246);
+  --ocean-lip: oklch(0.40 0.145 246);
+
+  /* Montessori Tone (Marigold Honey) */
+  --honey: oklch(0.71 0.162 76);
+  --honey-soft: oklch(0.955 0.044 84);
+  --honey-ink: oklch(0.37 0.115 62);
+  --honey-lip: oklch(0.54 0.145 70);
+
+  /* Mastery / Success (Bamboo Green) */
+  --bamboo: oklch(0.545 0.142 152);
+  --bamboo-soft: oklch(0.942 0.036 152);
+  --bamboo-ink: oklch(0.34 0.11 152);
+  --bamboo-lip: oklch(0.42 0.13 152);
+
+  /* Stage 5 Accent (Warm Plum) */
+  --plum: oklch(0.51 0.138 308);
+  --plum-soft: oklch(0.945 0.028 308);
+  --plum-ink: oklch(0.36 0.12 308);
+  --plum-lip: oklch(0.40 0.13 308);
+
+  --radius: 1rem;
+
+  /* Motion Tokens (Animation Systems & Emil Design Eng) */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-coral: var(--coral);
+  --color-coral-soft: var(--coral-soft);
+  --color-coral-ink: var(--coral-ink);
+  --color-ocean: var(--ocean);
+  --color-ocean-soft: var(--ocean-soft);
+  --color-ocean-ink: var(--ocean-ink);
+  --color-honey: var(--honey);
+  --color-honey-soft: var(--honey-soft);
+  --color-honey-ink: var(--honey-ink);
+  --color-bamboo: var(--bamboo);
+  --color-bamboo-soft: var(--bamboo-soft);
+  --color-bamboo-ink: var(--bamboo-ink);
+  --color-plum: var(--plum);
+  --color-plum-soft: var(--plum-soft);
+  --color-plum-ink: var(--plum-ink);
+
+  --font-display: "Playpen Sans", "Andika", ui-rounded, system-ui, sans-serif;
+  --font-sans: "Andika", "Playpen Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100dvh;
+    overflow-x: clip;
+    line-height: 1.55;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+    /* Generous line-height so Vietnamese stacked diacritics (ế, ộ, ử, ặ) never clip */
+    line-height: 1.24;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Beautiful Shadows (mengto-skills neutral layered elevation for editorial & parent cards) */
+.shadow-craft-sm {
+  box-shadow:
+    0px 2px 3px -1px rgba(44, 33, 27, 0.08),
+    0px 1px 0px 0px rgba(44, 33, 27, 0.03),
+    0px 0px 0px 1px rgba(44, 33, 27, 0.07);
+}
+
+.shadow-craft-md {
+  box-shadow:
+    0px 0px 0px 1px rgba(44, 33, 27, 0.06),
+    0px 1px 1px -0.5px rgba(44, 33, 27, 0.06),
+    0px 3px 3px -1.5px rgba(44, 33, 27, 0.06),
+    0px 6px 6px -3px rgba(44, 33, 27, 0.05),
+    0px 12px 12px -6px rgba(44, 33, 27, 0.05),
+    0px 24px 24px -12px rgba(44, 33, 27, 0.05);
+}
+
+.shadow-craft-lg {
+  box-shadow:
+    0 2.8px 2.2px rgba(44, 33, 27, 0.03),
+    0 6.7px 5.3px rgba(44, 33, 27, 0.044),
+    0 12.5px 10px rgba(44, 33, 27, 0.055),
+    0 22.3px 17.9px rgba(44, 33, 27, 0.064),
+    0 41.8px 33.4px rgba(44, 33, 27, 0.075);
+}
+
+/* Tactile Montessori wooden tile press states (exact 0.96 scale per better-ui) */
+.tile-tactile {
+  border: 1.5px solid transparent;
+  transition-property: transform, box-shadow, background-color, border-color;
+  transition-duration: 150ms;
+  transition-timing-function: var(--ease-ui);
+}
+
+.tile-tactile:not(:disabled):active {
+  transform: translateY(3px) scale(0.96);
+}
+
+.tile-coral {
+  background-color: var(--coral-soft);
+  color: var(--coral-ink);
+  border-color: color-mix(in oklch, var(--coral) 28%, transparent);
+  box-shadow: 0 4px 0 0 color-mix(in oklch, var(--coral-lip) 42%, transparent);
+}
+
+.tile-coral-solid {
+  background-color: var(--coral);
+  color: var(--primary-foreground);
+  box-shadow: 0 4px 0 0 var(--coral-lip);
+}
+
+.tile-ocean {
+  background-color: var(--ocean-soft);
+  color: var(--ocean-ink);
+  border-color: color-mix(in oklch, var(--ocean) 28%, transparent);
+  box-shadow: 0 4px 0 0 color-mix(in oklch, var(--ocean-lip) 42%, transparent);
+}
+
+.tile-ocean-solid {
+  background-color: var(--ocean);
+  color: var(--primary-foreground);
+  box-shadow: 0 4px 0 0 var(--ocean-lip);
+}
+
+.tile-honey {
+  background-color: var(--honey-soft);
+  color: var(--honey-ink);
+  border-color: color-mix(in oklch, var(--honey) 38%, transparent);
+  box-shadow: 0 4px 0 0 color-mix(in oklch, var(--honey-lip) 42%, transparent);
+}
+
+.tile-honey-solid {
+  background-color: var(--honey);
+  color: var(--foreground);
+  box-shadow: 0 4px 0 0 var(--honey-lip);
+}
+
+.tile-bamboo-solid {
+  background-color: var(--bamboo);
+  color: var(--primary-foreground);
+  box-shadow: 0 4px 0 0 var(--bamboo-lip);
+}
+
+.tile-plum-solid {
+  background-color: var(--plum);
+  color: var(--primary-foreground);
+  box-shadow: 0 4px 0 0 var(--plum-lip);
+}
+
+.tile-tactile:not(:disabled):active.tile-coral,
+.tile-tactile:not(:disabled):active.tile-coral-solid,
+.tile-tactile:not(:disabled):active.tile-ocean,
+.tile-tactile:not(:disabled):active.tile-ocean-solid,
+.tile-tactile:not(:disabled):active.tile-honey,
+.tile-tactile:not(:disabled):active.tile-honey-solid,
+.tile-tactile:not(:disabled):active.tile-bamboo-solid,
+.tile-tactile:not(:disabled):active.tile-plum-solid {
+  box-shadow: 0 1px 0 0 rgba(44, 33, 27, 0.25);
+}
+
+/* Subtle warm paper grain background pattern (pure CSS, zero clutter) */
+.bg-paper-dots {
+  background-image: radial-gradient(color-mix(in oklch, var(--foreground) 7%, transparent) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes gentle-wiggle {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
+}
+
+.animate-wiggle {
+  animation: gentle-wiggle 260ms var(--ease-ui);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

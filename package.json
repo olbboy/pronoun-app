@@ -1,0 +1,21 @@
+{
+  "name": "van-vui",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "dev:api": "pnpm --filter @vanvui/api dev",
+    "dev:web": "pnpm --filter @vanvui/web dev",
+    "build": "pnpm --filter @vanvui/phonics-engine build && pnpm --filter @vanvui/shared-contracts build && pnpm --filter @vanvui/api build && pnpm --filter @vanvui/web build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm --filter @vanvui/phonics-engine test && pnpm --filter @vanvui/api test",
+    "db:migrate:local": "pnpm --filter @vanvui/api db:migrate:local",
+    "audio:gen": "node scripts/generate-audio.mjs",
+    "eval:verify": "node scripts/eval-db.mjs verify",
+    "qa:visual": "node scripts/qa-visual-audit.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.9"
+  }
+}
