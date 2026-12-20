@@ -32,7 +32,7 @@ interface LocalAppState {
 const DEFAULT_SETTINGS: ParentSettings = {
   householdId: 'local',
   dailyLimitMinutes: 15,
-  audioSpeed: 0.88,
+  audioSpeed: 1.0,
   showPhoneticHints: true,
   reducedMotion: false,
   updatedAt: new Date().toISOString(),
@@ -190,7 +190,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           displayName: input.displayName,
           ageYears: input.ageYears,
           avatarId: input.avatarId,
-          voiceRate: input.ageYears <= 4 ? 0.84 : 0.9,
+          voiceRate: input.ageYears <= 4 ? 0.95 : 1.0,
           streakDays: 1,
           totalStars: 0,
           lastActiveDate: todayIsoDate(),

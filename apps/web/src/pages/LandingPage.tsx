@@ -155,7 +155,7 @@ export function LandingPage() {
                 </div>
                 <button
                   type="button"
-                  onClick={() => void audioEngine.playClipOrSpeak('praise/welcome', 'Chào mừng bé đến với Ngôi Làng Đánh Vần Vần Vui!')}
+                  onClick={() => void audioEngine.playPraise('welcome')}
                   aria-label="Nghe lời chào từ Bé Gà Nắng"
                   className="tile-tactile tile-honey-solid inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl cursor-pointer"
                 >

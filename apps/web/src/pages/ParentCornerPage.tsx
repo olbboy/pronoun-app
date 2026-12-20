@@ -1,4 +1,5 @@
 import { AppShell } from '@/components/layout/AppShell';
+import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -497,6 +498,45 @@ export function ParentCornerPage() {
                 </div>
               </div>
 
+              {/* Unified 2-Role Voice Cast Info & Preview */}
+              <div className="rounded-2xl border border-honey/35 bg-honey-soft/45 p-4 space-y-3">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <p className="font-display text-sm font-extrabold text-foreground">
+                      Dàn giọng đọc thống nhất (2 vai rõ ràng)
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      <strong className="text-foreground">Cô Ngọc Huyền 2.0</strong> giảng bài, đọc chữ &amp; đánh vần chuẩn SGK ·{' '}
+                      <strong className="text-foreground">Cô Thanh Mai Pro</strong> chào mừng &amp; cổ vũ bé (mộc 96kbps).
+                    </p>
+                  </div>
+                  <Badge variant="bamboo">100% đồng nhất</Badge>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => void audioEngine.playClipOrSpeak('spell/bo-huyen', 'bờ o bo. huyền bò.')}
+                  >
+                    <Volume2 className="h-4 w-4 text-ocean" />
+                    <span>Nghe thử Cô Ngọc Huyền 2.0</span>
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => void audioEngine.playPraise('welcome')}
+                  >
+                    <Volume2 className="h-4 w-4 text-coral" />
+                    <span>Nghe thử Cô Thanh Mai Pro</span>
+                  </Button>
+                  <Button asChild variant="honey" size="sm">
+                    <Link to="/kiem-dinh-am-thanh">Mở Phòng Kiểm Định &amp; Thử Giọng</Link>
+                  </Button>
+                </div>
+              </div>
+
               {/* Voice speed */}
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
@@ -506,8 +546,8 @@ export function ParentCornerPage() {
                   </span>
                 </div>
                 <Slider
-                  min={0.75}
-                  max={1.05}
+                  min={0.8}
+                  max={1.15}
                   step={0.05}
                   value={[state.settings.audioSpeed]}
                   onValueChange={([v]) => {

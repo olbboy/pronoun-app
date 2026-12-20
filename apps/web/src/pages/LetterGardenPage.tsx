@@ -11,6 +11,7 @@ import { audioEngine } from '@/lib/audio-engine';
 import { useAppStore } from '@/lib/store';
 import {
   DIGRAPH_CATALOG,
+  getRimeAudioKey,
   LETTER_CATALOG,
   RIME_CATALOG,
   type DigraphEntry,
@@ -53,7 +54,7 @@ export function LetterGardenPage() {
           <TabsList className="w-full justify-start">
             <TabsTrigger value="letters">29 Chữ cái</TabsTrigger>
             <TabsTrigger value="digraphs">11 Phụ âm ghép</TabsTrigger>
-            <TabsTrigger value="rimes">128 Vần SGK</TabsTrigger>
+            <TabsTrigger value="rimes">{RIME_CATALOG.length} Vần SGK</TabsTrigger>
             <TabsTrigger value="family">Từ gia đình ({state.customWords.length})</TabsTrigger>
           </TabsList>
 
@@ -97,7 +98,7 @@ export function LetterGardenPage() {
             </div>
           </TabsContent>
 
-          {/* 128 Rimes */}
+          {/* 127 Rimes */}
           <TabsContent value="rimes">
             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-6">
               {RIME_CATALOG.map((r) => (
@@ -105,8 +106,8 @@ export function LetterGardenPage() {
                   key={r.id}
                   type="button"
                   onClick={() => {
-                    audioEngine.playWoodTap(540);
-                    void audioEngine.speakVietnamese(r.ttsText);
+                    audioEngine.playSparklePop();
+                    void audioEngine.playClipOrSpeak(getRimeAudioKey(r.rime), r.ttsText);
                   }}
                   className="tile-tactile tile-coral flex min-h-[72px] flex-col items-center justify-center rounded-2xl p-2.5 text-center cursor-pointer"
                 >

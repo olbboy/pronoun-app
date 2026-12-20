@@ -10,6 +10,7 @@ import { useAppStore } from '@/lib/store';
 import {
   blendSyllable,
   DIGRAPH_CATALOG,
+  getRimeAudioKey,
   LETTER_CATALOG,
   RIME_CATALOG,
   TONE_CATALOG,
@@ -195,8 +196,8 @@ export function BlendingLabPage() {
                       size="lg"
                       selected={rime === r.rime}
                       onClick={() => {
-                        audioEngine.playWoodTap(540);
                         setRime(r.rime);
+                        void audioEngine.playClipOrSpeak(getRimeAudioKey(r.rime), r.ttsText);
                       }}
                     />
                   ))}
@@ -213,8 +214,8 @@ export function BlendingLabPage() {
                       size="md"
                       selected={rime === r.rime}
                       onClick={() => {
-                        audioEngine.playWoodTap(540);
                         setRime(r.rime);
+                        void audioEngine.playClipOrSpeak(getRimeAudioKey(r.rime), r.ttsText);
                       }}
                     />
                   ))}
@@ -231,8 +232,8 @@ export function BlendingLabPage() {
                       size="md"
                       selected={rime === r.rime}
                       onClick={() => {
-                        audioEngine.playWoodTap(560);
                         setRime(r.rime);
+                        void audioEngine.playClipOrSpeak(getRimeAudioKey(r.rime), r.ttsText);
                       }}
                     />
                   ))}

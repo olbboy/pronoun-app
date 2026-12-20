@@ -38,6 +38,7 @@ export function OnboardingPage() {
     if (submitting) return;
     setSubmitting(true);
     audioEngine.playCelebrationChime();
+    void audioEngine.playPraise('onboard', { delayMs: 280 });
     await onboardChild({
       role,
       displayName: displayName.trim() || 'Bống',

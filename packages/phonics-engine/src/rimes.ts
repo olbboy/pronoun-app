@@ -142,6 +142,41 @@ const RIME_SEEDS: readonly RimeSeed[] = [
   { rime: 'uya', family: 'glide', stage: 5, exampleWord: 'khuya' },
 ];
 
+const SIMPLE_VOWEL_LETTER_MAP: Readonly<Record<string, string>> = {
+  a: 'a',
+  o: 'o',
+  ô: 'oo',
+  ơ: 'ow',
+  e: 'e',
+  ê: 'ee',
+  i: 'i',
+  u: 'u',
+  ư: 'uw',
+};
+
+/** Deterministic ASCII-only slug for any SGK rime (0 collisions across all 127 rimes) */
+export function toRimeAudioSlug(rime: string): string {
+  return rime
+    .normalize('NFC')
+    .trim()
+    .toLowerCase()
+    .replace(/ă/g, 'aw')
+    .replace(/â/g, 'aa')
+    .replace(/ê/g, 'ee')
+    .replace(/ô/g, 'oo')
+    .replace(/ơ/g, 'ow')
+    .replace(/ư/g, 'uw')
+    .replace(/đ/g, 'dd');
+}
+
+/** Resolves the pre-rendered audio manifest key for any SGK rime (simple vowels reuse letters/*) */
+export function getRimeAudioKey(rime: string): string {
+  const norm = rime.normalize('NFC').trim().toLowerCase();
+  const simpleId = SIMPLE_VOWEL_LETTER_MAP[norm];
+  if (simpleId) return `letters/${simpleId}`;
+  return `rimes/${toRimeAudioSlug(norm)}`;
+}
+
 export const RIME_CATALOG: readonly RimeEntry[] = RIME_SEEDS.map((seed) => {
   const spelled = spellRime(seed.rime);
   return {

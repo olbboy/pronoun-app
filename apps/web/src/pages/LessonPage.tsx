@@ -12,9 +12,14 @@ import { cn } from '@/lib/utils';
 import {
   applyToneToSyllable,
   blendSyllable,
+  DIGRAPH_CATALOG,
   findLessonById,
   findWordItem,
   generateLessonExercises,
+  getRimeAudioKey,
+  getSpellAudioKeyForWord,
+  LETTER_CATALOG,
+  spellRime,
   TONE_CATALOG,
   type AgeBand,
   type ExerciseItem,
@@ -67,22 +72,40 @@ export function LessonPage() {
     practicedRef.current = [];
   }, [lesson.id]);
 
-  // Reset per-exercise state when advancing
+  // Reset per-exercise state when advancing & gently auto-read listen/tone prompts for 3-4yo kids
   useEffect(() => {
     setFeedback({ kind: 'idle' });
     setPickOnset(null);
     setPickRime(null);
     setPickTone('ngang');
     setTraceDone(false);
-  }, [index, lesson.id]);
+
+    if (finished || !current) return;
+    if (current.kind === 'listen_pick' || current.kind === 'tone_match') {
+      const timer = window.setTimeout(() => {
+        if (current.kind === 'listen_pick') {
+          void audioEngine.playClipOrSpeak(current.targetAudioKey, current.spokenPrompt);
+        } else {
+          const item = findWordItem(current.targetWord);
+          void audioEngine.playClipOrSpeak(item ? `words/${item.slug}` : null, current.targetWord);
+        }
+      }, 300);
+      return () => {
+        window.clearTimeout(timer);
+        audioEngine.stopAll();
+      };
+    }
+    return () => {
+      audioEngine.stopAll();
+    };
+  }, [index, lesson.id, finished, current]);
 
   function speakCurrentPrompt() {
     if (!current) return;
     if (current.kind === 'listen_pick') {
       void audioEngine.playClipOrSpeak(current.targetAudioKey, current.spokenPrompt);
     } else if (current.kind === 'blend_build') {
-      const item = findWordItem(current.targetWord);
-      void audioEngine.playClipOrSpeak(item ? `spell/${item.slug}` : null, current.spelling.ttsText);
+      void audioEngine.playClipOrSpeak(getSpellAudioKeyForWord(current.targetWord), current.spelling.ttsText);
     } else if (current.kind === 'tone_match') {
       const item = findWordItem(current.targetWord);
       void audioEngine.playClipOrSpeak(item ? `words/${item.slug}` : null, current.targetWord);
@@ -93,9 +116,23 @@ export function LessonPage() {
     }
   }
 
+  function speakOnsetTile(onset: string) {
+    const digraph = DIGRAPH_CATALOG.find((d) => d.digraph === onset);
+    if (digraph) {
+      void audioEngine.playClipOrSpeak(`digraphs/${digraph.id}`, digraph.isolatedSpeech);
+      return;
+    }
+    const letter = LETTER_CATALOG.find((l) => l.letter === onset);
+    if (letter) {
+      void audioEngine.playClipOrSpeak(`letters/${letter.id}`, letter.isolatedSpeech);
+      return;
+    }
+    audioEngine.playWoodTap(430);
+  }
+
   function triggerCorrect(message: string, itemKey: string, itemType: MasteryRecord['itemType']) {
     audioEngine.playCelebrationChime();
-    void audioEngine.playClipOrSpeak('praise/great', 'Giỏi quá bé ơi!');
+    void audioEngine.playPraise('correct', { delayMs: 320 });
     practicedRef.current.push({ key: itemKey, type: itemType, correct: true });
     setFeedback({ kind: 'correct', message });
   }
@@ -104,8 +141,8 @@ export function LessonPage() {
     setMistakes((m) => m + 1);
     setWiggleKey(badKey);
     window.setTimeout(() => setWiggleKey(null), 320);
-    audioEngine.playWoodTap(220);
-    void audioEngine.playClipOrSpeak('praise/retry', 'Gần đúng rồi, bé nghe lại cùng Gà Nắng nhé!');
+    audioEngine.playGentleBoing();
+    void audioEngine.playPraise('retry', { delayMs: 260 });
     practicedRef.current.push({ key: itemKey, type: itemType, correct: false });
     setFeedback({ kind: 'hint', message });
   }
@@ -142,7 +179,7 @@ export function LessonPage() {
 
     setFinished(true);
     audioEngine.playCelebrationChime();
-    void audioEngine.playClipOrSpeak('praise/awesome', 'Tuyệt vời lắm!');
+    void audioEngine.playPraise('finish', { delayMs: 360 });
 
     await recordLessonCompleted({
       lessonId: lesson.id,
@@ -349,8 +386,8 @@ export function LessonPage() {
                       size="lg"
                       selected={pickOnset === o}
                       onClick={() => {
-                        audioEngine.playWoodTap(430);
                         setPickOnset(o);
+                        speakOnsetTile(o);
                       }}
                     />
                   ))}
@@ -370,8 +407,8 @@ export function LessonPage() {
                       size="lg"
                       selected={pickRime === r}
                       onClick={() => {
-                        audioEngine.playWoodTap(520);
                         setPickRime(r);
+                        void audioEngine.playClipOrSpeak(getRimeAudioKey(r), spellRime(r).ttsText);
                       }}
                     />
                   ))}

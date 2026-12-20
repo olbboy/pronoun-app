@@ -19,9 +19,18 @@ export type {
 } from './types.ts';
 
 export { DIGRAPH_CATALOG, LETTER_CATALOG } from './alphabet.ts';
-export { CURRICULUM_STAGES, WORD_BANK, findLessonById, findWordItem, getRecommendedStartStage } from './curriculum.ts';
+export {
+  CURRICULUM_STAGES,
+  TONE_PLAYGROUND_BASES,
+  WORD_BANK,
+  findLessonById,
+  findWordItem,
+  getRecommendedStartStage,
+  getSpellAudioKeyForWord,
+  getTonePlaygroundExtraSyllables,
+} from './curriculum.ts';
 export { computeNextMastery, generateLessonExercises } from './mastery.ts';
-export { RIME_CATALOG } from './rimes.ts';
+export { RIME_CATALOG, getRimeAudioKey, toRimeAudioSlug } from './rimes.ts';
 export { blendSyllable, spellRime, spellSyllable } from './speller.ts';
 export { TONE_CATALOG, TONE_ORDER, applyToneToSyllable, isCheckedToken, stripTone } from './tones.ts';
 

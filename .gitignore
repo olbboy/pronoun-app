@@ -6,6 +6,8 @@ build/
 .env
 .env.local
 cache/
+multix-output/
+apps/web/public/audio-audition/
 .DS_Store
 qa-artifacts/
 render-check/

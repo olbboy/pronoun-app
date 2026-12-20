@@ -1,106 +1,57 @@
 {
-  "auditedAt": "2026-12-20T01:32:09.415Z",
-  "mode": "blind-6clip-micro-reel-diacritic-diff",
+  "auditedAt": "2026-12-20T02:44:13.960Z",
+  "mode": "media-verify-only",
   "model": "gemini-2.5-flash",
-  "clipsAudited": 6,
-  "passedCount": 4,
-  "failedCount": 2,
-  "failedKeys": [
-    "tones/hoi",
-    "words/ba-huyen"
-  ],
+  "clipsAudited": 294,
   "mediaVerify": [
     {
       "reelId": "letters",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -7.9
+      "truePeakDbtp": -7.1
+    },
+    {
+      "reelId": "digraphs",
+      "status": "pass",
+      "ok": true,
+      "truePeakDbtp": -6.7
     },
     {
       "reelId": "tones",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -3.8
+      "truePeakDbtp": -7.6
     },
     {
       "reelId": "words",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -5.7
+      "truePeakDbtp": -7
     },
     {
       "reelId": "spell",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -3.7
+      "truePeakDbtp": -6.2
+    },
+    {
+      "reelId": "tone-spell",
+      "status": "pass",
+      "ok": true,
+      "truePeakDbtp": -7.6
+    },
+    {
+      "reelId": "rimes",
+      "status": "pass",
+      "ok": true,
+      "truePeakDbtp": -4.6
+    },
+    {
+      "reelId": "praise",
+      "status": "pass",
+      "ok": true,
+      "truePeakDbtp": -1.2
     }
   ],
-  "failures": [
-    {
-      "key": "tones/hoi",
-      "category": "tones",
-      "expected": "dấu hỏi | bờ a ba hỏi bả",
-      "heard": "dấu hỏi",
-      "match": false,
-      "reason": "Expected final toned word \"bả\", blindly heard \"dấu hỏi\""
-    },
-    {
-      "key": "words/ba-huyen",
-      "category": "words",
-      "expected": "bà",
-      "heard": "bả",
-      "match": false,
-      "reason": "Expected pure word \"bà\", blindly heard \"bả\""
-    }
-  ],
-  "results": [
-    {
-      "key": "letters/o",
-      "category": "letters",
-      "expected": "chữ o",
-      "heard": "chữ o",
-      "match": true,
-      "reason": "Exact match"
-    },
-    {
-      "key": "tones/hoi",
-      "category": "tones",
-      "expected": "dấu hỏi | bờ a ba hỏi bả",
-      "heard": "dấu hỏi",
-      "match": false,
-      "reason": "Expected final toned word \"bả\", blindly heard \"dấu hỏi\""
-    },
-    {
-      "key": "words/ba",
-      "category": "words",
-      "expected": "ba",
-      "heard": "ba",
-      "match": true,
-      "reason": "Exact pure 1-word & tone match"
-    },
-    {
-      "key": "words/ba-huyen",
-      "category": "words",
-      "expected": "bà",
-      "heard": "bả",
-      "match": false,
-      "reason": "Expected pure word \"bà\", blindly heard \"bả\""
-    },
-    {
-      "key": "spell/bo-huyen",
-      "category": "spell",
-      "expected": "bờ o bo | huyền bò",
-      "heard": "bò",
-      "match": true,
-      "reason": "Exact spelling target \"bò\" & stutter-free"
-    },
-    {
-      "key": "spell/co-hoi",
-      "category": "spell",
-      "expected": "cờ o co | hỏi cỏ",
-      "heard": "cỏ",
-      "match": true,
-      "reason": "Exact spelling target \"cỏ\" & stutter-free"
-    }
-  ]
+  "directorReport": null
 }

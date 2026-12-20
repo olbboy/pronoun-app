@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  TONE_PLAYGROUND_BASES,
   applyToneToSyllable,
   blendSyllable,
   computeNextMastery,
@@ -7,10 +8,14 @@ import {
   getCurriculumStages,
   getDigraphCatalog,
   getLetterCatalog,
+  getRimeAudioKey,
   getRimeCatalog,
+  getSpellAudioKeyForWord,
   getToneCatalog,
+  getTonePlaygroundExtraSyllables,
   spellRime,
   spellSyllable,
+  toRimeAudioSlug,
 } from '../src/index.ts';
 
 describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () => {
@@ -147,5 +152,41 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
     const dropped = computeNextMastery(box2, 'a', 'letter', false, now);
     expect(dropped.box).toBe(1);
     expect(dropped.attemptCount).toBe(2);
+  });
+
+  it('maps all 127 rimes and 42 Tone Playground syllables to unique ASCII audio keys without collisions', () => {
+    const rimes = getRimeCatalog();
+    expect(rimes).toHaveLength(127);
+
+    const keys = new Set<string>();
+    let letterCount = 0;
+    let rimeCount = 0;
+    for (const r of rimes) {
+      const key = getRimeAudioKey(r.rime);
+      expect(key).toMatch(/^[a-z0-9/_-]+$/);
+      expect(keys.has(key)).toBe(false);
+      keys.add(key);
+      if (key.startsWith('letters/')) letterCount++;
+      else if (key.startsWith('rimes/')) rimeCount++;
+    }
+    expect(letterCount).toBe(9);
+    expect(rimeCount).toBe(118);
+    expect(toRimeAudioSlug('ươp')).toBe('uwowp');
+
+    const extras = getTonePlaygroundExtraSyllables();
+    expect(extras).toHaveLength(32);
+
+    for (const base of TONE_PLAYGROUND_BASES) {
+      for (const tone of getToneCatalog()) {
+        const word = applyToneToSyllable(base, tone.id);
+        const key = getSpellAudioKeyForWord(word);
+        expect(key).not.toBeNull();
+        expect(key).toMatch(/^(spell|tone-spell)\/[a-z0-9-]+$/);
+      }
+    }
+
+    // Distinct keys for cờ (c+ơ+huyền) vs cò (c+o+huyền)
+    expect(getSpellAudioKeyForWord('cờ')).toBe('spell/co-huyen');
+    expect(getSpellAudioKeyForWord('cò')).toBe('tone-spell/co-huyen');
   });
 });

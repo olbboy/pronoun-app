@@ -40,6 +40,8 @@ function parseArgs(argv) {
   let category = null;
   let only = null;
   let skipMedia = false;
+  let mediaOnly = false;
+  let directorCheck = false;
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a.startsWith('--category=')) {
@@ -52,9 +54,13 @@ function parseArgs(argv) {
       only = new Set(argv[++i].split(',').map((s) => s.trim()).filter(Boolean));
     } else if (a === '--skip-media') {
       skipMedia = true;
+    } else if (a === '--media-only') {
+      mediaOnly = true;
+    } else if (a === '--director-check') {
+      directorCheck = true;
     }
   }
-  return { category, only, skipMedia };
+  return { category, only, skipMedia, mediaOnly, directorCheck };
 }
 
 function normalizeVi(str) {
@@ -194,13 +200,13 @@ function verifyClipTranscript(job, rawHeard) {
     };
   }
 
-  if (job.category === 'spell') {
+  if (job.category === 'spell' || job.category === 'tone-spell' || job.category === 'rimes') {
     const targetWord = expectedTokens[expectedTokens.length - 1] || '';
     const lastHeard = heardTokens[heardTokens.length - 1] || '';
     if (lastHeard !== targetWord) {
       return {
         match: false,
-        reason: `Spelling final word mismatch: expected "${targetWord}", blindly heard "${heard}"`,
+        reason: `Final syllable mismatch: expected "${targetWord}", blindly heard "${heard}"`,
       };
     }
     for (let i = 1; i < heardTokens.length; i++) {
@@ -211,7 +217,7 @@ function verifyClipTranscript(job, rawHeard) {
         };
       }
     }
-    return { match: true, reason: `Exact spelling target "${targetWord}" & stutter-free` };
+    return { match: true, reason: `Exact target "${targetWord}" & stutter-free` };
   }
 
   if (job.category === 'letters' || job.category === 'digraphs') {
@@ -288,8 +294,43 @@ async function verifyCategoryMedia(cat, items) {
   return { reelId: cat, status, ok: Boolean(env?.ok && status === 'pass'), truePeakDbtp: peak };
 }
 
+async function runDirectorCheck(allJobs) {
+  const directorKeys = [
+    'letters/a',
+    'letters/o',
+    'words/ba',
+    'words/ba-huyen',
+    'spell/bo-huyen',
+    'tone-spell/co-huyen',
+    'rimes/eo',
+    'praise/welcome',
+    'praise/great',
+    'praise/retry',
+  ];
+  const byKey = new Map(allJobs.map((j) => [j.key, j]));
+  const items = directorKeys.map((k) => byKey.get(k)).filter(Boolean);
+  const reelPath = await stitchMicroReel('director-showcase', items, 0.7);
+  const prompt =
+    `Bạn là Đạo diễn Âm thanh ứng dụng giáo dục mầm non Tiếng Việt (3–6 tuổi, chuẩn Duolingo ABC / Pok Pok). ` +
+    `File này mô phỏng 10 đoạn tương tác liên tiếp trên app Vần Vui (cách nhau 0.7s): ` +
+    `Đoạn 1–7 là vai Cô giáo (Cô Ngọc Lan): (1) letters/a, (2) letters/o, (3) words/ba, (4) words/ba-huyen, (5) spell/bo-huyen, (6) tone-spell/co-huyen, (7) rimes/eo. ` +
+    `Đoạn 8–10 là vai Bạn nhỏ Gà Nắng (Bé Ngân Hà): (8) praise/welcome, (9) praise/great, (10) praise/retry. ` +
+    `Hãy nghe kỹ và chấm điểm 1–10 cho 4 tiêu chí, kèm nhận xét ngắn gọn và nêu rõ có cần tinh chỉnh gì không (trả về JSON object với các khóa: consistencyScore, loudnessBalanceScore, phonicsAccuracyScore, kidEngagementScore, verdict ("PASS" hoặc "TUNE"), summary, issues[]): ` +
+    `1. Độ đồng nhất trong từng vai (1–7 cùng 1 cô giáo không giật cục, 8–10 cùng 1 bạn nhỏ). ` +
+    `2. Cân bằng âm lượng (loudness) & chất âm giữa Cô Ngọc Lan và Bé Ngân Hà (không chênh lệch hay chói tai). ` +
+    `3. Độ chuẩn phát âm Tiếng Việt (đặc biệt chữ o không thành ô, bà chuẩn huyền, bò/cò chuẩn thanh, e o eo rõ). ` +
+    `4. Độ cuốn hút & gây thích thú cho trẻ 3–6 tuổi.`;
+
+  const raw = await runMultix(
+    ['gemini', 'analyze', '--model', MULTIX_MODEL, '--files', reelPath, '--prompt', prompt, '--json'],
+    120000
+  );
+  const env = parseMultixEnvelope(raw);
+  return { reelPath, text: env.text };
+}
+
 async function main() {
-  const { category, only, skipMedia } = parseArgs(process.argv.slice(2));
+  const { category, only, skipMedia, mediaOnly, directorCheck } = parseArgs(process.argv.slice(2));
   const allJobs = buildJobs();
   let targetJobs = allJobs;
   if (only) targetJobs = targetJobs.filter((j) => only.has(j.key));
@@ -300,7 +341,7 @@ async function main() {
   mkdirSync(TMP_DIR, { recursive: true });
 
   console.log(
-    `Running BLIND 6-clip Micro-Reel @mrgoonie/multix Audio Gate (${MULTIX_MODEL}) on ${targetJobs.length} clip(s)...`
+    `Running @mrgoonie/multix Audio Gate (${MULTIX_MODEL}) on ${targetJobs.length} clip(s) [directorCheck=${directorCheck}, mediaOnly=${mediaOnly}]...`
   );
 
   // Layer 1: Offline media verify per category
@@ -314,8 +355,33 @@ async function main() {
     for (const [cat, items] of byCat.entries()) {
       const m = await verifyCategoryMedia(cat, items);
       mediaResults.push(m);
-      console.log(`  [media-verify] ${cat.padEnd(9)} | status=${m.status} | truePeak=${m.truePeakDbtp} dBTP`);
+      console.log(`  [media-verify] ${cat.padEnd(10)} | status=${m.status} | truePeak=${m.truePeakDbtp} dBTP`);
     }
+  }
+
+  let directorReport = null;
+  if (directorCheck) {
+    console.log('Running multix Audio Director evaluation on 10-clip Cô Ngọc Lan + Bé Ngân Hà showcase reel...');
+    directorReport = await runDirectorCheck(allJobs);
+    console.log('\n=== MULTIX AUDIO DIRECTOR REPORT ===');
+    console.log(directorReport.text);
+  }
+
+  if (mediaOnly || (directorCheck && !only && !category)) {
+    const report = {
+      auditedAt: new Date().toISOString(),
+      mode: directorCheck ? 'media-verify-and-director-check' : 'media-verify-only',
+      model: MULTIX_MODEL,
+      clipsAudited: targetJobs.length,
+      mediaVerify: mediaResults,
+      directorReport: directorReport?.text ?? null,
+    };
+    mkdirSync(dirname(REPORT_PATH), { recursive: true });
+    writeFileSync(REPORT_PATH, JSON.stringify(report, null, 2), 'utf8');
+    console.log(`\nAudit saved -> plans/reports/audio-audit-multix-latest.json`);
+    const anyMediaFail = mediaResults.some((m) => !m.ok);
+    if (anyMediaFail) process.exit(1);
+    return;
   }
 
   // Layer 2: Blind 6-clip micro-reel transcription (~10-15s per reel, ZERO expected text in prompt)

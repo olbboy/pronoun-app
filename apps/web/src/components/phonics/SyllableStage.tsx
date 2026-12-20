@@ -2,7 +2,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { audioEngine } from '@/lib/audio-engine';
 import { cn } from '@/lib/utils';
-import { findWordItem, type BlendResult } from '@vanvui/phonics-engine';
+import { findWordItem, getSpellAudioKeyForWord, type BlendResult } from '@vanvui/phonics-engine';
 import { Sparkles, Volume2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { IllustrationFrame } from './IllustrationCard';
@@ -36,8 +36,7 @@ export function SyllableStage({
     if (!result.valid || isPlaying) return;
     setIsPlaying(true);
     const { spelling, word } = result;
-    const item = findWordItem(word);
-    const clipKey = item ? `spell/${item.slug}` : null;
+    const clipKey = getSpellAudioKeyForWord(word);
 
     // Synchronize karaoke step highlights dynamically with real clip duration (zero overlapping marimba noise)
     const totalSteps = spelling.steps.length;

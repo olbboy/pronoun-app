@@ -26,6 +26,9 @@ const LetterGardenPage = lazy(() =>
 const ParentCornerPage = lazy(() =>
   import('@/pages/ParentCornerPage').then((m) => ({ default: m.ParentCornerPage }))
 );
+const AudioAuditStudioPage = lazy(() =>
+  import('@/pages/AudioAuditStudioPage').then((m) => ({ default: m.AudioAuditStudioPage }))
+);
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -66,6 +69,7 @@ export function App() {
               <Route path="/thanh-dieu" element={<TonePlaygroundPage />} />
               <Route path="/kho-chu" element={<LetterGardenPage />} />
               <Route path="/phu-huynh" element={<ParentCornerPage />} />
+              <Route path="/kiem-dinh-am-thanh" element={<AudioAuditStudioPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Suspense>

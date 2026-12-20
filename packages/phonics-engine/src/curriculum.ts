@@ -1,4 +1,6 @@
-import type { LearningStage, MicroLesson, WordItem } from './types.ts';
+import { spellSyllable } from './speller.ts';
+import { TONE_CATALOG, applyToneToSyllable } from './tones.ts';
+import type { LearningStage, MicroLesson, ToneId, WordItem } from './types.ts';
 
 export const WORD_BANK: readonly WordItem[] = [
   // Stage 1: a, b, c, o, ô, ơ, e, ê, d, đ
@@ -308,6 +310,57 @@ export function findLessonById(lessonId: string): MicroLesson | undefined {
 export function findWordItem(word: string): WordItem | undefined {
   const norm = word.normalize('NFC').trim().toLowerCase();
   return WORD_BANK.find((w) => w.word === norm);
+}
+
+export const TONE_PLAYGROUND_BASES = ['ba', 'ma', 'ca', 'bo', 'co', 'la', 'me'] as const;
+
+export interface TonePlaygroundSyllable {
+  key: string;
+  base: string;
+  toneId: ToneId;
+  word: string;
+  ttsText: string;
+}
+
+let cachedToneExtra: readonly TonePlaygroundSyllable[] | null = null;
+let cachedToneWordMap: ReadonlyMap<string, string> | null = null;
+
+/** Returns the 32 Tone Playground syllables (7 bases x 6 tones) not already in WORD_BANK */
+export function getTonePlaygroundExtraSyllables(): readonly TonePlaygroundSyllable[] {
+  if (cachedToneExtra) return cachedToneExtra;
+  const list: TonePlaygroundSyllable[] = [];
+  for (const base of TONE_PLAYGROUND_BASES) {
+    for (const tone of TONE_CATALOG) {
+      const word = applyToneToSyllable(base, tone.id);
+      if (!findWordItem(word)) {
+        const sp = spellSyllable(word);
+        list.push({
+          key: `tone-spell/${base}-${tone.id}`,
+          base,
+          toneId: tone.id,
+          word,
+          ttsText: sp.ttsText,
+        });
+      }
+    }
+  }
+  cachedToneExtra = list;
+  return list;
+}
+
+/** Resolves pre-rendered spelling audio key for any core word or Tone Playground syllable */
+export function getSpellAudioKeyForWord(word: string): string | null {
+  const norm = word.normalize('NFC').trim().toLowerCase();
+  const coreItem = findWordItem(norm);
+  if (coreItem) return `spell/${coreItem.slug}`;
+  if (!cachedToneWordMap) {
+    const map = new Map<string, string>();
+    for (const entry of getTonePlaygroundExtraSyllables()) {
+      map.set(entry.word, entry.key);
+    }
+    cachedToneWordMap = map;
+  }
+  return cachedToneWordMap.get(norm) ?? null;
 }
 
 export function getRecommendedStartStage(ageYears: number): number {

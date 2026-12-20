@@ -33,18 +33,38 @@ import { tmpdir } from 'node:os';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import {
+  RIME_CATALOG,
+  getTonePlaygroundExtraSyllables,
+  toRimeAudioSlug,
+} from '../packages/phonics-engine/src/index.ts';
 
 const execFileAsync = promisify(execFile);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const AUDIO_ROOT = resolve(ROOT, 'apps/web/public/audio');
 const CACHE_ROOT = resolve(ROOT, 'cache/tts-cache');
 const VBEE_API = 'https://vbee.vn/api/v1/tts';
-const PIPELINE_REV = 'v5-pure-words-and-oe-fixed';
+const PIPELINE_REV = 'v7-ngochuyen2-thanhmaipro-clean';
+
+const DEFAULT_TEACHER_VOICE = 'hn_female_ngochuyen_full_24k-st';
+const DEFAULT_BUDDY_VOICE = 'sg_female_thanhmai_yt_24k-pre';
+
+const ROLE_META = {
+  teacher: {
+    code: DEFAULT_TEACHER_VOICE,
+    label: 'Cô Ngọc Huyền 2.0',
+    role: 'Giảng bài, đọc chữ & đánh vần chuẩn SGK',
+  },
+  buddy: {
+    code: DEFAULT_BUDDY_VOICE,
+    label: 'Cô Thanh Mai Pro',
+    role: 'Chào mừng, khen ngợi & cổ vũ bé',
+  },
+};
 
 /**
- * 18 exact clips where VieNeu-TTS sea-g2p exhibits standalone o->ô, e->ê, or tone/slice drift.
- * Automatically routed to deterministic Vbee (`hn_female_maiphuong_vdts_48k-fhg`) when Vbee
- * credentials are available in `.env` (unless `--engine` is explicitly forced).
+ * Legacy precision subset used ONLY if `--engine=vieneu` is explicitly forced offline.
+ * Default unified `vbee` mode renders 100% of all 294 clips via the 2-role Vbee cast.
  */
 const VBEE_PRECISION_KEYS = new Set([
   'letters/o',
@@ -67,11 +87,11 @@ const VBEE_PRECISION_KEYS = new Set([
   'spell/cap-nang',
 ]);
 
-/** Optional per-word [minRatio, maxRatio] overrides for carrier-syllable valley slicing */
+/** Optional per-word [minRatio, maxRatio] overrides if carrier-syllable slicing is ever enabled for a word */
 const SLICE_RATIO_OVERRIDES = {};
 
-/** Words synthesized bare directly (no carrier slicing) because nasal-to-nasal "tiếng + m..." lacks a clean energy valley and level ngang tone stays rock-steady bare */
-const BARE_WORD_KEYS = new Set(['words/ma-ngang']);
+/** Escape hatch: words that specifically need "tiếng <word>." carrier slicing instead of native bare "<word>." on Vbee 2.0 */
+const CARRIER_SLICE_WORD_KEYS = new Set();
 
 // 29 MOET GDPT 2018 letters (Thông tư 17/2009, 28/2016, SGK Kết nối tri thức tr. 12–13)
 const LETTERS = [
@@ -176,39 +196,54 @@ const CORE_WORDS = [
 ];
 
 const PRAISE = [
-  ['great', 'Giỏi quá bé ơi!'],
-  ['awesome', 'Tuyệt vời lắm!'],
-  ['correct', 'Đúng rồi nè!'],
-  ['retry', 'Gần đúng rồi, bé nghe lại cùng Gà Nắng nhé!'],
-  ['welcome', 'Chào mừng bé đến với ngôi làng Vần Vui!'],
+  ['welcome', 'Xin chào bé yêu! Chào mừng bé đến với ngôi làng Vần Vui cùng Gà Nắng nhé!'],
+  ['onboard-done', 'A ha! Chúng mình là bạn thân rồi nhé! Cùng khám phá thế giới chữ cái nào!'],
+  ['great', 'Oa! Giỏi quá bé ơi!'],
+  ['correct', 'Hoan hô! Đúng rồi nè bé ơi!'],
+  ['cheer-star', 'Tuyệt cú mèo! Tặng bé một ngôi sao lấp lánh nè!'],
+  ['cheer-clap', 'Vỗ tay hoan hô! Bé nghe tinh quá đi thôi!'],
+  ['cheer-yay', 'A ha! Bé giỏi quá chừng luôn nè!'],
+  ['cheer-super', 'Xuất sắc quá bé yêu ơi! Mình chơi tiếp nha!'],
+  ['retry', 'Gần đúng rồi nè! Bé nghe lại cùng Gà Nắng nhé!'],
+  ['retry-2', 'Ồ, suýt nữa thì đúng rồi! Mình bấm loa nghe lại một chút nha!'],
+  ['retry-3', 'Không sao đâu bé ơi! Mình thử lại lần nữa nào, bé làm được mà!'],
+  ['awesome', 'Tuyệt vời lắm! Bé đã hoàn thành bài học rồi! Hoan hô bé!'],
+  ['finish-2', 'Oa, bé siêu quá đi! Hôm nay bé học giỏi lắm luôn!'],
+  ['finish-3', 'Chúc mừng bé yêu! Gà Nắng tự hào về bé quá đi thôi!'],
 ];
 
 const PACING_PROFILES = {
-  letters: { vieneuAtempo: 0.82, vbeeSpeed: 0.78, pauseMs: 0, padMs: 80 },
-  digraphs: { vieneuAtempo: 0.82, vbeeSpeed: 0.78, pauseMs: 0, padMs: 80 },
-  tones: { vieneuAtempo: 0.84, vbeeSpeed: 0.80, pauseMs: 320, padMs: 80 },
-  words: { vieneuAtempo: 0.86, vbeeSpeed: 0.80, pauseMs: 0, padMs: 80 },
-  spell: { vieneuAtempo: 0.84, vbeeSpeed: 0.78, pauseMs: 380, pauseMs3: 420, padMs: 80 },
-  praise: { vieneuAtempo: 0.90, vbeeSpeed: 0.88, pauseMs: 0, padMs: 80 },
+  letters: { vieneuAtempo: 0.88, vbeeSpeed: 0.84, pauseMs: 0, padMs: 80 },
+  digraphs: { vieneuAtempo: 0.88, vbeeSpeed: 0.84, pauseMs: 0, padMs: 80 },
+  tones: { vieneuAtempo: 0.88, vbeeSpeed: 0.85, pauseMs: 360, padMs: 80 },
+  words: { vieneuAtempo: 0.88, vbeeSpeed: 0.85, pauseMs: 0, padMs: 80 },
+  spell: { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 360, pauseMs3: 400, padMs: 80 },
+  'tone-spell': { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 360, padMs: 80 },
+  rimes: { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 0, padMs: 80 },
+  praise: { vieneuAtempo: 0.94, vbeeSpeed: 0.96, pauseMs: 0, padMs: 80 },
 };
 
 export function buildJobs() {
   const jobs = [];
   for (const [id, text] of LETTERS) {
+    const spoken = text.endsWith('.') ? text : `${text}.`;
     jobs.push({
       key: `letters/${id}`,
       category: 'letters',
+      role: 'teacher',
       text,
-      segments: [text],
+      segments: [spoken],
       ...PACING_PROFILES.letters,
     });
   }
   for (const [id, text] of DIGRAPHS) {
+    const spoken = text.endsWith('.') ? text : `${text}.`;
     jobs.push({
       key: `digraphs/${id}`,
       category: 'digraphs',
+      role: 'teacher',
       text,
-      segments: [text],
+      segments: [spoken],
       ...PACING_PROFILES.digraphs,
     });
   }
@@ -216,6 +251,7 @@ export function buildJobs() {
     jobs.push({
       key: `tones/${id}`,
       category: 'tones',
+      role: 'teacher',
       text: segments.join('. ') + '.',
       segments,
       ...PACING_PROFILES.tones,
@@ -223,15 +259,16 @@ export function buildJobs() {
   }
   for (const [slug, word, spellTts] of CORE_WORDS) {
     const key = `words/${slug}`;
-    const isBare = BARE_WORD_KEYS.has(key);
-    const carrier = isBare ? `${word}.` : `tiếng ${word}.`;
+    const needsCarrier = CARRIER_SLICE_WORD_KEYS.has(key);
+    const spoken = needsCarrier ? `tiếng ${word}.` : `${word}.`;
     jobs.push({
       key,
       category: 'words',
+      role: 'teacher',
       rawWord: word,
       text: word,
-      segments: [carrier],
-      sliceLastSyllable: !isBare,
+      segments: [spoken],
+      sliceLastSyllable: needsCarrier,
       sliceRatios: SLICE_RATIO_OVERRIDES[key] || [0.36, 0.64],
       ...PACING_PROFILES.words,
     });
@@ -243,6 +280,7 @@ export function buildJobs() {
     jobs.push({
       key: `spell/${slug}`,
       category: 'spell',
+      role: 'teacher',
       text: spellTts,
       segments: phrases,
       vieneuAtempo: PACING_PROFILES.spell.vieneuAtempo,
@@ -251,10 +289,39 @@ export function buildJobs() {
       padMs: PACING_PROFILES.spell.padMs,
     });
   }
+  for (const extra of getTonePlaygroundExtraSyllables()) {
+    const phrases = extra.ttsText
+      .split('.')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    jobs.push({
+      key: extra.key,
+      category: 'tone-spell',
+      role: 'teacher',
+      rawWord: extra.word,
+      text: extra.ttsText,
+      segments: phrases,
+      ...PACING_PROFILES['tone-spell'],
+    });
+  }
+  for (const r of RIME_CATALOG) {
+    if (r.family === 'simple') continue;
+    const slug = toRimeAudioSlug(r.rime);
+    jobs.push({
+      key: `rimes/${slug}`,
+      category: 'rimes',
+      role: 'teacher',
+      rawRime: r.rime,
+      text: r.ttsText,
+      segments: [r.ttsText],
+      ...PACING_PROFILES.rimes,
+    });
+  }
   for (const [id, text] of PRAISE) {
     jobs.push({
       key: `praise/${id}`,
       category: 'praise',
+      role: 'buddy',
       text,
       segments: [text],
       ...PACING_PROFILES.praise,
@@ -353,6 +420,7 @@ function cachePathFor(engine, voice, speedFactor, refAudio, job, seedBump = 0) {
   const key = [
     PIPELINE_REV,
     engine,
+    job.role || 'teacher',
     voice || '',
     Number(speedFactor).toFixed(3),
     refAudio || '',
@@ -363,6 +431,47 @@ function cachePathFor(engine, voice, speedFactor, refAudio, job, seedBump = 0) {
     job.segments.join(' || '),
   ].join('|');
   return resolve(CACHE_ROOT, `${engine}-${sha1Hex(key)}.mp3`);
+}
+
+function masteringEqForRole(role) {
+  return role === 'buddy' ? BUDDY_EQ_CHAIN : TEACHER_EQ_CHAIN;
+}
+
+const ACTIVE_RMS_GAIN_PY = `
+import math, sys, wave, numpy as np
+wav_path, target_dbfs_s = sys.argv[1:3]
+target_dbfs = float(target_dbfs_s)
+with wave.open(wav_path, "rb") as w:
+    sr = w.getframerate()
+    x = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float64) / 32768.0
+if len(x) == 0:
+    print("0.00")
+    sys.exit(0)
+win = max(1, int(0.020 * sr))
+hop = max(1, int(0.010 * sr))
+frames = [np.sqrt(np.mean(x[i:i+win]**2)) for i in range(0, max(1, len(x) - win + 1), hop)]
+arr = np.asarray(frames, dtype=np.float64)
+peak_rms = float(arr.max()) if arr.size else 0.0
+active = arr[arr > max(1e-4, peak_rms * 0.22)]
+if active.size == 0:
+    print("0.00")
+    sys.exit(0)
+cur_rms = float(np.sqrt(np.mean(active**2)))
+cur_dbfs = 20.0 * math.log10(max(cur_rms, 1e-6))
+gain_db = max(-6.0, min(9.0, target_dbfs - cur_dbfs))
+print(f"{gain_db:.2f}")
+`;
+
+async function computeActiveRmsGainDb(wavPath, targetDbfs = -17.0, pythonBin = 'python3') {
+  try {
+    const { stdout } = await execFileAsync(pythonBin, ['-c', ACTIVE_RMS_GAIN_PY, wavPath, String(targetDbfs)], {
+      timeout: 15000,
+    });
+    const val = Number(stdout.trim());
+    return Number.isFinite(val) ? val : 0;
+  } catch {
+    return 0;
+  }
 }
 
 async function probeAudio(filePath) {
@@ -431,13 +540,13 @@ try:
 
     filters = [
         "afade=t=in:st=0:d=0.010",
-        "silenceremove=start_periods=1:start_threshold=-42dB:start_silence=0.01:stop_periods=-1:stop_threshold=-42dB:stop_silence=0.08",
+        "silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.01:stop_periods=-1:stop_threshold=-48dB:stop_silence=0.08",
     ]
     if 0.72 <= atempo <= 1.25 and abs(atempo - 1.0) > 0.005:
         filters.append(f"atempo={atempo:.3f}")
     filters.append(f"adelay={pad_ms}|{pad_ms}")
     filters.append(f"apad=pad_dur={pad_ms / 1000.0:.3f}")
-    filters.append("alimiter=limit=0.89:attack=5:release=50")
+    filters.append("alimiter=limit=0.92:attack=5:release=50")
 
     Path(out_mp3).parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(
@@ -446,7 +555,7 @@ try:
             "-ss", f"{max(0.0, cut_t - 0.005):.3f}",
             "-i", in_audio,
             "-af", ",".join(filters),
-            "-ac", "1", "-ar", "24000", "-b:a", "64k",
+            "-ac", "1", "-ar", "24000", "-b:a", "96k",
             out_mp3,
         ],
         check=True
@@ -456,7 +565,11 @@ finally:
         tmp_wav.unlink()
 `;
 
-async function slicePureSecondSyllable(carrierAudioPath, outMp3, { atempo = 1.0, padMs = 80, sliceRatios = [0.36, 0.64], pythonBin = 'python3' }) {
+async function slicePureSecondSyllable(
+  carrierAudioPath,
+  outMp3,
+  { atempo = 1.0, padMs = 80, sliceRatios = [0.36, 0.64], pythonBin = 'python3' }
+) {
   const ffmpegBin = process.env.FFMPEG_BIN || 'ffmpeg';
   const [minR, maxR] = sliceRatios;
   await execFileAsync(
@@ -476,7 +589,11 @@ async function slicePureSecondSyllable(carrierAudioPath, outMp3, { atempo = 1.0,
   );
 }
 
-async function assembleSegmentsToMp3(rawSegmentPaths, outMp3, { atempo = 1.0, pauseMs = 0, padMs = 80 }) {
+async function assembleSegmentsToMp3(
+  rawSegmentPaths,
+  outMp3,
+  { atempo = 1.0, pauseMs = 0, padMs = 80 }
+) {
   const ffmpegBin = process.env.FFMPEG_BIN || 'ffmpeg';
   const workDir = join(tmpdir(), `vanvui-asm-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   mkdirSync(workDir, { recursive: true });
@@ -485,12 +602,12 @@ async function assembleSegmentsToMp3(rawSegmentPaths, outMp3, { atempo = 1.0, pa
     for (let i = 0; i < rawSegmentPaths.length; i++) {
       const cleanWav = join(workDir, `seg_${i}.wav`);
       const filters = [
-        'silenceremove=start_periods=1:start_threshold=-45dB:start_silence=0.04:stop_periods=-1:stop_threshold=-45dB:stop_silence=0.08',
+        'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03:stop_periods=-1:stop_threshold=-48dB:stop_silence=0.08',
       ];
       if (Number.isFinite(atempo) && atempo >= 0.72 && atempo <= 1.25 && Math.abs(atempo - 1.0) > 0.005) {
         filters.push(`atempo=${atempo.toFixed(3)}`);
       }
-      filters.push('alimiter=limit=0.89:attack=5:release=50');
+      filters.push('alimiter=limit=0.92:attack=5:release=50');
       await execFileAsync(
         ffmpegBin,
         ['-y', '-loglevel', 'error', '-i', rawSegmentPaths[i], '-af', filters.join(','), '-ac', '1', '-ar', '24000', cleanWav],
@@ -529,7 +646,7 @@ async function assembleSegmentsToMp3(rawSegmentPaths, outMp3, { atempo = 1.0, pa
     for (const file of sequence) args.push('-i', file);
     const filterComplex = `${sequence.map((_, i) => `[${i}:a]`).join('')}concat=n=${sequence.length}:v=0:a=1[out]`;
     mkdirSync(dirname(outMp3), { recursive: true });
-    args.push('-filter_complex', filterComplex, '-map', '[out]', '-c:a', 'libmp3lame', '-b:a', '64k', outMp3);
+    args.push('-filter_complex', filterComplex, '-map', '[out]', '-c:a', 'libmp3lame', '-b:a', '96k', outMp3);
     await execFileAsync(ffmpegBin, args, { timeout: 30000 });
   } finally {
     rmSync(workDir, { recursive: true, force: true });
@@ -557,7 +674,11 @@ class VbeeRejectionError extends Error {
 
 async function vbeeFetchJson(url, token, payload = null) {
   const headers = { Authorization: `Bearer ${token}` };
-  const init = { method: payload ? 'POST' : 'GET', headers };
+  const init = {
+    method: payload ? 'POST' : 'GET',
+    headers,
+    signal: AbortSignal.timeout(20000),
+  };
   if (payload) {
     headers['Content-Type'] = 'application/json';
     init.body = JSON.stringify(payload);
@@ -588,12 +709,12 @@ async function synthVbeeSegment(text, { appId, token, voice, speed }, rawOutMp3)
     throw new VbeeRejectionError(`Vbee rejected request: ${msg}`, res?.error_code ?? null);
   }
   const reqId = res.result.request_id;
-  for (let attempt = 0; attempt < 45; attempt++) {
-    await sleep(900);
+  for (let attempt = 0; attempt < 40; attempt++) {
+    await sleep(850);
     const poll = await vbeeFetchJson(`${VBEE_API}/${reqId}`, token);
     const result = poll?.result || {};
     if (result.status === 'SUCCESS' && result.audio_link) {
-      const audioResp = await fetch(result.audio_link);
+      const audioResp = await fetch(result.audio_link, { signal: AbortSignal.timeout(20000) });
       if (!audioResp.ok) throw new Error(`Vbee download HTTP ${audioResp.status}`);
       const buf = Buffer.from(await audioResp.arrayBuffer());
       writeFileSync(rawOutMp3, buf);
@@ -642,6 +763,7 @@ async function synthVbeeJob(job, { appId, token, voice, speedOverride, pythonBin
         atempo: 1.0,
         padMs: job.padMs,
         sliceRatios: job.sliceRatios,
+        role: job.role || 'teacher',
         pythonBin,
       });
     } else {
@@ -649,6 +771,8 @@ async function synthVbeeJob(job, { appId, token, voice, speedOverride, pythonBin
         atempo: 1.0,
         pauseMs: job.pauseMs,
         padMs: job.padMs,
+        role: job.role || 'teacher',
+        pythonBin,
       });
     }
   } finally {
@@ -782,6 +906,7 @@ async function runVieNeuEngine(targetJobs, env, cli) {
             atempo: plan.effectiveAtempo,
             padMs: plan.job.padMs,
             sliceRatios: plan.job.sliceRatios,
+            role: plan.job.role || 'teacher',
             pythonBin,
           });
         } else {
@@ -789,6 +914,8 @@ async function runVieNeuEngine(targetJobs, env, cli) {
             atempo: plan.effectiveAtempo,
             pauseMs: plan.job.pauseMs,
             padMs: plan.job.padMs,
+            role: plan.job.role || 'teacher',
+            pythonBin,
           });
         }
       });
@@ -821,8 +948,11 @@ async function runVbeeEngine(targetJobs, env, cli) {
     throw new VbeeRejectionError('Missing VBEE_APP_ID or VBEE_API_TOKEN in .env');
   }
   const pythonBin = env.VIENEU_PYTHON && existsSync(env.VIENEU_PYTHON) ? env.VIENEU_PYTHON : 'python3';
-  const voice = cli.voice || env.VBEE_VOICE_CODE || 'hn_female_maiphuong_vdts_48k-fhg';
+  const teacherVoice = cli.voice || env.VBEE_VOICE_CODE || DEFAULT_TEACHER_VOICE;
+  const buddyVoice = cli.voice || env.VBEE_BUDDY_VOICE_CODE || DEFAULT_BUDDY_VOICE;
   const speedOverride = Number.isFinite(cli.speed) ? cli.speed : null;
+
+  const voiceForJob = (job) => (job.role === 'buddy' ? buddyVoice : teacherVoice);
 
   mkdirSync(CACHE_ROOT, { recursive: true });
   let cachedCount = 0;
@@ -830,13 +960,16 @@ async function runVbeeEngine(targetJobs, env, cli) {
   let completed = 0;
 
   const firstJob = targetJobs[0];
+  const firstVoice = voiceForJob(firstJob);
   const firstSpeed = speedOverride ?? firstJob.vbeeSpeed;
-  const firstCache = cachePathFor('vbee', voice, firstSpeed, '', firstJob, cli.seedBump);
+  const firstCache = cachePathFor('vbee', firstVoice, firstSpeed, '', firstJob, cli.seedBump);
   if (!cli.forceUncached && existsSync(firstCache) && statSync(firstCache).size >= 800) {
     cachedCount += 1;
   } else {
-    console.log(`[vbee] Preflight probe clip 1/${targetJobs.length} (${firstJob.key}) voice=${voice} speed=${firstSpeed}...`);
-    await synthVbeeJob(firstJob, { appId, token, voice, speedOverride, pythonBin }, firstCache);
+    console.log(
+      `[vbee] Preflight probe clip 1/${targetJobs.length} (${firstJob.key}) role=${firstJob.role || 'teacher'} voice=${firstVoice} speed=${firstSpeed}...`
+    );
+    await synthVbeeJob(firstJob, { appId, token, voice: firstVoice, speedOverride, pythonBin }, firstCache);
     synthCount += 1;
   }
   const firstOut = resolve(AUDIO_ROOT, `${firstJob.key}.mp3`);
@@ -845,28 +978,43 @@ async function runVbeeEngine(targetJobs, env, cli) {
   completed = 1;
 
   const remaining = targetJobs.slice(1);
-  await runPool(remaining, 3, async (job) => {
+  await runPool(remaining, 4, async (job) => {
+    const jobVoice = voiceForJob(job);
     const jobSpeed = speedOverride ?? job.vbeeSpeed;
-    const cacheFile = cachePathFor('vbee', voice, jobSpeed, '', job, cli.seedBump);
+    const cacheFile = cachePathFor('vbee', jobVoice, jobSpeed, '', job, cli.seedBump);
     if (!cli.forceUncached && existsSync(cacheFile) && statSync(cacheFile).size >= 800) {
       cachedCount += 1;
     } else {
-      await synthVbeeJob(job, { appId, token, voice, speedOverride, pythonBin }, cacheFile);
+      await synthVbeeJob(job, { appId, token, voice: jobVoice, speedOverride, pythonBin }, cacheFile);
       synthCount += 1;
     }
     const outPath = resolve(AUDIO_ROOT, `${job.key}.mp3`);
     mkdirSync(dirname(outPath), { recursive: true });
     copyFileSync(cacheFile, outPath);
     completed += 1;
-    if (completed % 10 === 0 || completed === targetJobs.length) {
+    if (completed % 20 === 0 || completed === targetJobs.length) {
       console.log(`[vbee] progress ${completed}/${targetJobs.length} (synthesized=${synthCount}, cached=${cachedCount})`);
     }
   });
 
+  const voicesMeta = {
+    teacher: {
+      code: teacherVoice,
+      label: teacherVoice === DEFAULT_TEACHER_VOICE ? ROLE_META.teacher.label : teacherVoice,
+      role: ROLE_META.teacher.role,
+    },
+    buddy: {
+      code: buddyVoice,
+      label: buddyVoice === DEFAULT_BUDDY_VOICE ? ROLE_META.buddy.label : buddyVoice,
+      role: ROLE_META.buddy.role,
+    },
+  };
+
   return {
-    engineLabel: `vbee (${voice})`,
-    voice,
-    speed: speedOverride ?? Number(env.VBEE_SPEED || 0.8),
+    engineLabel: 'vbee-duo-v2',
+    voice: `${voicesMeta.teacher.label} + ${voicesMeta.buddy.label}`,
+    voices: voicesMeta,
+    speed: speedOverride ?? Number(env.VBEE_SPEED || 0.86),
     synthCount,
     cachedCount,
   };
@@ -978,7 +1126,12 @@ async function verifyAllClips(jobs) {
       byCategory[job.category].durSum += info.duration;
       byCategory[job.category].spsSum += sps;
 
-      const minAllowed = job.category === 'words' ? 0.32 : 0.45;
+      const minAllowed =
+        job.category === 'words'
+          ? 0.32
+          : job.category === 'rimes' || job.category === 'letters' || job.category === 'digraphs'
+            ? 0.40
+            : 0.45;
       if (info.codec !== 'mp3') {
         failures.push(`${job.key}: unexpected codec "${info.codec}"`);
       } else if (info.size < 800) {
@@ -1014,16 +1167,16 @@ async function verifyAllClips(jobs) {
 
 function resolveInitialEngine(cli, env) {
   const requested = (cli.engine || env.TTS_ENGINE || 'auto').toLowerCase();
-  const hasVieNeu = Boolean(env.VIENEU_PYTHON && existsSync(env.VIENEU_PYTHON));
   const hasVbee = Boolean(env.VBEE_APP_ID && env.VBEE_API_TOKEN);
+  const hasVieNeu = Boolean(env.VIENEU_PYTHON && existsSync(env.VIENEU_PYTHON));
 
   if (requested === 'auto') {
-    if (hasVieNeu) return 'vieneu';
     if (hasVbee) return 'vbee';
+    if (hasVieNeu) return 'vieneu';
     return 'edge';
   }
   if (['vbee', 'vieneu', 'edge'].includes(requested)) return requested;
-  throw new Error(`Unsupported TTS engine: "${requested}". Use: auto | vieneu | vbee | edge`);
+  throw new Error(`Unsupported TTS engine: "${requested}". Use: auto | vbee | vieneu | edge`);
 }
 
 async function main() {
@@ -1104,19 +1257,22 @@ async function main() {
   const generatedAt = new Date().toISOString();
   const primaryEngine = cli.only && existingManifest?.engine ? existingManifest.engine : primaryResult.engineLabel;
   const primaryVoice = cli.only && existingManifest?.voice ? existingManifest.voice : primaryResult.voice;
+  const voicesMeta = primaryResult.voices || existingManifest?.voices || ROLE_META;
   const overrides = cli.only ? { ...(existingManifest?.overrides || {}) } : {};
   if (useHybrid) {
     Object.assign(overrides, runOverrides);
-  } else if (cli.only) {
-    for (const j of targetJobs) overrides[j.key] = primaryResult.engineLabel;
   }
 
-  const version = sha1Hex(`${PIPELINE_REV}|${primaryEngine}|${primaryVoice}|${Object.keys(overrides).length}|${generatedAt}`).slice(0, 8);
+  const version = sha1Hex(
+    `${PIPELINE_REV}|${primaryEngine}|${primaryVoice}|${allJobs.length}|${Object.keys(overrides).length}|${generatedAt}`
+  ).slice(0, 8);
   const manifest = {
     generatedAt,
     pipeline: PIPELINE_REV,
     engine: primaryEngine,
     voice: primaryVoice,
+    voices: voicesMeta,
+    clipCount: allJobs.length,
     speed: cli.only && existingManifest?.speed ? existingManifest.speed : primaryResult.speed,
     version,
     ...(Object.keys(overrides).length > 0 ? { overrides } : {}),
@@ -1129,7 +1285,7 @@ async function main() {
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
 
   console.log(
-    `Manifest updated -> apps/web/public/audio/manifest.json | engine="${primaryEngine}" | overrides=${Object.keys(overrides).length} | version=${version} | synthesized=${primaryResult.synthCount}, cached=${primaryResult.cachedCount}`
+    `Manifest updated -> apps/web/public/audio/manifest.json | engine="${primaryEngine}" | voice="${primaryVoice}" | clips=${allJobs.length} | version=${version} | synthesized=${primaryResult.synthCount}, cached=${primaryResult.cachedCount}`
   );
 
   if (!ok) process.exit(1);

@@ -1,0 +1,3364 @@
+{
+  "generatedAt": "2026-12-20T02:44:14.313Z",
+  "total": 294,
+  "categories": [
+    {
+      "id": "letters",
+      "label": "Chữ cái",
+      "count": 29
+    },
+    {
+      "id": "digraphs",
+      "label": "Phụ âm ghép",
+      "count": 11
+    },
+    {
+      "id": "tones",
+      "label": "6 Thanh điệu",
+      "count": 6
+    },
+    {
+      "id": "words",
+      "label": "Từ đơn thuần",
+      "count": 42
+    },
+    {
+      "id": "spell",
+      "label": "Đánh vần bài học",
+      "count": 42
+    },
+    {
+      "id": "tone-spell",
+      "label": "Sân chơi thanh điệu",
+      "count": 32
+    },
+    {
+      "id": "rimes",
+      "label": "Vần SGK",
+      "count": 118
+    },
+    {
+      "id": "praise",
+      "label": "Lời khen & Gà Nắng",
+      "count": 14
+    }
+  ],
+  "items": [
+    {
+      "key": "letters/a",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ a",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ a."
+      ]
+    },
+    {
+      "key": "letters/aw",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ á",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ á."
+      ]
+    },
+    {
+      "key": "letters/aa",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ ớ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ ớ."
+      ]
+    },
+    {
+      "key": "letters/b",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ bờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ bờ."
+      ]
+    },
+    {
+      "key": "letters/c",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ cờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ cờ."
+      ]
+    },
+    {
+      "key": "letters/d",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ dờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ dờ."
+      ]
+    },
+    {
+      "key": "letters/dd",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ đờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ đờ."
+      ]
+    },
+    {
+      "key": "letters/e",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ e",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ e."
+      ]
+    },
+    {
+      "key": "letters/ee",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ ê",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ ê."
+      ]
+    },
+    {
+      "key": "letters/g",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ gờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ gờ."
+      ]
+    },
+    {
+      "key": "letters/h",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ hờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ hờ."
+      ]
+    },
+    {
+      "key": "letters/i",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ i",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ i."
+      ]
+    },
+    {
+      "key": "letters/k",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ ca",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ ca."
+      ]
+    },
+    {
+      "key": "letters/l",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ lờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ lờ."
+      ]
+    },
+    {
+      "key": "letters/m",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ mờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ mờ."
+      ]
+    },
+    {
+      "key": "letters/n",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ nờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ nờ."
+      ]
+    },
+    {
+      "key": "letters/o",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ o",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ o."
+      ]
+    },
+    {
+      "key": "letters/oo",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ ô",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ ô."
+      ]
+    },
+    {
+      "key": "letters/ow",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ ơ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ ơ."
+      ]
+    },
+    {
+      "key": "letters/p",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ pờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ pờ."
+      ]
+    },
+    {
+      "key": "letters/q",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ quờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ quờ."
+      ]
+    },
+    {
+      "key": "letters/r",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ rờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ rờ."
+      ]
+    },
+    {
+      "key": "letters/s",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ sờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ sờ."
+      ]
+    },
+    {
+      "key": "letters/t",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ tờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ tờ."
+      ]
+    },
+    {
+      "key": "letters/u",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ u",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ u."
+      ]
+    },
+    {
+      "key": "letters/uw",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ ư",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ ư."
+      ]
+    },
+    {
+      "key": "letters/v",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ vờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ vờ."
+      ]
+    },
+    {
+      "key": "letters/x",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ xờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ xờ."
+      ]
+    },
+    {
+      "key": "letters/y",
+      "category": "letters",
+      "role": "teacher",
+      "text": "chữ i dài",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "chữ i dài."
+      ]
+    },
+    {
+      "key": "digraphs/ch",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm chờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm chờ."
+      ]
+    },
+    {
+      "key": "digraphs/gh",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm gờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm gờ."
+      ]
+    },
+    {
+      "key": "digraphs/gi",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm giờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm giờ."
+      ]
+    },
+    {
+      "key": "digraphs/kh",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm khờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm khờ."
+      ]
+    },
+    {
+      "key": "digraphs/ng",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm ngờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm ngờ."
+      ]
+    },
+    {
+      "key": "digraphs/ngh",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm ngờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm ngờ."
+      ]
+    },
+    {
+      "key": "digraphs/nh",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm nhờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm nhờ."
+      ]
+    },
+    {
+      "key": "digraphs/ph",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm phờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm phờ."
+      ]
+    },
+    {
+      "key": "digraphs/qu",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm quờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm quờ."
+      ]
+    },
+    {
+      "key": "digraphs/th",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm thờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm thờ."
+      ]
+    },
+    {
+      "key": "digraphs/tr",
+      "category": "digraphs",
+      "role": "teacher",
+      "text": "âm trờ",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "âm trờ."
+      ]
+    },
+    {
+      "key": "tones/ngang",
+      "category": "tones",
+      "role": "teacher",
+      "text": "thanh ngang. bờ a ba.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "thanh ngang",
+        "bờ a ba"
+      ]
+    },
+    {
+      "key": "tones/huyen",
+      "category": "tones",
+      "role": "teacher",
+      "text": "dấu huyền. bờ a ba huyền bà.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "dấu huyền",
+        "bờ a ba huyền bà"
+      ]
+    },
+    {
+      "key": "tones/sac",
+      "category": "tones",
+      "role": "teacher",
+      "text": "dấu sắc. bờ a ba sắc bá.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "dấu sắc",
+        "bờ a ba sắc bá"
+      ]
+    },
+    {
+      "key": "tones/hoi",
+      "category": "tones",
+      "role": "teacher",
+      "text": "dấu hỏi. bờ a ba hỏi bả.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "dấu hỏi",
+        "bờ a ba hỏi bả"
+      ]
+    },
+    {
+      "key": "tones/nga",
+      "category": "tones",
+      "role": "teacher",
+      "text": "dấu ngã. bờ a ba ngã bã.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "dấu ngã",
+        "bờ a ba ngã bã"
+      ]
+    },
+    {
+      "key": "tones/nang",
+      "category": "tones",
+      "role": "teacher",
+      "text": "dấu nặng. bờ a ba nặng bạ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "dấu nặng",
+        "bờ a ba nặng bạ"
+      ]
+    },
+    {
+      "key": "words/ba",
+      "category": "words",
+      "role": "teacher",
+      "text": "ba",
+      "rawWord": "ba",
+      "rawRime": null,
+      "segments": [
+        "ba."
+      ]
+    },
+    {
+      "key": "spell/ba",
+      "category": "spell",
+      "role": "teacher",
+      "text": "bờ a ba.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "bờ a ba"
+      ]
+    },
+    {
+      "key": "words/ba-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "bà",
+      "rawWord": "bà",
+      "rawRime": null,
+      "segments": [
+        "bà."
+      ]
+    },
+    {
+      "key": "spell/ba-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "bờ a ba. huyền bà.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "bờ a ba",
+        "huyền bà"
+      ]
+    },
+    {
+      "key": "words/ca-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "cá",
+      "rawWord": "cá",
+      "rawRime": null,
+      "segments": [
+        "cá."
+      ]
+    },
+    {
+      "key": "spell/ca-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "cờ a ca. sắc cá.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "cờ a ca",
+        "sắc cá"
+      ]
+    },
+    {
+      "key": "words/bo-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "bò",
+      "rawWord": "bò",
+      "rawRime": null,
+      "segments": [
+        "bò."
+      ]
+    },
+    {
+      "key": "spell/bo-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "bờ o bo. huyền bò.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "bờ o bo",
+        "huyền bò"
+      ]
+    },
+    {
+      "key": "words/co-hoi",
+      "category": "words",
+      "role": "teacher",
+      "text": "cỏ",
+      "rawWord": "cỏ",
+      "rawRime": null,
+      "segments": [
+        "cỏ."
+      ]
+    },
+    {
+      "key": "spell/co-hoi",
+      "category": "spell",
+      "role": "teacher",
+      "text": "cờ o co. hỏi cỏ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "cờ o co",
+        "hỏi cỏ"
+      ]
+    },
+    {
+      "key": "words/co-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "cờ",
+      "rawWord": "cờ",
+      "rawRime": null,
+      "segments": [
+        "cờ."
+      ]
+    },
+    {
+      "key": "spell/co-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "cờ ơ cơ. huyền cờ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "cờ ơ cơ",
+        "huyền cờ"
+      ]
+    },
+    {
+      "key": "words/be-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "bé",
+      "rawWord": "bé",
+      "rawRime": null,
+      "segments": [
+        "bé."
+      ]
+    },
+    {
+      "key": "spell/be-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "bờ e be. sắc bé.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "bờ e be",
+        "sắc bé"
+      ]
+    },
+    {
+      "key": "words/de-mu",
+      "category": "words",
+      "role": "teacher",
+      "text": "dê",
+      "rawWord": "dê",
+      "rawRime": null,
+      "segments": [
+        "dê."
+      ]
+    },
+    {
+      "key": "spell/de-mu",
+      "category": "spell",
+      "role": "teacher",
+      "text": "dờ ê dê.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "dờ ê dê"
+      ]
+    },
+    {
+      "key": "words/do-hoi",
+      "category": "words",
+      "role": "teacher",
+      "text": "đỏ",
+      "rawWord": "đỏ",
+      "rawRime": null,
+      "segments": [
+        "đỏ."
+      ]
+    },
+    {
+      "key": "spell/do-hoi",
+      "category": "spell",
+      "role": "teacher",
+      "text": "đờ o đo. hỏi đỏ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "đờ o đo",
+        "hỏi đỏ"
+      ]
+    },
+    {
+      "key": "words/me-nang",
+      "category": "words",
+      "role": "teacher",
+      "text": "mẹ",
+      "rawWord": "mẹ",
+      "rawRime": null,
+      "segments": [
+        "mẹ."
+      ]
+    },
+    {
+      "key": "spell/me-nang",
+      "category": "spell",
+      "role": "teacher",
+      "text": "mờ e me. nặng mẹ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "mờ e me",
+        "nặng mẹ"
+      ]
+    },
+    {
+      "key": "words/ga-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "gà",
+      "rawWord": "gà",
+      "rawRime": null,
+      "segments": [
+        "gà."
+      ]
+    },
+    {
+      "key": "spell/ga-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "gờ a ga. huyền gà.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "gờ a ga",
+        "huyền gà"
+      ]
+    },
+    {
+      "key": "words/la-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "lá",
+      "rawWord": "lá",
+      "rawRime": null,
+      "segments": [
+        "lá."
+      ]
+    },
+    {
+      "key": "spell/la-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "lờ a la. sắc lá.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "lờ a la",
+        "sắc lá"
+      ]
+    },
+    {
+      "key": "words/ma-ngang",
+      "category": "words",
+      "role": "teacher",
+      "text": "ma",
+      "rawWord": "ma",
+      "rawRime": null,
+      "segments": [
+        "ma."
+      ]
+    },
+    {
+      "key": "spell/ma-ngang",
+      "category": "spell",
+      "role": "teacher",
+      "text": "mờ a ma.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "mờ a ma"
+      ]
+    },
+    {
+      "key": "words/ma-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "má",
+      "rawWord": "má",
+      "rawRime": null,
+      "segments": [
+        "má."
+      ]
+    },
+    {
+      "key": "spell/ma-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "mờ a ma. sắc má.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "mờ a ma",
+        "sắc má"
+      ]
+    },
+    {
+      "key": "words/ma-nga",
+      "category": "words",
+      "role": "teacher",
+      "text": "mã",
+      "rawWord": "mã",
+      "rawRime": null,
+      "segments": [
+        "mã."
+      ]
+    },
+    {
+      "key": "spell/ma-nga",
+      "category": "spell",
+      "role": "teacher",
+      "text": "mờ a ma. ngã mã.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "mờ a ma",
+        "ngã mã"
+      ]
+    },
+    {
+      "key": "words/bi",
+      "category": "words",
+      "role": "teacher",
+      "text": "bi",
+      "rawWord": "bi",
+      "rawRime": null,
+      "segments": [
+        "bi."
+      ]
+    },
+    {
+      "key": "spell/bi",
+      "category": "spell",
+      "role": "teacher",
+      "text": "bờ i bi.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "bờ i bi"
+      ]
+    },
+    {
+      "key": "words/cua",
+      "category": "words",
+      "role": "teacher",
+      "text": "cua",
+      "rawWord": "cua",
+      "rawRime": null,
+      "segments": [
+        "cua."
+      ]
+    },
+    {
+      "key": "spell/cua",
+      "category": "spell",
+      "role": "teacher",
+      "text": "u a ua. cờ ua cua.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "u a ua",
+        "cờ ua cua"
+      ]
+    },
+    {
+      "key": "words/vit",
+      "category": "words",
+      "role": "teacher",
+      "text": "vịt",
+      "rawWord": "vịt",
+      "rawRime": null,
+      "segments": [
+        "vịt."
+      ]
+    },
+    {
+      "key": "spell/vit",
+      "category": "spell",
+      "role": "teacher",
+      "text": "i tờ ít. vờ ít vít. nặng vịt.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "i tờ ít",
+        "vờ ít vít",
+        "nặng vịt"
+      ]
+    },
+    {
+      "key": "words/nha-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "nhà",
+      "rawWord": "nhà",
+      "rawRime": null,
+      "segments": [
+        "nhà."
+      ]
+    },
+    {
+      "key": "spell/nha-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "nhờ a nha. huyền nhà.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "nhờ a nha",
+        "huyền nhà"
+      ]
+    },
+    {
+      "key": "words/tho-hoi",
+      "category": "words",
+      "role": "teacher",
+      "text": "thỏ",
+      "rawWord": "thỏ",
+      "rawRime": null,
+      "segments": [
+        "thỏ."
+      ]
+    },
+    {
+      "key": "spell/tho-hoi",
+      "category": "spell",
+      "role": "teacher",
+      "text": "thờ o tho. hỏi thỏ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "thờ o tho",
+        "hỏi thỏ"
+      ]
+    },
+    {
+      "key": "words/tre",
+      "category": "words",
+      "role": "teacher",
+      "text": "tre",
+      "rawWord": "tre",
+      "rawRime": null,
+      "segments": [
+        "tre."
+      ]
+    },
+    {
+      "key": "spell/tre",
+      "category": "spell",
+      "role": "teacher",
+      "text": "trờ e tre.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "trờ e tre"
+      ]
+    },
+    {
+      "key": "words/khe-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "khế",
+      "rawWord": "khế",
+      "rawRime": null,
+      "segments": [
+        "khế."
+      ]
+    },
+    {
+      "key": "spell/khe-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "khờ ê khê. sắc khế.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "khờ ê khê",
+        "sắc khế"
+      ]
+    },
+    {
+      "key": "words/ghe-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "ghế",
+      "rawWord": "ghế",
+      "rawRime": null,
+      "segments": [
+        "ghế."
+      ]
+    },
+    {
+      "key": "spell/ghe-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "gờ ê ghê. sắc ghế.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "gờ ê ghê",
+        "sắc ghế"
+      ]
+    },
+    {
+      "key": "words/nghe",
+      "category": "words",
+      "role": "teacher",
+      "text": "nghe",
+      "rawWord": "nghe",
+      "rawRime": null,
+      "segments": [
+        "nghe."
+      ]
+    },
+    {
+      "key": "spell/nghe",
+      "category": "spell",
+      "role": "teacher",
+      "text": "ngờ e nghe.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "ngờ e nghe"
+      ]
+    },
+    {
+      "key": "words/ke-hoi",
+      "category": "words",
+      "role": "teacher",
+      "text": "kẻ",
+      "rawWord": "kẻ",
+      "rawRime": null,
+      "segments": [
+        "kẻ."
+      ]
+    },
+    {
+      "key": "spell/ke-hoi",
+      "category": "spell",
+      "role": "teacher",
+      "text": "ca e ke. hỏi kẻ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "ca e ke",
+        "hỏi kẻ"
+      ]
+    },
+    {
+      "key": "words/qua-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "quà",
+      "rawWord": "quà",
+      "rawRime": null,
+      "segments": [
+        "quà."
+      ]
+    },
+    {
+      "key": "spell/qua-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "quờ a qua. huyền quà.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "quờ a qua",
+        "huyền quà"
+      ]
+    },
+    {
+      "key": "words/cam",
+      "category": "words",
+      "role": "teacher",
+      "text": "cam",
+      "rawWord": "cam",
+      "rawRime": null,
+      "segments": [
+        "cam."
+      ]
+    },
+    {
+      "key": "spell/cam",
+      "category": "spell",
+      "role": "teacher",
+      "text": "a mờ am. cờ am cam.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "a mờ am",
+        "cờ am cam"
+      ]
+    },
+    {
+      "key": "words/meo-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "mèo",
+      "rawWord": "mèo",
+      "rawRime": null,
+      "segments": [
+        "mèo."
+      ]
+    },
+    {
+      "key": "spell/meo-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "e o eo. mờ eo meo. huyền mèo.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "e o eo",
+        "mờ eo meo",
+        "huyền mèo"
+      ]
+    },
+    {
+      "key": "words/banh-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "bánh",
+      "rawWord": "bánh",
+      "rawRime": null,
+      "segments": [
+        "bánh."
+      ]
+    },
+    {
+      "key": "spell/banh-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "a nhờ anh. bờ anh banh. sắc bánh.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "a nhờ anh",
+        "bờ anh banh",
+        "sắc bánh"
+      ]
+    },
+    {
+      "key": "words/den-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "đèn",
+      "rawWord": "đèn",
+      "rawRime": null,
+      "segments": [
+        "đèn."
+      ]
+    },
+    {
+      "key": "spell/den-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "e nờ en. đờ en đen. huyền đèn.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "e nờ en",
+        "đờ en đen",
+        "huyền đèn"
+      ]
+    },
+    {
+      "key": "words/cap-nang",
+      "category": "words",
+      "role": "teacher",
+      "text": "cặp",
+      "rawWord": "cặp",
+      "rawRime": null,
+      "segments": [
+        "cặp."
+      ]
+    },
+    {
+      "key": "spell/cap-nang",
+      "category": "spell",
+      "role": "teacher",
+      "text": "á pờ ắp. cờ ắp cắp. nặng cặp.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "á pờ ắp",
+        "cờ ắp cắp",
+        "nặng cặp"
+      ]
+    },
+    {
+      "key": "words/hong-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "hồng",
+      "rawWord": "hồng",
+      "rawRime": null,
+      "segments": [
+        "hồng."
+      ]
+    },
+    {
+      "key": "spell/hong-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "ô ngờ ông. hờ ông hông. huyền hồng.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "ô ngờ ông",
+        "hờ ông hông",
+        "huyền hồng"
+      ]
+    },
+    {
+      "key": "words/sao",
+      "category": "words",
+      "role": "teacher",
+      "text": "sao",
+      "rawWord": "sao",
+      "rawRime": null,
+      "segments": [
+        "sao."
+      ]
+    },
+    {
+      "key": "spell/sao",
+      "category": "spell",
+      "role": "teacher",
+      "text": "a o ao. sờ ao sao.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "a o ao",
+        "sờ ao sao"
+      ]
+    },
+    {
+      "key": "words/troi-huyen",
+      "category": "words",
+      "role": "teacher",
+      "text": "trời",
+      "rawWord": "trời",
+      "rawRime": null,
+      "segments": [
+        "trời."
+      ]
+    },
+    {
+      "key": "spell/troi-huyen",
+      "category": "spell",
+      "role": "teacher",
+      "text": "ơ i ơi. trờ ơi trơi. huyền trời.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "ơ i ơi",
+        "trờ ơi trơi",
+        "huyền trời"
+      ]
+    },
+    {
+      "key": "words/hoa",
+      "category": "words",
+      "role": "teacher",
+      "text": "hoa",
+      "rawWord": "hoa",
+      "rawRime": null,
+      "segments": [
+        "hoa."
+      ]
+    },
+    {
+      "key": "spell/hoa",
+      "category": "spell",
+      "role": "teacher",
+      "text": "o a oa. hờ oa hoa.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "o a oa",
+        "hờ oa hoa"
+      ]
+    },
+    {
+      "key": "words/chuoi-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "chuối",
+      "rawWord": "chuối",
+      "rawRime": null,
+      "segments": [
+        "chuối."
+      ]
+    },
+    {
+      "key": "spell/chuoi-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "u ô i uôi. chờ uôi chuôi. sắc chuối.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "u ô i uôi",
+        "chờ uôi chuôi",
+        "sắc chuối"
+      ]
+    },
+    {
+      "key": "words/buoi-hoi",
+      "category": "words",
+      "role": "teacher",
+      "text": "bưởi",
+      "rawWord": "bưởi",
+      "rawRime": null,
+      "segments": [
+        "bưởi."
+      ]
+    },
+    {
+      "key": "spell/buoi-hoi",
+      "category": "spell",
+      "role": "teacher",
+      "text": "ư ơ i ươi. bờ ươi bươi. hỏi bưởi.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "ư ơ i ươi",
+        "bờ ươi bươi",
+        "hỏi bưởi"
+      ]
+    },
+    {
+      "key": "words/muop-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "mướp",
+      "rawWord": "mướp",
+      "rawRime": null,
+      "segments": [
+        "mướp."
+      ]
+    },
+    {
+      "key": "spell/muop-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "ư ơ pờ ướp. mờ ướp mướp. sắc mướp.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "ư ơ pờ ướp",
+        "mờ ướp mướp",
+        "sắc mướp"
+      ]
+    },
+    {
+      "key": "words/gieng-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "giếng",
+      "rawWord": "giếng",
+      "rawRime": null,
+      "segments": [
+        "giếng."
+      ]
+    },
+    {
+      "key": "spell/gieng-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "i ê ngờ iêng. giờ iêng giêng. sắc giếng.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "i ê ngờ iêng",
+        "giờ iêng giêng",
+        "sắc giếng"
+      ]
+    },
+    {
+      "key": "words/quyen-hoi",
+      "category": "words",
+      "role": "teacher",
+      "text": "quyển",
+      "rawWord": "quyển",
+      "rawRime": null,
+      "segments": [
+        "quyển."
+      ]
+    },
+    {
+      "key": "spell/quyen-hoi",
+      "category": "spell",
+      "role": "teacher",
+      "text": "u i ê nờ uyên. quờ uyên quyên. hỏi quyển.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "u i ê nờ uyên",
+        "quờ uyên quyên",
+        "hỏi quyển"
+      ]
+    },
+    {
+      "key": "words/chuong",
+      "category": "words",
+      "role": "teacher",
+      "text": "chuông",
+      "rawWord": "chuông",
+      "rawRime": null,
+      "segments": [
+        "chuông."
+      ]
+    },
+    {
+      "key": "spell/chuong",
+      "category": "spell",
+      "role": "teacher",
+      "text": "u ô ngờ uông. chờ uông chuông.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "u ô ngờ uông",
+        "chờ uông chuông"
+      ]
+    },
+    {
+      "key": "words/kien-sac",
+      "category": "words",
+      "role": "teacher",
+      "text": "kiến",
+      "rawWord": "kiến",
+      "rawRime": null,
+      "segments": [
+        "kiến."
+      ]
+    },
+    {
+      "key": "spell/kien-sac",
+      "category": "spell",
+      "role": "teacher",
+      "text": "i ê nờ iên. ca iên kiên. sắc kiến.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "i ê nờ iên",
+        "ca iên kiên",
+        "sắc kiến"
+      ]
+    },
+    {
+      "key": "tone-spell/ba-sac",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "bờ a ba. sắc bá.",
+      "rawWord": "bá",
+      "rawRime": null,
+      "segments": [
+        "bờ a ba",
+        "sắc bá"
+      ]
+    },
+    {
+      "key": "tone-spell/ba-hoi",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "bờ a ba. hỏi bả.",
+      "rawWord": "bả",
+      "rawRime": null,
+      "segments": [
+        "bờ a ba",
+        "hỏi bả"
+      ]
+    },
+    {
+      "key": "tone-spell/ba-nga",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "bờ a ba. ngã bã.",
+      "rawWord": "bã",
+      "rawRime": null,
+      "segments": [
+        "bờ a ba",
+        "ngã bã"
+      ]
+    },
+    {
+      "key": "tone-spell/ba-nang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "bờ a ba. nặng bạ.",
+      "rawWord": "bạ",
+      "rawRime": null,
+      "segments": [
+        "bờ a ba",
+        "nặng bạ"
+      ]
+    },
+    {
+      "key": "tone-spell/ma-huyen",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "mờ a ma. huyền mà.",
+      "rawWord": "mà",
+      "rawRime": null,
+      "segments": [
+        "mờ a ma",
+        "huyền mà"
+      ]
+    },
+    {
+      "key": "tone-spell/ma-hoi",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "mờ a ma. hỏi mả.",
+      "rawWord": "mả",
+      "rawRime": null,
+      "segments": [
+        "mờ a ma",
+        "hỏi mả"
+      ]
+    },
+    {
+      "key": "tone-spell/ma-nang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "mờ a ma. nặng mạ.",
+      "rawWord": "mạ",
+      "rawRime": null,
+      "segments": [
+        "mờ a ma",
+        "nặng mạ"
+      ]
+    },
+    {
+      "key": "tone-spell/ca-ngang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ a ca.",
+      "rawWord": "ca",
+      "rawRime": null,
+      "segments": [
+        "cờ a ca"
+      ]
+    },
+    {
+      "key": "tone-spell/ca-huyen",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ a ca. huyền cà.",
+      "rawWord": "cà",
+      "rawRime": null,
+      "segments": [
+        "cờ a ca",
+        "huyền cà"
+      ]
+    },
+    {
+      "key": "tone-spell/ca-hoi",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ a ca. hỏi cả.",
+      "rawWord": "cả",
+      "rawRime": null,
+      "segments": [
+        "cờ a ca",
+        "hỏi cả"
+      ]
+    },
+    {
+      "key": "tone-spell/ca-nga",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ a ca. ngã cã.",
+      "rawWord": "cã",
+      "rawRime": null,
+      "segments": [
+        "cờ a ca",
+        "ngã cã"
+      ]
+    },
+    {
+      "key": "tone-spell/ca-nang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ a ca. nặng cạ.",
+      "rawWord": "cạ",
+      "rawRime": null,
+      "segments": [
+        "cờ a ca",
+        "nặng cạ"
+      ]
+    },
+    {
+      "key": "tone-spell/bo-ngang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "bờ o bo.",
+      "rawWord": "bo",
+      "rawRime": null,
+      "segments": [
+        "bờ o bo"
+      ]
+    },
+    {
+      "key": "tone-spell/bo-sac",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "bờ o bo. sắc bó.",
+      "rawWord": "bó",
+      "rawRime": null,
+      "segments": [
+        "bờ o bo",
+        "sắc bó"
+      ]
+    },
+    {
+      "key": "tone-spell/bo-hoi",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "bờ o bo. hỏi bỏ.",
+      "rawWord": "bỏ",
+      "rawRime": null,
+      "segments": [
+        "bờ o bo",
+        "hỏi bỏ"
+      ]
+    },
+    {
+      "key": "tone-spell/bo-nga",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "bờ o bo. ngã bõ.",
+      "rawWord": "bõ",
+      "rawRime": null,
+      "segments": [
+        "bờ o bo",
+        "ngã bõ"
+      ]
+    },
+    {
+      "key": "tone-spell/bo-nang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "bờ o bo. nặng bọ.",
+      "rawWord": "bọ",
+      "rawRime": null,
+      "segments": [
+        "bờ o bo",
+        "nặng bọ"
+      ]
+    },
+    {
+      "key": "tone-spell/co-ngang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ o co.",
+      "rawWord": "co",
+      "rawRime": null,
+      "segments": [
+        "cờ o co"
+      ]
+    },
+    {
+      "key": "tone-spell/co-huyen",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ o co. huyền cò.",
+      "rawWord": "cò",
+      "rawRime": null,
+      "segments": [
+        "cờ o co",
+        "huyền cò"
+      ]
+    },
+    {
+      "key": "tone-spell/co-sac",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ o co. sắc có.",
+      "rawWord": "có",
+      "rawRime": null,
+      "segments": [
+        "cờ o co",
+        "sắc có"
+      ]
+    },
+    {
+      "key": "tone-spell/co-nga",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ o co. ngã cõ.",
+      "rawWord": "cõ",
+      "rawRime": null,
+      "segments": [
+        "cờ o co",
+        "ngã cõ"
+      ]
+    },
+    {
+      "key": "tone-spell/co-nang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "cờ o co. nặng cọ.",
+      "rawWord": "cọ",
+      "rawRime": null,
+      "segments": [
+        "cờ o co",
+        "nặng cọ"
+      ]
+    },
+    {
+      "key": "tone-spell/la-ngang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "lờ a la.",
+      "rawWord": "la",
+      "rawRime": null,
+      "segments": [
+        "lờ a la"
+      ]
+    },
+    {
+      "key": "tone-spell/la-huyen",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "lờ a la. huyền là.",
+      "rawWord": "là",
+      "rawRime": null,
+      "segments": [
+        "lờ a la",
+        "huyền là"
+      ]
+    },
+    {
+      "key": "tone-spell/la-hoi",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "lờ a la. hỏi lả.",
+      "rawWord": "lả",
+      "rawRime": null,
+      "segments": [
+        "lờ a la",
+        "hỏi lả"
+      ]
+    },
+    {
+      "key": "tone-spell/la-nga",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "lờ a la. ngã lã.",
+      "rawWord": "lã",
+      "rawRime": null,
+      "segments": [
+        "lờ a la",
+        "ngã lã"
+      ]
+    },
+    {
+      "key": "tone-spell/la-nang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "lờ a la. nặng lạ.",
+      "rawWord": "lạ",
+      "rawRime": null,
+      "segments": [
+        "lờ a la",
+        "nặng lạ"
+      ]
+    },
+    {
+      "key": "tone-spell/me-ngang",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "mờ e me.",
+      "rawWord": "me",
+      "rawRime": null,
+      "segments": [
+        "mờ e me"
+      ]
+    },
+    {
+      "key": "tone-spell/me-huyen",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "mờ e me. huyền mè.",
+      "rawWord": "mè",
+      "rawRime": null,
+      "segments": [
+        "mờ e me",
+        "huyền mè"
+      ]
+    },
+    {
+      "key": "tone-spell/me-sac",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "mờ e me. sắc mé.",
+      "rawWord": "mé",
+      "rawRime": null,
+      "segments": [
+        "mờ e me",
+        "sắc mé"
+      ]
+    },
+    {
+      "key": "tone-spell/me-hoi",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "mờ e me. hỏi mẻ.",
+      "rawWord": "mẻ",
+      "rawRime": null,
+      "segments": [
+        "mờ e me",
+        "hỏi mẻ"
+      ]
+    },
+    {
+      "key": "tone-spell/me-nga",
+      "category": "tone-spell",
+      "role": "teacher",
+      "text": "mờ e me. ngã mẽ.",
+      "rawWord": "mẽ",
+      "rawRime": null,
+      "segments": [
+        "mờ e me",
+        "ngã mẽ"
+      ]
+    },
+    {
+      "key": "rimes/ai",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a i ai.",
+      "rawWord": null,
+      "rawRime": "ai",
+      "segments": [
+        "a i ai."
+      ]
+    },
+    {
+      "key": "rimes/ao",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a o ao.",
+      "rawWord": null,
+      "rawRime": "ao",
+      "segments": [
+        "a o ao."
+      ]
+    },
+    {
+      "key": "rimes/au",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a u au.",
+      "rawWord": null,
+      "rawRime": "au",
+      "segments": [
+        "a u au."
+      ]
+    },
+    {
+      "key": "rimes/ay",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a i ay.",
+      "rawWord": null,
+      "rawRime": "ay",
+      "segments": [
+        "a i ay."
+      ]
+    },
+    {
+      "key": "rimes/am",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a mờ am.",
+      "rawWord": null,
+      "rawRime": "am",
+      "segments": [
+        "a mờ am."
+      ]
+    },
+    {
+      "key": "rimes/an",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a nờ an.",
+      "rawWord": null,
+      "rawRime": "an",
+      "segments": [
+        "a nờ an."
+      ]
+    },
+    {
+      "key": "rimes/ang",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a ngờ ang.",
+      "rawWord": null,
+      "rawRime": "ang",
+      "segments": [
+        "a ngờ ang."
+      ]
+    },
+    {
+      "key": "rimes/anh",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a nhờ anh.",
+      "rawWord": null,
+      "rawRime": "anh",
+      "segments": [
+        "a nhờ anh."
+      ]
+    },
+    {
+      "key": "rimes/ac",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a cờ ác.",
+      "rawWord": null,
+      "rawRime": "ac",
+      "segments": [
+        "a cờ ác."
+      ]
+    },
+    {
+      "key": "rimes/ach",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a chờ ách.",
+      "rawWord": null,
+      "rawRime": "ach",
+      "segments": [
+        "a chờ ách."
+      ]
+    },
+    {
+      "key": "rimes/ap",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a pờ áp.",
+      "rawWord": null,
+      "rawRime": "ap",
+      "segments": [
+        "a pờ áp."
+      ]
+    },
+    {
+      "key": "rimes/at",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "a tờ át.",
+      "rawWord": null,
+      "rawRime": "at",
+      "segments": [
+        "a tờ át."
+      ]
+    },
+    {
+      "key": "rimes/awm",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "á mờ ăm.",
+      "rawWord": null,
+      "rawRime": "ăm",
+      "segments": [
+        "á mờ ăm."
+      ]
+    },
+    {
+      "key": "rimes/awn",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "á nờ ăn.",
+      "rawWord": null,
+      "rawRime": "ăn",
+      "segments": [
+        "á nờ ăn."
+      ]
+    },
+    {
+      "key": "rimes/awng",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "á ngờ ăng.",
+      "rawWord": null,
+      "rawRime": "ăng",
+      "segments": [
+        "á ngờ ăng."
+      ]
+    },
+    {
+      "key": "rimes/awc",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "á cờ ắc.",
+      "rawWord": null,
+      "rawRime": "ăc",
+      "segments": [
+        "á cờ ắc."
+      ]
+    },
+    {
+      "key": "rimes/awp",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "á pờ ắp.",
+      "rawWord": null,
+      "rawRime": "ăp",
+      "segments": [
+        "á pờ ắp."
+      ]
+    },
+    {
+      "key": "rimes/awt",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "á tờ ắt.",
+      "rawWord": null,
+      "rawRime": "ăt",
+      "segments": [
+        "á tờ ắt."
+      ]
+    },
+    {
+      "key": "rimes/aau",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ớ u âu.",
+      "rawWord": null,
+      "rawRime": "âu",
+      "segments": [
+        "ớ u âu."
+      ]
+    },
+    {
+      "key": "rimes/aay",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ớ i ây.",
+      "rawWord": null,
+      "rawRime": "ây",
+      "segments": [
+        "ớ i ây."
+      ]
+    },
+    {
+      "key": "rimes/aam",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ớ mờ âm.",
+      "rawWord": null,
+      "rawRime": "âm",
+      "segments": [
+        "ớ mờ âm."
+      ]
+    },
+    {
+      "key": "rimes/aan",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ớ nờ ân.",
+      "rawWord": null,
+      "rawRime": "ân",
+      "segments": [
+        "ớ nờ ân."
+      ]
+    },
+    {
+      "key": "rimes/aang",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ớ ngờ âng.",
+      "rawWord": null,
+      "rawRime": "âng",
+      "segments": [
+        "ớ ngờ âng."
+      ]
+    },
+    {
+      "key": "rimes/aac",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ớ cờ ấc.",
+      "rawWord": null,
+      "rawRime": "âc",
+      "segments": [
+        "ớ cờ ấc."
+      ]
+    },
+    {
+      "key": "rimes/aap",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ớ pờ ấp.",
+      "rawWord": null,
+      "rawRime": "âp",
+      "segments": [
+        "ớ pờ ấp."
+      ]
+    },
+    {
+      "key": "rimes/aat",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ớ tờ ất.",
+      "rawWord": null,
+      "rawRime": "ât",
+      "segments": [
+        "ớ tờ ất."
+      ]
+    },
+    {
+      "key": "rimes/eo",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "e o eo.",
+      "rawWord": null,
+      "rawRime": "eo",
+      "segments": [
+        "e o eo."
+      ]
+    },
+    {
+      "key": "rimes/em",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "e mờ em.",
+      "rawWord": null,
+      "rawRime": "em",
+      "segments": [
+        "e mờ em."
+      ]
+    },
+    {
+      "key": "rimes/en",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "e nờ en.",
+      "rawWord": null,
+      "rawRime": "en",
+      "segments": [
+        "e nờ en."
+      ]
+    },
+    {
+      "key": "rimes/ep",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "e pờ ép.",
+      "rawWord": null,
+      "rawRime": "ep",
+      "segments": [
+        "e pờ ép."
+      ]
+    },
+    {
+      "key": "rimes/et",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "e tờ ét.",
+      "rawWord": null,
+      "rawRime": "et",
+      "segments": [
+        "e tờ ét."
+      ]
+    },
+    {
+      "key": "rimes/eeu",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ê u êu.",
+      "rawWord": null,
+      "rawRime": "êu",
+      "segments": [
+        "ê u êu."
+      ]
+    },
+    {
+      "key": "rimes/eem",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ê mờ êm.",
+      "rawWord": null,
+      "rawRime": "êm",
+      "segments": [
+        "ê mờ êm."
+      ]
+    },
+    {
+      "key": "rimes/een",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ê nờ ên.",
+      "rawWord": null,
+      "rawRime": "ên",
+      "segments": [
+        "ê nờ ên."
+      ]
+    },
+    {
+      "key": "rimes/eenh",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ê nhờ ênh.",
+      "rawWord": null,
+      "rawRime": "ênh",
+      "segments": [
+        "ê nhờ ênh."
+      ]
+    },
+    {
+      "key": "rimes/eech",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ê chờ ếch.",
+      "rawWord": null,
+      "rawRime": "êch",
+      "segments": [
+        "ê chờ ếch."
+      ]
+    },
+    {
+      "key": "rimes/eep",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ê pờ ếp.",
+      "rawWord": null,
+      "rawRime": "êp",
+      "segments": [
+        "ê pờ ếp."
+      ]
+    },
+    {
+      "key": "rimes/eet",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ê tờ ết.",
+      "rawWord": null,
+      "rawRime": "êt",
+      "segments": [
+        "ê tờ ết."
+      ]
+    },
+    {
+      "key": "rimes/iu",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i u iu.",
+      "rawWord": null,
+      "rawRime": "iu",
+      "segments": [
+        "i u iu."
+      ]
+    },
+    {
+      "key": "rimes/im",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i mờ im.",
+      "rawWord": null,
+      "rawRime": "im",
+      "segments": [
+        "i mờ im."
+      ]
+    },
+    {
+      "key": "rimes/in",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i nờ in.",
+      "rawWord": null,
+      "rawRime": "in",
+      "segments": [
+        "i nờ in."
+      ]
+    },
+    {
+      "key": "rimes/inh",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i nhờ inh.",
+      "rawWord": null,
+      "rawRime": "inh",
+      "segments": [
+        "i nhờ inh."
+      ]
+    },
+    {
+      "key": "rimes/ich",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i chờ ích.",
+      "rawWord": null,
+      "rawRime": "ich",
+      "segments": [
+        "i chờ ích."
+      ]
+    },
+    {
+      "key": "rimes/ip",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i pờ íp.",
+      "rawWord": null,
+      "rawRime": "ip",
+      "segments": [
+        "i pờ íp."
+      ]
+    },
+    {
+      "key": "rimes/it",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i tờ ít.",
+      "rawWord": null,
+      "rawRime": "it",
+      "segments": [
+        "i tờ ít."
+      ]
+    },
+    {
+      "key": "rimes/oi",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o i oi.",
+      "rawWord": null,
+      "rawRime": "oi",
+      "segments": [
+        "o i oi."
+      ]
+    },
+    {
+      "key": "rimes/om",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o mờ om.",
+      "rawWord": null,
+      "rawRime": "om",
+      "segments": [
+        "o mờ om."
+      ]
+    },
+    {
+      "key": "rimes/on",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o nờ on.",
+      "rawWord": null,
+      "rawRime": "on",
+      "segments": [
+        "o nờ on."
+      ]
+    },
+    {
+      "key": "rimes/ong",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o ngờ ong.",
+      "rawWord": null,
+      "rawRime": "ong",
+      "segments": [
+        "o ngờ ong."
+      ]
+    },
+    {
+      "key": "rimes/oc",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o cờ óc.",
+      "rawWord": null,
+      "rawRime": "oc",
+      "segments": [
+        "o cờ óc."
+      ]
+    },
+    {
+      "key": "rimes/op",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o pờ óp.",
+      "rawWord": null,
+      "rawRime": "op",
+      "segments": [
+        "o pờ óp."
+      ]
+    },
+    {
+      "key": "rimes/ot",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o tờ ót.",
+      "rawWord": null,
+      "rawRime": "ot",
+      "segments": [
+        "o tờ ót."
+      ]
+    },
+    {
+      "key": "rimes/ooi",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ô i ôi.",
+      "rawWord": null,
+      "rawRime": "ôi",
+      "segments": [
+        "ô i ôi."
+      ]
+    },
+    {
+      "key": "rimes/oom",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ô mờ ôm.",
+      "rawWord": null,
+      "rawRime": "ôm",
+      "segments": [
+        "ô mờ ôm."
+      ]
+    },
+    {
+      "key": "rimes/oon",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ô nờ ôn.",
+      "rawWord": null,
+      "rawRime": "ôn",
+      "segments": [
+        "ô nờ ôn."
+      ]
+    },
+    {
+      "key": "rimes/oong",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ô ngờ ông.",
+      "rawWord": null,
+      "rawRime": "ông",
+      "segments": [
+        "ô ngờ ông."
+      ]
+    },
+    {
+      "key": "rimes/ooc",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ô cờ ốc.",
+      "rawWord": null,
+      "rawRime": "ôc",
+      "segments": [
+        "ô cờ ốc."
+      ]
+    },
+    {
+      "key": "rimes/oop",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ô pờ ốp.",
+      "rawWord": null,
+      "rawRime": "ôp",
+      "segments": [
+        "ô pờ ốp."
+      ]
+    },
+    {
+      "key": "rimes/oot",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ô tờ ốt.",
+      "rawWord": null,
+      "rawRime": "ôt",
+      "segments": [
+        "ô tờ ốt."
+      ]
+    },
+    {
+      "key": "rimes/owi",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ơ i ơi.",
+      "rawWord": null,
+      "rawRime": "ơi",
+      "segments": [
+        "ơ i ơi."
+      ]
+    },
+    {
+      "key": "rimes/owm",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ơ mờ ơm.",
+      "rawWord": null,
+      "rawRime": "ơm",
+      "segments": [
+        "ơ mờ ơm."
+      ]
+    },
+    {
+      "key": "rimes/own",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ơ nờ ơn.",
+      "rawWord": null,
+      "rawRime": "ơn",
+      "segments": [
+        "ơ nờ ơn."
+      ]
+    },
+    {
+      "key": "rimes/owp",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ơ pờ ớp.",
+      "rawWord": null,
+      "rawRime": "ơp",
+      "segments": [
+        "ơ pờ ớp."
+      ]
+    },
+    {
+      "key": "rimes/owt",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ơ tờ ớt.",
+      "rawWord": null,
+      "rawRime": "ơt",
+      "segments": [
+        "ơ tờ ớt."
+      ]
+    },
+    {
+      "key": "rimes/ui",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u i ui.",
+      "rawWord": null,
+      "rawRime": "ui",
+      "segments": [
+        "u i ui."
+      ]
+    },
+    {
+      "key": "rimes/um",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u mờ um.",
+      "rawWord": null,
+      "rawRime": "um",
+      "segments": [
+        "u mờ um."
+      ]
+    },
+    {
+      "key": "rimes/un",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u nờ un.",
+      "rawWord": null,
+      "rawRime": "un",
+      "segments": [
+        "u nờ un."
+      ]
+    },
+    {
+      "key": "rimes/ung",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ngờ ung.",
+      "rawWord": null,
+      "rawRime": "ung",
+      "segments": [
+        "u ngờ ung."
+      ]
+    },
+    {
+      "key": "rimes/uc",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u cờ úc.",
+      "rawWord": null,
+      "rawRime": "uc",
+      "segments": [
+        "u cờ úc."
+      ]
+    },
+    {
+      "key": "rimes/up",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u pờ úp.",
+      "rawWord": null,
+      "rawRime": "up",
+      "segments": [
+        "u pờ úp."
+      ]
+    },
+    {
+      "key": "rimes/ut",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u tờ út.",
+      "rawWord": null,
+      "rawRime": "ut",
+      "segments": [
+        "u tờ út."
+      ]
+    },
+    {
+      "key": "rimes/uwi",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư i ưi.",
+      "rawWord": null,
+      "rawRime": "ưi",
+      "segments": [
+        "ư i ưi."
+      ]
+    },
+    {
+      "key": "rimes/uwu",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư u ưu.",
+      "rawWord": null,
+      "rawRime": "ưu",
+      "segments": [
+        "ư u ưu."
+      ]
+    },
+    {
+      "key": "rimes/uwng",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư ngờ ưng.",
+      "rawWord": null,
+      "rawRime": "ưng",
+      "segments": [
+        "ư ngờ ưng."
+      ]
+    },
+    {
+      "key": "rimes/uwc",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư cờ ức.",
+      "rawWord": null,
+      "rawRime": "ưc",
+      "segments": [
+        "ư cờ ức."
+      ]
+    },
+    {
+      "key": "rimes/uwt",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư tờ ứt.",
+      "rawWord": null,
+      "rawRime": "ưt",
+      "segments": [
+        "ư tờ ứt."
+      ]
+    },
+    {
+      "key": "rimes/ia",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i a ia.",
+      "rawWord": null,
+      "rawRime": "ia",
+      "segments": [
+        "i a ia."
+      ]
+    },
+    {
+      "key": "rimes/ieeu",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i ê u iêu.",
+      "rawWord": null,
+      "rawRime": "iêu",
+      "segments": [
+        "i ê u iêu."
+      ]
+    },
+    {
+      "key": "rimes/ieem",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i ê mờ iêm.",
+      "rawWord": null,
+      "rawRime": "iêm",
+      "segments": [
+        "i ê mờ iêm."
+      ]
+    },
+    {
+      "key": "rimes/ieen",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i ê nờ iên.",
+      "rawWord": null,
+      "rawRime": "iên",
+      "segments": [
+        "i ê nờ iên."
+      ]
+    },
+    {
+      "key": "rimes/ieeng",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i ê ngờ iêng.",
+      "rawWord": null,
+      "rawRime": "iêng",
+      "segments": [
+        "i ê ngờ iêng."
+      ]
+    },
+    {
+      "key": "rimes/ieec",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i ê cờ iếc.",
+      "rawWord": null,
+      "rawRime": "iêc",
+      "segments": [
+        "i ê cờ iếc."
+      ]
+    },
+    {
+      "key": "rimes/ieep",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i ê pờ iếp.",
+      "rawWord": null,
+      "rawRime": "iêp",
+      "segments": [
+        "i ê pờ iếp."
+      ]
+    },
+    {
+      "key": "rimes/ieet",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i ê tờ iết.",
+      "rawWord": null,
+      "rawRime": "iêt",
+      "segments": [
+        "i ê tờ iết."
+      ]
+    },
+    {
+      "key": "rimes/yeen",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i ê nờ yên.",
+      "rawWord": null,
+      "rawRime": "yên",
+      "segments": [
+        "i ê nờ yên."
+      ]
+    },
+    {
+      "key": "rimes/yeeu",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "i ê u yêu.",
+      "rawWord": null,
+      "rawRime": "yêu",
+      "segments": [
+        "i ê u yêu."
+      ]
+    },
+    {
+      "key": "rimes/ua",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u a ua.",
+      "rawWord": null,
+      "rawRime": "ua",
+      "segments": [
+        "u a ua."
+      ]
+    },
+    {
+      "key": "rimes/uooi",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ô i uôi.",
+      "rawWord": null,
+      "rawRime": "uôi",
+      "segments": [
+        "u ô i uôi."
+      ]
+    },
+    {
+      "key": "rimes/uoom",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ô mờ uôm.",
+      "rawWord": null,
+      "rawRime": "uôm",
+      "segments": [
+        "u ô mờ uôm."
+      ]
+    },
+    {
+      "key": "rimes/uoon",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ô nờ uôn.",
+      "rawWord": null,
+      "rawRime": "uôn",
+      "segments": [
+        "u ô nờ uôn."
+      ]
+    },
+    {
+      "key": "rimes/uoong",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ô ngờ uông.",
+      "rawWord": null,
+      "rawRime": "uông",
+      "segments": [
+        "u ô ngờ uông."
+      ]
+    },
+    {
+      "key": "rimes/uooc",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ô cờ uốc.",
+      "rawWord": null,
+      "rawRime": "uôc",
+      "segments": [
+        "u ô cờ uốc."
+      ]
+    },
+    {
+      "key": "rimes/uoot",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ô tờ uốt.",
+      "rawWord": null,
+      "rawRime": "uôt",
+      "segments": [
+        "u ô tờ uốt."
+      ]
+    },
+    {
+      "key": "rimes/uwa",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư a ưa.",
+      "rawWord": null,
+      "rawRime": "ưa",
+      "segments": [
+        "ư a ưa."
+      ]
+    },
+    {
+      "key": "rimes/uwowi",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư ơ i ươi.",
+      "rawWord": null,
+      "rawRime": "ươi",
+      "segments": [
+        "ư ơ i ươi."
+      ]
+    },
+    {
+      "key": "rimes/uwowu",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư ơ u ươu.",
+      "rawWord": null,
+      "rawRime": "ươu",
+      "segments": [
+        "ư ơ u ươu."
+      ]
+    },
+    {
+      "key": "rimes/uwowm",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư ơ mờ ươm.",
+      "rawWord": null,
+      "rawRime": "ươm",
+      "segments": [
+        "ư ơ mờ ươm."
+      ]
+    },
+    {
+      "key": "rimes/uwown",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư ơ nờ ươn.",
+      "rawWord": null,
+      "rawRime": "ươn",
+      "segments": [
+        "ư ơ nờ ươn."
+      ]
+    },
+    {
+      "key": "rimes/uwowng",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư ơ ngờ ương.",
+      "rawWord": null,
+      "rawRime": "ương",
+      "segments": [
+        "ư ơ ngờ ương."
+      ]
+    },
+    {
+      "key": "rimes/uwowc",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư ơ cờ ước.",
+      "rawWord": null,
+      "rawRime": "ươc",
+      "segments": [
+        "ư ơ cờ ước."
+      ]
+    },
+    {
+      "key": "rimes/uwowp",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư ơ pờ ướp.",
+      "rawWord": null,
+      "rawRime": "ươp",
+      "segments": [
+        "ư ơ pờ ướp."
+      ]
+    },
+    {
+      "key": "rimes/uwowt",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "ư ơ tờ ướt.",
+      "rawWord": null,
+      "rawRime": "ươt",
+      "segments": [
+        "ư ơ tờ ướt."
+      ]
+    },
+    {
+      "key": "rimes/oa",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o a oa.",
+      "rawWord": null,
+      "rawRime": "oa",
+      "segments": [
+        "o a oa."
+      ]
+    },
+    {
+      "key": "rimes/oe",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o e oe.",
+      "rawWord": null,
+      "rawRime": "oe",
+      "segments": [
+        "o e oe."
+      ]
+    },
+    {
+      "key": "rimes/oai",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o a i oai.",
+      "rawWord": null,
+      "rawRime": "oai",
+      "segments": [
+        "o a i oai."
+      ]
+    },
+    {
+      "key": "rimes/oan",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o a nờ oan.",
+      "rawWord": null,
+      "rawRime": "oan",
+      "segments": [
+        "o a nờ oan."
+      ]
+    },
+    {
+      "key": "rimes/oat",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o a tờ oát.",
+      "rawWord": null,
+      "rawRime": "oat",
+      "segments": [
+        "o a tờ oát."
+      ]
+    },
+    {
+      "key": "rimes/oawn",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o á nờ oăn.",
+      "rawWord": null,
+      "rawRime": "oăn",
+      "segments": [
+        "o á nờ oăn."
+      ]
+    },
+    {
+      "key": "rimes/oawt",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o á tờ oắt.",
+      "rawWord": null,
+      "rawRime": "oăt",
+      "segments": [
+        "o á tờ oắt."
+      ]
+    },
+    {
+      "key": "rimes/oang",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o a ngờ oang.",
+      "rawWord": null,
+      "rawRime": "oang",
+      "segments": [
+        "o a ngờ oang."
+      ]
+    },
+    {
+      "key": "rimes/oach",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o a chờ oách.",
+      "rawWord": null,
+      "rawRime": "oach",
+      "segments": [
+        "o a chờ oách."
+      ]
+    },
+    {
+      "key": "rimes/uee",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ê uê.",
+      "rawWord": null,
+      "rawRime": "uê",
+      "segments": [
+        "u ê uê."
+      ]
+    },
+    {
+      "key": "rimes/uy",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u i uy.",
+      "rawWord": null,
+      "rawRime": "uy",
+      "segments": [
+        "u i uy."
+      ]
+    },
+    {
+      "key": "rimes/uaan",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ớ nờ uân.",
+      "rawWord": null,
+      "rawRime": "uân",
+      "segments": [
+        "u ớ nờ uân."
+      ]
+    },
+    {
+      "key": "rimes/uaat",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ớ tờ uất.",
+      "rawWord": null,
+      "rawRime": "uât",
+      "segments": [
+        "u ớ tờ uất."
+      ]
+    },
+    {
+      "key": "rimes/uyeen",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u i ê nờ uyên.",
+      "rawWord": null,
+      "rawRime": "uyên",
+      "segments": [
+        "u i ê nờ uyên."
+      ]
+    },
+    {
+      "key": "rimes/uyeet",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u i ê tờ uyết.",
+      "rawWord": null,
+      "rawRime": "uyêt",
+      "segments": [
+        "u i ê tờ uyết."
+      ]
+    },
+    {
+      "key": "rimes/uya",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u i a uya.",
+      "rawWord": null,
+      "rawRime": "uya",
+      "segments": [
+        "u i a uya."
+      ]
+    },
+    {
+      "key": "praise/welcome",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Xin chào bé yêu! Chào mừng bé đến với ngôi làng Vần Vui cùng Gà Nắng nhé!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Xin chào bé yêu! Chào mừng bé đến với ngôi làng Vần Vui cùng Gà Nắng nhé!"
+      ]
+    },
+    {
+      "key": "praise/onboard-done",
+      "category": "praise",
+      "role": "buddy",
+      "text": "A ha! Chúng mình là bạn thân rồi nhé! Cùng khám phá thế giới chữ cái nào!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "A ha! Chúng mình là bạn thân rồi nhé! Cùng khám phá thế giới chữ cái nào!"
+      ]
+    },
+    {
+      "key": "praise/great",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Oa! Giỏi quá bé ơi!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Oa! Giỏi quá bé ơi!"
+      ]
+    },
+    {
+      "key": "praise/correct",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Hoan hô! Đúng rồi nè bé ơi!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Hoan hô! Đúng rồi nè bé ơi!"
+      ]
+    },
+    {
+      "key": "praise/cheer-star",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Tuyệt cú mèo! Tặng bé một ngôi sao lấp lánh nè!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Tuyệt cú mèo! Tặng bé một ngôi sao lấp lánh nè!"
+      ]
+    },
+    {
+      "key": "praise/cheer-clap",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Vỗ tay hoan hô! Bé nghe tinh quá đi thôi!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Vỗ tay hoan hô! Bé nghe tinh quá đi thôi!"
+      ]
+    },
+    {
+      "key": "praise/cheer-yay",
+      "category": "praise",
+      "role": "buddy",
+      "text": "A ha! Bé giỏi quá chừng luôn nè!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "A ha! Bé giỏi quá chừng luôn nè!"
+      ]
+    },
+    {
+      "key": "praise/cheer-super",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Xuất sắc quá bé yêu ơi! Mình chơi tiếp nha!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Xuất sắc quá bé yêu ơi! Mình chơi tiếp nha!"
+      ]
+    },
+    {
+      "key": "praise/retry",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Gần đúng rồi nè! Bé nghe lại cùng Gà Nắng nhé!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Gần đúng rồi nè! Bé nghe lại cùng Gà Nắng nhé!"
+      ]
+    },
+    {
+      "key": "praise/retry-2",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Ồ, suýt nữa thì đúng rồi! Mình bấm loa nghe lại một chút nha!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Ồ, suýt nữa thì đúng rồi! Mình bấm loa nghe lại một chút nha!"
+      ]
+    },
+    {
+      "key": "praise/retry-3",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Không sao đâu bé ơi! Mình thử lại lần nữa nào, bé làm được mà!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Không sao đâu bé ơi! Mình thử lại lần nữa nào, bé làm được mà!"
+      ]
+    },
+    {
+      "key": "praise/awesome",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Tuyệt vời lắm! Bé đã hoàn thành bài học rồi! Hoan hô bé!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Tuyệt vời lắm! Bé đã hoàn thành bài học rồi! Hoan hô bé!"
+      ]
+    },
+    {
+      "key": "praise/finish-2",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Oa, bé siêu quá đi! Hôm nay bé học giỏi lắm luôn!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Oa, bé siêu quá đi! Hôm nay bé học giỏi lắm luôn!"
+      ]
+    },
+    {
+      "key": "praise/finish-3",
+      "category": "praise",
+      "role": "buddy",
+      "text": "Chúc mừng bé yêu! Gà Nắng tự hào về bé quá đi thôi!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Chúc mừng bé yêu! Gà Nắng tự hào về bé quá đi thôi!"
+      ]
+    }
+  ]
+}

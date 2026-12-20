@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import {
   applyToneToSyllable,
   findWordItem,
+  getSpellAudioKeyForWord,
   spellSyllable,
   TONE_CATALOG,
   type ToneId,
@@ -38,10 +39,10 @@ export function TonePlaygroundPage() {
     setToneId(nextTone);
     audioEngine.playToneContour(nextTone);
     const nextWord = applyToneToSyllable(base, nextTone);
-    const item = findWordItem(nextWord);
+    const clipKey = getSpellAudioKeyForWord(nextWord);
     const sp = spellSyllable(nextWord);
     window.setTimeout(() => {
-      void audioEngine.playClipOrSpeak(item ? `spell/${item.slug}` : null, sp.ttsText);
+      void audioEngine.playClipOrSpeak(clipKey, sp.ttsText);
     }, 360);
   }
 
