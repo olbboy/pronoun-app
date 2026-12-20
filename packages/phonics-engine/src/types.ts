@@ -49,10 +49,21 @@ export interface ToneEntry {
   pitchHz: [number, number, number];
 }
 
+export type RimeCodaGroup =
+  | 'simple'
+  | 'nasal_nm'
+  | 'nasal_ngnh'
+  | 'checked'
+  | 'offglide'
+  | 'diphthong'
+  | 'glide';
+
 export interface RimeEntry {
   id: string;
   rime: string;
   family: 'simple' | 'coda' | 'diphthong' | 'glide';
+  codaGroup: RimeCodaGroup;
+  volume: 1 | 2;
   stage: number;
   isChecked: boolean;
   spokenRime: string;
@@ -96,7 +107,17 @@ export interface SyllableSpelling {
 export interface BlendAutoFix {
   originalOnset: string;
   fixedOnset: string;
-  ruleCode: 'c_to_k' | 'k_to_c' | 'g_to_gh' | 'gh_to_g' | 'ng_to_ngh' | 'ngh_to_ng' | 'q_to_qu';
+  ruleCode:
+    | 'c_to_k'
+    | 'k_to_c'
+    | 'g_to_gh'
+    | 'gh_to_g'
+    | 'ng_to_ngh'
+    | 'ngh_to_ng'
+    | 'q_to_qu'
+    | 'ie_to_ye'
+    | 'ye_to_ie'
+    | 'qu_u_elision';
   kidExplanation: string;
 }
 
@@ -125,25 +146,97 @@ export interface WordItem {
   illustrationKey?: string;
 }
 
+export interface AnchorLadder {
+  targetToken: string;
+  phrase: string;
+  syllable: string;
+  focusUnit: string;
+  role: 'vowel' | 'consonant' | 'digraph' | 'rime';
+  illustrationKey?: string;
+  applicationWords: string[];
+}
+
+export interface ReadingQuestion {
+  id: string;
+  kind: 'riddle_choice' | 'comprehension' | 'phoneme_hunt';
+  prompt: string;
+  targetRimes?: string[];
+  requiredCount?: number;
+  options?: Array<{ label: string; correct: boolean; explanation: string; illustrationKey?: string }>;
+  hint: string;
+}
+
+export interface ReadingPassage {
+  id: string;
+  title: string;
+  author?: string;
+  kind: 'poem' | 'dong_dao' | 'riddle';
+  volume: 1 | 2;
+  sgkSource: string;
+  audioKey: string;
+  targetRimes: string[];
+  lines: string[];
+  illustrationKey?: string;
+  questions: ReadingQuestion[];
+}
+
+export interface SynthesisMatrixCell {
+  colKey: string;
+  label: string;
+  word?: string;
+  rime?: string;
+  audioKey?: string;
+}
+
+export interface SynthesisMatrix {
+  id: string;
+  title: string;
+  subtitle: string;
+  sgkSource: string;
+  mode: 'onset_vowel' | 'vowel_coda' | 'rime_branch';
+  columns: Array<{ key: string; label: string }>;
+  rows: Array<{
+    key: string;
+    label: string;
+    note?: string;
+    cells: Array<SynthesisMatrixCell | null>;
+  }>;
+}
+
+export interface LineToken {
+  text: string;
+  kind: 'word' | 'punct';
+  cleanWord?: string;
+  matchedRime?: string;
+}
+
 export interface MicroLesson {
   id: string;
   stageId: number;
   order: number;
+  kind?: 'standard' | 'review' | 'reading';
+  sgkBadge?: string;
   title: string;
   subtitle: string;
   focusPhonemes: string[];
   targetWords: string[];
   traceLetter: string;
   recommendedAges: AgeBand[];
+  anchorLadders?: AnchorLadder[];
+  applicationWords?: string[];
+  readingPassageId?: string;
+  reviewMatrixId?: string;
 }
 
 export interface LearningStage {
   id: number;
   slug: string;
+  volume: 1 | 2;
+  sgkReference: string;
   title: string;
   subtitle: string;
   ageHint: string;
-  accentToken: 'coral' | 'ocean' | 'honey' | 'bamboo' | 'plum';
+  accentToken: 'coral' | 'ocean' | 'honey' | 'bamboo' | 'plum' | 'jade';
   guidebookSummary: string;
   guidebookTips: string[];
   lessons: MicroLesson[];
@@ -160,6 +253,31 @@ export interface MasteryState {
 }
 
 export type ExerciseItem =
+  | {
+      id: string;
+      kind: 'sgk_anchor';
+      title: string;
+      sgkBadge: string;
+      ladders: AnchorLadder[];
+      applicationWords: string[];
+      poemExcerpt?: {
+        title: string;
+        lines: string[];
+        targetRimes: string[];
+        audioKey?: string;
+      };
+    }
+  | {
+      id: string;
+      kind: 'matrix_review';
+      matrix: SynthesisMatrix;
+      minExplorations: number;
+    }
+  | {
+      id: string;
+      kind: 'poem_reading';
+      passage: ReadingPassage;
+    }
   | {
       id: string;
       kind: 'listen_pick';

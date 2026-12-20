@@ -1,9 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import {
+  READING_PASSAGES,
+  SYNTHESIS_MATRICES,
   TONE_PLAYGROUND_BASES,
+  WORD_BANK,
   applyToneToSyllable,
   blendSyllable,
   computeNextMastery,
+  findLessonById,
   generateLessonExercises,
   getCurriculumStages,
   getDigraphCatalog,
@@ -16,6 +20,7 @@ import {
   spellRime,
   spellSyllable,
   toRimeAudioSlug,
+  tokenizeVietnameseLine,
 } from '../src/index.ts';
 
 describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () => {
@@ -130,17 +135,62 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
     }
   });
 
-  it('generates 5-step multi-sensory lesson exercises and advances Leitner mastery', () => {
+  it('generates multi-sensory exercises for standard, review, and reading lessons across 2 volumes (6 stages, 23 lessons)', () => {
     const stages = getCurriculumStages();
-    expect(stages).toHaveLength(5);
+    expect(stages).toHaveLength(6);
+    expect(stages.filter((s) => s.volume === 1)).toHaveLength(4);
+    expect(stages.filter((s) => s.volume === 2)).toHaveLength(2);
 
-    const exercises = generateLessonExercises('stage-1-1', '3-4');
-    expect(exercises).toHaveLength(5);
-    expect(exercises.map((e) => e.kind)).toEqual([
+    const allLessons = stages.flatMap((s) => s.lessons);
+    expect(allLessons).toHaveLength(23);
+    expect(WORD_BANK).toHaveLength(54);
+
+    // Backwards compatibility: all original 15 lesson IDs still resolve
+    for (const legacyId of [
+      'stage-1-1', 'stage-1-2', 'stage-1-3',
+      'stage-2-1', 'stage-2-2', 'stage-2-3',
+      'stage-3-1', 'stage-3-2', 'stage-3-3',
+      'stage-4-1', 'stage-4-2', 'stage-4-3',
+      'stage-5-1', 'stage-5-2', 'stage-5-3',
+    ]) {
+      expect(findLessonById(legacyId)).toBeDefined();
+    }
+
+    // Standard lesson now opens with SGK Visual Anchor Ladder + 5 interactive steps
+    const stdExercises = generateLessonExercises('stage-1-1', '3-4');
+    expect(stdExercises.map((e) => e.kind)).toEqual([
+      'sgk_anchor',
       'listen_pick',
       'blend_build',
       'tone_match',
       'trace_letter',
+      'word_story',
+    ]);
+
+    // SGK Tập 2 #p=19 (Bài 96 iêu/yêu) includes twin ladders + Em yêu cô giáo poem excerpt
+    const p19Exercises = generateLessonExercises('stage-5-4', '5-6');
+    expect(p19Exercises[0]?.kind).toBe('sgk_anchor');
+    if (p19Exercises[0]?.kind === 'sgk_anchor') {
+      expect(p19Exercises[0].ladders.map((l) => l.targetToken)).toEqual(['iêu', 'yêu']);
+      expect(p19Exercises[0].poemExcerpt?.audioKey).toBe('readings/em-yeu-co-giao');
+    }
+
+    // Review lesson opens with interactive Synthesis Matrix
+    const reviewExercises = generateLessonExercises('stage-1-review', '4-5');
+    expect(reviewExercises.map((e) => e.kind)).toEqual([
+      'matrix_review',
+      'listen_pick',
+      'blend_build',
+      'tone_match',
+      'word_story',
+    ]);
+
+    // Reading lesson opens with interactive Poem Reading & Comprehension
+    const readingExercises = generateLessonExercises('stage-6-1', '5-6');
+    expect(readingExercises.map((e) => e.kind)).toEqual([
+      'poem_reading',
+      'blend_build',
+      'tone_match',
       'word_story',
     ]);
 
@@ -154,9 +204,70 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
     expect(dropped.attemptCount).toBe(2);
   });
 
-  it('maps all 127 rimes and 42 Tone Playground syllables to unique ASCII audio keys without collisions', () => {
+  it('supports SGK 1996 Tập 2 (#p=19) iê <-> yê orthography magic, qu+u elision, and all 9 newly added Tập 2 rimes', () => {
+    // Onsetless iêu -> yêu
+    const ieToYe = blendSyllable(null, 'iêu', 'ngang');
+    expect(ieToYe.valid).toBe(true);
+    if (ieToYe.valid) {
+      expect(ieToYe.word).toBe('yêu');
+      expect(ieToYe.autoFixed?.ruleCode).toBe('ie_to_ye');
+    }
+
+    // Onset + yêu -> diều
+    const yeToIe = blendSyllable('d', 'yêu', 'huyen');
+    expect(yeToIe.valid).toBe(true);
+    if (yeToIe.valid) {
+      expect(yeToIe.word).toBe('diều');
+      expect(yeToIe.autoFixed?.ruleCode).toBe('ye_to_ie');
+    }
+
+    // qu + uân -> quân, qu + uây + sac -> quấy
+    const quan = blendSyllable('qu', 'uân', 'ngang');
+    expect(quan.valid).toBe(true);
+    if (quan.valid) expect(quan.word).toBe('quân');
+
+    const quay = blendSyllable('qu', 'uây', 'sac');
+    expect(quay.valid).toBe(true);
+    if (quay.valid) expect(quay.word).toBe('quấy');
+
+    // New Tập 2 glide rimes: oac, oanh, oăng
+    const khoac = blendSyllable('kh', 'oac', 'sac');
+    expect(khoac.valid).toBe(true);
+    if (khoac.valid) expect(khoac.word).toBe('khoác');
+
+    const hoang = blendSyllable('h', 'oăng', 'nga');
+    expect(hoang.valid).toBe(true);
+    if (hoang.valid) expect(hoang.word).toBe('hoẵng');
+  });
+
+  it('tokenizes SGK poems accurately to highlight target rimes regardless of tone', () => {
+    expect(READING_PASSAGES).toHaveLength(8);
+    expect(SYNTHESIS_MATRICES).toHaveLength(4);
+
+    const eycg = READING_PASSAGES.find((p) => p.id === 'em-yeu-co-giao')!;
+    const matchedWords = eycg.lines
+      .flatMap((line) => tokenizeVietnameseLine(line, eycg.targetRimes))
+      .filter((t) => t.kind === 'word' && t.matchedRime)
+      .map((t) => t.cleanWord);
+    expect(matchedWords).toEqual(['yêu', 'chiều', 'điều']);
+
+    const cb = READING_PASSAGES.find((p) => p.id === 'cai-bong')!;
+    const cbMatched = cb.lines
+      .flatMap((line) => tokenizeVietnameseLine(line, cb.targetRimes))
+      .filter((t) => t.kind === 'word' && t.matchedRime)
+      .map((t) => t.cleanWord);
+    expect(cbMatched).toContain('bống');
+    expect(cbMatched).toContain('ròng');
+    expect(cbMatched).toContain('khéo');
+    expect(cbMatched).toContain('trơn');
+  });
+
+  it('maps all 136 rimes (Tập 1 + Tập 2) and 42 Tone Playground syllables to unique ASCII audio keys without collisions', () => {
     const rimes = getRimeCatalog();
-    expect(rimes).toHaveLength(127);
+    expect(rimes).toHaveLength(136);
+    for (const tap2Rime of ['eng', 'yêm', 'yêt', 'yêng', 'oac', 'oanh', 'oăng', 'uơ', 'uây']) {
+      expect(rimes.find((r) => r.rime === tap2Rime)?.volume).toBe(2);
+    }
 
     const keys = new Set<string>();
     let letterCount = 0;
@@ -170,8 +281,9 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
       else if (key.startsWith('rimes/')) rimeCount++;
     }
     expect(letterCount).toBe(9);
-    expect(rimeCount).toBe(118);
+    expect(rimeCount).toBe(127);
     expect(toRimeAudioSlug('ươp')).toBe('uwowp');
+    expect(toRimeAudioSlug('oăng')).toBe('oawng');
 
     const extras = getTonePlaygroundExtraSyllables();
     expect(extras).toHaveLength(32);

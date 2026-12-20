@@ -2,6 +2,22 @@ import { COMPONENT_PHONETICS, CONSONANT_PHONETICS } from './alphabet.ts';
 import { addSacToCheckedToken, applyToneToSyllable, isCheckedToken, stripTone } from './tones.ts';
 import type { BlendAutoFix, BlendResult, RimeSpelling, SpellingStep, SyllableSpelling, ToneId } from './types.ts';
 
+const IE_TO_YE_MAP: Readonly<Record<string, string>> = {
+  iêu: 'yêu',
+  iên: 'yên',
+  iêm: 'yêm',
+  iêt: 'yêt',
+  iêng: 'yêng',
+};
+
+const YE_TO_IE_MAP: Readonly<Record<string, string>> = {
+  yêu: 'iêu',
+  yên: 'iên',
+  yêm: 'iêm',
+  yêt: 'iêt',
+  yêng: 'iêng',
+};
+
 const FRONT_VOWEL_TRIGGERS = new Set(['e', 'ê', 'i', 'y']);
 
 function firstVowelLetter(rime: string): string {
@@ -275,12 +291,42 @@ export function blendSyllable(onset: string | null, rime: string, tone: ToneId):
     };
   }
 
-  // Handle `gi` + `i...` and `qu` + `u...` orthographic elision when combining
+  // Handle SGK Tập 2 (Bài 95–98, #p=19) iê <-> yê orthography transformation
   let surfaceRime = cleanRime;
-  if (effectiveOnset === 'gi' && cleanRime.startsWith('i')) {
-    surfaceRime = cleanRime.slice(1);
-  } else if (effectiveOnset === 'qu' && (cleanRime === 'uy' || cleanRime.startsWith('uy'))) {
-    surfaceRime = cleanRime.slice(1);
+  if (!effectiveOnset && surfaceRime in IE_TO_YE_MAP) {
+    const fixedRime = IE_TO_YE_MAP[surfaceRime]!;
+    autoFixed = autoFixed ?? {
+      originalOnset: surfaceRime,
+      fixedOnset: fixedRime,
+      ruleCode: 'ie_to_ye',
+      kidExplanation:
+        'Phép màu SGK Tập 2 (Bài 96)! Khi đứng một mình không có âm đầu, "iê" biến hình thành "yê" (yêu, yên, yếm)!',
+    };
+    surfaceRime = fixedRime;
+  } else if (effectiveOnset && effectiveOnset !== 'qu' && surfaceRime in YE_TO_IE_MAP) {
+    const fixedRime = YE_TO_IE_MAP[surfaceRime]!;
+    autoFixed = autoFixed ?? {
+      originalOnset: surfaceRime,
+      fixedOnset: fixedRime,
+      ruleCode: 'ye_to_ie',
+      kidExplanation:
+        'Khi đi sau âm đầu, vần "yê" hóa thân thành "iê" gọn gàng (diều, kiến, viết)!',
+    };
+    surfaceRime = fixedRime;
+  }
+
+  // Handle `gi` + `i...` and `qu` + `u...` orthographic elision when combining
+  if (effectiveOnset === 'gi' && surfaceRime.startsWith('i')) {
+    surfaceRime = surfaceRime.slice(1);
+  } else if (effectiveOnset === 'qu' && surfaceRime.startsWith('u') && surfaceRime.length > 1) {
+    surfaceRime = surfaceRime.slice(1);
+    autoFixed = autoFixed ?? {
+      originalOnset: `qu + ${cleanRime}`,
+      fixedOnset: `qu${surfaceRime}`,
+      ruleCode: 'qu_u_elision',
+      kidExplanation:
+        'Vì âm đầu "qu" đã sẵn chữ "u" rồi nên ghép vào chỉ giữ một chữ "u" thôi bé nhé!',
+    };
   }
 
   const combinedToneless = `${effectiveOnset}${surfaceRime}`;

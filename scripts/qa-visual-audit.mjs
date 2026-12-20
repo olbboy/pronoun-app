@@ -22,11 +22,13 @@ function parseArgs(argv) {
     round: '1',
     web: 'http://127.0.0.1:4173',
     api: 'http://127.0.0.1:8787',
+    out: null,
   };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--round') opts.round = argv[++i] ?? '1';
     else if (argv[i] === '--web') opts.web = argv[++i] ?? opts.web;
     else if (argv[i] === '--api') opts.api = argv[++i] ?? opts.api;
+    else if (argv[i] === '--out') opts.out = argv[++i] ?? opts.out;
   }
   return opts;
 }
@@ -236,7 +238,11 @@ const ROUTES = [
   { slug: 'landing', path: '/', viewports: [[375, 812], [390, 844], [768, 1024], [1440, 900]] },
   { slug: 'onboarding', path: '/bat-dau', viewports: [[375, 812], [1440, 900]] },
   { slug: 'learning-map', path: '/hoc', viewports: [[375, 812], [768, 1024], [1440, 900]] },
-  { slug: 'lesson', path: '/bai-hoc/stage-1-1', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'reading-corner', path: '/tap-doc', viewports: [[375, 812], [768, 1024], [1440, 900]] },
+  { slug: 'lesson-stage-1-1', path: '/bai-hoc/stage-1-1', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'lesson-stage-5-4', path: '/bai-hoc/stage-5-4', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'lesson-stage-1-review', path: '/bai-hoc/stage-1-review', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'lesson-stage-6-1', path: '/bai-hoc/stage-6-1', viewports: [[375, 812], [1440, 900]] },
   { slug: 'blending-lab', path: '/ghep-van', viewports: [[375, 812], [1440, 900]] },
   { slug: 'tone-playground', path: '/thanh-dieu', viewports: [[375, 812], [1440, 900]] },
   { slug: 'letter-garden', path: '/kho-chu', viewports: [[375, 812], [1440, 900]] },
@@ -364,7 +370,7 @@ async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, se
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const outDir = resolve(ROOT, `qa-artifacts/round-${opts.round}`);
+  const outDir = opts.out ? resolve(opts.out) : resolve(ROOT, `qa-artifacts/round-${opts.round}`);
   mkdirSync(outDir, { recursive: true });
 
   console.log(`\n=== [1/2] Live Full-Stack Cloudflare D1 Integration (${opts.api}) ===`);

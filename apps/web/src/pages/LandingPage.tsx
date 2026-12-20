@@ -1,3 +1,4 @@
+import { SgkAnchorBoard } from '@/components/phonics/SgkAnchorBoard';
 import { SyllableStage } from '@/components/phonics/SyllableStage';
 import { ToneContourChip } from '@/components/phonics/ToneContourChip';
 import { Badge } from '@/components/ui/badge';
@@ -5,14 +6,34 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { audioEngine } from '@/lib/audio-engine';
 import { useAppStore } from '@/lib/store';
-import { blendSyllable, TONE_CATALOG, type ToneId } from '@vanvui/phonics-engine';
+import { blendSyllable, findReadingPassageById, TONE_CATALOG, type ToneId } from '@vanvui/phonics-engine';
 import gsap from 'gsap';
-import { ArrowRight, BookOpen, ShieldCheck, Sparkles, Volume2 } from 'lucide-react';
+import { ArrowRight, BookOpen, BookOpenText, ShieldCheck, Sparkles, Volume2 } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const DEMO_ONSETS = ['b', 'c', 'm', 'gh', 'nh', 'tr'] as const;
-const DEMO_RIMES = ['a', 'o', 'e', 'ê', 'am', 'uôi'] as const;
+const DEMO_RIMES = ['a', 'o', 'e', 'iêu', 'am', 'uôi'] as const;
+
+const HERITAGE_P19_LADDERS = [
+  {
+    targetToken: 'iêu',
+    phrase: 'cánh diều',
+    syllable: 'diều',
+    focusUnit: 'iêu',
+    role: 'rime' as const,
+    applicationWords: ['diều', 'chiếc chiếu', 'thiếu niên'],
+  },
+  {
+    targetToken: 'yêu',
+    phrase: 'yêu bé',
+    syllable: 'yêu',
+    focusUnit: 'yêu',
+    role: 'rime' as const,
+    illustrationKey: 'nha',
+    applicationWords: ['yêu', 'yêu quý cha mẹ', 'kính yêu ông bà'],
+  },
+];
 
 export function LandingPage() {
   const { state } = useAppStore();
@@ -62,12 +83,15 @@ export function LandingPage() {
             <a href="#ban-ghep-van" className="hover:text-foreground transition-colors">
               Thử ghép vần
             </a>
+            <a href="#di-san-sgk" className="hover:text-foreground transition-colors">
+              SGK 1990–1996
+            </a>
             <a href="#phuong-phap" className="hover:text-foreground transition-colors">
-              Chuẩn SGK 2018
+              Phương pháp
             </a>
-            <a href="#an-toan" className="hover:text-foreground transition-colors">
-              An toàn cho bé
-            </a>
+            <Link to="/tap-doc" className="hover:text-foreground transition-colors">
+              Tập đọc & Câu đố
+            </Link>
           </nav>
 
           <div className="flex items-center gap-2.5">
@@ -87,15 +111,15 @@ export function LandingPage() {
           <div className="lg:col-span-6">
             <div className="hero-stagger inline-flex items-center gap-2 rounded-full bg-honey-soft px-3.5 py-1.5 font-display text-xs font-bold text-honey-ink">
               <Sparkles className="h-4 w-4 text-coral" />
-              <span>Chuẩn SGK Tiếng Việt 1 · Trẻ 3–6 tuổi · 100% Miễn phí</span>
+              <span>Di sản SGK 1990–1996 × GDPT 2018 · 2 Tập · 136 Vần</span>
             </div>
 
             <h1 className="hero-stagger mt-5 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem]">
-              Bé tập đánh vần Tiếng Việt thật tự nhiên như chơi xếp gỗ
+              Bé tập đánh vần Tiếng Việt thật tự nhiên như mở trang sách gỗ
             </h1>
 
             <p className="hero-stagger mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Mỗi lần chạm là một âm vị chuẩn sư phạm (<strong className="text-foreground">bờ, cờ, chờ</strong> — không đọc vẹt tên chữ), chữ viết nét đơn khớp vở tiền tiểu học, không quảng cáo và hoạt động mượt trên cả điện thoại.
+              Kết hợp phép phân tích bậc thang & đồng dao kinh điển của <strong className="text-foreground">SGK Tiếng Việt 1 (1990–1996)</strong> cùng giọng đọc song miền Bắc – Nam (<strong className="text-foreground">bờ, cờ, chờ</strong>), chữ viết nét đơn và 6 chặng học trọn vẹn cho trẻ 3–6 tuổi.
             </p>
 
             <div className="hero-stagger mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -252,6 +276,45 @@ export function LandingPage() {
         </div>
       </section>
 
+      {/* Heritage SGK 1990–1996 Interactive Preview (#p=19 Bài 96 iêu/yêu + Thơ chạm-để-đánh-vần) */}
+      <section id="di-san-sgk" className="border-t border-border/70 bg-card/50 py-14 sm:py-20">
+        <div className="mx-auto max-w-5xl px-4 sm:px-6">
+          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
+            <div className="max-w-2xl">
+              <Badge variant="jade">Di sản SGK Tiếng Việt 1 (1990 & 1996)</Badge>
+              <h2 className="mt-3 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
+                Từ trang sách giấy kinh điển thành trải nghiệm chạm-nghe sống động
+              </h2>
+              <p className="mt-2.5 text-base leading-relaxed text-muted-foreground">
+                Thử chạm trực tiếp vào bậc thang phân tích <strong className="text-foreground">Bài 96 Tập 2 (iêu / yêu)</strong> và từng tiếng trong khổ thơ <em>Em yêu cô giáo</em> bên dưới.
+              </p>
+            </div>
+            <Button asChild variant="outline" size="default" className="shrink-0">
+              <Link to="/tap-doc">
+                <BookOpenText className="h-4 w-4 text-jade" />
+                <span>Mở Góc Tập Đọc & Câu Đố</span>
+              </Link>
+            </Button>
+          </div>
+
+          <div className="mt-8">
+            <SgkAnchorBoard
+              title="Cặp vần song sinh iêu / yêu"
+              sgkBadge="SGK Tập 2 (1996) · Bài 96 (tr. 34–35)"
+              ladders={HERITAGE_P19_LADDERS}
+              applicationWords={['diều', 'yêu', 'viết', 'chiều', 'điều']}
+              poemExcerpt={(() => {
+                const p = findReadingPassageById('em-yeu-co-giao');
+                return p
+                  ? { title: p.title, lines: p.lines, targetRimes: p.targetRimes, audioKey: p.audioKey }
+                  : undefined;
+              })()}
+              compact
+            />
+          </div>
+        </div>
+      </section>
+
       {/* Pedagogical Craft Pillars (Asymmetric editorial rhythm, zero fake proof) */}
       <section id="phuong-phap" className="border-y border-border/70 bg-muted/45 py-16 sm:py-22">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -283,10 +346,10 @@ export function LandingPage() {
                   <Volume2 className="h-6 w-6" />
                 </div>
                 <h3 className="mt-4 font-display text-xl font-bold text-foreground">
-                  Đánh vần chuẩn âm vị & quy tắc chính tả
+                  Đánh vần chuẩn âm vị & trọn bộ 136 vần
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Hỗ trợ đầy đủ 29 chữ cái, 11 phụ âm ghép, 128 vần và 4 nhóm ngoại lệ khó nhất (<strong className="text-foreground">giếng/gì, quạt/quyển, c/k/q, g/gh, ng/ngh</strong>) kèm giọng đọc Tiếng Việt rõ từng nhịp.
+                  Hỗ trợ đầy đủ 29 chữ cái, 11 phụ âm ghép, 136 vần Tập 1–Tập 2 và 5 nhóm ngoại lệ chính tả (<strong className="text-foreground">iê/yê, giếng/gì, quạt/quyển, c/k/q, g/gh, ng/ngh</strong>) kèm giọng đọc song miền Bắc – Nam.
                 </p>
               </CardContent>
             </Card>
@@ -333,10 +396,13 @@ export function LandingPage() {
 
       <footer className="border-t border-border/70 bg-card/70 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs font-semibold text-muted-foreground sm:flex-row sm:px-6">
-          <p>Vần Vui — Ứng dụng học đánh vần Tiếng Việt chuẩn GDPT 2018 cho trẻ 3–6 tuổi.</p>
+          <p>Vần Vui — Học đánh vần Tiếng Việt 3–6 tuổi (SGK 1990–1996 × GDPT 2018).</p>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
             <Link to="/hoc" className="inline-flex min-h-11 items-center rounded-xl px-2.5 hover:bg-muted hover:text-foreground">
-              Lộ trình 5 chặng
+              Lộ trình 6 chặng
+            </Link>
+            <Link to="/tap-doc" className="inline-flex min-h-11 items-center rounded-xl px-2.5 hover:bg-muted hover:text-foreground">
+              Tập đọc & Câu đố
             </Link>
             <Link to="/ghep-van" className="inline-flex min-h-11 items-center rounded-xl px-2.5 hover:bg-muted hover:text-foreground">
               Bàn Ghép Vần

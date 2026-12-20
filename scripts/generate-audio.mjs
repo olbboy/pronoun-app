@@ -34,8 +34,11 @@ import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import {
+  READING_PASSAGES,
   RIME_CATALOG,
+  WORD_BANK,
   getTonePlaygroundExtraSyllables,
+  spellSyllable,
   toRimeAudioSlug,
 } from '../packages/phonics-engine/src/index.ts';
 
@@ -108,7 +111,7 @@ const VBEE_PRECISION_KEYS = new Set([
 const SLICE_RATIO_OVERRIDES = {};
 
 /** Escape hatch: words that specifically need "tiếng <word>." carrier slicing instead of native bare "<word>." */
-const CARRIER_SLICE_WORD_KEYS = new Set(['words/cua']);
+const CARRIER_SLICE_WORD_KEYS = new Set(['words/cua', 'words/chum-huyen']);
 
 // 29 MOET GDPT 2018 letters (Thông tư 17/2009, 28/2016, SGK Kết nối tri thức tr. 12–13)
 const LETTERS = [
@@ -167,50 +170,8 @@ const TONES = [
   ['nang', ['dấu nặng', 'bờ a ba nặng bạ']],
 ];
 
-const CORE_WORDS = [
-  ['ba', 'ba', 'bờ a ba.'],
-  ['ba-huyen', 'bà', 'bờ a ba. huyền bà.'],
-  ['ca-sac', 'cá', 'cờ a ca. sắc cá.'],
-  ['bo-huyen', 'bò', 'bờ o bo. huyền bò.'],
-  ['co-hoi', 'cỏ', 'cờ o co. hỏi cỏ.'],
-  ['co-huyen', 'cờ', 'cờ ơ cơ. huyền cờ.'],
-  ['be-sac', 'bé', 'bờ e be. sắc bé.'],
-  ['de-mu', 'dê', 'dờ ê dê.'],
-  ['do-hoi', 'đỏ', 'đờ o đo. hỏi đỏ.'],
-  ['me-nang', 'mẹ', 'mờ e me. nặng mẹ.'],
-  ['ga-huyen', 'gà', 'gờ a ga. huyền gà.'],
-  ['la-sac', 'lá', 'lờ a la. sắc lá.'],
-  ['ma-ngang', 'ma', 'mờ a ma.'],
-  ['ma-sac', 'má', 'mờ a ma. sắc má.'],
-  ['ma-nga', 'mã', 'mờ a ma. ngã mã.'],
-  ['bi', 'bi', 'bờ i bi.'],
-  ['cua', 'cua', 'u a ua. cờ ua cua.'],
-  ['vit', 'vịt', 'i tờ ít. vờ ít vít. nặng vịt.'],
-  ['nha-huyen', 'nhà', 'nhờ a nha. huyền nhà.'],
-  ['tho-hoi', 'thỏ', 'thờ o tho. hỏi thỏ.'],
-  ['tre', 'tre', 'trờ e tre.'],
-  ['khe-sac', 'khế', 'khờ ê khê. sắc khế.'],
-  ['ghe-sac', 'ghế', 'gờ ê ghê. sắc ghế.'],
-  ['nghe', 'nghe', 'ngờ e nghe.'],
-  ['ke-hoi', 'kẻ', 'ca e ke. hỏi kẻ.'],
-  ['qua-huyen', 'quà', 'quờ a qua. huyền quà.'],
-  ['cam', 'cam', 'a mờ am. cờ am cam.'],
-  ['meo-huyen', 'mèo', 'e o eo. mờ eo meo. huyền mèo.'],
-  ['banh-sac', 'bánh', 'a nhờ anh. bờ anh banh. sắc bánh.'],
-  ['den-huyen', 'đèn', 'e nờ en. đờ en đen. huyền đèn.'],
-  ['cap-nang', 'cặp', 'á pờ ắp. cờ ắp cắp. nặng cặp.'],
-  ['hong-huyen', 'hồng', 'ô ngờ ông. hờ ông hông. huyền hồng.'],
-  ['sao', 'sao', 'a o ao. sờ ao sao.'],
-  ['troi-huyen', 'trời', 'ơ i ơi. trờ ơi trơi. huyền trời.'],
-  ['hoa', 'hoa', 'o a oa. hờ oa hoa.'],
-  ['chuoi-sac', 'chuối', 'u ô i uôi. chờ uôi chuôi. sắc chuối.'],
-  ['buoi-hoi', 'bưởi', 'ư ơ i ươi. bờ ươi bươi. hỏi bưởi.'],
-  ['muop-sac', 'mướp', 'ư ơ pờ ướp. mờ ướp mướp. sắc mướp.'],
-  ['gieng-sac', 'giếng', 'i ê ngờ iêng. giờ iêng giêng. sắc giếng.'],
-  ['quyen-hoi', 'quyển', 'u i ê nờ uyên. quờ uyên quyên. hỏi quyển.'],
-  ['chuong', 'chuông', 'u ô ngờ uông. chờ uông chuông.'],
-  ['kien-sac', 'kiến', 'i ê nờ iên. ca iên kiên. sắc kiến.'],
-];
+// Single source of truth derived directly from @vanvui/phonics-engine WORD_BANK (54 words)
+const CORE_WORDS = WORD_BANK.map((item) => [item.slug, item.word, spellSyllable(item.word).ttsText]);
 
 const PRAISE = [
   ['welcome', 'Xin chào bé yêu! Chào mừng bé đến với ngôi làng Vần Vui cùng Gà Nắng nhé!'],
@@ -237,6 +198,7 @@ const PACING_PROFILES = {
   spell: { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 360, pauseMs3: 400, padMs: 80 },
   'tone-spell': { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 360, padMs: 80 },
   rimes: { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 0, padMs: 80 },
+  readings: { vieneuAtempo: 0.90, vbeeSpeed: 0.88, pauseMs: 280, padMs: 100 },
   praise: { vieneuAtempo: 0.94, vbeeSpeed: 0.96, pauseMs: 0, padMs: 80 },
 };
 
@@ -332,6 +294,17 @@ export function buildJobs() {
       text: r.ttsText,
       segments: [r.ttsText],
       ...PACING_PROFILES.rimes,
+    });
+  }
+  for (const passage of READING_PASSAGES) {
+    const segments = passage.lines.map((line) => line.trim()).filter(Boolean);
+    jobs.push({
+      key: passage.audioKey,
+      category: 'readings',
+      role: 'teacher',
+      text: segments.join(' '),
+      segments,
+      ...PACING_PROFILES.readings,
     });
   }
   for (const [id, text] of PRAISE) {
@@ -1155,12 +1128,13 @@ async function verifyAllClips(jobs, regionId = null) {
           : job.category === 'rimes' || job.category === 'letters' || job.category === 'digraphs'
             ? 0.40
             : 0.45;
+      const maxAllowed = job.category === 'readings' ? 25.0 : 12.0;
       if (info.codec !== 'mp3') {
         failures.push(`${job.key}: unexpected codec "${info.codec}"`);
       } else if (info.size < 800) {
         failures.push(`${job.key}: file too small (${info.size} bytes)`);
-      } else if (!Number.isFinite(info.duration) || info.duration < minAllowed || info.duration > 12.0) {
-        failures.push(`${job.key}: out-of-range duration (${info.duration.toFixed(2)}s, expected ${minAllowed}–12.0s)`);
+      } else if (!Number.isFinite(info.duration) || info.duration < minAllowed || info.duration > maxAllowed) {
+        failures.push(`${job.key}: out-of-range duration (${info.duration.toFixed(2)}s, expected ${minAllowed}–${maxAllowed.toFixed(1)}s)`);
       } else {
         if (info.duration < minDur) minDur = info.duration;
         if (info.duration > maxDur) maxDur = info.duration;

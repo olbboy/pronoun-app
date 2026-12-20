@@ -453,6 +453,7 @@ function writeLiveCatalogJson() {
     { id: 'spell', label: 'Đánh vần bài học' },
     { id: 'tone-spell', label: 'Sân chơi thanh điệu' },
     { id: 'rimes', label: 'Vần SGK' },
+    { id: 'readings', label: 'Thơ & Câu đố SGK' },
     { id: 'praise', label: 'Lời khen & Gà Nắng' },
   ];
   const counts = {};

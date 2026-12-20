@@ -5,6 +5,7 @@ import { cn } from '@/lib/utils';
 import {
   Blocks,
   BookOpen,
+  BookOpenText,
   Compass,
   Flame,
   Lock,
@@ -19,10 +20,11 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ParentGateDialog } from './ParentGateDialog';
 
 const NAV_ITEMS = [
-  { to: '/hoc', label: 'Lộ trình', icon: Compass },
-  { to: '/ghep-van', label: 'Ghép vần', icon: Blocks },
-  { to: '/thanh-dieu', label: 'Thanh điệu', icon: Music },
-  { to: '/kho-chu', label: 'Kho chữ', icon: BookOpen },
+  { to: '/hoc', label: 'Lộ trình', shortLabel: 'Lộ trình', icon: Compass },
+  { to: '/tap-doc', label: 'Tập đọc', shortLabel: 'Tập đọc', icon: BookOpenText },
+  { to: '/ghep-van', label: 'Ghép vần', shortLabel: 'Ghép vần', icon: Blocks },
+  { to: '/thanh-dieu', label: 'Thanh điệu', shortLabel: 'Dấu thanh', icon: Music },
+  { to: '/kho-chu', label: 'Kho chữ', shortLabel: 'Kho chữ', icon: BookOpen },
 ] as const;
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -197,12 +199,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main className="mx-auto max-w-5xl px-4 pb-28 pt-6 sm:px-6 lg:pb-12">{children}</main>
       </div>
 
-      {/* Mobile Bottom 4-Tab Icon-First Navigation (GCompris + Duolingo pattern) */}
+      {/* Mobile Bottom 5-Tab Icon-First Navigation (Apple HIG / Mobbin Duolingo 5-tab bar) */}
       <nav
         aria-label="Thanh điều hướng di động"
-        className="fixed inset-x-0 bottom-0 z-30 border-t border-border/80 bg-card/96 px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-md lg:hidden"
+        className="fixed inset-x-0 bottom-0 z-30 border-t border-border/80 bg-card/96 px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-md lg:hidden"
       >
-        <div className="mx-auto grid max-w-md grid-cols-4 gap-1">
+        <div className="mx-auto grid max-w-md grid-cols-5 gap-0.5">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = location.pathname === item.to;
@@ -211,12 +213,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.to}
                 to={item.to}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-1 font-display text-xs font-bold transition-colors',
+                  'flex min-h-14 flex-col items-center justify-center gap-1 rounded-2xl px-0.5 font-display text-[11px] font-bold transition-colors',
                   active ? 'bg-coral-soft text-coral-ink' : 'text-muted-foreground'
                 )}
               >
                 <Icon className="h-5 w-5" strokeWidth={active ? 2.5 : 2} />
-                <span className="leading-none">{item.label}</span>
+                <span className="truncate leading-none">{item.shortLabel}</span>
               </Link>
             );
           })}

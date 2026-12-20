@@ -1,18 +1,25 @@
 export type {
   AgeBand,
+  AnchorLadder,
   BlendAutoFix,
   BlendResult,
   DigraphEntry,
   ExerciseItem,
   LearningStage,
   LetterEntry,
+  LineToken,
   MasteryState,
   MicroLesson,
   PhonemeRole,
+  ReadingPassage,
+  ReadingQuestion,
+  RimeCodaGroup,
   RimeEntry,
   RimeSpelling,
   SpellingStep,
   SyllableSpelling,
+  SynthesisMatrix,
+  SynthesisMatrixCell,
   ToneEntry,
   ToneId,
   WordItem,
@@ -30,12 +37,20 @@ export {
   getTonePlaygroundExtraSyllables,
 } from './curriculum.ts';
 export { computeNextMastery, generateLessonExercises } from './mastery.ts';
+export {
+  READING_PASSAGES,
+  SYNTHESIS_MATRICES,
+  findReadingPassageById,
+  findSynthesisMatrixById,
+  tokenizeVietnameseLine,
+} from './readings.ts';
 export { RIME_CATALOG, getRimeAudioKey, toRimeAudioSlug } from './rimes.ts';
-export { blendSyllable, spellRime, spellSyllable } from './speller.ts';
+export { blendSyllable, spellRime, spellSyllable, splitSyllable } from './speller.ts';
 export { TONE_CATALOG, TONE_ORDER, applyToneToSyllable, isCheckedToken, stripTone } from './tones.ts';
 
 import { DIGRAPH_CATALOG, LETTER_CATALOG } from './alphabet.ts';
 import { CURRICULUM_STAGES } from './curriculum.ts';
+import { READING_PASSAGES, SYNTHESIS_MATRICES } from './readings.ts';
 import { RIME_CATALOG } from './rimes.ts';
 import { TONE_CATALOG } from './tones.ts';
 
@@ -57,4 +72,12 @@ export function getRimeCatalog() {
 
 export function getCurriculumStages() {
   return CURRICULUM_STAGES;
+}
+
+export function getReadingPassages() {
+  return READING_PASSAGES;
+}
+
+export function getSynthesisMatrices() {
+  return SYNTHESIS_MATRICES;
 }

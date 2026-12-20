@@ -25,6 +25,10 @@ export function LetterGardenPage() {
   const { state } = useAppStore();
   const [selectedLetter, setSelectedLetter] = useState<LetterEntry | null>(null);
   const [selectedDigraph, setSelectedDigraph] = useState<DigraphEntry | null>(null);
+  const [rimeVolume, setRimeVolume] = useState<'all' | 1 | 2>('all');
+
+  const filteredRimes =
+    rimeVolume === 'all' ? RIME_CATALOG : RIME_CATALOG.filter((r) => r.volume === rimeVolume);
 
   function getMasteryRatio(key: string): number {
     const rec = state.mastery[key];
@@ -36,12 +40,12 @@ export function LetterGardenPage() {
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <Badge variant="ocean">Kho Chữ & Vần Chuẩn SGK</Badge>
+            <Badge variant="ocean">Kho Chữ & Vần Chuẩn SGK Tập 1 + Tập 2</Badge>
             <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-              29 chữ cái, 11 phụ âm ghép & 128 vần
+              29 chữ cái, 11 phụ âm ghép & {RIME_CATALOG.length} vần
             </h1>
             <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-              Chạm vào bất kỳ thẻ nào để nghe đúng âm vị chuẩn lớp 1 và mở bảng tập tô nét đơn.
+              Đối chiếu Chữ in thường – Chữ in hoa (Bài 41 & Phụ lục SGK 1990) và chạm từng thẻ để nghe âm vị chuẩn lớp 1.
             </p>
           </div>
 
@@ -51,7 +55,7 @@ export function LetterGardenPage() {
         </div>
 
         <Tabs defaultValue="letters">
-          <TabsList className="w-full justify-start">
+          <TabsList className="w-full justify-start overflow-x-auto">
             <TabsTrigger value="letters">29 Chữ cái</TabsTrigger>
             <TabsTrigger value="digraphs">11 Phụ âm ghép</TabsTrigger>
             <TabsTrigger value="rimes">{RIME_CATALOG.length} Vần SGK</TabsTrigger>
@@ -98,10 +102,33 @@ export function LetterGardenPage() {
             </div>
           </TabsContent>
 
-          {/* 127 Rimes */}
-          <TabsContent value="rimes">
+          {/* 136 Rimes (Tập 1 + Tập 2) */}
+          <TabsContent value="rimes" className="space-y-4">
+            <div className="flex flex-wrap items-center gap-2">
+              {(
+                [
+                  { id: 'all', label: `Tất cả (${RIME_CATALOG.length} vần)` },
+                  { id: 1, label: `Tập 1 · Vần cơ bản (${RIME_CATALOG.filter((r) => r.volume === 1).length})` },
+                  { id: 2, label: `Tập 2 · Vần khó & đệm (${RIME_CATALOG.filter((r) => r.volume === 2).length})` },
+                ] as const
+              ).map((opt) => (
+                <button
+                  key={String(opt.id)}
+                  type="button"
+                  onClick={() => setRimeVolume(opt.id)}
+                  className={`min-h-11 rounded-2xl px-4 py-2 font-display text-xs font-bold transition-colors cursor-pointer sm:text-sm ${
+                    rimeVolume === opt.id
+                      ? 'tile-tactile tile-coral-solid'
+                      : 'border border-border bg-card text-foreground shadow-craft-sm hover:bg-muted'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+
             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-6">
-              {RIME_CATALOG.map((r) => (
+              {filteredRimes.map((r) => (
                 <button
                   key={r.id}
                   type="button"
@@ -109,10 +136,12 @@ export function LetterGardenPage() {
                     audioEngine.playSparklePop();
                     void audioEngine.playClipOrSpeak(getRimeAudioKey(r.rime), r.ttsText);
                   }}
-                  className="tile-tactile tile-coral flex min-h-[72px] flex-col items-center justify-center rounded-2xl p-2.5 text-center cursor-pointer"
+                  className="tile-tactile tile-coral flex min-h-[76px] flex-col items-center justify-center rounded-2xl p-2.5 text-center cursor-pointer"
                 >
                   <span className="font-display text-2xl font-extrabold leading-tight">{r.rime}</span>
-                  <span className="mt-1 text-[11px] font-semibold opacity-80">{r.exampleWord}</span>
+                  <span className="mt-1 text-[11px] font-semibold opacity-80">
+                    {r.exampleWord} · T{r.volume}
+                  </span>
                 </button>
               ))}
             </div>

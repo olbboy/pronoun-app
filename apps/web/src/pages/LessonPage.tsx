@@ -1,6 +1,9 @@
 import { LetterTracingCanvas } from '@/components/games/LetterTracingCanvas';
 import { getBuddyMeta, IllustrationFrame } from '@/components/phonics/IllustrationCard';
+import { InteractiveReadingCard } from '@/components/phonics/InteractiveReadingCard';
 import { PhonemeTile } from '@/components/phonics/PhonemeTile';
+import { SgkAnchorBoard } from '@/components/phonics/SgkAnchorBoard';
+import { SynthesisMatrixBoard } from '@/components/phonics/SynthesisMatrixBoard';
 import { ToneContourChip } from '@/components/phonics/ToneContourChip';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -60,6 +63,8 @@ export function LessonPage() {
   const [pickRime, setPickRime] = useState<string | null>(null);
   const [pickTone, setPickTone] = useState<ToneId>('ngang');
   const [traceDone, setTraceDone] = useState(false);
+  const [matrixExplored, setMatrixExplored] = useState(0);
+  const [readingCompleted, setReadingCompleted] = useState(false);
 
   const current: ExerciseItem | undefined = exercises[index];
 
@@ -79,6 +84,8 @@ export function LessonPage() {
     setPickRime(null);
     setPickTone('ngang');
     setTraceDone(false);
+    setMatrixExplored(0);
+    setReadingCompleted(false);
 
     if (finished || !current) return;
     if (current.kind === 'listen_pick' || current.kind === 'tone_match') {
@@ -288,7 +295,104 @@ export function LessonPage() {
 
       {/* Main Single-Focus Exercise Viewport */}
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-36 pt-6 sm:px-6">
-        {current?.kind === 'listen_pick' ? (
+        {current?.kind === 'sgk_anchor' ? (
+          <div className="space-y-6">
+            <SgkAnchorBoard
+              title={current.title}
+              sgkBadge={current.sgkBadge}
+              ladders={current.ladders}
+              applicationWords={current.applicationWords}
+              poemExcerpt={current.poemExcerpt}
+            />
+
+            <div className="flex flex-col items-center justify-center gap-2 pt-2">
+              <Button
+                type="button"
+                variant="bamboo"
+                size="kid"
+                onClick={() => {
+                  audioEngine.playSparklePop();
+                  void handleNext();
+                }}
+              >
+                <span>Bắt đầu luyện tập ngay</span>
+                <ArrowRight className="h-5 w-5" />
+              </Button>
+              <p className="text-xs font-semibold text-muted-foreground">
+                Bé có thể chạm từng nấc chữ ở trên để nghe cô đọc trước khi chơi nhé!
+              </p>
+            </div>
+          </div>
+        ) : current?.kind === 'matrix_review' ? (
+          <div className="space-y-6">
+            <div className="text-center">
+              <Badge variant="ocean">Ôn Tập Ma Trận SGK</Badge>
+              <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
+                Chạm tối thiểu {current.minExplorations} ô chữ trong bảng để ôn ghép âm nhé!
+              </h1>
+            </div>
+
+            <SynthesisMatrixBoard
+              matrix={current.matrix}
+              minExplorations={current.minExplorations}
+              onExploreCell={(_, count) => {
+                setMatrixExplored(count);
+                if (count >= current.minExplorations && feedback.kind !== 'correct') {
+                  triggerCorrect(
+                    'Bé ôn tập bảng ghép âm rất chăm chỉ! Cùng sang thử thách tiếp theo nào!',
+                    lesson.id,
+                    'word'
+                  );
+                }
+              }}
+            />
+
+            {matrixExplored < current.minExplorations && feedback.kind !== 'correct' ? (
+              <div className="text-center">
+                <button
+                  type="button"
+                  onClick={() => void handleNext()}
+                  className="min-h-11 text-sm font-bold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline cursor-pointer"
+                >
+                  Chuyển sang câu luyện tập tiếp theo →
+                </button>
+              </div>
+            ) : null}
+          </div>
+        ) : current?.kind === 'poem_reading' ? (
+          <div className="space-y-6">
+            <InteractiveReadingCard
+              passage={current.passage}
+              onCompleteActivity={() => {
+                if (!readingCompleted) {
+                  setReadingCompleted(true);
+                  triggerCorrect(
+                    `Tuyệt vời! Bé vừa đọc và khám phá xong bài "${current.passage.title}"!`,
+                    current.passage.id,
+                    'word'
+                  );
+                }
+              }}
+            />
+
+            {!readingCompleted && feedback.kind !== 'correct' ? (
+              <div className="flex justify-center pt-1">
+                <Button
+                  type="button"
+                  variant="bamboo"
+                  size="lg"
+                  onClick={() => {
+                    setReadingCompleted(true);
+                    void handleNext();
+                  }}
+                >
+                  <span>Đọc xong rồi · Sang bài ghép tiếng</span>
+                  <ArrowRight className="h-5 w-5" />
+                </Button>
+              </div>
+            ) : null}
+          </div>
+        ) : current?.kind === 'listen_pick' ? (
           <div className="space-y-7 text-center">
             <div className="flex flex-col items-center gap-3">
               <img

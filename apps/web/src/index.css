@@ -54,6 +54,12 @@
   --plum-ink: oklch(0.36 0.12 308);
   --plum-lip: oklch(0.40 0.13 308);
 
+  /* Stage 6 Accent (Heritage 1990 SGK Jade Teal — inspired by Tập 1 cover & Bài 1-2 ink) */
+  --jade: oklch(0.485 0.118 205);
+  --jade-soft: oklch(0.942 0.028 205);
+  --jade-ink: oklch(0.33 0.095 205);
+  --jade-lip: oklch(0.37 0.105 205);
+
   --radius: 1rem;
 
   /* Motion Tokens (Animation Systems & Emil Design Eng) */
@@ -98,6 +104,9 @@
   --color-plum: var(--plum);
   --color-plum-soft: var(--plum-soft);
   --color-plum-ink: var(--plum-ink);
+  --color-jade: var(--jade);
+  --color-jade-soft: var(--jade-soft);
+  --color-jade-ink: var(--jade-ink);
 
   --font-display: "Playpen Sans", "Andika", ui-rounded, system-ui, sans-serif;
   --font-sans: "Andika", "Playpen Sans", system-ui, -apple-system, sans-serif;
@@ -232,6 +241,19 @@
   box-shadow: 0 4px 0 0 var(--plum-lip);
 }
 
+.tile-jade {
+  background-color: var(--jade-soft);
+  color: var(--jade-ink);
+  border-color: color-mix(in oklch, var(--jade) 30%, transparent);
+  box-shadow: 0 4px 0 0 color-mix(in oklch, var(--jade-lip) 42%, transparent);
+}
+
+.tile-jade-solid {
+  background-color: var(--jade);
+  color: var(--primary-foreground);
+  box-shadow: 0 4px 0 0 var(--jade-lip);
+}
+
 .tile-tactile:not(:disabled):active.tile-coral,
 .tile-tactile:not(:disabled):active.tile-coral-solid,
 .tile-tactile:not(:disabled):active.tile-ocean,
@@ -239,7 +261,9 @@
 .tile-tactile:not(:disabled):active.tile-honey,
 .tile-tactile:not(:disabled):active.tile-honey-solid,
 .tile-tactile:not(:disabled):active.tile-bamboo-solid,
-.tile-tactile:not(:disabled):active.tile-plum-solid {
+.tile-tactile:not(:disabled):active.tile-plum-solid,
+.tile-tactile:not(:disabled):active.tile-jade,
+.tile-tactile:not(:disabled):active.tile-jade-solid {
   box-shadow: 0 1px 0 0 rgba(44, 33, 27, 0.25);
 }
 

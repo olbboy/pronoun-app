@@ -23,6 +23,9 @@ const TonePlaygroundPage = lazy(() =>
 const LetterGardenPage = lazy(() =>
   import('@/pages/LetterGardenPage').then((m) => ({ default: m.LetterGardenPage }))
 );
+const ReadingCornerPage = lazy(() =>
+  import('@/pages/ReadingCornerPage').then((m) => ({ default: m.ReadingCornerPage }))
+);
 const ParentCornerPage = lazy(() =>
   import('@/pages/ParentCornerPage').then((m) => ({ default: m.ParentCornerPage }))
 );
@@ -68,6 +71,7 @@ export function App() {
               <Route path="/ghep-van" element={<BlendingLabPage />} />
               <Route path="/thanh-dieu" element={<TonePlaygroundPage />} />
               <Route path="/kho-chu" element={<LetterGardenPage />} />
+              <Route path="/tap-doc" element={<ReadingCornerPage />} />
               <Route path="/phu-huynh" element={<ParentCornerPage />} />
               <Route path="/kiem-dinh-am-thanh" element={<AudioAuditStudioPage />} />
               <Route path="*" element={<Navigate to="/" replace />} />

@@ -12,6 +12,7 @@ const badgeVariants = cva(
         honey: 'bg-honey-soft text-honey-ink',
         bamboo: 'bg-bamboo-soft text-bamboo-ink',
         plum: 'bg-plum-soft text-plum-ink',
+        jade: 'bg-jade-soft text-jade-ink',
         outline: 'border border-border bg-card text-muted-foreground',
       },
     },

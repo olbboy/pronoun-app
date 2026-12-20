@@ -14,6 +14,7 @@ import {
   LETTER_CATALOG,
   RIME_CATALOG,
   TONE_CATALOG,
+  type RimeCodaGroup,
   type ToneId,
 } from '@vanvui/phonics-engine';
 import { Sparkles } from 'lucide-react';
@@ -21,10 +22,20 @@ import { useMemo, useState } from 'react';
 
 const SINGLE_CONSONANTS = LETTER_CATALOG.filter((l) => l.role === 'consonant');
 
+const CODA_FILTERS: ReadonlyArray<{ id: 'all' | RimeCodaGroup; label: string }> = [
+  { id: 'all', label: 'Tất cả vần ghép' },
+  { id: 'nasal_nm', label: 'Đuôi -n / -m' },
+  { id: 'nasal_ngnh', label: 'Đuôi -ng / -nh' },
+  { id: 'checked', label: 'Vần khép (-c/-t/-p/-ch)' },
+  { id: 'offglide', label: 'Đuôi -i/-y/-o/-u' },
+];
+
 const MAGIC_PRESETS = [
   { label: 'bò (cơ bản)', onset: 'b', rime: 'o', tone: 'huyen' as ToneId },
   { label: 'c + e → kẻ!', onset: 'c', rime: 'e', tone: 'hoi' as ToneId },
   { label: 'g + ê → ghế!', onset: 'g', rime: 'ê', tone: 'sac' as ToneId },
+  { label: 'iêu → yêu (Bài 96)', onset: null, rime: 'iêu', tone: 'ngang' as ToneId },
+  { label: 'd + yêu → diều!', onset: 'd', rime: 'yêu', tone: 'huyen' as ToneId },
   { label: 'giếng (lược i)', onset: 'gi', rime: 'iêng', tone: 'sac' as ToneId },
   { label: 'quyển (quờ)', onset: 'qu', rime: 'uyên', tone: 'hoi' as ToneId },
   { label: 'mướp (vần khép)', onset: 'm', rime: 'ươp', tone: 'sac' as ToneId },
@@ -35,11 +46,16 @@ export function BlendingLabPage() {
   const [onset, setOnset] = useState<string | null>('b');
   const [rime, setRime] = useState<string>('a');
   const [tone, setTone] = useState<ToneId>('huyen');
+  const [codaFilter, setCodaFilter] = useState<'all' | RimeCodaGroup>('all');
 
   const result = useMemo(() => blendSyllable(onset, rime, tone), [onset, rime, tone]);
 
   const simpleRimes = useMemo(() => RIME_CATALOG.filter((r) => r.family === 'simple'), []);
-  const codaRimes = useMemo(() => RIME_CATALOG.filter((r) => r.family === 'coda').slice(0, 32), []);
+  const allCodaRimes = useMemo(() => RIME_CATALOG.filter((r) => r.family === 'coda'), []);
+  const codaRimes = useMemo(
+    () => (codaFilter === 'all' ? allCodaRimes : allCodaRimes.filter((r) => r.codaGroup === codaFilter)),
+    [allCodaRimes, codaFilter]
+  );
   const diphthongRimes = useMemo(
     () => RIME_CATALOG.filter((r) => r.family === 'diphthong' || r.family === 'glide'),
     []
@@ -177,13 +193,17 @@ export function BlendingLabPage() {
 
           {/* Rime Tray (Coral) */}
           <Card className="p-4 sm:p-5">
-            <p className="mb-3 font-display text-sm font-bold text-coral-ink">Khay Vần (Nguyên âm & Vần SGK)</p>
+            <div className="mb-3 flex items-center justify-between gap-2">
+              <p className="font-display text-sm font-bold text-coral-ink">
+                Khay Vần ({RIME_CATALOG.length} vần Tập 1 & Tập 2)
+              </p>
+            </div>
 
             <Tabs defaultValue="simple">
               <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="simple" className="px-2 text-xs sm:text-sm">Nguyên âm</TabsTrigger>
-                <TabsTrigger value="coda" className="px-2 text-xs sm:text-sm">Vần ghép</TabsTrigger>
-                <TabsTrigger value="diphthong" className="px-2 text-xs sm:text-sm">Vần đôi</TabsTrigger>
+                <TabsTrigger value="simple" className="px-2 text-xs sm:text-sm">Nguyên âm ({simpleRimes.length})</TabsTrigger>
+                <TabsTrigger value="coda" className="px-2 text-xs sm:text-sm">Vần ghép ({allCodaRimes.length})</TabsTrigger>
+                <TabsTrigger value="diphthong" className="px-2 text-xs sm:text-sm">Vần đôi ({diphthongRimes.length})</TabsTrigger>
               </TabsList>
 
               <TabsContent value="simple">
@@ -204,8 +224,24 @@ export function BlendingLabPage() {
                 </div>
               </TabsContent>
 
-              <TabsContent value="coda">
-                <div className="grid grid-cols-4 gap-2 sm:grid-cols-5">
+              <TabsContent value="coda" className="space-y-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {CODA_FILTERS.map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      onClick={() => setCodaFilter(f.id)}
+                      className={`min-h-11 rounded-xl px-3 py-1.5 font-display text-xs font-bold transition-colors cursor-pointer ${
+                        codaFilter === f.id
+                          ? 'bg-coral text-primary-foreground shadow-craft-sm'
+                          : 'border border-border bg-background text-muted-foreground hover:bg-muted'
+                      }`}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid max-h-[380px] grid-cols-4 gap-2 overflow-y-auto pr-1 sm:grid-cols-5">
                   {codaRimes.map((r) => (
                     <PhonemeTile
                       key={r.id}
@@ -223,7 +259,7 @@ export function BlendingLabPage() {
               </TabsContent>
 
               <TabsContent value="diphthong">
-                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4">
+                <div className="grid max-h-[380px] grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
                   {diphthongRimes.map((r) => (
                     <PhonemeTile
                       key={r.id}

@@ -1,11 +1,31 @@
 import { spellRime } from './speller.ts';
-import type { RimeEntry } from './types.ts';
+import type { RimeCodaGroup, RimeEntry } from './types.ts';
 
 interface RimeSeed {
   rime: string;
   family: RimeEntry['family'];
   stage: number;
   exampleWord: string;
+}
+
+const TAP2_CODA_ENDINGS = ['nh', 'ch', 'ng'] as const;
+
+function resolveRimeVolume(seed: RimeSeed): 1 | 2 {
+  if (seed.family === 'diphthong' || seed.family === 'glide') return 2;
+  if (seed.family === 'coda' && TAP2_CODA_ENDINGS.some((end) => seed.rime.endsWith(end))) {
+    return 2;
+  }
+  return 1;
+}
+
+function resolveCodaGroup(seed: RimeSeed, isChecked: boolean): RimeCodaGroup {
+  if (seed.family === 'simple') return 'simple';
+  if (seed.family === 'diphthong') return 'diphthong';
+  if (seed.family === 'glide') return 'glide';
+  if (isChecked) return 'checked';
+  if (seed.rime.endsWith('ng') || seed.rime.endsWith('nh')) return 'nasal_ngnh';
+  if (seed.rime.endsWith('n') || seed.rime.endsWith('m')) return 'nasal_nm';
+  return 'offglide';
 }
 
 const RIME_SEEDS: readonly RimeSeed[] = [
@@ -49,6 +69,7 @@ const RIME_SEEDS: readonly RimeSeed[] = [
   { rime: 'eo', family: 'coda', stage: 4, exampleWord: 'mèo' },
   { rime: 'em', family: 'coda', stage: 4, exampleWord: 'kem' },
   { rime: 'en', family: 'coda', stage: 4, exampleWord: 'đèn' },
+  { rime: 'eng', family: 'coda', stage: 4, exampleWord: 'xẻng' },
   { rime: 'ep', family: 'coda', stage: 4, exampleWord: 'dép' },
   { rime: 'et', family: 'coda', stage: 4, exampleWord: 'vẹt' },
   { rime: 'êu', family: 'coda', stage: 4, exampleWord: 'kêu' },
@@ -106,7 +127,10 @@ const RIME_SEEDS: readonly RimeSeed[] = [
   { rime: 'iêp', family: 'diphthong', stage: 5, exampleWord: 'diệp' },
   { rime: 'iêt', family: 'diphthong', stage: 5, exampleWord: 'viết' },
   { rime: 'yên', family: 'diphthong', stage: 5, exampleWord: 'yến' },
+  { rime: 'yêm', family: 'diphthong', stage: 5, exampleWord: 'yếm' },
   { rime: 'yêu', family: 'diphthong', stage: 5, exampleWord: 'yêu' },
+  { rime: 'yêt', family: 'diphthong', stage: 5, exampleWord: 'yết' },
+  { rime: 'yêng', family: 'diphthong', stage: 5, exampleWord: 'yểng' },
   { rime: 'ua', family: 'diphthong', stage: 5, exampleWord: 'cua' },
   { rime: 'uôi', family: 'diphthong', stage: 5, exampleWord: 'chuối' },
   { rime: 'uôm', family: 'diphthong', stage: 5, exampleWord: 'buồm' },
@@ -128,15 +152,20 @@ const RIME_SEEDS: readonly RimeSeed[] = [
   { rime: 'oe', family: 'glide', stage: 5, exampleWord: 'khỏe' },
   { rime: 'oai', family: 'glide', stage: 5, exampleWord: 'xoài' },
   { rime: 'oan', family: 'glide', stage: 5, exampleWord: 'ngoan' },
+  { rime: 'oac', family: 'glide', stage: 5, exampleWord: 'khoác' },
   { rime: 'oat', family: 'glide', stage: 5, exampleWord: 'hoạt' },
   { rime: 'oăn', family: 'glide', stage: 5, exampleWord: 'xoăn' },
   { rime: 'oăt', family: 'glide', stage: 5, exampleWord: 'thoắt' },
-  { rime: 'oang', family: 'glide', stage: 5, exampleWord: 'hoàng' },
+  { rime: 'oanh', family: 'glide', stage: 5, exampleWord: 'khoanh' },
   { rime: 'oach', family: 'glide', stage: 5, exampleWord: 'hoạch' },
+  { rime: 'oang', family: 'glide', stage: 5, exampleWord: 'hoàng' },
+  { rime: 'oăng', family: 'glide', stage: 5, exampleWord: 'hoẵng' },
   { rime: 'uê', family: 'glide', stage: 5, exampleWord: 'huệ' },
   { rime: 'uy', family: 'glide', stage: 5, exampleWord: 'thủy' },
+  { rime: 'uơ', family: 'glide', stage: 5, exampleWord: 'huơ' },
   { rime: 'uân', family: 'glide', stage: 5, exampleWord: 'xuân' },
   { rime: 'uât', family: 'glide', stage: 5, exampleWord: 'luật' },
+  { rime: 'uây', family: 'glide', stage: 5, exampleWord: 'khuấy' },
   { rime: 'uyên', family: 'glide', stage: 5, exampleWord: 'thuyền' },
   { rime: 'uyêt', family: 'glide', stage: 5, exampleWord: 'tuyết' },
   { rime: 'uya', family: 'glide', stage: 5, exampleWord: 'khuya' },
@@ -154,7 +183,7 @@ const SIMPLE_VOWEL_LETTER_MAP: Readonly<Record<string, string>> = {
   ư: 'uw',
 };
 
-/** Deterministic ASCII-only slug for any SGK rime (0 collisions across all 127 rimes) */
+/** Deterministic ASCII-only slug for any SGK rime (0 collisions across all 136 rimes) */
 export function toRimeAudioSlug(rime: string): string {
   return rime
     .normalize('NFC')
@@ -183,6 +212,8 @@ export const RIME_CATALOG: readonly RimeEntry[] = RIME_SEEDS.map((seed) => {
     id: `rime-${seed.rime}`,
     rime: seed.rime,
     family: seed.family,
+    codaGroup: resolveCodaGroup(seed, spelled.isChecked),
+    volume: resolveRimeVolume(seed),
     stage: seed.stage,
     isChecked: spelled.isChecked,
     spokenRime: spelled.spokenRime,
