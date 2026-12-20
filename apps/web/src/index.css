@@ -294,6 +294,99 @@
   animation: gentle-wiggle 260ms var(--ease-ui);
 }
 
+/* Living Picture-Book Micro-Atmosphere Keyframes (GPU-composited, 0 extra WebGL contexts) */
+@keyframes vv-petal-drift {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translate3d(42px, 112%, 0) rotate(220deg);
+    opacity: 0;
+  }
+}
+
+@keyframes vv-firefly-glow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(0.75);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translate3d(16px, -18px, 0) scale(1.25);
+    opacity: 0.95;
+  }
+}
+
+@keyframes vv-rain-fall {
+  0% {
+    transform: translate3d(0, -16%, 0) rotate(12deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.55;
+  }
+  85% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(-44px, 116%, 0) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes vv-sunbeam-pulse {
+  0%,
+  100% {
+    opacity: 0.28;
+    transform: translate3d(0, 0, 0) rotate(-14deg);
+  }
+  50% {
+    opacity: 0.52;
+    transform: translate3d(8px, 4px, 0) rotate(-12deg);
+  }
+}
+
+.vv-petal {
+  animation: vv-petal-drift var(--dur, 7s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.vv-firefly {
+  animation: vv-firefly-glow var(--dur, 4.5s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.vv-rain {
+  animation: vv-rain-fall var(--dur, 1.4s) linear infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.vv-sunbeam {
+  animation: vv-sunbeam-pulse 7s ease-in-out infinite;
+}
+
+@keyframes vv-actor-breathe {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.03);
+  }
+}
+
+.vv-actor-breathe {
+  transform-origin: bottom center;
+  animation: vv-actor-breathe 3.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

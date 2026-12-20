@@ -1,0 +1,64 @@
+{
+  "pageId": "td-27",
+  "title": "Tây Nguyên giàu đẹp",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "TÂY NGUYÊN GIÀU ĐẸP",
+    "xPct": 58,
+    "yPct": 13,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 34,
+      "yPct": 61
+    },
+    {
+      "plane": "mid",
+      "xPct": 55,
+      "yPct": 71
+    },
+    {
+      "plane": "mid",
+      "xPct": 74,
+      "yPct": 69
+    },
+    {
+      "plane": "near",
+      "xPct": 13,
+      "yPct": 83
+    },
+    {
+      "plane": "near",
+      "xPct": 84,
+      "yPct": 83
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-27-scene.webp",
+      "depthSrc": "/3d/book-pages/td-27-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-27-mid.webp",
+      "file": "td-27-mid.webp",
+      "sizeKb": 152.3,
+      "opaquePct": 36.3
+    },
+    "near": {
+      "src": "/3d/book-pages/td-27-near.webp",
+      "file": "td-27-near.webp",
+      "sizeKb": 99.4,
+      "opaquePct": 19.5
+    }
+  },
+  "sceneSizeKb": 48.3
+}

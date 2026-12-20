@@ -1,0 +1,64 @@
+{
+  "pageId": "td-24",
+  "title": "Sau cơn mưa",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "SAU CƠN MƯA",
+    "xPct": 50,
+    "yPct": 16,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 35,
+      "yPct": 72
+    },
+    {
+      "plane": "mid",
+      "xPct": 57,
+      "yPct": 74
+    },
+    {
+      "plane": "near",
+      "xPct": 16,
+      "yPct": 68
+    },
+    {
+      "plane": "near",
+      "xPct": 87,
+      "yPct": 73
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-24-scene.webp",
+      "depthSrc": "/3d/book-pages/td-24-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-24-mid.webp",
+      "file": "td-24-mid.webp",
+      "sizeKb": 130.6,
+      "opaquePct": 29.3
+    },
+    "near": {
+      "src": "/3d/book-pages/td-24-near.webp",
+      "file": "td-24-near.webp",
+      "sizeKb": 92.8,
+      "opaquePct": 20.3
+    }
+  },
+  "sceneSizeKb": 116.3
+}

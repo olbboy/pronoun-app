@@ -1,0 +1,64 @@
+{
+  "pageId": "do-em-luoi-cay",
+  "title": "Câu đố 7",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CÂU ĐỐ 7",
+    "xPct": 50,
+    "yPct": 16,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 35,
+      "yPct": 66
+    },
+    {
+      "plane": "mid",
+      "xPct": 56,
+      "yPct": 65
+    },
+    {
+      "plane": "mid",
+      "xPct": 71,
+      "yPct": 59
+    },
+    {
+      "plane": "near",
+      "xPct": 17,
+      "yPct": 83
+    },
+    {
+      "plane": "near",
+      "xPct": 81,
+      "yPct": 79
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/do-em-luoi-cay-scene.webp",
+      "depthSrc": "/3d/book-pages/do-em-luoi-cay-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/do-em-luoi-cay-mid.webp",
+      "file": "do-em-luoi-cay-mid.webp",
+      "sizeKb": 151.1,
+      "opaquePct": 33.7
+    },
+    "near": {
+      "src": "/3d/book-pages/do-em-luoi-cay-near.webp",
+      "file": "do-em-luoi-cay-near.webp",
+      "sizeKb": 97.1,
+      "opaquePct": 21.1
+    }
+  },
+  "sceneSizeKb": 65.1
+}

@@ -1,0 +1,64 @@
+{
+  "pageId": "do-em-chu-heo",
+  "title": "Câu đố 1",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CÂU ĐỐ 1",
+    "xPct": 50,
+    "yPct": 13,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 35,
+      "yPct": 75
+    },
+    {
+      "plane": "mid",
+      "xPct": 59,
+      "yPct": 72
+    },
+    {
+      "plane": "mid",
+      "xPct": 76,
+      "yPct": 58
+    },
+    {
+      "plane": "near",
+      "xPct": 16,
+      "yPct": 83
+    },
+    {
+      "plane": "near",
+      "xPct": 85,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/do-em-chu-heo-scene.webp",
+      "depthSrc": "/3d/book-pages/do-em-chu-heo-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/do-em-chu-heo-mid.webp",
+      "file": "do-em-chu-heo-mid.webp",
+      "sizeKb": 138.0,
+      "opaquePct": 32.9
+    },
+    "near": {
+      "src": "/3d/book-pages/do-em-chu-heo-near.webp",
+      "file": "do-em-chu-heo-near.webp",
+      "sizeKb": 79.9,
+      "opaquePct": 19.5
+    }
+  },
+  "sceneSizeKb": 135.0
+}

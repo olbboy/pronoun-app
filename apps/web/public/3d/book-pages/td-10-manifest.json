@@ -1,0 +1,64 @@
+{
+  "pageId": "td-10",
+  "title": "Con quạ thông minh",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CON QUẠ THÔNG MINH",
+    "xPct": 58,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 32,
+      "yPct": 74
+    },
+    {
+      "plane": "mid",
+      "xPct": 61,
+      "yPct": 48
+    },
+    {
+      "plane": "mid",
+      "xPct": 72,
+      "yPct": 71
+    },
+    {
+      "plane": "near",
+      "xPct": 12,
+      "yPct": 84
+    },
+    {
+      "plane": "near",
+      "xPct": 88,
+      "yPct": 85
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-10-scene.webp",
+      "depthSrc": "/3d/book-pages/td-10-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-10-mid.webp",
+      "file": "td-10-mid.webp",
+      "sizeKb": 139.5,
+      "opaquePct": 29.0
+    },
+    "near": {
+      "src": "/3d/book-pages/td-10-near.webp",
+      "file": "td-10-near.webp",
+      "sizeKb": 81.6,
+      "opaquePct": 20.1
+    }
+  },
+  "sceneSizeKb": 121.7
+}

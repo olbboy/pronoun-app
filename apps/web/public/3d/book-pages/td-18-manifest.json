@@ -1,0 +1,64 @@
+{
+  "pageId": "td-18",
+  "title": "Tình cảm gia đình",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "TÌNH CẢM GIA ĐÌNH",
+    "xPct": 64,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 35,
+      "yPct": 70
+    },
+    {
+      "plane": "mid",
+      "xPct": 58,
+      "yPct": 70
+    },
+    {
+      "plane": "near",
+      "xPct": 12,
+      "yPct": 75
+    },
+    {
+      "plane": "near",
+      "xPct": 88,
+      "yPct": 83
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-18-scene.webp",
+      "depthSrc": "/3d/book-pages/td-18-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-18-mid.webp",
+      "file": "td-18-mid.webp",
+      "sizeKb": 131.3,
+      "opaquePct": 29.0
+    },
+    "near": {
+      "src": "/3d/book-pages/td-18-near.webp",
+      "file": "td-18-near.webp",
+      "sizeKb": 85.0,
+      "opaquePct": 17.4
+    }
+  },
+  "sceneSizeKb": 178.2
+}

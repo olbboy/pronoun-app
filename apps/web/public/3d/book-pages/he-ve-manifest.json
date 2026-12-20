@@ -1,0 +1,64 @@
+{
+  "pageId": "he-ve",
+  "title": "Hè về trên quê em",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "HÈ VỀ TRÊN QUÊ EM",
+    "xPct": 58,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 35,
+      "yPct": 71
+    },
+    {
+      "plane": "mid",
+      "xPct": 58,
+      "yPct": 65
+    },
+    {
+      "plane": "mid",
+      "xPct": 74,
+      "yPct": 58
+    },
+    {
+      "plane": "near",
+      "xPct": 19,
+      "yPct": 84
+    },
+    {
+      "plane": "near",
+      "xPct": 77,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/he-ve-scene.webp",
+      "depthSrc": "/3d/book-pages/he-ve-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/he-ve-mid.webp",
+      "file": "he-ve-mid.webp",
+      "sizeKb": 169.3,
+      "opaquePct": 36.7
+    },
+    "near": {
+      "src": "/3d/book-pages/he-ve-near.webp",
+      "file": "he-ve-near.webp",
+      "sizeKb": 77.9,
+      "opaquePct": 19.3
+    }
+  },
+  "sceneSizeKb": 71.7
+}

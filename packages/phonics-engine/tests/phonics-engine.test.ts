@@ -362,4 +362,41 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
     expect(getSpellAudioKeyForWord('cờ')).toBe('spell/co-huyen');
     expect(getSpellAudioKeyForWord('cò')).toBe('tone-spell/co-huyen');
   });
+
+  it('contains zero external textbook/source attributions across all user-facing curriculum, reading, matrix, and drill strings', () => {
+    const forbidden = /\b(SGK|GDPT|1990|1996|2018|#p=19|thuongmaitruongxua|Kết nối tri thức|Bộ GD)\b|tr\.\s*\d+/i;
+    const stringsToCheck: string[] = [];
+
+    for (const s of getCurriculumStages()) {
+      stringsToCheck.push(s.sgkReference, s.title, s.subtitle, s.ageHint, s.guidebookSummary, ...s.guidebookTips);
+      for (const l of s.lessons) {
+        stringsToCheck.push(l.title, l.subtitle, l.sgkBadge ?? '');
+      }
+    }
+    for (const sec of SGK_SECTIONS) {
+      stringsToCheck.push(sec.title, sec.subtitle, sec.description);
+    }
+    for (const l of SGK_125_LESSONS) {
+      stringsToCheck.push(l.title, l.subtitle, l.pageRange);
+    }
+    for (const p of READING_PASSAGES) {
+      stringsToCheck.push(p.title, p.sgkSource, p.author ?? '');
+      for (const q of p.questions) {
+        stringsToCheck.push(q.prompt, q.hint ?? '');
+        for (const o of q.options ?? []) stringsToCheck.push(o.label, o.explanation);
+      }
+    }
+    for (const m of SYNTHESIS_MATRICES) {
+      stringsToCheck.push(m.title, m.subtitle, m.sgkSource);
+      for (const c of m.columns) stringsToCheck.push(c.label);
+      for (const r of m.rows) stringsToCheck.push(r.label, r.note ?? '');
+    }
+    for (const d of SPELLING_DRILLS) {
+      stringsToCheck.push(d.title, d.sgkSource, d.ruleHint);
+      for (const item of d.items) stringsToCheck.push(item.prompt, item.explanation);
+    }
+
+    const leaks = stringsToCheck.filter((str) => forbidden.test(str));
+    expect(leaks).toEqual([]);
+  });
 });

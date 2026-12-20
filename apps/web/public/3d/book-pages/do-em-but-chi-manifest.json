@@ -1,0 +1,64 @@
+{
+  "pageId": "do-em-but-chi",
+  "title": "Câu đố 3",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CÂU ĐỐ 3",
+    "xPct": 58,
+    "yPct": 13,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 33,
+      "yPct": 69
+    },
+    {
+      "plane": "mid",
+      "xPct": 57,
+      "yPct": 69
+    },
+    {
+      "plane": "mid",
+      "xPct": 77,
+      "yPct": 69
+    },
+    {
+      "plane": "near",
+      "xPct": 22,
+      "yPct": 86
+    },
+    {
+      "plane": "near",
+      "xPct": 75,
+      "yPct": 85
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/do-em-but-chi-scene.webp",
+      "depthSrc": "/3d/book-pages/do-em-but-chi-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/do-em-but-chi-mid.webp",
+      "file": "do-em-but-chi-mid.webp",
+      "sizeKb": 84.3,
+      "opaquePct": 31.6
+    },
+    "near": {
+      "src": "/3d/book-pages/do-em-but-chi-near.webp",
+      "file": "do-em-but-chi-near.webp",
+      "sizeKb": 56.0,
+      "opaquePct": 20.0
+    }
+  },
+  "sceneSizeKb": 103.4
+}

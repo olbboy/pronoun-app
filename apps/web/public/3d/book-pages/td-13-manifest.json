@@ -1,0 +1,64 @@
+{
+  "pageId": "td-13",
+  "title": "Bác đưa thư",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "BÁC ĐƯA THƯ",
+    "xPct": 50,
+    "yPct": 13,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 39,
+      "yPct": 75
+    },
+    {
+      "plane": "mid",
+      "xPct": 76,
+      "yPct": 77
+    },
+    {
+      "plane": "near",
+      "xPct": 15,
+      "yPct": 77
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 22,
+      "yPct": 54
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-13-scene.webp",
+      "depthSrc": "/3d/book-pages/td-13-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-13-mid.webp",
+      "file": "td-13-mid.webp",
+      "sizeKb": 133.6,
+      "opaquePct": 29.5
+    },
+    "near": {
+      "src": "/3d/book-pages/td-13-near.webp",
+      "file": "td-13-near.webp",
+      "sizeKb": 74.4,
+      "opaquePct": 18.3
+    }
+  },
+  "sceneSizeKb": 140.8
+}

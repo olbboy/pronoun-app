@@ -1,0 +1,64 @@
+{
+  "pageId": "td-03",
+  "title": "Cô dạy",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CÔ DẠY",
+    "xPct": 42,
+    "yPct": 13,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 34,
+      "yPct": 61
+    },
+    {
+      "plane": "mid",
+      "xPct": 57,
+      "yPct": 71
+    },
+    {
+      "plane": "mid",
+      "xPct": 77,
+      "yPct": 59
+    },
+    {
+      "plane": "near",
+      "xPct": 12,
+      "yPct": 86
+    },
+    {
+      "plane": "near",
+      "xPct": 85,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-03-scene.webp",
+      "depthSrc": "/3d/book-pages/td-03-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-03-mid.webp",
+      "file": "td-03-mid.webp",
+      "sizeKb": 162.0,
+      "opaquePct": 37.3
+    },
+    "near": {
+      "src": "/3d/book-pages/td-03-near.webp",
+      "file": "td-03-near.webp",
+      "sizeKb": 79.6,
+      "opaquePct": 19.1
+    }
+  },
+  "sceneSizeKb": 64.0
+}

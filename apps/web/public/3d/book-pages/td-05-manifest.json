@@ -1,0 +1,64 @@
+{
+  "pageId": "td-05",
+  "title": "Tặng cháu",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "TẶNG CHÁU",
+    "xPct": 42,
+    "yPct": 13,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 32,
+      "yPct": 73
+    },
+    {
+      "plane": "mid",
+      "xPct": 62,
+      "yPct": 71
+    },
+    {
+      "plane": "near",
+      "xPct": 79,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 22,
+      "yPct": 54
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-05-scene.webp",
+      "depthSrc": "/3d/book-pages/td-05-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-05-mid.webp",
+      "file": "td-05-mid.webp",
+      "sizeKb": 107.9,
+      "opaquePct": 32.2
+    },
+    "near": {
+      "src": "/3d/book-pages/td-05-near.webp",
+      "file": "td-05-near.webp",
+      "sizeKb": 60.0,
+      "opaquePct": 19.6
+    }
+  },
+  "sceneSizeKb": 84.0
+}

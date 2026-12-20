@@ -130,7 +130,7 @@ export function SgkAnchorBoard({
         </div>
 
         <div
-          aria-label="Ký hiệu học tập SGK"
+          aria-label="Ký hiệu học tập"
           className="inline-flex shrink-0 flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-border/70 bg-card px-3.5 py-2 text-xs font-bold text-muted-foreground shadow-craft-sm"
         >
           <span className="inline-flex items-center gap-1 text-coral-ink">
@@ -299,7 +299,7 @@ export function SgkAnchorBoard({
         <Card className="border border-jade/30 bg-jade-soft/45 p-5 shadow-craft-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <Badge variant="jade">Khổ thơ ứng dụng SGK</Badge>
+              <Badge variant="jade">Khổ thơ luyện đọc</Badge>
               <h3 className="mt-1.5 font-display text-lg font-extrabold text-foreground">
                 {poemExcerpt.title}
               </h3>

@@ -252,7 +252,7 @@ export function generateLessonExercises(lessonId: string, ageBand: AgeBand = '4-
         id: `${lesson.id}-anchor`,
         kind: 'sgk_anchor',
         title: lesson.title,
-        sgkBadge: lesson.sgkBadge ?? 'Ôn luyện SGK Tiếng Việt 1',
+        sgkBadge: lesson.sgkBadge ?? 'Ôn luyện Tiếng Việt',
         ladders: buildDefaultLadders(lesson),
         applicationWords: lesson.applicationWords ?? lesson.targetWords,
         poemExcerpt: {
@@ -296,7 +296,7 @@ export function generateLessonExercises(lessonId: string, ageBand: AgeBand = '4-
       }
     : sgkFull?.readingLines && sgkFull.readingLines.length > 0
       ? {
-          title: sgkFull.kind === 'rare_rimes' ? 'Bảng câu mẫu vần ít dùng SGK' : 'Câu / Thơ ứng dụng SGK',
+          title: sgkFull.kind === 'rare_rimes' ? 'Bảng câu mẫu vần mở rộng' : 'Câu / Thơ luyện đọc',
           lines: sgkFull.readingLines,
           targetRimes: lesson.focusPhonemes,
         }
@@ -306,7 +306,7 @@ export function generateLessonExercises(lessonId: string, ageBand: AgeBand = '4-
     id: `${lesson.id}-anchor`,
     kind: 'sgk_anchor',
     title: lesson.title,
-    sgkBadge: lesson.sgkBadge ?? 'Trang sách mẫu SGK Tiếng Việt 1',
+    sgkBadge: lesson.sgkBadge ?? 'Bảng chữ mẫu Tiếng Việt',
     ladders: buildDefaultLadders(lesson),
     applicationWords: lesson.applicationWords ?? lesson.targetWords,
     poemExcerpt,

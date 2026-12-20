@@ -62,7 +62,7 @@ export function IllustrationFrame({
   illustrationKey,
   alt,
   className,
-  priority = false,
+  priority = true,
 }: {
   illustrationKey?: string;
   alt: string;

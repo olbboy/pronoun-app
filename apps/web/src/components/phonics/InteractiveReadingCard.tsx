@@ -11,8 +11,13 @@ import {
   type ReadingQuestion,
 } from '@vanvui/phonics-engine';
 import { BookOpenText, CheckCircle2, HelpCircle, Sparkles, Volume2 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import { getLivingBookPage } from '@/data/livingBookPages';
 import { IllustrationFrame } from './IllustrationCard';
+
+const LivingBookPageStage = lazy(() =>
+  import('@/components/three/LivingBookPageStage').then((m) => ({ default: m.LivingBookPageStage }))
+);
 
 interface InteractiveReadingCardProps {
   passage: ReadingPassage;
@@ -30,13 +35,28 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
   const [foundHuntWords, setFoundHuntWords] = useState<Set<string>>(() => new Set());
   const [answeredQuestions, setAnsweredQuestions] = useState<Record<string, { correct: boolean; message: string }>>({});
   const [listenedFull, setListenedFull] = useState(false);
+  const [isNarrating, setIsNarrating] = useState(false);
+  const narrateTimerRef = useRef<number | null>(null);
+
+  const livingPage = useMemo(() => getLivingBookPage(passage.id), [passage.id]);
 
   useEffect(() => {
     setSelectedWord(null);
     setFoundHuntWords(new Set());
     setAnsweredQuestions({});
     setListenedFull(false);
+    setIsNarrating(false);
+    if (narrateTimerRef.current) {
+      window.clearTimeout(narrateTimerRef.current);
+      narrateTimerRef.current = null;
+    }
   }, [passage.id]);
+
+  useEffect(() => {
+    return () => {
+      if (narrateTimerRef.current) window.clearTimeout(narrateTimerRef.current);
+    };
+  }, []);
 
   const huntQuestion = useMemo(
     () => passage.questions.find((q) => q.kind === 'phoneme_hunt'),
@@ -58,7 +78,18 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
 
   function speakPassage() {
     setListenedFull(true);
+    setIsNarrating(true);
+    if (narrateTimerRef.current) window.clearTimeout(narrateTimerRef.current);
+    narrateTimerRef.current = window.setTimeout(() => setIsNarrating(false), 12000);
     void audioEngine.playClipOrSpeak(passage.audioKey, passage.lines.join('. '));
+  }
+
+  function handleSelectFromStage(word: string) {
+    const norm = word.normalize('NFC').trim().toLowerCase();
+    // Check if the word in the 2.5D stage matches one of this passage's target rimes
+    const sp = spellSyllable(norm);
+    const matchedRime = passage.targetRimes.find((r) => sp.rime === r);
+    handleTapWord(norm, matchedRime);
   }
 
   function handleTapWord(cleanWord: string, matchedRime?: string) {
@@ -112,8 +143,10 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
     passage.kind === 'dong_dao'
       ? 'Đồng dao dân gian'
       : passage.kind === 'riddle'
-        ? 'Câu đố vui SGK'
-        : 'Thơ Tập đọc';
+        ? 'Câu đố vui'
+        : passage.kind === 'story'
+          ? 'Truyện ngắn'
+          : 'Thơ luyện đọc';
 
   return (
     <div className="space-y-5">
@@ -121,7 +154,7 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
         {/* Editorial Storybook Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div className="flex items-start gap-4">
-            {passage.illustrationKey ? (
+            {!livingPage && passage.illustrationKey ? (
               <IllustrationFrame
                 illustrationKey={passage.illustrationKey}
                 alt={passage.title}
@@ -132,13 +165,12 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={passage.kind === 'riddle' ? 'honey' : 'jade'}>{kindLabel}</Badge>
-                <span className="text-xs font-bold text-muted-foreground">Tập {passage.volume}</span>
+                {livingPage ? <Badge variant="default">Sách Sống 2.5D</Badge> : null}
               </div>
               <h2 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
                 {passage.title}
               </h2>
               <p className="mt-0.5 text-xs font-semibold text-muted-foreground">
-                {passage.author ? `Tác giả: ${passage.author} · ` : ''}
                 {passage.sgkSource}
               </p>
             </div>
@@ -155,6 +187,25 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
             <span>{listenedFull ? 'Nghe cô đọc lại' : 'Nghe cô đọc cả bài'}</span>
           </Button>
         </div>
+
+        {/* 2.5D Living Picture-Book Stage (Bidirectional Word <-> World Sync) */}
+        {livingPage ? (
+          <div className="mt-4">
+            <Suspense
+              fallback={
+                <div className="aspect-[16/9] w-full animate-pulse rounded-[1.75rem] bg-muted/80" />
+              }
+            >
+              <LivingBookPageStage
+                page={livingPage}
+                highlightedWord={selectedWord}
+                narrationActive={isNarrating}
+                calmFocusMode={Boolean(huntQuestion && !huntDone && foundHuntWords.size > 0)}
+                onSelectWord={handleSelectFromStage}
+              />
+            </Suspense>
+          </div>
+        ) : null}
 
         {/* Target Rimes Legend */}
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs font-bold text-muted-foreground">

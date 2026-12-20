@@ -1,0 +1,64 @@
+{
+  "pageId": "td-16",
+  "title": "Bà và cháu",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "BÀ VÀ CHÁU",
+    "xPct": 42,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 37,
+      "yPct": 65
+    },
+    {
+      "plane": "mid",
+      "xPct": 56,
+      "yPct": 67
+    },
+    {
+      "plane": "mid",
+      "xPct": 74,
+      "yPct": 70
+    },
+    {
+      "plane": "near",
+      "xPct": 15,
+      "yPct": 83
+    },
+    {
+      "plane": "near",
+      "xPct": 84,
+      "yPct": 84
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-16-scene.webp",
+      "depthSrc": "/3d/book-pages/td-16-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-16-mid.webp",
+      "file": "td-16-mid.webp",
+      "sizeKb": 138.0,
+      "opaquePct": 33.4
+    },
+    "near": {
+      "src": "/3d/book-pages/td-16-near.webp",
+      "file": "td-16-near.webp",
+      "sizeKb": 91.7,
+      "opaquePct": 19.4
+    }
+  },
+  "sceneSizeKb": 113.9
+}

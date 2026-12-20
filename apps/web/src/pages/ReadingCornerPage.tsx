@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { getLivingBookPage } from '@/data/livingBookPages';
 import { audioEngine } from '@/lib/audio-engine';
 import { cn } from '@/lib/utils';
 import {
@@ -19,14 +20,15 @@ import { Link } from 'react-router-dom';
 
 const WEEK_FILTERS = [
   { id: 'all', label: 'Tất cả (38)' },
-  { id: '27', label: 'Tuần 27' },
-  { id: '28', label: 'Tuần 28' },
-  { id: '29', label: 'Tuần 29' },
-  { id: '30', label: 'Tuần 30' },
-  { id: '31', label: 'Tuần 31' },
-  { id: '32', label: 'Tuần 32' },
-  { id: '33', label: 'Tuần 33' },
-  { id: 'van', label: 'Phần Vần' },
+  { id: 'living25d', label: `Sách Sống 2.5D` },
+  { id: '27', label: 'Chủ đề 1' },
+  { id: '28', label: 'Chủ đề 2' },
+  { id: '29', label: 'Chủ đề 3' },
+  { id: '30', label: 'Chủ đề 4' },
+  { id: '31', label: 'Chủ đề 5' },
+  { id: '32', label: 'Chủ đề 6' },
+  { id: '33', label: 'Chủ đề 7' },
+  { id: 'van', label: 'Thơ vần' },
 ] as const;
 
 export function ReadingCornerPage() {
@@ -51,8 +53,9 @@ export function ReadingCornerPage() {
   const filteredReadings = useMemo(() => {
     const q = searchText.normalize('NFC').trim().toLowerCase();
     return readingList.filter((p) => {
+      if (weekFilter === 'living25d' && !getLivingBookPage(p.id)) return false;
       if (weekFilter === 'van' && p.week !== undefined) return false;
-      if (weekFilter !== 'all' && weekFilter !== 'van' && String(p.week) !== weekFilter) return false;
+      if (weekFilter !== 'all' && weekFilter !== 'van' && weekFilter !== 'living25d' && String(p.week) !== weekFilter) return false;
       if (!q) return true;
       return (
         p.title.toLowerCase().includes(q) ||
@@ -76,18 +79,18 @@ export function ReadingCornerPage() {
         {/* Editorial Heritage Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <Badge variant="jade">Trọn bộ SGK Tiếng Việt 1 · 1990 & 1996</Badge>
+            <Badge variant="jade">Thư viện Đánh Vần & Đọc Trơn Vần Vui</Badge>
             <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
               Thư Viện 36 Bài Tập Đọc, 8 Câu Đố & Chính Tả
             </h1>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Đầy đủ 36/36 bài Tập đọc Tuần 27–33, 8/8 câu đố dân gian, 6 bộ Chính tả điền chữ và 4 bảng tổng ôn vần. Chạm từng tiếng để nghe đánh vần chuẩn Bắc – Nam.
+              Đầy đủ 36 bài tập đọc theo 7 chủ đề, 8 câu đố dân gian, 6 bộ chính tả điền chữ và 4 bảng tổng ôn vần. Chạm từng tiếng để nghe đánh vần chuẩn Bắc – Nam.
             </p>
           </div>
 
           <Button asChild variant="bamboo" size="default" className="shrink-0">
             <Link to="/hoc?track=sgk_full">
-              <span>Mở đủ 125 bài SGK</span>
+              <span>Mở đủ 125 bài học</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
           </Button>
@@ -99,7 +102,7 @@ export function ReadingCornerPage() {
               <BookOpenText className="h-4 w-4 shrink-0" />
               <span className="truncate">Tập đọc ({readingList.length})</span>
             </TabsTrigger>
-            <TabsTrigger value="riddles" className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm">
+            <TabsTrigger value="riddles" data-testid="tab-riddles" className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm">
               <HelpCircle className="h-4 w-4 shrink-0" />
               <span className="truncate">Câu đố ({riddles.length})</span>
             </TabsTrigger>
@@ -132,7 +135,9 @@ export function ReadingCornerPage() {
                         : 'border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground'
                     )}
                   >
-                    {wf.label}
+                    {wf.id === 'living25d'
+                      ? `Sách Sống 2.5D (${readingList.filter((p) => Boolean(getLivingBookPage(p.id))).length})`
+                      : wf.label}
                   </button>
                 ))}
               </div>
@@ -142,7 +147,7 @@ export function ReadingCornerPage() {
                 <Input
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
-                  placeholder="Tìm tên bài, tác giả..."
+                  placeholder="Tìm tên bài đọc..."
                   aria-label="Tìm kiếm bài tập đọc"
                   className="h-11 rounded-xl bg-card pl-9 text-sm font-semibold"
                 />
@@ -157,6 +162,7 @@ export function ReadingCornerPage() {
                   return (
                     <button
                       key={p.id}
+                      data-testid={`reading-${p.id}`}
                       type="button"
                       onClick={() => {
                         audioEngine.playWoodTap(490);
@@ -180,18 +186,30 @@ export function ReadingCornerPage() {
                             active ? 'opacity-90' : 'text-muted-foreground'
                           )}
                         >
-                          {p.week ? `Tuần ${p.week}` : `Tập ${p.volume} · Vần`}
+                          {p.week ? `Chủ đề ${p.week - 26}` : 'Thơ luyện vần'}
                           {p.memorize ? ' · Học thuộc lòng' : p.readMore ? ' · Đọc thêm' : ''}
                         </p>
                       </div>
-                      <span
-                        className={cn(
-                          'shrink-0 rounded-lg px-2 py-0.5 font-display text-[10px] font-extrabold uppercase',
-                          active ? 'bg-black/20 text-white' : 'bg-muted text-muted-foreground'
-                        )}
-                      >
-                        {p.kind === 'story' ? 'Truyện' : p.kind === 'dong_dao' ? 'Đồng dao' : 'Thơ'}
-                      </span>
+                      <div className="flex shrink-0 items-center gap-1">
+                        {getLivingBookPage(p.id) ? (
+                          <span
+                            className={cn(
+                              'rounded-lg px-1.5 py-0.5 font-display text-[10px] font-extrabold',
+                              active ? 'bg-amber-300 text-slate-950' : 'bg-coral-soft text-coral-ink'
+                            )}
+                          >
+                            2.5D
+                          </span>
+                        ) : null}
+                        <span
+                          className={cn(
+                            'rounded-lg px-2 py-0.5 font-display text-[10px] font-extrabold uppercase',
+                            active ? 'bg-black/20 text-white' : 'bg-muted text-muted-foreground'
+                          )}
+                        >
+                          {p.kind === 'story' ? 'Truyện' : p.kind === 'dong_dao' ? 'Đồng dao' : 'Thơ'}
+                        </span>
+                      </div>
                     </button>
                   );
                 })}
@@ -215,13 +233,18 @@ export function ReadingCornerPage() {
                       setSelectedRiddleId(r.id);
                     }}
                     className={cn(
-                      'min-h-11 rounded-2xl px-4 py-2 font-display text-sm font-bold transition-colors cursor-pointer',
+                      'inline-flex min-h-11 items-center gap-1.5 rounded-2xl px-4 py-2 font-display text-sm font-bold transition-colors cursor-pointer',
                       active
                         ? 'tile-tactile tile-honey-solid'
                         : 'border border-border bg-card text-foreground shadow-craft-sm hover:bg-muted'
                     )}
                   >
-                    {r.title}
+                    <span>{r.title}</span>
+                    {getLivingBookPage(r.id) ? (
+                      <span className="rounded-md bg-coral-soft px-1.5 py-0.5 text-[10px] font-extrabold text-coral-ink">
+                        2.5D
+                      </span>
+                    ) : null}
                   </button>
                 );
               })}
@@ -250,7 +273,7 @@ export function ReadingCornerPage() {
                         : 'border border-border bg-card text-foreground shadow-craft-sm hover:bg-muted'
                     )}
                   >
-                    Tuần {d.week}
+                    Bộ {SPELLING_DRILLS.indexOf(d) + 1}
                   </button>
                 );
               })}
@@ -266,12 +289,12 @@ export function ReadingCornerPage() {
                 const active = m.id === activeMatrix.id;
                 const shortLabel =
                   m.id === 'matrix-tap1-bai7'
-                    ? 'Tập 1 · Bài 7 (Chặng 1)'
+                    ? 'Bảng 1 · Ghép âm Chặng 1'
                     : m.id === 'matrix-tap1-bai22'
-                      ? 'Tập 1 · Bài 22 (Quy tắc k)'
+                      ? 'Bảng 2 · Quy tắc bạn k'
                       : m.id === 'matrix-tap1-bai79'
-                        ? 'Tập 1 · Bài 79 (Bảng 11×7 vần)'
-                        : 'Tập 2 · Bài 95–98 (iê / yê #p=19)';
+                        ? 'Bảng 3 · Ma trận 11×7 vần'
+                        : 'Bảng 4 · Vần đôi iê / yê';
                 return (
                   <button
                     key={m.id}

@@ -1,0 +1,64 @@
+{
+  "pageId": "td-20",
+  "title": "Em bé và bông hồng",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "EM BÉ VÀ BÔNG HỒNG",
+    "xPct": 50,
+    "yPct": 13,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 39,
+      "yPct": 69
+    },
+    {
+      "plane": "mid",
+      "xPct": 75,
+      "yPct": 71
+    },
+    {
+      "plane": "near",
+      "xPct": 16,
+      "yPct": 85
+    },
+    {
+      "plane": "near",
+      "xPct": 83,
+      "yPct": 85
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-20-scene.webp",
+      "depthSrc": "/3d/book-pages/td-20-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-20-mid.webp",
+      "file": "td-20-mid.webp",
+      "sizeKb": 148.1,
+      "opaquePct": 33.9
+    },
+    "near": {
+      "src": "/3d/book-pages/td-20-near.webp",
+      "file": "td-20-near.webp",
+      "sizeKb": 85.1,
+      "opaquePct": 18.9
+    }
+  },
+  "sceneSizeKb": 107.6
+}

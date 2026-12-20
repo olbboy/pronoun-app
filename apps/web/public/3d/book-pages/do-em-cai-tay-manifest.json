@@ -1,0 +1,64 @@
+{
+  "pageId": "do-em-cai-tay",
+  "title": "Câu đố 2",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CÂU ĐỐ 2",
+    "xPct": 50,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 34,
+      "yPct": 70
+    },
+    {
+      "plane": "mid",
+      "xPct": 56,
+      "yPct": 68
+    },
+    {
+      "plane": "mid",
+      "xPct": 74,
+      "yPct": 70
+    },
+    {
+      "plane": "near",
+      "xPct": 15,
+      "yPct": 81
+    },
+    {
+      "plane": "near",
+      "xPct": 73,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/do-em-cai-tay-scene.webp",
+      "depthSrc": "/3d/book-pages/do-em-cai-tay-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/do-em-cai-tay-mid.webp",
+      "file": "do-em-cai-tay-mid.webp",
+      "sizeKb": 82.9,
+      "opaquePct": 31.2
+    },
+    "near": {
+      "src": "/3d/book-pages/do-em-cai-tay-near.webp",
+      "file": "do-em-cai-tay-near.webp",
+      "sizeKb": 55.8,
+      "opaquePct": 19.4
+    }
+  },
+  "sceneSizeKb": 108.6
+}

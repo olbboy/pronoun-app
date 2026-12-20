@@ -14,7 +14,11 @@ import {
   type ToneId,
 } from '@vanvui/phonics-engine';
 import { Volume2 } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
+
+const ToneRollercoaster3D = lazy(() =>
+  import('@/components/three/ToneRollercoaster3D').then((m) => ({ default: m.ToneRollercoaster3D }))
+);
 
 const BASE_FAMILIES = [
   { base: 'ba', label: 'ba · bà · bá...' },
@@ -81,10 +85,26 @@ export function TonePlaygroundPage() {
           ))}
         </div>
 
+        {/* 3D Sculpted Wooden Tone Rollercoaster */}
+        <Suspense
+          fallback={
+            <div className="flex h-[280px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground sm:h-[330px]">
+              Đang chuẩn bị Đồi Thanh Điệu 3D...
+            </div>
+          }
+        >
+          <ToneRollercoaster3D
+            baseSyllable={base}
+            activeTone={toneId}
+            heightClassName="h-[260px] sm:h-[330px]"
+            onSelectTone={handleSelectTone}
+          />
+        </Suspense>
+
         {/* Signature Acoustic Pitch Hill Stage */}
-        <Card className="overflow-hidden p-6 sm:p-8">
+        <Card className="overflow-hidden p-4 sm:p-8">
           <div className="grid items-center gap-6 md:grid-cols-12">
-            <div className="text-center md:col-span-5 md:text-left">
+            <div className="min-w-0 text-center md:col-span-5 md:text-left">
               <Badge variant="honey">{activeTone.name}</Badge>
               <p className="mt-3 font-display text-7xl font-extrabold leading-[1.24] text-coral">
                 {word}
@@ -105,17 +125,17 @@ export function TonePlaygroundPage() {
                 type="button"
                 variant="honey"
                 size="lg"
-                className="mt-5"
+                className="mt-5 w-full whitespace-normal sm:w-auto"
                 onClick={() => handleSelectTone(toneId)}
               >
-                <Volume2 className="h-5 w-5" />
+                <Volume2 className="h-5 w-5 shrink-0" />
                 <span>Nghe lại giai điệu & đánh vần</span>
               </Button>
             </div>
 
             {/* Interactive SVG Acoustic Pitch Hill */}
-            <div className="md:col-span-7">
-              <div className="rounded-3xl border border-honey/40 bg-honey-soft/50 p-5 sm:p-6">
+            <div className="min-w-0 md:col-span-7">
+              <div className="rounded-3xl border border-honey/40 bg-honey-soft/50 p-4 sm:p-6">
                 <div className="mb-2 flex items-center justify-between text-xs font-bold text-honey-ink">
                   <span>Giọng cao</span>
                   <span>Đường nét {activeTone.name.toLowerCase()}</span>

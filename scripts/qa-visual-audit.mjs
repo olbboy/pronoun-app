@@ -54,7 +54,8 @@ async function launchChrome(chromePath, profileDir) {
       `--user-data-dir=${profileDir}`,
       '--no-first-run',
       '--no-default-browser-check',
-      '--disable-gpu',
+      '--enable-webgl',
+      '--ignore-gpu-blocklist',
       '--hide-scrollbars',
       'about:blank',
     ],
@@ -239,7 +240,15 @@ const ROUTES = [
   { slug: 'onboarding', path: '/bat-dau', viewports: [[375, 812], [1440, 900]] },
   { slug: 'learning-map', path: '/hoc', viewports: [[375, 812], [768, 1024], [1440, 900]] },
   { slug: 'learning-map-sgk', path: '/hoc?track=sgk_full', viewports: [[375, 812], [768, 1024], [1440, 900]] },
+  { slug: 'workshop-parallax', path: '/xuong-3d', viewports: [[375, 812], [768, 1024], [1440, 900]] },
+  { slug: 'workshop-ocean', path: '/xuong-3d', clickSelector: '[data-testid="tab-ocean"]', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'workshop-pavilion', path: '/xuong-3d', clickSelector: '[data-testid="tab-pavilion"]', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'workshop-toys', path: '/xuong-3d', clickSelector: '[data-testid="tab-toys"]', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'workshop-studio', path: '/xuong-3d', clickSelector: '[data-testid="tab-studio"]', viewports: [[375, 812], [1440, 900]] },
   { slug: 'reading-corner', path: '/tap-doc', viewports: [[375, 812], [768, 1024], [1440, 900]] },
+  { slug: 'reading-td02-trackA', path: '/tap-doc', clickSelector: '[data-testid="reading-td-02"]', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'reading-trang-sang', path: '/tap-doc', clickSelector: '[data-testid="reading-trang-sang"]', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'reading-riddles', path: '/tap-doc', clickSelector: '[data-testid="tab-riddles"]', viewports: [[375, 812], [1440, 900]] },
   { slug: 'lesson-stage-1-1', path: '/bai-hoc/stage-1-1', viewports: [[375, 812], [1440, 900]] },
   { slug: 'lesson-stage-5-4', path: '/bai-hoc/stage-5-4', viewports: [[375, 812], [1440, 900]] },
   { slug: 'lesson-stage-1-review', path: '/bai-hoc/stage-1-review', viewports: [[375, 812], [1440, 900]] },
@@ -252,7 +261,7 @@ const ROUTES = [
   { slug: 'parent-corner', path: '/phu-huynh', viewports: [[375, 812], [1440, 900]] },
 ];
 
-async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, seedScript) {
+async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, seedScript, clickSelector = null) {
   const [width, height] = viewport;
   const consoleErrors = [];
   const failedRequests = [];
@@ -286,6 +295,25 @@ async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, se
     await cdp.send('Runtime.evaluate', { expression: seedScript, awaitPromise: false }, sessionId);
     await cdp.send('Page.reload', {}, sessionId);
     await sleep(1100);
+  }
+
+  if (clickSelector) {
+    await cdp.send(
+      'Runtime.evaluate',
+      {
+        expression: `(() => {
+          const el = document.querySelector(${JSON.stringify(clickSelector)});
+          if (el) {
+            el.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, button: 0, isPrimary: true }));
+            el.dispatchEvent(new MouseEvent('mousedown', { bubbles: true, button: 0 }));
+            el.click();
+          }
+        })()`,
+        awaitPromise: false,
+      },
+      sessionId
+    );
+    await sleep(1650);
   }
 
   // Wait for webfonts and images to settle
@@ -333,6 +361,17 @@ async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, se
         const h1 = document.querySelector('h1');
         const h1Text = h1 ? h1.innerText.trim().slice(0, 60) : '';
 
+        const bodyText = document.body.innerText || '';
+        const forbiddenRe = /\\b(SGK|GDPT|1990|1996|2018|#p=19|thuongmaitruongxua|Kết nối tri thức|Bộ GD)\\b|tr\\.\\s*\\d+/gi;
+        const sourceLeaks = [...bodyText.matchAll(forbiddenRe)].map((m) => m[0]).slice(0, 8);
+
+        const canvases = [...document.querySelectorAll('canvas')].map((c) => ({
+          cssW: Math.round(c.clientWidth),
+          cssH: Math.round(c.clientHeight),
+          bufW: c.width,
+          bufH: c.height,
+        }));
+
         return {
           title: document.title,
           h1Text,
@@ -342,6 +381,8 @@ async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, se
           totalImgs: imgs.length,
           brokenImgs,
           smallTargets,
+          sourceLeaks,
+          canvases,
         };
       })()`,
     },
@@ -430,7 +471,8 @@ async function main() {
           `${opts.web}${route.path}`,
           vp,
           shotPath,
-          !seededOnce ? seedJs : null
+          !seededOnce ? seedJs : null,
+          route.clickSelector ?? null
         );
         seededOnce = true;
 
@@ -439,12 +481,14 @@ async function main() {
           res.brokenImgs.length > 0 ||
           res.consoleErrors.length > 0 ||
           res.failedRequests.length > 0 ||
-          res.smallTargets.length > 0;
+          res.smallTargets.length > 0 ||
+          (res.sourceLeaks && res.sourceLeaks.length > 0);
 
         report.results.push({ route: route.path, viewport: `${w}x${h}`, ...res });
         const statusIcon = hasError ? '❌' : '✅';
+        const canvasTag = res.canvases?.length ? ` gl=${res.canvases[0].bufW}x${res.canvases[0].bufH}` : '';
         console.log(
-          `${statusIcon} ${route.path.padEnd(20)} ${`${w}x${h}`.padEnd(10)} overflow=${res.overflowPx}px imgs=${res.totalImgs} broken=${res.brokenImgs.length} smallTargets=${res.smallTargets.length} netErr=${res.failedRequests.length} fonts=[${res.loadedFonts.join(',')}]`
+          `${statusIcon} ${route.path.padEnd(20)} ${`${w}x${h}`.padEnd(10)} overflow=${res.overflowPx}px imgs=${res.totalImgs} broken=${res.brokenImgs.length} smallTargets=${res.smallTargets.length} leaks=${res.sourceLeaks?.length ?? 0} netErr=${res.failedRequests.length}${canvasTag} fonts=[${res.loadedFonts.join(',')}]`
         );
 
         if (hasError) {
@@ -454,6 +498,7 @@ async function main() {
             overflowPx: res.overflowPx,
             brokenImgs: res.brokenImgs,
             smallTargets: res.smallTargets,
+            sourceLeaks: res.sourceLeaks,
             consoleErrors: res.consoleErrors,
             failedRequests: res.failedRequests,
           });

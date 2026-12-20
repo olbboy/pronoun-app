@@ -1,0 +1,64 @@
+{
+  "pageId": "do-em-con-ong",
+  "title": "Câu đố 5",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CÂU ĐỐ 5",
+    "xPct": 34,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 31,
+      "yPct": 81
+    },
+    {
+      "plane": "mid",
+      "xPct": 62,
+      "yPct": 74
+    },
+    {
+      "plane": "mid",
+      "xPct": 74,
+      "yPct": 59
+    },
+    {
+      "plane": "near",
+      "xPct": 15,
+      "yPct": 79
+    },
+    {
+      "plane": "near",
+      "xPct": 87,
+      "yPct": 83
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/do-em-con-ong-scene.webp",
+      "depthSrc": "/3d/book-pages/do-em-con-ong-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/do-em-con-ong-mid.webp",
+      "file": "do-em-con-ong-mid.webp",
+      "sizeKb": 113.2,
+      "opaquePct": 26.9
+    },
+    "near": {
+      "src": "/3d/book-pages/do-em-con-ong-near.webp",
+      "file": "do-em-con-ong-near.webp",
+      "sizeKb": 85.0,
+      "opaquePct": 18.3
+    }
+  },
+  "sceneSizeKb": 139.4
+}

@@ -1,0 +1,64 @@
+{
+  "pageId": "td-06",
+  "title": "Cây bàng",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CÂY BÀNG",
+    "xPct": 64,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 36,
+      "yPct": 57
+    },
+    {
+      "plane": "mid",
+      "xPct": 57,
+      "yPct": 56
+    },
+    {
+      "plane": "near",
+      "xPct": 20,
+      "yPct": 86
+    },
+    {
+      "plane": "near",
+      "xPct": 80,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-06-scene.webp",
+      "depthSrc": "/3d/book-pages/td-06-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-06-mid.webp",
+      "file": "td-06-mid.webp",
+      "sizeKb": 165.3,
+      "opaquePct": 35.5
+    },
+    "near": {
+      "src": "/3d/book-pages/td-06-near.webp",
+      "file": "td-06-near.webp",
+      "sizeKb": 82.9,
+      "opaquePct": 20.0
+    }
+  },
+  "sceneSizeKb": 51.8
+}

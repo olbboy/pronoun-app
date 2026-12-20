@@ -1,0 +1,64 @@
+{
+  "pageId": "td-11",
+  "title": "Tay mẹ",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "TAY MẸ",
+    "xPct": 64,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": "radial-gradient(closest-side, rgba(255, 248, 232, 0.56), rgba(255, 248, 232, 0))"
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 29,
+      "yPct": 72
+    },
+    {
+      "plane": "mid",
+      "xPct": 62,
+      "yPct": 57
+    },
+    {
+      "plane": "near",
+      "xPct": 20,
+      "yPct": 86
+    },
+    {
+      "plane": "near",
+      "xPct": 80,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-11-scene.webp",
+      "depthSrc": "/3d/book-pages/td-11-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-11-mid.webp",
+      "file": "td-11-mid.webp",
+      "sizeKb": 104.4,
+      "opaquePct": 29.4
+    },
+    "near": {
+      "src": "/3d/book-pages/td-11-near.webp",
+      "file": "td-11-near.webp",
+      "sizeKb": 69.2,
+      "opaquePct": 19.0
+    }
+  },
+  "sceneSizeKb": 104.9
+}

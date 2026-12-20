@@ -1,0 +1,64 @@
+{
+  "pageId": "td-04",
+  "title": "Chim non chăm học",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CHIM NON CHĂM HỌC",
+    "xPct": 50,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 41,
+      "yPct": 74
+    },
+    {
+      "plane": "mid",
+      "xPct": 56,
+      "yPct": 72
+    },
+    {
+      "plane": "mid",
+      "xPct": 73,
+      "yPct": 64
+    },
+    {
+      "plane": "near",
+      "xPct": 16,
+      "yPct": 77
+    },
+    {
+      "plane": "near",
+      "xPct": 75,
+      "yPct": 79
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-04-scene.webp",
+      "depthSrc": "/3d/book-pages/td-04-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-04-mid.webp",
+      "file": "td-04-mid.webp",
+      "sizeKb": 133.8,
+      "opaquePct": 25.4
+    },
+    "near": {
+      "src": "/3d/book-pages/td-04-near.webp",
+      "file": "td-04-near.webp",
+      "sizeKb": 112.0,
+      "opaquePct": 21.8
+    }
+  },
+  "sceneSizeKb": 118.7
+}

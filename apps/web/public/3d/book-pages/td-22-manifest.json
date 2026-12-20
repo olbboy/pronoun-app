@@ -1,0 +1,64 @@
+{
+  "pageId": "td-22",
+  "title": "Chim sơn ca",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CHIM SƠN CA",
+    "xPct": 64,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 30,
+      "yPct": 67
+    },
+    {
+      "plane": "mid",
+      "xPct": 58,
+      "yPct": 66
+    },
+    {
+      "plane": "mid",
+      "xPct": 75,
+      "yPct": 67
+    },
+    {
+      "plane": "near",
+      "xPct": 18,
+      "yPct": 84
+    },
+    {
+      "plane": "near",
+      "xPct": 85,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-22-scene.webp",
+      "depthSrc": "/3d/book-pages/td-22-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-22-mid.webp",
+      "file": "td-22-mid.webp",
+      "sizeKb": 144.7,
+      "opaquePct": 37.2
+    },
+    "near": {
+      "src": "/3d/book-pages/td-22-near.webp",
+      "file": "td-22-near.webp",
+      "sizeKb": 111.5,
+      "opaquePct": 19.7
+    }
+  },
+  "sceneSizeKb": 45.1
+}

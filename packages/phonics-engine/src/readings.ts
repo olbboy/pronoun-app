@@ -13,7 +13,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Em yêu cô giáo',
     kind: 'poem',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Bài 96 (iêu / yêu), tr. 35',
+    sgkSource: 'Thơ luyện vần · Vần iêu / yêu',
     audioKey: 'readings/em-yeu-co-giao',
     targetRimes: ['iêu', 'yêu'],
     illustrationKey: 'nha',
@@ -62,7 +62,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Hè về trên quê em',
     kind: 'poem',
     volume: 1,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 1 (1990), Bài 53 (im / um), tr. 67',
+    sgkSource: 'Thơ luyện vần · Vần im / um',
     audioKey: 'readings/he-ve',
     targetRimes: ['im', 'um'],
     illustrationKey: 'hoa',
@@ -88,7 +88,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Câu đố 1: Con gì thở phì phò?',
     kind: 'riddle',
     volume: 1,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 1 (1990), Bài 80 Ôn tập cuối HK I, tr. 119',
+    sgkSource: 'Câu đố dân gian · Đố em 1',
     audioKey: 'readings/do-em-chu-heo',
     targetRimes: ['o', 'it', 'ip'],
     illustrationKey: 'bo',
@@ -131,7 +131,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Câu đố 2: Nhỏ như cái kẹo',
     kind: 'riddle',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 102 & 138',
+    sgkSource: 'Câu đố dân gian · Đố em 2',
     audioKey: 'readings/do-em-cai-tay',
     targetRimes: ['eo', 'ây', 'ach'],
     illustrationKey: 'nha',
@@ -150,7 +150,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
           {
             label: 'Cái tẩy (cục gôm)',
             correct: true,
-            explanation: 'Chính xác! Đáp án tr. 138 SGK: Cái tẩy!',
+            explanation: 'Chính xác! Đáp án là Cái tẩy (cục gôm)!',
           },
           {
             label: 'Chiếc ghế gỗ',
@@ -174,7 +174,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Câu đố 3: Ruột dài từ mũi đến chân',
     kind: 'riddle',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 102 & 138',
+    sgkSource: 'Câu đố dân gian · Đố em 2',
     audioKey: 'readings/do-em-but-chi',
     targetRimes: ['uôt', 'ui', 'ân'],
     illustrationKey: 'nha',
@@ -191,7 +191,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
           {
             label: 'Bút chì (viết chì)',
             correct: true,
-            explanation: 'Đúng rồi! Đáp án tr. 138 SGK: Bút chì (viết chì)!',
+            explanation: 'Đúng rồi! Đáp án là Bút chì (viết chì)!',
           },
           {
             label: 'Đèn lồng đỏ',
@@ -215,7 +215,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Câu đố 4: Đầu có hai sừng',
     kind: 'riddle',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 115 & 138',
+    sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-con-trau',
     targetRimes: ['ưng', 'uôc', 'oe'],
     illustrationKey: 'bo',
@@ -234,7 +234,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
           {
             label: 'Con trâu (hoặc con bò)',
             correct: true,
-            explanation: 'Hoan hô! Đáp án tr. 138 SGK: Trâu (hoặc bò)!',
+            explanation: 'Hoan hô! Đáp án là Trâu (hoặc bò)!',
             illustrationKey: 'bo',
           },
           {
@@ -259,7 +259,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Câu đố 5: Bay khắp vườn cây',
     kind: 'riddle',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 115 & 138',
+    sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-con-ong',
     targetRimes: ['ay', 'ây', 'ât'],
     illustrationKey: 'hoa',
@@ -278,7 +278,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
           {
             label: 'Con ong',
             correct: true,
-            explanation: 'Đúng rồi! Đáp án tr. 138 SGK: Con ong chăm chỉ tìm hoa gây mật!',
+            explanation: 'Đúng rồi! Con ong chăm chỉ tìm hoa gây mật!',
           },
           {
             label: 'Con cua đỏ',
@@ -302,7 +302,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Câu đố 6: Sáng sớm tinh mơ',
     kind: 'riddle',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 115 & 138',
+    sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-ga-trong',
     targetRimes: ['ao', 'ươt', 'ây'],
     illustrationKey: 'ga',
@@ -321,7 +321,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
           {
             label: 'Gà trống',
             correct: true,
-            explanation: 'Tuyệt vời! Đáp án tr. 138 SGK: Gà trống — cũng là hình mở đầu Bài 1 chữ o!',
+            explanation: 'Tuyệt vời! Chú Gà trống có chiếc mào đỏ tươi gọi mọi người thức dậy!',
             illustrationKey: 'ga',
           },
           {
@@ -346,7 +346,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Câu đố 7: Lưỡi sáng bằng mặt gương',
     kind: 'riddle',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 128 & 138',
+    sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-luoi-cay',
     targetRimes: ['ươi', 'ang', 'ương'],
     illustrationKey: 'bo',
@@ -365,7 +365,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
           {
             label: 'Lưỡi cày',
             correct: true,
-            explanation: 'Giỏi quá! Đáp án tr. 138 SGK: Lưỡi cày càng chăm làm càng sáng bóng!',
+            explanation: 'Giỏi quá! Lưỡi cày càng chăm làm càng sáng bóng!',
           },
           {
             label: 'Quả cam chín',
@@ -389,7 +389,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     title: 'Câu đố 8: Nung ba bốn ngày',
     kind: 'riddle',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 128 & 138',
+    sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-hon-gach',
     targetRimes: ['ưa', 'ây', 'uông'],
     illustrationKey: 'nha',
@@ -408,7 +408,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
           {
             label: 'Hòn gạch',
             correct: true,
-            explanation: 'Chính xác! Đáp án tr. 138 SGK: Hòn gạch dùng để xây nên những ngôi nhà vững chắc!',
+            explanation: 'Chính xác! Hòn gạch dùng để xây nên những ngôi nhà vững chắc!',
             illustrationKey: 'nha',
           },
           {
@@ -446,7 +446,7 @@ export const SYNTHESIS_MATRICES: readonly SynthesisMatrix[] = [
     id: 'matrix-tap1-bai7',
     title: 'Bảng Ôn Tập Ghép Âm Chặng 1',
     subtitle: 'Chạm từng ô để nghe ghép phụ âm c, b, d, đ với nguyên âm o, a, ô, ơ, e, ê (trừ c + e/ê theo quy tắc vàng!)',
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 1 (1990), Bài 7 & 11, tr. 12–16',
+    sgkSource: 'Bảng ôn ghép âm · Cấp độ 1',
     mode: 'onset_vowel',
     columns: [
       { key: 'a', label: 'a' },
@@ -511,8 +511,8 @@ export const SYNTHESIS_MATRICES: readonly SynthesisMatrix[] = [
   {
     id: 'matrix-tap1-bai22',
     title: 'Bảng Ôn Tập Chặng 2 & Quy Tắc Bạn K',
-    subtitle: 'Nhìn vào hàng chữ "k": bạn k chỉ ghép với e, ê, i (ke, kê, ki) — nguyên bản Bài 22 SGK 1990!',
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 1 (1990), Bài 22, tr. 27',
+    subtitle: 'Nhìn vào hàng chữ "k": bạn k chỉ ghép với e, ê, i (ke, kê, ki)!',
+    sgkSource: 'Bảng ôn quy tắc c / k · Cấp độ 2',
     mode: 'onset_vowel',
     columns: [
       { key: 'a', label: 'a' },
@@ -600,9 +600,9 @@ export const SYNTHESIS_MATRICES: readonly SynthesisMatrix[] = [
   },
   {
     id: 'matrix-tap1-bai79',
-    title: 'Bảng Tổng Ôn Nhóm Vần Tập 1 (11 Nguyên Âm × 7 Âm Cuối)',
-    subtitle: 'Chạm từng ô vần để nghe đánh vần chuẩn — chuyển thể nguyên bản từ Bài 79 tr. 118 SGK 1990!',
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 1 (1990), Bài 79–80, tr. 118–119',
+    title: 'Bảng Tổng Ôn Nhóm Vần Cơ Bản (11 Nguyên Âm × 7 Âm Cuối)',
+    subtitle: 'Chạm từng ô vần để nghe đánh vần chuẩn theo 11 nguyên âm và 7 âm cuối!',
+    sgkSource: 'Ma trận tổng ôn vần · Cấp độ 4',
     mode: 'vowel_coda',
     columns: [
       { key: 'n', label: '-n' },
@@ -761,14 +761,14 @@ export const SYNTHESIS_MATRICES: readonly SynthesisMatrix[] = [
   },
   {
     id: 'matrix-tap2-bai95',
-    title: 'Sơ Đồ Vần Đôi iê / yê & ia / ua / ưa (Tập 2)',
-    subtitle: 'Ôn cặp vần song sinh có âm đầu (iê) và đứng một mình (yê) — đúng Bài 95–98 trang 32–38 SGK Tập 2!',
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Bài 95–98, tr. 32–38',
+    title: 'Sơ Đồ Vần Đôi iê / yê & ia / ua / ưa',
+    subtitle: 'Ôn cặp vần song sinh có âm đầu (iê) và đứng một mình (yê)!',
+    sgkSource: 'Sơ đồ vần đôi · Cấp độ 5',
     mode: 'rime_branch',
     columns: [
       { key: 'v1', label: 'Vần có âm đầu (iê)' },
       { key: 'v2', label: 'Vần đứng riêng (yê)' },
-      { key: 'ex', label: 'Tiếng mẫu SGK' },
+      { key: 'ex', label: 'Tiếng mẫu' },
     ],
     rows: [
       {
@@ -800,8 +800,8 @@ export const SYNTHESIS_MATRICES: readonly SynthesisMatrix[] = [
       },
       {
         key: 'ieu-yeu',
-        label: 'Đuôi -u (#p=19)',
-        note: 'Bài 96 trang 34–35',
+        label: 'Đuôi -u (iêu / yêu)',
+        note: 'Cặp vần song sinh',
         cells: [
           { colKey: 'v1', label: 'iêu', rime: 'iêu', audioKey: 'rimes/ieeu' },
           { colKey: 'v2', label: 'yêu', rime: 'yêu', audioKey: 'rimes/yeeu' },

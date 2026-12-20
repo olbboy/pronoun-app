@@ -3,6 +3,7 @@ import { PhonemeTile } from '@/components/phonics/PhonemeTile';
 import { SyllableStage } from '@/components/phonics/SyllableStage';
 import { ToneContourChip } from '@/components/phonics/ToneContourChip';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { audioEngine } from '@/lib/audio-engine';
@@ -11,14 +12,20 @@ import {
   blendSyllable,
   DIGRAPH_CATALOG,
   getRimeAudioKey,
+  getSpellAudioKeyForWord,
   LETTER_CATALOG,
   RIME_CATALOG,
+  spellSyllable,
   TONE_CATALOG,
   type RimeCodaGroup,
   type ToneId,
 } from '@vanvui/phonics-engine';
-import { Sparkles } from 'lucide-react';
-import { useMemo, useState } from 'react';
+import { Box, Sparkles } from 'lucide-react';
+import { lazy, Suspense, useMemo, useState } from 'react';
+
+const Phonics3DStage = lazy(() =>
+  import('@/components/three/Phonics3DStage').then((m) => ({ default: m.Phonics3DStage }))
+);
 
 const SINGLE_CONSONANTS = LETTER_CATALOG.filter((l) => l.role === 'consonant');
 
@@ -34,12 +41,12 @@ const MAGIC_PRESETS = [
   { label: 'bò (cơ bản)', onset: 'b', rime: 'o', tone: 'huyen' as ToneId },
   { label: 'c + e → kẻ!', onset: 'c', rime: 'e', tone: 'hoi' as ToneId },
   { label: 'g + ê → ghế!', onset: 'g', rime: 'ê', tone: 'sac' as ToneId },
-  { label: 'iêu → yêu (Bài 96)', onset: null, rime: 'iêu', tone: 'ngang' as ToneId },
+  { label: 'iêu → yêu!', onset: null, rime: 'iêu', tone: 'ngang' as ToneId },
   { label: 'd + yêu → diều!', onset: 'd', rime: 'yêu', tone: 'huyen' as ToneId },
   { label: 'giếng (lược i)', onset: 'gi', rime: 'iêng', tone: 'sac' as ToneId },
   { label: 'quyển (quờ)', onset: 'qu', rime: 'uyên', tone: 'hoi' as ToneId },
-  { label: 'ngoáy (Bài 121)', onset: 'ng', rime: 'oay', tone: 'sac' as ToneId },
-  { label: 'khuỷu (Bài 122)', onset: 'kh', rime: 'uyu', tone: 'hoi' as ToneId },
+  { label: 'ngoáy (vần oay)', onset: 'ng', rime: 'oay', tone: 'sac' as ToneId },
+  { label: 'khuỷu (vần uyu)', onset: 'kh', rime: 'uyu', tone: 'hoi' as ToneId },
 ];
 
 export function BlendingLabPage() {
@@ -48,6 +55,7 @@ export function BlendingLabPage() {
   const [rime, setRime] = useState<string>('a');
   const [tone, setTone] = useState<ToneId>('huyen');
   const [codaFilter, setCodaFilter] = useState<'all' | RimeCodaGroup>('all');
+  const [show3D, setShow3D] = useState(true);
 
   const result = useMemo(() => blendSyllable(onset, rime, tone), [onset, rime, tone]);
 
@@ -68,15 +76,67 @@ export function BlendingLabPage() {
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <Badge variant="default">Bàn Ghép Vần Montessori</Badge>
+            <Badge variant="default">Bàn Ghép Vần Montessori 3D</Badge>
             <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
               Tự do ghép âm, vần và dấu thanh
             </h1>
             <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-              Chạm từng khối gỗ để xem tiếng biến hình, nghe đánh vần từng nhịp và khám phá quy tắc chính tả Tiếng Việt.
+              Chạm từng khối gỗ để xem tiếng biến hình 3D, nghe đánh vần từng nhịp và khám phá quy tắc chính tả Tiếng Việt.
             </p>
           </div>
+          <Button
+            type="button"
+            variant={show3D ? 'honey' : 'outline'}
+            size="sm"
+            onClick={() => {
+              audioEngine.playWoodTap(500);
+              setShow3D((v) => !v);
+            }}
+            className="min-h-11 shrink-0 rounded-2xl"
+          >
+            <Box className="h-4 w-4" />
+            <span>{show3D ? 'Đang bật Khối Gỗ 3D' : 'Bật Khối Gỗ 3D'}</span>
+          </Button>
         </div>
+
+        {/* Live 3D Carved Wood Block Joinery Stage */}
+        {show3D ? (
+          <Suspense
+            fallback={
+              <div className="flex h-[280px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground sm:h-[340px]">
+                Đang dựng khối gỗ 3D...
+              </div>
+            }
+          >
+            <Phonics3DStage
+              onset={onset}
+              rime={rime}
+              tone={tone}
+              resultWord={result.valid ? result.word : `${onset ?? ''}${rime}`}
+              spellingDisplay={result.valid ? result.spelling.displayText : ''}
+              meaningHint={result.valid ? result.autoFixed?.kidExplanation || 'Chạm từng khối gỗ để nghe đánh vần!' : result.kidHint}
+              autoFixedNote={result.valid ? result.autoFixed?.kidExplanation ?? null : null}
+              heightClassName="h-[280px] sm:h-[340px]"
+              onBlockTap={(part) => {
+                audioEngine.playWoodTap(520);
+                if (part === 'result' && result.valid) {
+                  const sp = spellSyllable(result.word);
+                  void audioEngine.playClipOrSpeak(getSpellAudioKeyForWord(result.word), sp.ttsText);
+                } else if (part === 'onset' && onset) {
+                  const dg = DIGRAPH_CATALOG.find((d) => d.digraph === onset);
+                  const lt = LETTER_CATALOG.find((l) => l.letter === onset);
+                  if (dg) void audioEngine.playClipOrSpeak(`digraphs/${dg.id}`, dg.isolatedSpeech);
+                  else if (lt) void audioEngine.playClipOrSpeak(`letters/${lt.id}`, lt.isolatedSpeech);
+                } else if (part === 'rime') {
+                  void audioEngine.playClipOrSpeak(getRimeAudioKey(rime), rime);
+                } else if (part === 'tone') {
+                  const tm = TONE_CATALOG.find((t) => t.id === tone);
+                  if (tm) void audioEngine.playClipOrSpeak(`tones/${tone}`, tm.name);
+                }
+              }}
+            />
+          </Suspense>
+        ) : null}
 
         {/* Sticky Live Blending Result Stage */}
         <SyllableStage
@@ -197,7 +257,7 @@ export function BlendingLabPage() {
           <Card className="p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between gap-2">
               <p className="font-display text-sm font-bold text-coral-ink">
-                Khay Vần ({RIME_CATALOG.length} vần Tập 1 & Tập 2)
+                Khay Vần ({RIME_CATALOG.length} vần Tiếng Việt)
               </p>
             </div>
 
@@ -281,7 +341,7 @@ export function BlendingLabPage() {
 
               <TabsContent value="rare">
                 <p className="mb-2.5 text-xs font-semibold text-muted-foreground">
-                  Trọn bộ 18 vần ít dùng Bài 121–122 SGK Tập 2 (có âm đệm o và u):
+                  18 vần mở rộng có âm đệm o và u:
                 </p>
                 <div className="grid max-h-[380px] grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
                   {rareRimes.map((r) => (

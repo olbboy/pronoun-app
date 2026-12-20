@@ -1,0 +1,64 @@
+{
+  "pageId": "td-33",
+  "title": "Buổi sáng trên đất bãi",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "BUỔI SÁNG TRÊN ĐẤT BÃI",
+    "xPct": 58,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 35,
+      "yPct": 61
+    },
+    {
+      "plane": "mid",
+      "xPct": 55,
+      "yPct": 67
+    },
+    {
+      "plane": "mid",
+      "xPct": 72,
+      "yPct": 67
+    },
+    {
+      "plane": "near",
+      "xPct": 20,
+      "yPct": 80
+    },
+    {
+      "plane": "near",
+      "xPct": 82,
+      "yPct": 83
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-33-scene.webp",
+      "depthSrc": "/3d/book-pages/td-33-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-33-mid.webp",
+      "file": "td-33-mid.webp",
+      "sizeKb": 156.2,
+      "opaquePct": 31.5
+    },
+    "near": {
+      "src": "/3d/book-pages/td-33-near.webp",
+      "file": "td-33-near.webp",
+      "sizeKb": 96.5,
+      "opaquePct": 21.6
+    }
+  },
+  "sceneSizeKb": 82.9
+}

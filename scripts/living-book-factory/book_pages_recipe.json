@@ -1,0 +1,65 @@
+{
+  "pages": [
+    {
+      "id": "td-01",
+      "title": "Trường em",
+      "scene": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/td01_scene_1797765200518.jpg",
+      "mid": {
+        "src": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/td01_mid_1797765313544.jpg",
+        "mode": "magenta"
+      },
+      "near": {
+        "src": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/td01_near_1797765238687.jpg",
+        "mode": "magenta"
+      },
+      "bleedRgb": [22, 26, 18],
+      "titlePosPct": [70, 16]
+    },
+    {
+      "id": "cai-bong",
+      "title": "Cái Bống",
+      "scene": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/caibong_scene_1797765408279.jpg",
+      "mid": {
+        "src": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/caibong_mid_1797765476164.png",
+        "mode": "green"
+      },
+      "near": {
+        "src": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/caibong_near_clean_1797765479654.jpg",
+        "mode": "green"
+      },
+      "bleedRgb": [28, 22, 16],
+      "titlePosPct": [58, 15]
+    },
+    {
+      "id": "chim-sau",
+      "title": "Chim sâu",
+      "scene": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/chimsau_scene_1797765503938.jpg",
+      "mid": {
+        "src": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/chimsau_mid_adjusted_1797765589873.jpg",
+        "mode": "magenta"
+      },
+      "near": {
+        "src": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/chimsau_near_1797765558841.jpg",
+        "mode": "magenta"
+      },
+      "bleedRgb": [22, 28, 18],
+      "titlePosPct": [72, 16]
+    },
+    {
+      "id": "trang-sang",
+      "title": "Trăng sáng sân nhà em",
+      "scene": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/trangsang_scene_1797765592767.jpg",
+      "mid": {
+        "src": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/trangsang_mid_v2_1797765710390.jpg",
+        "mode": "green"
+      },
+      "near": {
+        "src": "/Users/leo/.gemini/antigravity/brain/00b89253-ae03-4005-818e-95402f4d734b/trangsang_near_1797765646469.jpg",
+        "mode": "magenta"
+      },
+      "bakeRelight": true,
+      "bleedRgb": [12, 18, 28],
+      "titlePosPct": [32, 16]
+    }
+  ]
+}

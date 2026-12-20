@@ -1,0 +1,64 @@
+{
+  "pageId": "em-yeu-co-giao",
+  "title": "Em yêu cô giáo",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "EM YÊU CÔ GIÁO",
+    "xPct": 50,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": "radial-gradient(closest-side, rgba(255, 248, 232, 0.56), rgba(255, 248, 232, 0))"
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 38,
+      "yPct": 63
+    },
+    {
+      "plane": "mid",
+      "xPct": 53,
+      "yPct": 59
+    },
+    {
+      "plane": "near",
+      "xPct": 14,
+      "yPct": 81
+    },
+    {
+      "plane": "near",
+      "xPct": 79,
+      "yPct": 83
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/em-yeu-co-giao-scene.webp",
+      "depthSrc": "/3d/book-pages/em-yeu-co-giao-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/em-yeu-co-giao-mid.webp",
+      "file": "em-yeu-co-giao-mid.webp",
+      "sizeKb": 106.3,
+      "opaquePct": 30.3
+    },
+    "near": {
+      "src": "/3d/book-pages/em-yeu-co-giao-near.webp",
+      "file": "em-yeu-co-giao-near.webp",
+      "sizeKb": 75.5,
+      "opaquePct": 18.9
+    }
+  },
+  "sceneSizeKb": 107.1
+}

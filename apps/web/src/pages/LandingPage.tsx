@@ -1,16 +1,31 @@
 import { SgkAnchorBoard } from '@/components/phonics/SgkAnchorBoard';
 import { SyllableStage } from '@/components/phonics/SyllableStage';
 import { ToneContourChip } from '@/components/phonics/ToneContourChip';
+import { RelightCard3D } from '@/components/three/RelightCard3D';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { audioEngine } from '@/lib/audio-engine';
 import { useAppStore } from '@/lib/store';
-import { blendSyllable, findReadingPassageById, TONE_CATALOG, type ToneId } from '@vanvui/phonics-engine';
+import {
+  blendSyllable,
+  DIGRAPH_CATALOG,
+  findReadingPassageById,
+  getRimeAudioKey,
+  getSpellAudioKeyForWord,
+  LETTER_CATALOG,
+  spellSyllable,
+  TONE_CATALOG,
+  type ToneId,
+} from '@vanvui/phonics-engine';
 import gsap from 'gsap';
-import { ArrowRight, BookOpen, BookOpenText, ShieldCheck, Sparkles, Volume2 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, BookOpen, BookOpenText, Box, ShieldCheck, Sparkles, Volume2 } from 'lucide-react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+
+const ParallaxStoryStage = lazy(() =>
+  import('@/components/three/ParallaxStoryStage').then((m) => ({ default: m.ParallaxStoryStage }))
+);
 
 const DEMO_ONSETS = ['b', 'c', 'm', 'gh', 'nh', 'tr'] as const;
 const DEMO_RIMES = ['a', 'o', 'e', 'iêu', 'am', 'uôi'] as const;
@@ -83,9 +98,9 @@ export function LandingPage() {
             <a href="#ban-ghep-van" className="hover:text-foreground transition-colors">
               Thử ghép vần
             </a>
-            <a href="#di-san-sgk" className="hover:text-foreground transition-colors">
-              SGK 1990–1996
-            </a>
+            <Link to="/xuong-3d" className="hover:text-foreground transition-colors">
+              Xưởng Gỗ 3D
+            </Link>
             <a href="#phuong-phap" className="hover:text-foreground transition-colors">
               Phương pháp
             </a>
@@ -111,15 +126,15 @@ export function LandingPage() {
           <div className="lg:col-span-6">
             <div className="hero-stagger inline-flex items-center gap-2 rounded-full bg-honey-soft px-3.5 py-1.5 font-display text-xs font-bold text-honey-ink">
               <Sparkles className="h-4 w-4 text-coral" />
-              <span>Trọn bộ SGK 1990–1996 × GDPT 2018 · 125 Bài · 153 Vần · 36 Tập đọc</span>
+              <span>Thế Giới Đánh Vần 3D · 125 Bài · 153 Vần · 36 Bài Đọc</span>
             </div>
 
             <h1 className="hero-stagger mt-5 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem]">
-              Bé tập đánh vần Tiếng Việt thật tự nhiên như mở trang sách gỗ
+              Bé tập đánh vần Tiếng Việt thật tự nhiên trong thế giới 3D sống động
             </h1>
 
             <p className="hero-stagger mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Số hóa 100% <strong className="text-foreground">SGK Tiếng Việt 1 Tập 1 (1990) & Tập 2 (1996)</strong> với 2 chế độ: <strong className="text-foreground">Rút gọn 23 bài (3–5 tuổi)</strong> và <strong className="text-foreground">Đầy đủ 125 bài + 36 Tập đọc + 8 Câu đố (5–7 tuổi)</strong> cùng giọng đọc song miền Bắc – Nam.
+              Khám phá <strong className="text-foreground">Thế giới 3 lớp 2.5D Parallax, Biển Hoàng Hôn 8 lớp sóng &amp; 6 đồ chơi Blender 3D</strong> cùng 2 lộ trình linh hoạt: <strong className="text-foreground">Rút gọn 23 bài (3–5 tuổi)</strong> và <strong className="text-foreground">Toàn diện 125 bài + 36 Tập đọc + 8 Câu đố (5–7 tuổi)</strong> với giọng đọc song miền Bắc – Nam.
             </p>
 
             <div className="hero-stagger mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -130,9 +145,9 @@ export function LandingPage() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="min-h-14 text-base">
-                <Link to="/hoc?track=sgk_full">
-                  <BookOpenText className="h-5 w-5 text-jade" />
-                  <span>Mở trọn 125 bài SGK</span>
+                <Link to="/xuong-3d">
+                  <Box className="h-5 w-5 text-jade" />
+                  <span>Khám phá Xưởng Gỗ 3D</span>
                 </Link>
               </Button>
             </div>
@@ -150,9 +165,9 @@ export function LandingPage() {
             </div>
           </div>
 
-          {/* Focal Storybook Art Frame */}
+          {/* Focal Storybook Art Frame with MengTo Studio Relighting */}
           <div className="hero-stagger lg:col-span-6">
-            <div className="relative rounded-[28px] bg-card p-3 shadow-craft-lg outline outline-1 -outline-offset-1 outline-black/10">
+            <RelightCard3D className="rounded-[28px] bg-card p-3 shadow-craft-lg outline outline-1 -outline-offset-1 outline-black/10">
               <div className="overflow-hidden rounded-[20px]">
                 <img
                   src="/illustrations/hero-village.webp"
@@ -174,7 +189,7 @@ export function LandingPage() {
                     Bé Gà Nắng chào ba mẹ và bé!
                   </p>
                   <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
-                    “Chạm vào từng khối gỗ bên dưới để nghe mình đánh vần chuẩn Tiếng Việt nhé!”
+                    “Chạm vào từng khối gỗ 3D bên dưới để nghe mình đánh vần chuẩn Tiếng Việt nhé!”
                   </p>
                 </div>
                 <button
@@ -186,24 +201,47 @@ export function LandingPage() {
                   <Volume2 className="h-5 w-5" />
                 </button>
               </div>
-            </div>
+            </RelightCard3D>
           </div>
         </div>
       </section>
 
-      {/* Interactive Live Syllable Demo right on Landing Page */}
+      {/* Interactive 3-Plane 2.5D Parallax World + Syllable Demo right on Landing Page */}
       <section id="ban-ghep-van" className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <Badge variant="ocean">Trải nghiệm trực tiếp</Badge>
+          <Badge variant="ocean">Thế giới 3 lớp 2.5D Parallax</Badge>
           <h2 className="mt-3 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-            Chạm thử Bàn Ghép Vần ngay tại đây
+            Khám Phá Làng Đánh Vần 3 Tầng Chiều Sâu
           </h2>
           <p className="mt-3 text-base text-muted-foreground">
-            Thử ghép <strong className="text-foreground">c + e</strong> hoặc <strong className="text-foreground">b + o + dấu huyền</strong> để xem phép màu chính tả và nghe đọc từng âm vị đồng bộ.
+            Di chuột, cuộn trang hoặc kéo thanh <strong className="text-foreground">Góc nhìn 2.5D</strong> để ngắm cành hoa đào, cầu đỏ, chú chim và cánh buồm chuyển động tách lớp sống động — bấm từng nhãn từ để nghe đánh vần.
           </p>
         </div>
 
-        <div className="mt-8 space-y-5">
+        <div className="mt-8 space-y-6">
+          <Suspense
+            fallback={
+              <div className="flex aspect-[16/9] items-center justify-center rounded-[2rem] border border-border/80 bg-[#141a1d] font-display text-sm font-bold text-amber-200">
+                Đang dựng không gian 3 lớp 2.5D Parallax...
+              </div>
+            }
+          >
+            <ParallaxStoryStage compact scrollDriven />
+          </Suspense>
+
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border/70 bg-secondary/40 px-4 py-3">
+            <p className="text-xs font-bold text-muted-foreground sm:text-sm">
+              Khám phá thêm <strong className="text-foreground">Soi 3 lớp trong suốt</strong>, <strong className="text-foreground">Biển Hoàng Hôn 3D</strong>, <strong className="text-foreground">Đình Làng Blender</strong> &amp; <strong className="text-foreground">6 Đồ Chơi 360°</strong>!
+            </p>
+            <Button asChild size="sm" variant="default" className="rounded-xl">
+              <Link to="/xuong-3d">
+                <Sparkles className="h-4 w-4" />
+                <span>Mở Xưởng 3D Đầy Đủ</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+
           <SyllableStage onset={onset} rime={rime} result={blend} />
 
           <div className="grid gap-4 md:grid-cols-3">
@@ -276,17 +314,17 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Heritage SGK 1990–1996 Interactive Preview (#p=19 Bài 96 iêu/yêu + Thơ chạm-để-đánh-vần) */}
-      <section id="di-san-sgk" className="border-t border-border/70 bg-card/50 py-14 sm:py-20">
+      {/* Interactive Syllable Ladder & Poetry Preview */}
+      <section id="bac-thang-van" className="border-t border-border/70 bg-card/50 py-14 sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div className="max-w-2xl">
-              <Badge variant="jade">Di sản SGK Tiếng Việt 1 (1990 & 1996)</Badge>
+              <Badge variant="jade">Bậc thang phân tích âm – vần trực quan</Badge>
               <h2 className="mt-3 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-                Từ trang sách giấy kinh điển thành trải nghiệm chạm-nghe sống động
+                Từ tiếng quen thuộc đến trải nghiệm chạm-nghe sống động
               </h2>
               <p className="mt-2.5 text-base leading-relaxed text-muted-foreground">
-                Thử chạm trực tiếp vào bậc thang phân tích <strong className="text-foreground">Bài 96 Tập 2 (iêu / yêu)</strong> và từng tiếng trong khổ thơ <em>Em yêu cô giáo</em> bên dưới.
+                Thử chạm trực tiếp vào bậc thang phân tích <strong className="text-foreground">cặp vần song sinh iêu / yêu</strong> và từng tiếng trong khổ thơ <em>Em yêu cô giáo</em> bên dưới.
               </p>
             </div>
             <Button asChild variant="outline" size="default" className="shrink-0">
@@ -300,7 +338,7 @@ export function LandingPage() {
           <div className="mt-8">
             <SgkAnchorBoard
               title="Cặp vần song sinh iêu / yêu"
-              sgkBadge="SGK Tập 2 (1996) · Bài 96 (tr. 34–35)"
+              sgkBadge="Chặng 5 · Vần đôi iêu / yêu"
               ladders={HERITAGE_P19_LADDERS}
               applicationWords={['diều', 'yêu', 'viết', 'chiều', 'điều']}
               poemExcerpt={(() => {
@@ -346,10 +384,10 @@ export function LandingPage() {
                   <Volume2 className="h-6 w-6" />
                 </div>
                 <h3 className="mt-4 font-display text-xl font-bold text-foreground">
-                  Trọn bộ 153 vần & 36 bài Tập đọc SGK
+                  Trọn bộ 153 vần & 36 bài Tập đọc
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Hỗ trợ đầy đủ 29 chữ cái, 11 phụ âm ghép, trọn 153 vần (gồm cả 18 vần ít dùng Bài 121–122), 36 bài Tập đọc Tuần 27–33, 8 câu đố và 6 tuần Chính tả với giọng đọc song miền Bắc – Nam.
+                  Hỗ trợ đầy đủ 29 chữ cái, 11 phụ âm ghép, trọn 153 vần (gồm cả 18 vần mở rộng có âm đệm o/u), 36 bài Tập đọc theo 7 chủ đề, 8 câu đố dân gian và 6 bộ Chính tả với giọng đọc song miền Bắc – Nam.
                 </p>
               </CardContent>
             </Card>
@@ -396,7 +434,7 @@ export function LandingPage() {
 
       <footer className="border-t border-border/70 bg-card/70 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs font-semibold text-muted-foreground sm:flex-row sm:px-6">
-          <p>Vần Vui — Học đánh vần Tiếng Việt 3–6 tuổi (SGK 1990–1996 × GDPT 2018).</p>
+          <p>Vần Vui — Xưởng Gỗ Đánh Vần Tiếng Việt 3D cho bé 3–6 tuổi.</p>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4">
             <Link to="/hoc" className="inline-flex min-h-11 items-center rounded-xl px-2.5 hover:bg-muted hover:text-foreground">
               Lộ trình 6 chặng

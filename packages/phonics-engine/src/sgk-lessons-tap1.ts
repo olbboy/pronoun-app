@@ -30,7 +30,7 @@ function hydrateTap1(seeds: readonly RawLessonSeed[]): SgkFullLesson[] {
     lessonNumber: s.n,
     volume: 1,
     sectionId: s.sec,
-    pageRange: s.p,
+    pageRange: `Bài ${s.n}`,
     kind: s.kind,
     title: s.title,
     subtitle: s.subtitle,

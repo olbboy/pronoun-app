@@ -1,0 +1,64 @@
+{
+  "pageId": "td-08",
+  "title": "Hỡi em đi học",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "HỠI EM ĐI HỌC",
+    "xPct": 58,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 36,
+      "yPct": 75
+    },
+    {
+      "plane": "mid",
+      "xPct": 54,
+      "yPct": 76
+    },
+    {
+      "plane": "mid",
+      "xPct": 74,
+      "yPct": 77
+    },
+    {
+      "plane": "near",
+      "xPct": 13,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-08-scene.webp",
+      "depthSrc": "/3d/book-pages/td-08-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-08-mid.webp",
+      "file": "td-08-mid.webp",
+      "sizeKb": 134.5,
+      "opaquePct": 29.8
+    },
+    "near": {
+      "src": "/3d/book-pages/td-08-near.webp",
+      "file": "td-08-near.webp",
+      "sizeKb": 72.2,
+      "opaquePct": 17.0
+    }
+  },
+  "sceneSizeKb": 128.7
+}

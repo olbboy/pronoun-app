@@ -1,0 +1,32 @@
+{
+  "pageId": "td-02",
+  "title": "Quyển sách mới",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "QUYỂN SÁCH MỚI",
+    "xPct": 52,
+    "yPct": 22,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-02-scene.webp",
+      "depthSrc": "/3d/book-pages/td-02-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-02-mid.webp",
+      "file": "td-02-mid.webp",
+      "sizeKb": 165.8,
+      "opaquePct": 29.6
+    },
+    "near": {
+      "src": "/3d/book-pages/td-02-near.webp",
+      "file": "td-02-near.webp",
+      "sizeKb": 136.6,
+      "opaquePct": 19.8
+    }
+  },
+  "sceneSizeKb": 224.0
+}

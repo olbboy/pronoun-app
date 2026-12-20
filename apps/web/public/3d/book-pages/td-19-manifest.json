@@ -1,0 +1,64 @@
+{
+  "pageId": "td-19",
+  "title": "Mẹ đã về",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "MẸ ĐÃ VỀ",
+    "xPct": 64,
+    "yPct": 13,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 38,
+      "yPct": 69
+    },
+    {
+      "plane": "mid",
+      "xPct": 58,
+      "yPct": 67
+    },
+    {
+      "plane": "near",
+      "xPct": 26,
+      "yPct": 86
+    },
+    {
+      "plane": "near",
+      "xPct": 78,
+      "yPct": 83
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-19-scene.webp",
+      "depthSrc": "/3d/book-pages/td-19-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-19-mid.webp",
+      "file": "td-19-mid.webp",
+      "sizeKb": 135.5,
+      "opaquePct": 31.3
+    },
+    "near": {
+      "src": "/3d/book-pages/td-19-near.webp",
+      "file": "td-19-near.webp",
+      "sizeKb": 87.6,
+      "opaquePct": 19.5
+    }
+  },
+  "sceneSizeKb": 133.6
+}

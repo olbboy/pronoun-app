@@ -8,8 +8,8 @@ export const SPELLING_DRILLS: readonly SpellingDrillSet[] = [
   {
     id: 'drill-w27',
     week: 27,
-    title: 'Tuần 27 · Điền vần bài "Trường em"',
-    sgkSource: 'SGK Tập 2 (1996), Tập chép – Chính tả tr. 96',
+    title: 'Bộ 1 · Điền vần bài "Trường em"',
+    sgkSource: 'Luyện chính tả · Bộ 1',
     ruleHint: 'Nhớ kỹ các vần tròn môi & nguyên âm đôi: ương, ông, ươi, ua, eo.',
     items: [
       {
@@ -53,8 +53,8 @@ export const SPELLING_DRILLS: readonly SpellingDrillSet[] = [
   {
     id: 'drill-w28',
     week: 28,
-    title: 'Tuần 28 · Phân biệt l / n và oa / a',
-    sgkSource: 'SGK Tập 2 (1996), Tập chép – Chính tả tr. 103',
+    title: 'Bộ 2 · Phân biệt l / n và oa / a',
+    sgkSource: 'Luyện chính tả · Bộ 2',
     ruleHint: 'Phân biệt âm đầu l/n (chim non, lon ton) và vần có âm đệm oa (toa tàu, hoa hồng).',
     items: [
       {
@@ -98,8 +98,8 @@ export const SPELLING_DRILLS: readonly SpellingDrillSet[] = [
   {
     id: 'drill-w29',
     week: 29,
-    title: 'Tuần 29 · Phân biệt s / x và dấu hỏi / ngã',
-    sgkSource: 'SGK Tập 2 (1996), Tập chép – Chính tả tr. 109',
+    title: 'Bộ 3 · Phân biệt s / x và dấu hỏi / ngã',
+    sgkSource: 'Luyện chính tả · Bộ 3',
     ruleHint: 'Phân biệt s (uốn lưỡi: say sưa, sân trường) với x (nhẹ: xay thóc, xinh đẹp).',
     items: [
       {
@@ -143,8 +143,8 @@ export const SPELLING_DRILLS: readonly SpellingDrillSet[] = [
   {
     id: 'drill-w30',
     week: 30,
-    title: 'Tuần 30 · Phân biệt ong / ông và ach / oach',
-    sgkSource: 'SGK Tập 2 (1996), Tập chép – Chính tả tr. 116',
+    title: 'Bộ 4 · Phân biệt ong / ông và ach / oach',
+    sgkSource: 'Luyện chính tả · Bộ 4',
     ruleHint: 'Nhớ cặp vần ong/ông (bống, bóng, lồng, trong) và ach/oach (sách, kế hoạch).',
     items: [
       {
@@ -188,8 +188,8 @@ export const SPELLING_DRILLS: readonly SpellingDrillSet[] = [
   {
     id: 'drill-w32',
     week: 32,
-    title: 'Tuần 32 · Phân biệt r / d / gi và ua / au, ăc / ăt',
-    sgkSource: 'SGK Tập 2 (1996), Tập chép – Chính tả tr. 129',
+    title: 'Bộ 5 · Phân biệt r / d / gi và ua / au, ăc / ăt',
+    sgkSource: 'Luyện chính tả · Bộ 5',
     ruleHint: 'Ôn cặp âm đầu r/d/gi (mưa rào, dồi dào, giội rửa) và vần ua/au (đồng lúa, cây cau).',
     items: [
       {
@@ -233,8 +233,8 @@ export const SPELLING_DRILLS: readonly SpellingDrillSet[] = [
   {
     id: 'drill-w33',
     week: 33,
-    title: 'Tuần 33 · Phân biệt oa / ao và dấu thanh',
-    sgkSource: 'SGK Tập 2 (1996), Tập chép – Chính tả tr. 137',
+    title: 'Bộ 6 · Phân biệt oa / ao và dấu thanh',
+    sgkSource: 'Luyện chính tả · Bộ 6',
     ruleHint: 'Ôn cuối năm lớp 1: phân biệt oa (hoa, xóa) với ao (chào, sao) và đặt đúng dấu thanh!',
     items: [
       {

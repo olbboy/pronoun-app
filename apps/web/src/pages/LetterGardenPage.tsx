@@ -17,9 +17,13 @@ import {
   type DigraphEntry,
   type LetterEntry,
 } from '@vanvui/phonics-engine';
-import { Volume2 } from 'lucide-react';
-import { useState } from 'react';
+import { Box, Volume2 } from 'lucide-react';
+import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
+
+const Phonics3DStage = lazy(() =>
+  import('@/components/three/Phonics3DStage').then((m) => ({ default: m.Phonics3DStage }))
+);
 
 export function LetterGardenPage() {
   const { state } = useAppStore();
@@ -27,6 +31,21 @@ export function LetterGardenPage() {
   const [selectedDigraph, setSelectedDigraph] = useState<DigraphEntry | null>(null);
   const [rimeVolume, setRimeVolume] = useState<'all' | 1 | 2 | 'rare'>('all');
   const [activeRimeNote, setActiveRimeNote] = useState<string | null>(null);
+  const [showcaseBlock, setShowcaseBlock] = useState<{
+    text: string;
+    backText: string;
+    subText: string;
+    palette: 'coral' | 'ocean' | 'jade';
+    audioKey: string;
+    speechText: string;
+  }>({
+    text: 'a',
+    backText: 'A',
+    subText: 'nguyên âm · a',
+    palette: 'coral',
+    audioKey: 'letters/a',
+    speechText: 'a',
+  });
 
   const filteredRimes =
     rimeVolume === 'all'
@@ -45,12 +64,12 @@ export function LetterGardenPage() {
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <Badge variant="ocean">Kho Chữ & Vần Chuẩn SGK Tập 1 + Tập 2</Badge>
+            <Badge variant="ocean">Kho Chữ & 153 Vần Tiếng Việt</Badge>
             <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
               29 chữ cái, 11 phụ âm ghép & {RIME_CATALOG.length} vần
             </h1>
             <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-              Đối chiếu Chữ in thường – Chữ in hoa (Bài 41 & Phụ lục SGK 1990) và chạm từng thẻ để nghe âm vị chuẩn lớp 1.
+              Đối chiếu Chữ in thường – Chữ in hoa và chạm từng thẻ để nghe phát âm rõ ràng, chuẩn mực.
             </p>
           </div>
 
@@ -59,11 +78,46 @@ export function LetterGardenPage() {
           </Button>
         </div>
 
+        {/* Interactive 3D Carved Wood Block Inspector (Front = Lowercase, Back = Uppercase on 360° Spin!) */}
+        <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
+            <span className="inline-flex items-center gap-1.5 font-display text-xs font-extrabold text-muted-foreground">
+              <Box className="h-4 w-4 text-coral" />
+              <span>Khối gỗ 3D đang xem: “{showcaseBlock.text}” (xoay 360° xem mặt chữ hoa “{showcaseBlock.backText}”)</span>
+            </span>
+          </div>
+          <Suspense
+            fallback={
+              <div className="flex h-[240px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground">
+                Đang dựng khối chữ gỗ 3D...
+              </div>
+            }
+          >
+            <Phonics3DStage
+              rime={showcaseBlock.text}
+              tone="ngang"
+              resultWord={showcaseBlock.text}
+              singleBlock={{
+                text: showcaseBlock.text,
+                backText: showcaseBlock.backText,
+                subText: showcaseBlock.subText,
+                palette: showcaseBlock.palette,
+              }}
+              meaningHint={`Chạm khối gỗ “${showcaseBlock.text}” hoặc bấm Xoay 360° để xem mặt chữ hoa “${showcaseBlock.backText}”!`}
+              heightClassName="h-[240px] sm:h-[280px]"
+              onBlockTap={() => {
+                audioEngine.playWoodTap(520);
+                void audioEngine.playClipOrSpeak(showcaseBlock.audioKey, showcaseBlock.speechText);
+              }}
+            />
+          </Suspense>
+        </div>
+
         <Tabs defaultValue="letters">
           <TabsList className="w-full justify-start overflow-x-auto">
             <TabsTrigger value="letters">29 Chữ cái</TabsTrigger>
             <TabsTrigger value="digraphs">11 Phụ âm ghép</TabsTrigger>
-            <TabsTrigger value="rimes">{RIME_CATALOG.length} Vần SGK</TabsTrigger>
+            <TabsTrigger value="rimes">{RIME_CATALOG.length} Vần</TabsTrigger>
             <TabsTrigger value="family">Từ gia đình ({state.customWords.length})</TabsTrigger>
           </TabsList>
 
@@ -80,6 +134,14 @@ export function LetterGardenPage() {
                   masteryRatio={getMasteryRatio(item.letter)}
                   onClick={() => {
                     void audioEngine.playClipOrSpeak(`letters/${item.id}`, item.isolatedSpeech);
+                    setShowcaseBlock({
+                      text: item.letter,
+                      backText: item.uppercase,
+                      subText: item.phoneme,
+                      palette: item.role === 'vowel' ? 'coral' : 'ocean',
+                      audioKey: `letters/${item.id}`,
+                      speechText: item.isolatedSpeech,
+                    });
                     setSelectedLetter(item);
                   }}
                 />
@@ -100,6 +162,14 @@ export function LetterGardenPage() {
                   masteryRatio={getMasteryRatio(item.digraph)}
                   onClick={() => {
                     void audioEngine.playClipOrSpeak(`digraphs/${item.id}`, item.isolatedSpeech);
+                    setShowcaseBlock({
+                      text: item.digraph,
+                      backText: item.digraph.toUpperCase(),
+                      subText: item.phoneme,
+                      palette: 'ocean',
+                      audioKey: `digraphs/${item.id}`,
+                      speechText: item.isolatedSpeech,
+                    });
                     setSelectedDigraph(item);
                   }}
                 />
@@ -113,9 +183,9 @@ export function LetterGardenPage() {
               {(
                 [
                   { id: 'all', label: `Tất cả (${RIME_CATALOG.length} vần)` },
-                  { id: 1, label: `Tập 1 (${RIME_CATALOG.filter((r) => r.volume === 1).length})` },
-                  { id: 2, label: `Tập 2 (${RIME_CATALOG.filter((r) => r.volume === 2).length})` },
-                  { id: 'rare', label: `Vần ít dùng Bài 121–122 (${RIME_CATALOG.filter((r) => r.isRare).length})` },
+                  { id: 1, label: `Cơ bản (${RIME_CATALOG.filter((r) => r.volume === 1).length})` },
+                  { id: 2, label: `Nâng cao (${RIME_CATALOG.filter((r) => r.volume === 2).length})` },
+                  { id: 'rare', label: `Vần mở rộng (${RIME_CATALOG.filter((r) => r.isRare).length})` },
                 ] as const
               ).map((opt) => (
                 <button
@@ -151,7 +221,7 @@ export function LetterGardenPage() {
                     audioEngine.playSparklePop();
                     setActiveRimeNote(
                       r.sampleSentence
-                        ? `Vần "${r.rime}" (${r.displayText}) — Câu mẫu SGK: ${r.sampleSentence}`
+                        ? `Vần "${r.rime}" (${r.displayText}) — Câu ví dụ: ${r.sampleSentence}`
                         : `Vần "${r.rime}" (${r.displayText}) — Từ mẫu: ${r.exampleWord}`
                     );
                     void audioEngine.playClipOrSpeak(getRimeAudioKey(r.rime), r.ttsText);
@@ -175,7 +245,7 @@ export function LetterGardenPage() {
                   Chưa có từ gia đình riêng nào
                 </p>
                 <p className="mt-2 text-sm text-muted-foreground">
-                  Ba mẹ có thể vào <strong>Góc Ba Mẹ</strong> để thêm tên bé, tên ông bà hoặc món bé thích — hệ thống sẽ tự động phân tách đánh vần chuẩn SGK.
+                  Ba mẹ có thể vào <strong>Góc Ba Mẹ</strong> để thêm tên bé, tên ông bà hoặc món bé thích — hệ thống sẽ tự động phân tách đánh vần chuẩn Tiếng Việt.
                 </p>
               </Card>
             ) : (

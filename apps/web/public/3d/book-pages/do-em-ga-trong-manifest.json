@@ -1,0 +1,64 @@
+{
+  "pageId": "do-em-ga-trong",
+  "title": "Câu đố 6",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CÂU ĐỐ 6",
+    "xPct": 34,
+    "yPct": 13,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 35,
+      "yPct": 71
+    },
+    {
+      "plane": "mid",
+      "xPct": 56,
+      "yPct": 68
+    },
+    {
+      "plane": "near",
+      "xPct": 17,
+      "yPct": 81
+    },
+    {
+      "plane": "near",
+      "xPct": 82,
+      "yPct": 82
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/do-em-ga-trong-scene.webp",
+      "depthSrc": "/3d/book-pages/do-em-ga-trong-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/do-em-ga-trong-mid.webp",
+      "file": "do-em-ga-trong-mid.webp",
+      "sizeKb": 122.7,
+      "opaquePct": 30.0
+    },
+    "near": {
+      "src": "/3d/book-pages/do-em-ga-trong-near.webp",
+      "file": "do-em-ga-trong-near.webp",
+      "sizeKb": 88.0,
+      "opaquePct": 20.7
+    }
+  },
+  "sceneSizeKb": 105.8
+}

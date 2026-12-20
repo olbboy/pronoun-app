@@ -1,0 +1,64 @@
+{
+  "pageId": "td-15",
+  "title": "Con chuột phát phì",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CON CHUỘT PHÁT PHÌ",
+    "xPct": 50,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 38,
+      "yPct": 75
+    },
+    {
+      "plane": "mid",
+      "xPct": 78,
+      "yPct": 72
+    },
+    {
+      "plane": "near",
+      "xPct": 13,
+      "yPct": 77
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 22,
+      "yPct": 54
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-15-scene.webp",
+      "depthSrc": "/3d/book-pages/td-15-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-15-mid.webp",
+      "file": "td-15-mid.webp",
+      "sizeKb": 112.1,
+      "opaquePct": 30.1
+    },
+    "near": {
+      "src": "/3d/book-pages/td-15-near.webp",
+      "file": "td-15-near.webp",
+      "sizeKb": 89.7,
+      "opaquePct": 20.0
+    }
+  },
+  "sceneSizeKb": 107.7
+}

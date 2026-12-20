@@ -1,0 +1,64 @@
+{
+  "pageId": "td-32",
+  "title": "Cua đồng thức giấc",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CUA ĐỒNG THỨC GIẤC",
+    "xPct": 58,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 34,
+      "yPct": 66
+    },
+    {
+      "plane": "mid",
+      "xPct": 54,
+      "yPct": 69
+    },
+    {
+      "plane": "mid",
+      "xPct": 75,
+      "yPct": 71
+    },
+    {
+      "plane": "near",
+      "xPct": 12,
+      "yPct": 80
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-32-scene.webp",
+      "depthSrc": "/3d/book-pages/td-32-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-32-mid.webp",
+      "file": "td-32-mid.webp",
+      "sizeKb": 124.3,
+      "opaquePct": 32.6
+    },
+    "near": {
+      "src": "/3d/book-pages/td-32-near.webp",
+      "file": "td-32-near.webp",
+      "sizeKb": 79.0,
+      "opaquePct": 19.1
+    }
+  },
+  "sceneSizeKb": 78.3
+}

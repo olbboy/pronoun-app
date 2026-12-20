@@ -1,6 +1,7 @@
 import { LetterTracingCanvas } from '@/components/games/LetterTracingCanvas';
-import { getBuddyMeta, IllustrationFrame } from '@/components/phonics/IllustrationCard';
+import { getBuddyMeta } from '@/components/phonics/IllustrationCard';
 import { InteractiveReadingCard } from '@/components/phonics/InteractiveReadingCard';
+import { getLivingLessonPage } from '@/data/livingLessonAtlas';
 import { PhonemeTile } from '@/components/phonics/PhonemeTile';
 import { SgkAnchorBoard } from '@/components/phonics/SgkAnchorBoard';
 import { SynthesisMatrixBoard } from '@/components/phonics/SynthesisMatrixBoard';
@@ -32,8 +33,12 @@ import {
 } from '@vanvui/phonics-engine';
 import type { MasteryRecord } from '@vanvui/shared-contracts';
 import { ArrowRight, CheckCircle2, Sparkles, Star, Volume2, X } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
+
+const LivingBookPageStage = lazy(() =>
+  import('@/components/three/LivingBookPageStage').then((m) => ({ default: m.LivingBookPageStage }))
+);
 
 type FeedbackState =
   | { kind: 'idle' }
@@ -341,7 +346,7 @@ export function LessonPage() {
         ) : current?.kind === 'matrix_review' ? (
           <div className="space-y-6">
             <div className="text-center">
-              <Badge variant="ocean">Ôn Tập Ma Trận SGK</Badge>
+              <Badge variant="ocean">Ôn Tập Bảng Ghép</Badge>
               <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
                 Chạm tối thiểu {current.minExplorations} ô chữ trong bảng để ôn ghép âm nhé!
               </h1>
@@ -666,15 +671,20 @@ export function LessonPage() {
           </div>
         ) : current?.kind === 'word_story' ? (
           <div className="space-y-6 text-center">
-            <Badge variant="plum">Bước 5 · Truyện Tranh Từ Vựng</Badge>
+            <Badge variant="plum">Bước 5 · Truyện Tranh Từ Vựng 2.5D</Badge>
 
-            <Card className="mx-auto max-w-lg overflow-hidden p-6">
-              <IllustrationFrame
-                illustrationKey={current.wordItem.illustrationKey}
-                alt={current.wordItem.meaning}
-                priority
-                className="mx-auto h-52 w-52 rounded-3xl"
-              />
+            <Card className="mx-auto max-w-2xl overflow-hidden p-4 sm:p-6">
+              <Suspense
+                fallback={
+                  <div className="aspect-[16/9] w-full animate-pulse rounded-[1.75rem] bg-muted/80" />
+                }
+              >
+                <LivingBookPageStage
+                  page={getLivingLessonPage(current.wordItem, lesson.title)}
+                  onSelectWord={() => speakCurrentPrompt()}
+                />
+              </Suspense>
+
               <h1 className="mt-5 font-display text-5xl font-extrabold text-coral">
                 {current.wordItem.word}
               </h1>

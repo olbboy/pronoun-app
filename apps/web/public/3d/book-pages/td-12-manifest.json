@@ -1,0 +1,64 @@
+{
+  "pageId": "td-12",
+  "title": "Cái võng",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "CÁI VÕNG",
+    "xPct": 34,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": "radial-gradient(closest-side, rgba(255, 248, 232, 0.56), rgba(255, 248, 232, 0))"
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 66,
+      "yPct": 33
+    },
+    {
+      "plane": "mid",
+      "xPct": 80,
+      "yPct": 76
+    },
+    {
+      "plane": "near",
+      "xPct": 12,
+      "yPct": 86
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 22,
+      "yPct": 54
+    },
+    {
+      "plane": "scene",
+      "xPct": 78,
+      "yPct": 54
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-12-scene.webp",
+      "depthSrc": "/3d/book-pages/td-12-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-12-mid.webp",
+      "file": "td-12-mid.webp",
+      "sizeKb": 159.9,
+      "opaquePct": 29.7
+    },
+    "near": {
+      "src": "/3d/book-pages/td-12-near.webp",
+      "file": "td-12-near.webp",
+      "sizeKb": 50.8,
+      "opaquePct": 9.4
+    }
+  },
+  "sceneSizeKb": 168.3
+}

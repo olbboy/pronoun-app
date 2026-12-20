@@ -1,0 +1,64 @@
+{
+  "pageId": "td-07",
+  "title": "Dưới ánh trăng",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "DƯỚI ÁNH TRĂNG",
+    "xPct": 34,
+    "yPct": 13,
+    "colorHex": "#fff7e4",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 34,
+      "yPct": 73
+    },
+    {
+      "plane": "mid",
+      "xPct": 56,
+      "yPct": 72
+    },
+    {
+      "plane": "near",
+      "xPct": 16,
+      "yPct": 84
+    },
+    {
+      "plane": "near",
+      "xPct": 86,
+      "yPct": 78
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    },
+    {
+      "plane": "scene",
+      "xPct": 80,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-07-scene.webp",
+      "depthSrc": "/3d/book-pages/td-07-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-07-mid.webp",
+      "file": "td-07-mid.webp",
+      "sizeKb": 107.3,
+      "opaquePct": 30.4
+    },
+    "near": {
+      "src": "/3d/book-pages/td-07-near.webp",
+      "file": "td-07-near.webp",
+      "sizeKb": 63.3,
+      "opaquePct": 19.5
+    }
+  },
+  "sceneSizeKb": 110.2
+}

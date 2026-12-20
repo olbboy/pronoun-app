@@ -1,0 +1,64 @@
+{
+  "pageId": "td-35",
+  "title": "Người nông dân và con gấu",
+  "sourceTrack": "scan_decomposed",
+  "depthBackend": "onnx-coreml:depth_anything_v2_small_q8.onnx",
+  "titleOverlay": {
+    "text": "NGƯỜI NÔNG DÂN VÀ CON GẤU",
+    "xPct": 50,
+    "yPct": 19,
+    "colorHex": "#2c1e16",
+    "veilCss": null
+  },
+  "hotspotAnchors": [
+    {
+      "plane": "mid",
+      "xPct": 37,
+      "yPct": 65
+    },
+    {
+      "plane": "mid",
+      "xPct": 57,
+      "yPct": 64
+    },
+    {
+      "plane": "mid",
+      "xPct": 73,
+      "yPct": 61
+    },
+    {
+      "plane": "near",
+      "xPct": 21,
+      "yPct": 86
+    },
+    {
+      "plane": "near",
+      "xPct": 80,
+      "yPct": 85
+    },
+    {
+      "plane": "scene",
+      "xPct": 20,
+      "yPct": 36
+    }
+  ],
+  "planes": {
+    "scene": {
+      "src": "/3d/book-pages/td-35-scene.webp",
+      "depthSrc": "/3d/book-pages/td-35-depth.webp"
+    },
+    "mid": {
+      "src": "/3d/book-pages/td-35-mid.webp",
+      "file": "td-35-mid.webp",
+      "sizeKb": 160.8,
+      "opaquePct": 35.6
+    },
+    "near": {
+      "src": "/3d/book-pages/td-35-near.webp",
+      "file": "td-35-near.webp",
+      "sizeKb": 89.5,
+      "opaquePct": 19.3
+    }
+  },
+  "sceneSizeKb": 79.2
+}

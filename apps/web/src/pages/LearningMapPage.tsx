@@ -27,13 +27,18 @@ import {
   ChevronDown,
   ChevronUp,
   Grid2x2,
+  Mountain,
   Play,
   Search,
   Sparkles,
   Star,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
+
+const TopographyMap3D = lazy(() =>
+  import('@/components/three/TopographyMap3D').then((m) => ({ default: m.TopographyMap3D }))
+);
 
 const STAGE_STYLES: Record<
   LearningStage['accentToken'],
@@ -65,6 +70,7 @@ export function LearningMapPage() {
   const [volumeFilter, setVolumeFilter] = useState<VolumeFilter>('all');
   const [sgkQuery, setSgkQuery] = useState('');
   const [openSectionId, setOpenSectionId] = useState<string>('sec-1');
+  const [showTopo3D, setShowTopo3D] = useState(false);
 
   // Support deep link `/hoc?track=sgk_full` or `/hoc?track=preschool`
   const trackParam = searchParams.get('track');
@@ -157,7 +163,7 @@ export function LearningMapPage() {
           <div className="min-w-0">
             <Badge variant={activeTrack === 'sgk_full' ? 'jade' : 'honey'}>
               {activeTrack === 'sgk_full'
-                ? `Toàn tập SGK 1990–1996 · ${sgkCompletedTotal}/125 bài`
+                ? `Lộ trình Toàn diện · ${sgkCompletedTotal}/125 bài`
                 : 'Lộ trình Rút gọn · 6 Chặng · 23 Bài'}
             </Badge>
             <h1 className="mt-1 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
@@ -171,13 +177,43 @@ export function LearningMapPage() {
           </div>
         </div>
 
-        <Button asChild size="lg" variant="bamboo" className="min-h-14 shrink-0">
-          <Link to={heroNextHref}>
-            <Play className="h-5 w-5 fill-current" />
-            <span>Học bài tiếp theo</span>
-          </Link>
-        </Button>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <Button
+            type="button"
+            size="lg"
+            variant={showTopo3D ? 'honey' : 'outline'}
+            className="min-h-14"
+            onClick={() => {
+              audioEngine.playWoodTap(520);
+              setShowTopo3D((v) => !v);
+            }}
+            aria-expanded={showTopo3D}
+          >
+            <Mountain className="h-5 w-5" />
+            <span>Bản Đồ Sóng Âm 3D</span>
+          </Button>
+          <Button asChild size="lg" variant="bamboo" className="min-h-14 shrink-0">
+            <Link to={heroNextHref}>
+              <Play className="h-5 w-5 fill-current" />
+              <span>Học bài tiếp theo</span>
+            </Link>
+          </Button>
+        </div>
       </section>
+
+      {showTopo3D && (
+        <section className="mt-5" aria-label="Bản đồ địa hình sóng âm 3D">
+          <Suspense
+            fallback={
+              <div className="flex h-[320px] items-center justify-center rounded-[2rem] border border-slate-700 bg-[#0d1924] font-display text-sm font-bold text-teal-100">
+                Đang mở Bản Đồ Sóng Âm 3D...
+              </div>
+            }
+          >
+            <TopographyMap3D compact />
+          </Suspense>
+        </section>
+      )}
 
       {/* Mobbin Uxcel Course Switcher: Preschool (23 lessons) <-> Full SGK 1990–1996 (125 lessons) */}
       <section aria-label="Chọn chế độ lộ trình" className="mt-5 grid gap-3 sm:grid-cols-2">
@@ -222,10 +258,10 @@ export function LearningMapPage() {
               <BookOpenText className="h-3.5 w-3.5 shrink-0" /> Chế độ 2 · 5–7 tuổi
             </span>
             <p className="mt-0.5 font-display text-base font-extrabold text-foreground sm:text-lg">
-              Đầy đủ SGK 1990–1996 (125 bài)
+              Lộ trình Toàn diện (125 bài)
             </p>
             <p className="text-xs font-semibold text-muted-foreground">
-              Trọn 80 bài Tập 1 + 45 bài Tập 2 (153 vần) + 36 Tập đọc.
+              Trọn 125 bài (153 vần) + 36 Tập đọc + 8 Câu đố.
             </p>
           </div>
           {activeTrack === 'sgk_full' ? (
@@ -242,10 +278,10 @@ export function LearningMapPage() {
               {activeTrack === 'sgk_full' ? 'Tất cả (125)' : 'Tất cả (6)'}
             </TabsTrigger>
             <TabsTrigger value="1" className="px-2 text-xs tabular-nums sm:px-4 sm:text-sm">
-              {activeTrack === 'sgk_full' ? 'Tập 1 (1–80)' : `Tập 1 (${vol1Stats.done}/${vol1Stats.total})`}
+              {activeTrack === 'sgk_full' ? 'Cơ bản (1–80)' : `Cơ bản (${vol1Stats.done}/${vol1Stats.total})`}
             </TabsTrigger>
             <TabsTrigger value="2" className="px-2 text-xs tabular-nums sm:px-4 sm:text-sm">
-              {activeTrack === 'sgk_full' ? 'Tập 2 (81–125)' : `Tập 2 (${vol2Stats.done}/${vol2Stats.total})`}
+              {activeTrack === 'sgk_full' ? 'Nâng cao (81–125)' : `Nâng cao (${vol2Stats.done}/${vol2Stats.total})`}
             </TabsTrigger>
           </TabsList>
         </Tabs>
@@ -415,8 +451,8 @@ export function LearningMapPage() {
             <Input
               value={sgkQuery}
               onChange={(e) => setSgkQuery(e.target.value)}
-              placeholder="Tìm nhanh trong 125 bài (vd: Bài 96, iêu, cánh diều, Bài 121, oay, chữ hoa)..."
-              aria-label="Tìm kiếm trong 125 bài SGK"
+              placeholder="Tìm nhanh trong 125 bài (vd: Bài 96, iêu, cánh diều, oay, chữ hoa)..."
+              aria-label="Tìm kiếm trong 125 bài học"
               className="h-12 rounded-2xl bg-card pl-10 pr-4 text-sm font-semibold shadow-craft-sm"
             />
           </div>
@@ -439,7 +475,7 @@ export function LearningMapPage() {
                     >
                       <div className="flex items-start justify-between gap-2">
                         <Badge variant={lesson.volume === 1 ? 'default' : 'jade'}>
-                          Tập {lesson.volume} · Bài {lesson.lessonNumber}
+                          Phần {lesson.sectionId.replace('sec-', '')} · Bài {lesson.lessonNumber}
                         </Badge>
                         {stars > 0 ? (
                           <span className="inline-flex items-center gap-0.5 text-xs font-extrabold text-honey-ink">
@@ -490,7 +526,7 @@ export function LearningMapPage() {
                       <div className="min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
                           <Badge variant={style.badge}>
-                            Tập {sec.volume} · Bài {sec.lessonRange[0]}–{sec.lessonRange[1]}
+                            Bài {sec.lessonRange[0]}–{sec.lessonRange[1]}
                           </Badge>
                           <span className="font-display text-xs font-bold tabular-nums text-muted-foreground">
                             {doneCount}/{secLessons.length} bài hoàn thành
@@ -548,17 +584,25 @@ export function LearningMapPage() {
                                       </Badge>
                                     ) : isRare ? (
                                       <Badge variant="plum" className="px-2 py-0.5 text-[10px]">
-                                        Vần ít dùng
+                                        Vần mở rộng
                                       </Badge>
                                     ) : isP19 ? (
                                       <Badge variant="default" className="px-2 py-0.5 text-[10px]">
-                                        #p=19
+                                        Vần song sinh
                                       </Badge>
                                     ) : null}
                                   </div>
 
                                   <span className="text-[11px] font-bold text-muted-foreground">
-                                    {lesson.pageRange}
+                                    {lesson.kind === 'letter'
+                                      ? 'Chữ cái'
+                                      : lesson.kind === 'tone'
+                                        ? 'Dấu thanh'
+                                        : lesson.kind === 'review'
+                                          ? 'Tổng ôn'
+                                          : lesson.kind === 'uppercase'
+                                            ? 'Chữ hoa'
+                                            : 'Ghép vần'}
                                   </span>
                                 </div>
 
@@ -609,10 +653,10 @@ export function LearningMapPage() {
           </div>
           <div>
             <p className="font-display text-lg font-extrabold text-foreground">
-              Trọn bộ 36 Bài Tập Đọc, 8 Câu Đố & 6 Tuần Chính Tả SGK 1990–1996
+              Trọn bộ 36 Bài Tập Đọc, 8 Câu Đố & 6 Bộ Chính Tả
             </p>
             <p className="mt-0.5 text-sm text-muted-foreground">
-              Đọc trơn từ Tuần 27 đến Tuần 33 kèm giọng đọc Bắc – Nam, chạm từng tiếng để đánh vần và làm bài tập điền chữ Chính tả.
+              Đọc trơn qua 7 chủ đề kèm giọng đọc Bắc – Nam, chạm từng tiếng để đánh vần và làm bài tập điền chữ Chính tả.
             </p>
           </div>
         </div>

@@ -381,7 +381,7 @@ export function ParentCornerPage() {
             <CardHeader>
               <CardTitle>Thêm Từ Gia Đình cho bé</CardTitle>
               <CardDescription>
-                Nhập tên gọi ở nhà, tên ông bà hoặc món bé yêu thích — động cơ SGK tự động phân tách cách đánh vần chuẩn.
+                Nhập tên gọi ở nhà, tên ông bà hoặc món bé yêu thích — hệ thống tự động phân tách cách đánh vần chuẩn.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
@@ -401,7 +401,7 @@ export function ParentCornerPage() {
                   <div className="flex items-center justify-between gap-3 rounded-2xl bg-ocean-soft/70 px-4 py-3">
                     <div className="min-w-0">
                       <p className="text-[11px] font-bold uppercase tracking-wider text-ocean-ink">
-                        Đánh vần chuẩn SGK:
+                        Đánh vần chuẩn:
                       </p>
                       <p className="font-display text-sm font-bold text-foreground">
                         {livePreview.display}

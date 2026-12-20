@@ -6,6 +6,7 @@ import {
   Blocks,
   BookOpen,
   BookOpenText,
+  Box,
   Compass,
   Flame,
   Lock,
@@ -19,7 +20,16 @@ import React, { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { ParentGateDialog } from './ParentGateDialog';
 
-const NAV_ITEMS = [
+const DESKTOP_NAV_ITEMS = [
+  { to: '/hoc', label: 'Lộ trình', shortLabel: 'Lộ trình', icon: Compass },
+  { to: '/xuong-3d', label: 'Xưởng 3D', shortLabel: 'Xưởng 3D', icon: Box },
+  { to: '/tap-doc', label: 'Tập đọc', shortLabel: 'Tập đọc', icon: BookOpenText },
+  { to: '/ghep-van', label: 'Ghép vần', shortLabel: 'Ghép vần', icon: Blocks },
+  { to: '/thanh-dieu', label: 'Thanh điệu', shortLabel: 'Dấu thanh', icon: Music },
+  { to: '/kho-chu', label: 'Kho chữ', shortLabel: 'Kho chữ', icon: BookOpen },
+] as const;
+
+const MOBILE_NAV_ITEMS = [
   { to: '/hoc', label: 'Lộ trình', shortLabel: 'Lộ trình', icon: Compass },
   { to: '/tap-doc', label: 'Tập đọc', shortLabel: 'Tập đọc', icon: BookOpenText },
   { to: '/ghep-van', label: 'Ghép vần', shortLabel: 'Ghép vần', icon: Blocks },
@@ -63,7 +73,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </Link>
 
           <nav aria-label="Điều hướng chính" className="mt-7 space-y-2">
-            {NAV_ITEMS.map((item) => {
+            {DESKTOP_NAV_ITEMS.map((item) => {
               const Icon = item.icon;
               const active = location.pathname === item.to;
               return (
@@ -125,13 +135,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Compact Top Status Header */}
         <header className="sticky top-0 z-20 border-b border-border/70 bg-background/92 backdrop-blur-md">
           <div className="mx-auto flex h-16 max-w-5xl items-center justify-between gap-2 px-4 sm:px-6">
-            <Link to="/hoc" className="flex items-center gap-2.5 lg:hidden">
+            <Link to="/hoc" className="flex min-w-0 items-center gap-2 lg:hidden">
               <img
                 src={buddy.image}
                 alt={state.profile ? `Bé ${state.profile.displayName}` : 'Vần Vui'}
-                className="h-10 w-10 rounded-full object-cover outline outline-1 -outline-offset-1 outline-black/10"
+                className="h-10 w-10 shrink-0 rounded-full object-cover outline outline-1 -outline-offset-1 outline-black/10"
               />
-              <span className="font-display text-lg font-extrabold text-foreground">
+              <span className="hidden truncate font-display text-lg font-extrabold text-foreground sm:inline">
                 {state.profile ? `Bé ${state.profile.displayName}` : 'Vần Vui'}
               </span>
             </Link>
@@ -145,6 +155,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </div>
 
             <div className="flex items-center gap-2">
+              <Link
+                to="/xuong-3d"
+                aria-label="Mở Xưởng Gỗ 3D"
+                className={cn(
+                  'inline-flex min-h-11 items-center gap-1 rounded-xl border px-2.5 font-display text-xs font-extrabold shadow-craft-sm transition-colors lg:hidden',
+                  location.pathname === '/xuong-3d'
+                    ? 'border-coral bg-coral text-primary-foreground'
+                    : 'border-border bg-card text-foreground hover:bg-muted'
+                )}
+              >
+                <Box className="h-4 w-4" />
+                <span>3D</span>
+              </Link>
               <div
                 aria-label="Chuỗi ngày học"
                 className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-coral-soft px-3 py-1 font-display text-sm font-bold tabular-nums text-coral-ink"
@@ -205,7 +228,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         className="fixed inset-x-0 bottom-0 z-30 border-t border-border/80 bg-card/96 px-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))] pt-1.5 backdrop-blur-md lg:hidden"
       >
         <div className="mx-auto grid max-w-md grid-cols-5 gap-0.5">
-          {NAV_ITEMS.map((item) => {
+          {MOBILE_NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = location.pathname === item.to;
             return (
