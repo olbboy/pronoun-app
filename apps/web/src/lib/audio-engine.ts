@@ -326,7 +326,11 @@ class PhonicsAudioEngine {
   private resolveClipUrlSync(clipKey: string | null, role: 'teacher' | 'buddy'): string | null {
     if (!clipKey || !this.manifest) return null;
     const region = this.regionForRole(role);
-    return this.manifest.regions?.[region]?.clips?.[clipKey] ?? this.manifest.clips[clipKey] ?? null;
+    const rawUrl =
+      this.manifest.regions?.[region]?.clips?.[clipKey] ?? this.manifest.clips[clipKey] ?? null;
+    if (!rawUrl) return null;
+    // Bust pre-Worker edge/Safari cache entries that lacked HTTP 206 Partial Content headers
+    return rawUrl.includes('?') ? `${rawUrl}&r=206` : `${rawUrl}?r=206`;
   }
 
   /** Synchronous duration lookup from preloaded manifest (0 awaits — preserves Safari tap gesture stack) */
