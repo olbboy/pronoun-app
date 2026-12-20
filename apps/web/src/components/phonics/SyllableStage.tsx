@@ -38,9 +38,11 @@ export function SyllableStage({
     const { spelling, word } = result;
     const clipKey = getSpellAudioKeyForWord(word);
 
-    // Synchronize karaoke step highlights dynamically with real clip duration (zero overlapping marimba noise)
+    // Synchronously start playback INSIDE tap gesture stack (zero await before el.play() on iPadOS Safari!)
     const totalSteps = spelling.steps.length;
-    const clipDurSec = await audioEngine.getClipDuration(clipKey);
+    const clipDurSec = audioEngine.getClipDurationSync(clipKey);
+    const playPromise = audioEngine.playClipOrSpeak(clipKey, spelling.ttsText);
+
     const targetMs = clipDurSec ? Math.max(900, clipDurSec * 1000 - 220) : Math.max(1600, totalSteps * 460);
     const stepMs = Math.max(300, Math.round(targetMs / Math.max(1, totalSteps)));
     const timerIds: number[] = [];
@@ -51,7 +53,7 @@ export function SyllableStage({
     });
 
     try {
-      await audioEngine.playClipOrSpeak(clipKey, spelling.ttsText);
+      await playPromise;
     } finally {
       timerIds.forEach((id) => window.clearTimeout(id));
       setActiveStepIdx(totalSteps - 1);

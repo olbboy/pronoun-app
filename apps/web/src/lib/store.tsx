@@ -53,11 +53,20 @@ function createInitialState(): LocalAppState {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<LocalAppState>;
+        const mergedSettings: ParentSettings = { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) };
+        // One-time migration: old profiles auto-set 0.84x/0.88x/0.90x which double-slowed studio clips & caused iPad Safari WSOLA crackle
+        if (
+          window.localStorage.getItem('vanvui_audio_rate_v2') !== '1' &&
+          mergedSettings.audioSpeed <= 0.92
+        ) {
+          mergedSettings.audioSpeed = 1.0;
+          window.localStorage.setItem('vanvui_audio_rate_v2', '1');
+        }
         return {
           syncCode: parsed.syncCode ?? null,
           role: parsed.role ?? 'parent',
           profile: parsed.profile ?? null,
-          settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
+          settings: mergedSettings,
           mastery: parsed.mastery ?? {},
           sessions: parsed.sessions ?? [],
           pendingSessions: parsed.pendingSessions ?? [],
@@ -215,7 +224,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           displayName: input.displayName,
           ageYears: input.ageYears,
           avatarId: input.avatarId,
-          voiceRate: input.ageYears <= 4 ? 0.95 : 1.0,
+          voiceRate: 1.0,
           streakDays: 1,
           totalStars: 0,
           lastActiveDate: todayIsoDate(),

@@ -61,9 +61,9 @@ const SAMPLE_PAGES = [
 ];
 
 /**
- * Pure client-side HTML5 Canvas 3-Plane 2.5D Slicer (< 800ms, 100% private, zero upload cost).
- * Computes multi-cue depth (bottom perspective + color contrast vs upper border + local edge energy),
- * separates z-near & z-mid with smooth feathered alpha, and heals background holes on z-scene.
+ * Pure client-side HTML5 Canvas crisp 16:9 image preparer (< 80ms, 100% private, zero upload cost).
+ * Preserves 100% original pixel sharpness (zero blurry inpaint/hole-fill halos around characters/objects!)
+ * while computing sky luminance so floating Z-titles stay legible.
  */
 async function sliceImageClientSide(srcUrl: string): Promise<SlicedLayers> {
   const t0 = performance.now();
@@ -75,14 +75,15 @@ async function sliceImageClientSide(srcUrl: string): Promise<SlicedLayers> {
     el.src = srcUrl;
   });
 
-  const W = 960;
-  const H = 540;
+  const W = 1280;
+  const H = 720;
   const srcCanvas = document.createElement('canvas');
   srcCanvas.width = W;
   srcCanvas.height = H;
   const sCtx = srcCanvas.getContext('2d', { willReadFrequently: true })!;
+  sCtx.imageSmoothingEnabled = true;
+  sCtx.imageSmoothingQuality = 'high';
 
-  // Cover-fit source image onto 16:9 canvas
   const srcRatio = img.naturalWidth / Math.max(1, img.naturalHeight);
   const dstRatio = W / H;
   let sx = 0;
@@ -97,152 +98,24 @@ async function sliceImageClientSide(srcUrl: string): Promise<SlicedLayers> {
     sy = (img.naturalHeight - sh) / 2;
   }
   sCtx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
-  const srcData = sCtx.getImageData(0, 0, W, H);
-  const px = srcData.data;
 
-  // Compute compact 160x90 depth map
-  const dw = 160;
-  const dh = 90;
-  const dCanvas = document.createElement('canvas');
-  dCanvas.width = dw;
-  dCanvas.height = dh;
-  const dCtx = dCanvas.getContext('2d', { willReadFrequently: true })!;
-  dCtx.drawImage(srcCanvas, 0, 0, dw, dh);
-  const dPx = dCtx.getImageData(0, 0, dw, dh).data;
-
-  // Estimate upper sky/background average color & brightness
-  let skyR = 0;
-  let skyG = 0;
-  let skyB = 0;
-  let skyN = 0;
-  for (let y = 0; y < Math.floor(dh * 0.24); y++) {
-    for (let x = 0; x < dw; x++) {
-      const idx = (y * dw + x) * 4;
-      skyR += dPx[idx]!;
-      skyG += dPx[idx + 1]!;
-      skyB += dPx[idx + 2]!;
-      skyN++;
-    }
+  // Measure upper-region luminance for title contrast
+  const sampleH = Math.max(1, Math.floor(H * 0.24));
+  const topPx = sCtx.getImageData(0, 0, W, sampleH).data;
+  let sumLum = 0;
+  let count = 0;
+  for (let i = 0; i < topPx.length; i += 16) {
+    sumLum += 0.299 * topPx[i]! + 0.587 * topPx[i + 1]! + 0.114 * topPx[i + 2]!;
+    count += 1;
   }
-  skyR /= Math.max(1, skyN);
-  skyG /= Math.max(1, skyN);
-  skyB /= Math.max(1, skyN);
-  const skyLum = (0.299 * skyR + 0.587 * skyG + 0.114 * skyB) / 255;
+  const skyLum = sumLum / Math.max(1, count) / 255;
 
-  const depth = new Float32Array(dw * dh);
-  let maxD = 0.001;
-  for (let y = 0; y < dh; y++) {
-    const yn = y / (dh - 1);
-    const groundPrior = Math.max(0, (yn - 0.15) / 0.85);
-    for (let x = 0; x < dw; x++) {
-      const xn = (x / (dw - 1)) * 2 - 1;
-      const idx = (y * dw + x) * 4;
-      const r = dPx[idx]!;
-      const g = dPx[idx + 1]!;
-      const b = dPx[idx + 2]!;
-
-      const cDist = Math.hypot(r - skyR, g - skyG, b - skyB) / 442;
-      const centerPrior = Math.exp(-0.5 * ((xn / 0.72) ** 2 + ((yn - 0.62) / 0.42) ** 2));
-
-      // Local edge energy
-      const rx = Math.min(dw - 1, x + 1);
-      const ry = Math.min(dh - 1, y + 1);
-      const rIdx = (y * dw + rx) * 4;
-      const bIdx = (ry * dw + x) * 4;
-      const edge =
-        (Math.abs(r - dPx[rIdx]!) +
-          Math.abs(g - dPx[rIdx + 1]!) +
-          Math.abs(b - dPx[bIdx + 2]!)) /
-        380;
-
-      const dVal = 0.46 * groundPrior + 0.26 * cDist + 0.16 * Math.min(1, edge * 1.4) + 0.12 * centerPrior;
-      depth[y * dw + x] = dVal;
-      if (dVal > maxD) maxD = dVal;
-    }
-  }
-
-  for (let i = 0; i < depth.length; i++) depth[i] = depth[i]! / maxD;
-
-  // Build smoothed upscaled near & mid alpha canvases
-  const nearMaskSmall = document.createElement('canvas');
-  nearMaskSmall.width = dw;
-  nearMaskSmall.height = dh;
-  const nmCtx = nearMaskSmall.getContext('2d')!;
-  const nmImg = nmCtx.createImageData(dw, dh);
-
-  const midMaskSmall = document.createElement('canvas');
-  midMaskSmall.width = dw;
-  midMaskSmall.height = dh;
-  const mmCtx = midMaskSmall.getContext('2d')!;
-  const mmImg = mmCtx.createImageData(dw, dh);
-
-  for (let y = 0; y < dh; y++) {
-    const yn = y / (dh - 1);
-    for (let x = 0; x < dw; x++) {
-      const d = depth[y * dw + x]!;
-      const i = (y * dw + x) * 4;
-      const nearA = yn >= 0.36 ? Math.max(0, Math.min(1, (d - 0.72) / 0.14)) : 0;
-      const midA =
-        yn >= 0.22
-          ? Math.max(0, Math.min(1, (d - 0.46) / 0.14)) * (1 - nearA * 0.85)
-          : 0;
-      nmImg.data[i] = 255;
-      nmImg.data[i + 1] = 255;
-      nmImg.data[i + 2] = 255;
-      nmImg.data[i + 3] = Math.round(nearA * 255);
-
-      mmImg.data[i] = 255;
-      mmImg.data[i + 1] = 255;
-      mmImg.data[i + 2] = 255;
-      mmImg.data[i + 3] = Math.round(midA * 255);
-    }
-  }
-  nmCtx.putImageData(nmImg, 0, 0);
-  mmCtx.putImageData(mmImg, 0, 0);
-
-  // Upscale soft masks onto full-res canvases
-  function applyMask(maskSmall: HTMLCanvasElement): string {
-    const c = document.createElement('canvas');
-    c.width = W;
-    c.height = H;
-    const ctx = c.getContext('2d')!;
-    ctx.filter = 'blur(4px)';
-    ctx.drawImage(maskSmall, 0, 0, W, H);
-    ctx.filter = 'none';
-    ctx.globalCompositeOperation = 'source-in';
-    ctx.drawImage(srcCanvas, 0, 0);
-    return c.toDataURL('image/webp', 0.86);
-  }
-
-  // Heal background subtly inside mid+near footprint so panning shows soft seamless fill
-  const sceneCanvas = document.createElement('canvas');
-  sceneCanvas.width = W;
-  sceneCanvas.height = H;
-  const scCtx = sceneCanvas.getContext('2d')!;
-  scCtx.drawImage(srcCanvas, 0, 0);
-  const healOverlay = document.createElement('canvas');
-  healOverlay.width = W;
-  healOverlay.height = H;
-  const hCtx = healOverlay.getContext('2d')!;
-  hCtx.filter = 'blur(18px)';
-  hCtx.drawImage(srcCanvas, 0, 0);
-  hCtx.filter = 'none';
-  hCtx.globalCompositeOperation = 'destination-in';
-  hCtx.drawImage(midMaskSmall, 0, 0, W, H);
-  scCtx.globalAlpha = 0.72;
-  scCtx.drawImage(healOverlay, 0, 0);
-  scCtx.globalAlpha = 1;
-
-  // Guard against empty pixels just in case
-  void px;
-  const sceneUrl = sceneCanvas.toDataURL('image/webp', 0.86);
-  const midUrl = applyMask(midMaskSmall);
-  const nearUrl = applyMask(nearMaskSmall);
+  const sceneUrl = srcCanvas.toDataURL('image/webp', 0.92);
 
   return {
     sceneUrl,
-    midUrl,
-    nearUrl,
+    midUrl: '',
+    nearUrl: '',
     titleColorClass: skyLum > 0.48 ? 'text-[#2c1e16]/90' : 'text-[#fff7e4]',
     processingMs: Math.round(performance.now() - t0),
   };

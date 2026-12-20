@@ -592,14 +592,14 @@ export function ParentCornerPage() {
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-muted-foreground">Âm lượng giọng đánh vần</span>
                       <span className="font-display font-extrabold tabular-nums text-ocean-ink">
-                        {Math.round((state.settings.teacherVolume ?? 1.0) * 100)}%
+                        {Math.min(100, Math.round((state.settings.teacherVolume ?? 1.0) * 100))}%
                       </span>
                     </div>
                     <Slider
                       min={0.2}
-                      max={1.5}
+                      max={1.0}
                       step={0.05}
-                      value={[state.settings.teacherVolume ?? 1.0]}
+                      value={[Math.min(1.0, state.settings.teacherVolume ?? 1.0)]}
                       onValueChange={([v]) => {
                         if (typeof v === 'number') {
                           audioEngine.setVoicePreferences({ teacherVolume: v });
@@ -657,14 +657,14 @@ export function ParentCornerPage() {
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-muted-foreground">Âm lượng giọng khen ngợi</span>
                       <span className="font-display font-extrabold tabular-nums text-coral-ink">
-                        {Math.round((state.settings.praiseVolume ?? 1.0) * 100)}%
+                        {Math.min(100, Math.round((state.settings.praiseVolume ?? 1.0) * 100))}%
                       </span>
                     </div>
                     <Slider
                       min={0.2}
-                      max={1.5}
+                      max={1.0}
                       step={0.05}
-                      value={[state.settings.praiseVolume ?? 1.0]}
+                      value={[Math.min(1.0, state.settings.praiseVolume ?? 1.0)]}
                       onValueChange={([v]) => {
                         if (typeof v === 'number') {
                           audioEngine.setVoicePreferences({ praiseVolume: v });
@@ -685,14 +685,16 @@ export function ParentCornerPage() {
                 <div className="flex items-center justify-between">
                   <Label>Tốc độ giọng đọc Tiếng Việt</Label>
                   <span className="font-display text-sm font-bold tabular-nums text-muted-foreground">
-                    {state.settings.audioSpeed.toFixed(2)}x
+                    {Math.abs(state.settings.audioSpeed - 1.0) < 0.015
+                      ? '1.00x (Chuẩn mầm non)'
+                      : `${state.settings.audioSpeed.toFixed(2)}x`}
                   </span>
                 </div>
                 <Slider
-                  min={0.8}
+                  min={0.9}
                   max={1.15}
                   step={0.05}
-                  value={[state.settings.audioSpeed]}
+                  value={[Math.max(0.9, state.settings.audioSpeed)]}
                   onValueChange={([v]) => {
                     if (typeof v === 'number') void updateParentSettings({ audioSpeed: v });
                   }}

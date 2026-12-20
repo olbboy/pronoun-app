@@ -139,7 +139,7 @@ export class D1Repository implements StorageRepositoryPort {
     const householdId = generateId('hh');
     const syncCode = generateSyncCode();
     const profileId = generateId('kid');
-    const voiceRate = input.ageYears <= 4 ? 0.84 : 0.9;
+    const voiceRate = 1.0;
 
     await this.db.batch([
       this.db
@@ -247,7 +247,7 @@ export class D1Repository implements StorageRepositoryPort {
     if (!householdId) return null;
     const now = new Date().toISOString();
     const id = generateId('kid');
-    const voiceRate = input.ageYears <= 4 ? 0.84 : 0.9;
+    const voiceRate = 1.0;
 
     await this.db
       .prepare(

@@ -87,11 +87,8 @@ const FRAGMENT_SHADER = `
       return;
     }
 
-    // Subtle interior depth parallax anchored cleanly near viewport borders
-    vec2 borderFade = smoothstep(0.0, 0.04, uv) * smoothstep(0.0, 0.04, 1.0 - uv);
-    float edgeMask = borderFade.x * borderFade.y;
-    vec2 parallax = aim * (h - 0.45) * 0.0085 * edgeMask;
-    vec2 pUv = clamp(uv + parallax, 0.001, 0.999);
+    // Keep painted silhouette 100% registered (zero UV stretching/smearing on character edges)
+    vec2 pUv = uv;
 
     vec4 base = texture2D(paintTex, pUv);
     vec3 N = normalize(texture2D(normalTex, pUv).xyz * 2.0 - 1.0);
@@ -159,7 +156,7 @@ export function createRelightSurface(canvas: HTMLCanvasElement): RelightSurfaceH
     return null;
   }
 
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   const scene = new THREE.Scene();

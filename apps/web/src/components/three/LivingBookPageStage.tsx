@@ -283,26 +283,28 @@ export function LivingBookPageStage({
       const [midOx, midOy] = spec.midBaseOffset ?? [0, 0];
       const [nearOx, nearOy] = spec.nearBaseOffset ?? [0, 0];
 
-      const sx = epx * 1.1;
-      const sy = epy * 0.8;
-      const tx = epx * 2.0;
-      const ty = epy * 1.25;
-      const mx = midOx + epx * 3.0;
-      const my = midOy + epy * 1.9;
-      const nx = nearOx - epx * 4.6;
-      const ny = nearOy - epy * 2.6;
+      const isMultiPlane = Boolean(spec.midSrc || spec.nearSrc || spec.actorOverlay);
+
+      const sx = isMultiPlane ? epx * 1.1 : epx * 2.4;
+      const sy = isMultiPlane ? epy * 0.8 : epy * 1.35;
+      const tx = isMultiPlane ? epx * 2.0 : epx * 3.6;
+      const ty = isMultiPlane ? epy * 1.25 : epy * 2.0;
+      const mx = midOx + epx * 2.6;
+      const my = midOy + epy * 1.6;
+      const nx = nearOx - epx * 3.4;
+      const ny = nearOy - epy * 2.1;
 
       if (sceneLayerRef.current) {
-        sceneLayerRef.current.style.transform = `translate3d(${sx.toFixed(2)}%, ${sy.toFixed(2)}%, 0) scale(1.07)`;
+        sceneLayerRef.current.style.transform = `translate3d(${sx.toFixed(2)}%, ${sy.toFixed(2)}%, 0) scale(1.06)`;
       }
       if (titleLayerRef.current) {
         titleLayerRef.current.style.transform = `translate3d(${tx.toFixed(2)}%, ${ty.toFixed(2)}%, 0)`;
       }
       if (midLayerRef.current) {
-        midLayerRef.current.style.transform = `translate3d(${mx.toFixed(2)}%, ${my.toFixed(2)}%, 0) scale(1.07)`;
+        midLayerRef.current.style.transform = `translate3d(${mx.toFixed(2)}%, ${my.toFixed(2)}%, 0) scale(1.06)`;
       }
       if (nearLayerRef.current) {
-        nearLayerRef.current.style.transform = `translate3d(${nx.toFixed(2)}%, ${ny.toFixed(2)}%, 0) scale(1.08)`;
+        nearLayerRef.current.style.transform = `translate3d(${nx.toFixed(2)}%, ${ny.toFixed(2)}%, 0) scale(1.07)`;
       }
       if (relightLayerRef.current && spec.relightPreset?.enabled) {
         relightLayerRef.current.style.background = `radial-gradient(circle 42% at ${lx.toFixed(1)}% ${ly.toFixed(1)}%, ${spec.relightPreset.lightColor}, rgba(10, 14, 28, ${spec.relightPreset.ambient}) 78%)`;
@@ -412,16 +414,17 @@ export function LivingBookPageStage({
     wakeRef.current();
   }
 
-  const showScene = layerFilter === 'all' || layerFilter === 'scene';
-  const showMid = layerFilter === 'all' || layerFilter === 'mid';
-  const showNear = layerFilter === 'all' || layerFilter === 'near';
+  const isMultiPlane = Boolean(page.midSrc || page.nearSrc || page.actorOverlay);
+  const showScene = !isMultiPlane || layerFilter === 'all' || layerFilter === 'scene';
+  const showMid = isMultiPlane && (layerFilter === 'all' || layerFilter === 'mid');
+  const showNear = isMultiPlane && (layerFilter === 'all' || layerFilter === 'near');
 
   const trackBadgeLabel =
     page.sourceTrack === 'scan_decomposed'
-      ? 'Tranh nhiều lớp'
+      ? 'Tranh minh họa sắc nét'
       : page.sourceTrack === 'modular_biome'
         ? 'Tranh bài học'
-        : 'Tranh nghệ thuật';
+        : 'Tranh nghệ thuật 3 lớp';
 
   return (
     <div
@@ -442,51 +445,55 @@ export function LivingBookPageStage({
         </div>
 
         <div className="flex flex-wrap items-center gap-1.5">
-          <div className="inline-flex flex-wrap items-center gap-0.5 rounded-2xl border border-white/15 bg-black/30 p-0.5 sm:rounded-full">
-            <Layers className="ml-2 mr-1 hidden h-3.5 w-3.5 text-amber-200 sm:block" />
-            {(
-              [
-                { id: 'all', label: 'Cả 3 lớp' },
-                { id: 'scene', label: 'Nền xa' },
-                { id: 'mid', label: 'Lớp giữa' },
-                { id: 'near', label: 'Tiền cảnh' },
-              ] as const
-            ).map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => {
-                  audioEngine.playWoodTap(480);
-                  setLayerFilter(m.id);
-                }}
-                aria-pressed={layerFilter === m.id}
-                className={`min-h-9 rounded-xl px-2 py-1 text-[11px] font-bold transition sm:rounded-full sm:px-2.5 ${
-                  layerFilter === m.id
-                    ? 'bg-white text-slate-950'
-                    : 'text-white/80 hover:bg-white/15'
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
+          {isMultiPlane && (
+            <div className="inline-flex flex-wrap items-center gap-0.5 rounded-2xl border border-white/15 bg-black/30 p-0.5 sm:rounded-full">
+              <Layers className="ml-2 mr-1 hidden h-3.5 w-3.5 text-amber-200 sm:block" />
+              {(
+                [
+                  { id: 'all', label: 'Cả 3 lớp' },
+                  { id: 'scene', label: 'Nền xa' },
+                  { id: 'mid', label: 'Lớp giữa' },
+                  { id: 'near', label: 'Tiền cảnh' },
+                ] as const
+              ).map((m) => (
+                <button
+                  key={m.id}
+                  type="button"
+                  onClick={() => {
+                    audioEngine.playWoodTap(480);
+                    setLayerFilter(m.id);
+                  }}
+                  aria-pressed={layerFilter === m.id}
+                  className={`min-h-9 rounded-xl px-2 py-1 text-[11px] font-bold transition sm:rounded-full sm:px-2.5 ${
+                    layerFilter === m.id
+                      ? 'bg-white text-slate-950'
+                      : 'text-white/80 hover:bg-white/15'
+                  }`}
+                >
+                  {m.label}
+                </button>
+              ))}
+            </div>
+          )}
 
-          <button
-            type="button"
-            onClick={() => {
-              audioEngine.playWoodTap(460);
-              setDofBokeh((v) => !v);
-            }}
-            aria-pressed={dofBokeh}
-            className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${
-              dofBokeh
-                ? 'border-teal-200 bg-teal-200 text-slate-950'
-                : 'border-white/20 bg-white/8 text-white/85 hover:bg-white/15'
-            }`}
-          >
-            <Eye className="h-3.5 w-3.5" />
-            <span className="hidden sm:inline">Xóa phông</span>
-          </button>
+          {isMultiPlane && (
+            <button
+              type="button"
+              onClick={() => {
+                audioEngine.playWoodTap(460);
+                setDofBokeh((v) => !v);
+              }}
+              aria-pressed={dofBokeh}
+              className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${
+                dofBokeh
+                  ? 'border-teal-200 bg-teal-200 text-slate-950'
+                  : 'border-white/20 bg-white/8 text-white/85 hover:bg-white/15'
+              }`}
+            >
+              <Eye className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Xóa phông</span>
+            </button>
+          )}
 
           {page.atmosphere !== 'none' && (
             <button
@@ -548,10 +555,10 @@ export function LivingBookPageStage({
         role="application"
         aria-label={`Tranh sống động: ${page.title}`}
       >
-        {/* PLANE 1: z-scene (Opaque / Disocclusion-Healed Background World) */}
+        {/* PLANE 1: z-scene (Crisp Background or Unified Full Painting) */}
         <div
           ref={sceneLayerRef}
-          className="pointer-events-none absolute inset-0 z-10 will-change-transform"
+          className="pointer-events-none absolute inset-0 z-10 [backface-visibility:hidden]"
           style={{ opacity: showScene ? 1 : 0, transition: 'opacity 260ms ease' }}
         >
           <img
@@ -562,12 +569,12 @@ export function LivingBookPageStage({
           />
         </div>
 
-        {/* PLANE 2: Monumental Z-Sandwiched Typography (Behind z-mid & z-near, in front of z-scene!) */}
+        {/* PLANE 2: Monumental Z-Sandwiched Typography */}
         {layerFilter === 'all' && (
           <div
             ref={titleLayerRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 will-change-transform"
+            className="pointer-events-none absolute inset-0 z-20 [backface-visibility:hidden]"
           >
             <div
               className={`absolute whitespace-nowrap font-display font-extrabold tracking-tight ${page.coverPosClass} ${page.coverColorClass}`}
@@ -587,51 +594,55 @@ export function LivingBookPageStage({
           </div>
         )}
 
-        {/* PLANE 3: z-mid (Native RGBA Midground Subjects or Animated Modular Actor Sprite) */}
-        <div
-          ref={midLayerRef}
-          className="pointer-events-none absolute inset-0 z-30 will-change-transform"
-          style={{ opacity: showMid ? 1 : 0, transition: 'opacity 260ms ease' }}
-        >
-          {page.midSrc ? (
+        {/* PLANE 3: z-mid (Only mounted for genuine bespoke multi-plane or modular actor stages) */}
+        {isMultiPlane && (page.midSrc || page.actorOverlay) && (
+          <div
+            ref={midLayerRef}
+            className="pointer-events-none absolute inset-0 z-30 [backface-visibility:hidden]"
+            style={{ opacity: showMid ? 1 : 0, transition: 'opacity 260ms ease' }}
+          >
+            {page.midSrc ? (
+              <img
+                src={page.midSrc}
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                className="block h-full w-full object-cover"
+              />
+            ) : null}
+            {page.actorOverlay ? (
+              <div className="flex h-full w-full items-end justify-center pb-[12%]">
+                <img
+                  src={page.actorOverlay.src}
+                  alt={page.actorOverlay.alt}
+                  loading="eager"
+                  className="vv-actor-breathe max-h-[54%] max-w-[44%] object-contain drop-shadow-[0_18px_24px_rgba(12,18,24,0.42)]"
+                />
+              </div>
+            ) : null}
+          </div>
+        )}
+
+        {/* PLANE 4: z-near (Only mounted for genuine bespoke multi-plane stages) */}
+        {isMultiPlane && page.nearSrc && (
+          <div
+            ref={nearLayerRef}
+            className="pointer-events-none absolute inset-0 z-40 [backface-visibility:hidden]"
+            style={{
+              opacity: showNear ? 1 : 0,
+              filter: dofBokeh ? 'blur(1.4px)' : 'none',
+              transition: 'opacity 260ms ease, filter 260ms ease',
+            }}
+          >
             <img
-              src={page.midSrc}
+              src={page.nearSrc}
               alt=""
               aria-hidden="true"
               loading="eager"
               className="block h-full w-full object-cover"
             />
-          ) : null}
-          {page.actorOverlay ? (
-            <div className="flex h-full w-full items-end justify-center pb-[12%]">
-              <img
-                src={page.actorOverlay.src}
-                alt={page.actorOverlay.alt}
-                loading="eager"
-                className="vv-actor-breathe max-h-[54%] max-w-[44%] object-contain drop-shadow-[0_18px_24px_rgba(12,18,24,0.42)]"
-              />
-            </div>
-          ) : null}
-        </div>
-
-        {/* PLANE 4: z-near (Native RGBA Near-Lens Foreground — Opposing Parallax + Optional Bokeh) */}
-        <div
-          ref={nearLayerRef}
-          className="pointer-events-none absolute inset-0 z-40 will-change-transform"
-          style={{
-            opacity: showNear ? 1 : 0,
-            filter: dofBokeh ? 'blur(1.4px)' : 'none',
-            transition: 'opacity 260ms ease, filter 260ms ease',
-          }}
-        >
-          <img
-            src={page.nearSrc}
-            alt=""
-            aria-hidden="true"
-            loading="eager"
-            className="block h-full w-full object-cover"
-          />
-        </div>
+          </div>
+        )}
 
         {/* MICRO-ATMOSPHERE LAYER */}
         {layerFilter === 'all' && showAtmosphere && <AtmosphereOverlay kind={page.atmosphere} />}

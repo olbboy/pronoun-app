@@ -73,26 +73,34 @@ const PRAISE_POOLS: Record<PraiseKind, readonly { key: string; fallback: string 
   ],
 };
 
-interface CachedAudioNode {
-  el: HTMLAudioElement;
-  gain: GainNode | null;
-}
+/** Textbook standard 1ms 44.1kHz 16-bit mono PCM silent WAV for unlocking singleton HTMLAudioElement on iPadOS Safari */
+const SILENT_WAV_DATA_URI =
+  'data:audio/wav;base64,UklGRnwAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YVgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
 
 /**
- * Deep Module: Multi-tier Bi-Regional Vietnamese Phonics Audio Engine
- * Tier 1: Gain-balanced 96kbps studio MP3 packs for BOTH Miền Bắc (Cô Ngọc Huyền 2.0)
- *         and Miền Nam (Cô Thanh Mai Pro) with independent Web Audio GainNode volume (20%–150%)
- * Tier 2: Warm Web Speech API (`vi-VN`) fallback ONLY for custom parent words or unseen blends
- * Tier 3: Zero-latency Web Audio API Montessori wooden marimba, sparkle pops & 6-tone pitch glide
+ * Deep Module: iOS/iPadOS-Native Multi-Tier Bi-Regional Vietnamese Phonics Audio Engine
+ * Tier 1: Singleton plain native `HTMLAudioElement` (`<audio>`) with eager manifest preloading,
+ *         synchronous user-gesture `.play()`, HTTP 206 Range streaming, and 1.0x default rate.
+ *         - Always uses iPadOS `playback` audio session (audible even when Silent Mode is ON).
+ *         - NEVER routes through `createMediaElementSource()` or `AudioBufferSourceNode`
+ *           (eliminating both WebKit crackling/stuttering and iPad Silent Mode muting).
+ * Tier 2: Warm Web Speech API (`vi-VN`) fallback ONLY for custom parent words or unseen blends.
+ * Tier 3: Zero-latency Web Audio API Montessori wooden taps, sparkle pops & 6-tone pitch glide
+ *         (guarded so oscillators never queue onto a suspended Safari AudioContext).
  */
 class PhonicsAudioEngine {
   private manifest: AudioManifest | null = null;
   private manifestPromise: Promise<AudioManifest | null> | null = null;
-  private audioCache = new Map<string, CachedAudioNode>();
-  private activeNode: CachedAudioNode | null = null;
+  private voiceEl: HTMLAudioElement | null = null;
+  private currentVoiceSrc: string | null = null;
+  private isPlayingVoice = false;
+  private activeCleanup: (() => void) | null = null;
   private activeRole: 'teacher' | 'buddy' = 'teacher';
   private audioCtx: AudioContext | null = null;
-  private masterLimiter: DynamicsCompressorNode | null = null;
+  private unlockBound = false;
+  private unlockHandler: (() => void) | null = null;
+  private voiceElUnlocked = false;
+  private ctxUnlocked = false;
   private muted = false;
   private rate = 1.0;
   private teacherRegion: VoiceRegion = 'north';
@@ -101,7 +109,138 @@ class PhonicsAudioEngine {
   private praiseVolume = 1.0;
   private playToken = 0;
   private pendingTimer: number | null = null;
+  private pendingTimerResolve: (() => void) | null = null;
   private lastPraiseIdx = new Map<PraiseKind, number>();
+
+  constructor() {
+    if (typeof window !== 'undefined') {
+      this.activatePlaybackAudioSession();
+      this.ensureVoiceElement();
+      void this.loadManifest();
+      this.bindIosUnlockGesture();
+    }
+  }
+
+  /** Requests iOS/iPadOS 17+ `playback` audio session so Web Audio SFX also bypass Silent Mode */
+  private activatePlaybackAudioSession() {
+    if (typeof navigator === 'undefined') return;
+    try {
+      if ('audioSession' in navigator) {
+        const nav = navigator as unknown as { audioSession?: { type: string } };
+        if (nav.audioSession && nav.audioSession.type !== 'playback') {
+          nav.audioSession.type = 'playback';
+        }
+      }
+    } catch {
+      // Unsupported browser or restricted context — non-fatal
+    }
+  }
+
+  /** Creates ONE persistent plain native HTMLAudioElement (NEVER connected to createMediaElementSource) */
+  private ensureVoiceElement(): HTMLAudioElement | null {
+    if (typeof window === 'undefined') return null;
+    if (!this.voiceEl) {
+      const el = new Audio();
+      el.preload = 'auto';
+      el.setAttribute('playsinline', '');
+      el.setAttribute('webkit-playsinline', '');
+      this.voiceEl = el;
+    }
+    return this.voiceEl;
+  }
+
+  /**
+   * Synchronously primes the singleton HTMLAudioElement inside a user tap gesture.
+   * NEVER pauses the element inside `.then()` (avoids racing with real playback started right after).
+   */
+  private primeVoiceElementSync() {
+    if (this.voiceElUnlocked || this.isPlayingVoice) return;
+    const el = this.ensureVoiceElement();
+    if (!el) return;
+    try {
+      this.currentVoiceSrc = SILENT_WAV_DATA_URI;
+      el.src = SILENT_WAV_DATA_URI;
+      const playPromise = el.play();
+      if (playPromise && typeof playPromise.then === 'function') {
+        playPromise
+          .then(() => {
+            this.voiceElUnlocked = true;
+            this.maybeRemoveUnlockListeners();
+          })
+          .catch(() => {
+            // Retry on next gesture
+          });
+      } else {
+        this.voiceElUnlocked = true;
+        this.maybeRemoveUnlockListeners();
+      }
+    } catch {
+      // Retry on next gesture
+    }
+  }
+
+  private maybeRemoveUnlockListeners() {
+    if (typeof window === 'undefined' || !this.unlockHandler) return;
+    if (this.voiceElUnlocked && this.ctxUnlocked) {
+      window.removeEventListener('touchend', this.unlockHandler, false);
+      window.removeEventListener('click', this.unlockHandler, false);
+      window.removeEventListener('keydown', this.unlockHandler, false);
+      this.unlockHandler = null;
+    }
+  }
+
+  /**
+   * Bubble-phase unlock listener (runs AFTER React button onClick so real speaker clicks play directly).
+   * Keeps listening until BOTH singleton HTMLAudioElement and AudioContext are genuinely unlocked.
+   */
+  private bindIosUnlockGesture() {
+    if (typeof window === 'undefined' || this.unlockBound) return;
+    this.unlockBound = true;
+
+    const unlock = () => {
+      this.activatePlaybackAudioSession();
+
+      if (!this.voiceElUnlocked && !this.isPlayingVoice) {
+        this.primeVoiceElementSync();
+      }
+
+      if (!this.ctxUnlocked) {
+        const ctx = this.ensureContext();
+        if (ctx) {
+          try {
+            if (ctx.state === 'suspended') {
+              void ctx
+                .resume()
+                .then(() => {
+                  if (ctx.state === 'running') {
+                    this.ctxUnlocked = true;
+                    this.maybeRemoveUnlockListeners();
+                  }
+                })
+                .catch(() => {});
+            }
+            const silent = ctx.createBuffer(1, 1, ctx.sampleRate);
+            const src = ctx.createBufferSource();
+            src.buffer = silent;
+            src.connect(ctx.destination);
+            src.start(0);
+            if (ctx.state === 'running') {
+              this.ctxUnlocked = true;
+            }
+          } catch {
+            // Retry on next gesture
+          }
+        }
+      }
+
+      this.maybeRemoveUnlockListeners();
+    };
+
+    this.unlockHandler = unlock;
+    window.addEventListener('touchend', unlock, { capture: false, passive: true });
+    window.addEventListener('click', unlock, { capture: false, passive: true });
+    window.addEventListener('keydown', unlock, { capture: false, passive: true });
+  }
 
   setMuted(muted: boolean) {
     this.muted = muted;
@@ -113,7 +252,7 @@ class PhonicsAudioEngine {
   }
 
   setRate(rate: number) {
-    this.rate = Math.max(0.65, Math.min(1.15, rate));
+    this.rate = Math.max(0.85, Math.min(1.15, rate));
   }
 
   getRate(): number {
@@ -133,10 +272,9 @@ class PhonicsAudioEngine {
     if (typeof prefs.praiseVolume === 'number' && Number.isFinite(prefs.praiseVolume)) {
       this.praiseVolume = Math.max(0.2, Math.min(1.5, prefs.praiseVolume));
     }
-    // Apply live volume immediately if audio is currently playing
-    if (this.activeNode) {
-      const targetVol = this.activeRole === 'buddy' ? this.praiseVolume : this.teacherVolume;
-      this.applyNodeVolume(this.activeNode, targetVol);
+    if (this.voiceEl && this.isPlayingVoice) {
+      const targetVol = this.volumeForRole(this.activeRole);
+      this.voiceEl.volume = Math.max(0, Math.min(1.0, targetVol));
     }
   }
 
@@ -152,6 +290,11 @@ class PhonicsAudioEngine {
     return role === 'buddy' ? this.praiseRegion : this.teacherRegion;
   }
 
+  private getEffectiveRate(): number {
+    // Snap near-1.0 values to exact 1.0 so native CoreAudio bypasses WSOLA time-stretching completely
+    return Math.abs(this.rate - 1.0) < 0.015 ? 1.0 : this.rate;
+  }
+
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
     if (!this.audioCtx) {
@@ -160,30 +303,7 @@ class PhonicsAudioEngine {
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (Ctx) this.audioCtx = new Ctx();
     }
-    if (this.audioCtx && !this.masterLimiter) {
-      const limiter = this.audioCtx.createDynamicsCompressor();
-      limiter.threshold.value = -1.0;
-      limiter.knee.value = 4.0;
-      limiter.ratio.value = 12.0;
-      limiter.attack.value = 0.003;
-      limiter.release.value = 0.05;
-      limiter.connect(this.audioCtx.destination);
-      this.masterLimiter = limiter;
-    }
-    if (this.audioCtx && this.audioCtx.state === 'suspended') {
-      void this.audioCtx.resume().catch(() => {});
-    }
     return this.audioCtx;
-  }
-
-  private applyNodeVolume(node: CachedAudioNode, vol: number) {
-    const clamped = Math.max(0.2, Math.min(1.5, vol));
-    if (node.gain && this.audioCtx) {
-      node.el.volume = 1.0;
-      node.gain.gain.setTargetAtTime(clamped, this.audioCtx.currentTime, 0.01);
-    } else {
-      node.el.volume = Math.min(1.0, clamped);
-    }
   }
 
   async loadManifest(): Promise<AudioManifest | null> {
@@ -195,9 +315,36 @@ class PhonicsAudioEngine {
           this.manifest = data;
           return data;
         })
-        .catch(() => null);
+        .catch(() => {
+          this.manifestPromise = null;
+          return null;
+        });
     }
     return this.manifestPromise;
+  }
+
+  private resolveClipUrlSync(clipKey: string | null, role: 'teacher' | 'buddy'): string | null {
+    if (!clipKey || !this.manifest) return null;
+    const region = this.regionForRole(role);
+    return this.manifest.regions?.[region]?.clips?.[clipKey] ?? this.manifest.clips[clipKey] ?? null;
+  }
+
+  /** Synchronous duration lookup from preloaded manifest (0 awaits — preserves Safari tap gesture stack) */
+  getClipDurationSync(clipKey: string | null): number | null {
+    if (!clipKey || !this.manifest) return null;
+    const role = this.roleForClipKey(clipKey);
+    const region = this.regionForRole(role);
+    const rawSec =
+      this.manifest.regions?.[region]?.durations?.[clipKey] ?? this.manifest.durations?.[clipKey];
+    if (typeof rawSec !== 'number' || !Number.isFinite(rawSec) || rawSec <= 0) return null;
+    return rawSec / this.getEffectiveRate();
+  }
+
+  /** Returns real playback duration (seconds) of a pre-rendered clip for the active region & rate */
+  async getClipDuration(clipKey: string | null): Promise<number | null> {
+    if (!clipKey) return null;
+    await this.loadManifest();
+    return this.getClipDurationSync(clipKey);
   }
 
   stopAll() {
@@ -206,21 +353,37 @@ class PhonicsAudioEngine {
       window.clearTimeout(this.pendingTimer);
       this.pendingTimer = null;
     }
-    if (this.activeNode) {
-      this.activeNode.el.pause();
-      this.activeNode.el.currentTime = 0;
-      this.activeNode = null;
+    if (this.pendingTimerResolve) {
+      const resolvePending = this.pendingTimerResolve;
+      this.pendingTimerResolve = null;
+      resolvePending();
+    }
+    if (this.activeCleanup) {
+      const cleanup = this.activeCleanup;
+      this.activeCleanup = null;
+      cleanup();
+    } else if (this.voiceEl && this.isPlayingVoice) {
+      try {
+        this.voiceEl.pause();
+      } catch {
+        // Ignore pause error
+      }
+      this.isPlayingVoice = false;
     }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
   }
 
-  /** Soft wooden Montessori tap sound */
+  /** Soft wooden Montessori tap sound (only schedules when AudioContext is running) */
   playWoodTap(pitchHz = 440) {
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
+    if (ctx.state !== 'running') {
+      void ctx.resume().catch(() => {});
+      return;
+    }
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -241,6 +404,10 @@ class PhonicsAudioEngine {
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
+    if (ctx.state !== 'running') {
+      void ctx.resume().catch(() => {});
+      return;
+    }
     const now = ctx.currentTime;
     const notes = [659.25, 987.77];
     notes.forEach((freq, i) => {
@@ -259,11 +426,15 @@ class PhonicsAudioEngine {
     });
   }
 
-  /** Soft playful marimba nudge (gentle Montessori retry cue, never harsh) */
+  /** Soft playful retry nudge (gentle cue, never harsh) */
   playGentleBoing() {
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
+    if (ctx.state !== 'running') {
+      void ctx.resume().catch(() => {});
+      return;
+    }
     const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
@@ -280,11 +451,15 @@ class PhonicsAudioEngine {
     osc.stop(now + 0.16);
   }
 
-  /** Joyful bamboo-marimba celebration arpeggio */
+  /** Joyful celebration arpeggio */
   playCelebrationChime() {
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
+    if (ctx.state !== 'running') {
+      void ctx.resume().catch(() => {});
+      return;
+    }
     const notes = [523.25, 659.25, 783.99, 1046.5];
     const now = ctx.currentTime;
     notes.forEach((freq, i) => {
@@ -299,7 +474,7 @@ class PhonicsAudioEngine {
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(start);
-      osc.stop(start + 0.30);
+      osc.stop(start + 0.3);
     });
   }
 
@@ -308,6 +483,10 @@ class PhonicsAudioEngine {
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
+    if (ctx.state !== 'running') {
+      void ctx.resume().catch(() => {});
+      return;
+    }
     const tone = TONE_CATALOG.find((t) => t.id === toneId);
     if (!tone) return;
     const [f1, f2, f3] = tone.pitchHz;
@@ -330,24 +509,11 @@ class PhonicsAudioEngine {
     osc.stop(now + 0.46);
   }
 
-  /** Returns real playback duration (seconds) of a pre-rendered clip for the active region & rate */
-  async getClipDuration(clipKey: string | null): Promise<number | null> {
-    if (!clipKey) return null;
-    const manifest = await this.loadManifest();
-    const role = this.roleForClipKey(clipKey);
-    const region = this.regionForRole(role);
-    const rawSec =
-      manifest?.regions?.[region]?.durations?.[clipKey] ?? manifest?.durations?.[clipKey];
-    if (typeof rawSec !== 'number' || !Number.isFinite(rawSec) || rawSec <= 0) return null;
-    const playbackRate = Math.max(0.75, Math.min(1.15, this.rate));
-    return rawSec / playbackRate;
-  }
-
   /** Plays a varied praise/encouragement clip in the active praiseRegion & praiseVolume */
-  async playPraise(kind: PraiseKind, opts?: { delayMs?: number }): Promise<void> {
-    if (this.muted) return;
+  playPraise(kind: PraiseKind, opts?: { delayMs?: number }): Promise<void> {
+    if (this.muted) return Promise.resolve();
     const pool = PRAISE_POOLS[kind];
-    if (!pool || pool.length === 0) return;
+    if (!pool || pool.length === 0) return Promise.resolve();
 
     const prevIdx = this.lastPraiseIdx.get(kind) ?? -1;
     let nextIdx = 0;
@@ -362,124 +528,203 @@ class PhonicsAudioEngine {
     if (delayMs > 0 && typeof window !== 'undefined') {
       this.stopAll();
       const token = this.playToken;
-      await new Promise<void>((resolve) => {
+      this.activatePlaybackAudioSession();
+      // Prime singleton element synchronously inside this tap BEFORE setTimeout so Safari allows delayed playback
+      if (!this.voiceElUnlocked && !this.isPlayingVoice) {
+        this.primeVoiceElementSync();
+      }
+      return new Promise<void>((resolve) => {
+        this.pendingTimerResolve = resolve;
         this.pendingTimer = window.setTimeout(() => {
           this.pendingTimer = null;
-          resolve();
+          this.pendingTimerResolve = null;
+          if (this.muted || token !== this.playToken) {
+            resolve();
+            return;
+          }
+          void this.playClipWithToken(picked.key, picked.fallback, token).then(resolve);
         }, delayMs);
       });
-      if (this.muted || token !== this.playToken) return;
-      await this.playClipInternal(picked.key, picked.fallback, token);
-      return;
     }
 
-    await this.playClipOrSpeak(picked.key, picked.fallback);
+    // Direct synchronous call stack (0 awaits)
+    return this.playClipOrSpeak(picked.key, picked.fallback);
   }
 
-  /** Plays pre-rendered MP3 clip in the selected region & role volume; falls back to Web Speech ONLY when absent/broken */
-  async playClipOrSpeak(clipKey: string | null, fallbackText: string): Promise<void> {
-    if (this.muted) return;
+  /**
+   * Plays pre-rendered MP3 clip in the selected region & role volume; falls back to Web Speech ONLY when absent/broken.
+   * Executes `.play()` SYNCHRONOUSLY inside the user tap call stack whenever manifest is already loaded (99.9% of taps).
+   */
+  playClipOrSpeak(clipKey: string | null, fallbackText: string): Promise<void> {
+    if (this.muted) return Promise.resolve();
     this.stopAll();
     const token = this.playToken;
-    await this.playClipInternal(clipKey, fallbackText, token);
+    this.activatePlaybackAudioSession();
+    return this.playClipWithToken(clipKey, fallbackText, token);
   }
 
-  private async playClipInternal(
+  private playClipWithToken(
     clipKey: string | null,
     fallbackText: string,
     token: number
   ): Promise<void> {
-    if (this.muted || token !== this.playToken) return;
+    if (this.muted || token !== this.playToken) return Promise.resolve();
     const role = this.roleForClipKey(clipKey);
 
     if (clipKey) {
-      const manifest = await this.loadManifest();
-      if (this.muted || token !== this.playToken) return;
-      const region = this.regionForRole(role);
-      const url = manifest?.regions?.[region]?.clips?.[clipKey] ?? manifest?.clips[clipKey];
-      if (url) {
-        try {
-          await this.playAudioUrl(url, role, token);
-          return;
-        } catch (err) {
-          const name = err instanceof Error ? err.name : '';
-          if (name === 'AbortError' || name === 'NotAllowedError' || token !== this.playToken) {
-            return;
+      // Fast synchronous path: manifest is already preloaded at boot (ZERO await before el.play()!)
+      const syncUrl = this.resolveClipUrlSync(clipKey, role);
+      if (syncUrl) {
+        return this.playSingletonVoiceUrl(syncUrl, role, token, clipKey, fallbackText);
+      }
+
+      // First-tap race protection: if manifest is still fetching, prime singleton element synchronously first
+      if (!this.manifest) {
+        this.primeVoiceElementSync();
+        return this.loadManifest().then(() => {
+          if (this.muted || token !== this.playToken) return;
+          const loadedUrl = this.resolveClipUrlSync(clipKey, role);
+          if (loadedUrl) {
+            return this.playSingletonVoiceUrl(loadedUrl, role, token, clipKey, fallbackText);
           }
-        }
+          return this.speakVietnamese(fallbackText, token, role);
+        });
       }
     }
 
-    if (this.muted || token !== this.playToken) return;
-    await this.speakVietnamese(fallbackText, token, role);
+    return this.speakVietnamese(fallbackText, token, role);
   }
 
-  private getOrCreateAudioNode(url: string): CachedAudioNode {
-    let cached = this.audioCache.get(url);
-    if (cached) return cached;
+  /** Plays a studio MP3 URL directly on the unlocked singleton plain HTMLAudioElement */
+  private playSingletonVoiceUrl(
+    url: string,
+    role: 'teacher' | 'buddy',
+    token: number,
+    clipKey: string | null,
+    fallbackText: string
+  ): Promise<void> {
+    if (this.muted || token !== this.playToken) return Promise.resolve();
+    const el = this.ensureVoiceElement();
+    if (!el) {
+      return this.speakVietnamese(fallbackText, token, role);
+    }
 
-    const el = new Audio(url);
-    el.preload = 'auto';
-    let gain: GainNode | null = null;
-    const ctx = this.ensureContext();
-    if (ctx && this.masterLimiter) {
+    const effectiveRate = this.getEffectiveRate();
+    el.volume = Math.max(0, Math.min(1.0, this.volumeForRole(role)));
+    el.defaultPlaybackRate = effectiveRate;
+    el.playbackRate = effectiveRate;
+
+    if (this.currentVoiceSrc === url && el.readyState >= 2) {
       try {
-        const src = ctx.createMediaElementSource(el);
-        gain = ctx.createGain();
-        src.connect(gain);
-        gain.connect(this.masterLimiter);
+        el.currentTime = 0;
       } catch {
-        gain = null;
+        this.currentVoiceSrc = url;
+        el.src = url;
       }
+    } else {
+      this.currentVoiceSrc = url;
+      el.src = url;
     }
-    cached = { el, gain };
-    this.audioCache.set(url, cached);
-    return cached;
-  }
 
-  private playAudioUrl(url: string, role: 'teacher' | 'buddy', token: number): Promise<void> {
-    return new Promise((resolve, reject) => {
-      if (token !== this.playToken) {
-        const abort = new Error('Playback superseded');
-        abort.name = 'AbortError';
-        reject(abort);
-        return;
-      }
+    this.isPlayingVoice = true;
+    this.activeRole = role;
 
-      const ctx = this.ensureContext();
-      if (ctx && ctx.state === 'suspended') {
-        void ctx.resume().catch(() => {});
-      }
+    return new Promise<void>((resolve) => {
+      let settled = false;
+      let safetyTimer: number | null = null;
 
-      const node = this.getOrCreateAudioNode(url);
-      const { el } = node;
-      el.currentTime = 0;
-      el.playbackRate = Math.max(0.75, Math.min(1.15, this.rate));
-      this.applyNodeVolume(node, this.volumeForRole(role));
-      this.activeNode = node;
-      this.activeRole = role;
-
-      const cleanup = () => {
-        el.removeEventListener('ended', onEnd);
-        el.removeEventListener('error', onErr);
-      };
-      const onEnd = () => {
-        cleanup();
-        if (this.activeNode === node) this.activeNode = null;
+      const settle = () => {
+        if (settled) return;
+        settled = true;
         resolve();
       };
-      const onErr = () => {
-        cleanup();
-        if (this.activeNode === node) this.activeNode = null;
-        reject(new Error(`Audio failed: ${url}`));
+
+      const cleanup = (pauseEl: boolean) => {
+        el.removeEventListener('ended', onEnded);
+        el.removeEventListener('error', onError);
+        if (safetyTimer !== null && typeof window !== 'undefined') {
+          window.clearTimeout(safetyTimer);
+          safetyTimer = null;
+        }
+        if (pauseEl) {
+          try {
+            el.pause();
+          } catch {
+            // ignore
+          }
+        }
+        if (this.activeCleanup === stopHandler) {
+          this.activeCleanup = null;
+        }
+        this.isPlayingVoice = false;
       };
-      el.addEventListener('ended', onEnd, { once: true });
-      el.addEventListener('error', onErr, { once: true });
-      el.play().catch((err) => {
-        cleanup();
-        if (this.activeNode === node) this.activeNode = null;
-        reject(err);
-      });
+
+      const stopHandler = () => {
+        cleanup(true);
+        settle();
+      };
+
+      const onEnded = () => {
+        cleanup(false);
+        settle();
+      };
+
+      const onError = () => {
+        cleanup(false);
+        if (this.muted || token !== this.playToken) {
+          settle();
+          return;
+        }
+        void this.speakVietnamese(fallbackText, token, role).then(settle);
+      };
+
+      this.activeCleanup = stopHandler;
+      el.addEventListener('ended', onEnded, { once: true });
+      el.addEventListener('error', onError, { once: true });
+
+      if (typeof window !== 'undefined') {
+        const durSec = this.getClipDurationSync(clipKey);
+        const timeoutMs = Math.max(18000, Math.round((durSec ?? 15) * 1000 + 8000));
+        safetyTimer = window.setTimeout(() => {
+          cleanup(true);
+          settle();
+        }, timeoutMs);
+      }
+
+      try {
+        const playPromise = el.play();
+        if (playPromise && typeof playPromise.then === 'function') {
+          playPromise
+            .then(() => {
+              this.voiceElUnlocked = true;
+              this.maybeRemoveUnlockListeners();
+            })
+            .catch((err: unknown) => {
+              cleanup(false);
+              if (this.muted || token !== this.playToken) {
+                settle();
+                return;
+              }
+              const name = err instanceof Error ? err.name : '';
+              if (name === 'AbortError' || name === 'NotAllowedError') {
+                settle();
+                return;
+              }
+              void this.speakVietnamese(fallbackText, token, role).then(settle);
+            });
+        } else {
+          this.voiceElUnlocked = true;
+          this.maybeRemoveUnlockListeners();
+        }
+      } catch (err) {
+        cleanup(false);
+        const name = err instanceof Error ? err.name : '';
+        if (this.muted || token !== this.playToken || name === 'NotAllowedError') {
+          settle();
+          return;
+        }
+        void this.speakVietnamese(fallbackText, token, role).then(settle);
+      }
     });
   }
 
@@ -501,9 +746,9 @@ class PhonicsAudioEngine {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(text);
         utter.lang = 'vi-VN';
-        utter.rate = this.rate;
-        utter.pitch = 1.06;
-        utter.volume = Math.min(1.0, this.volumeForRole(role));
+        utter.rate = Math.max(0.85, Math.min(1.1, this.rate * 0.92));
+        utter.pitch = 1.04;
+        utter.volume = Math.max(0, Math.min(1.0, this.volumeForRole(role)));
         const voices = window.speechSynthesis.getVoices();
         const viVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('vi'));
         const preferred =

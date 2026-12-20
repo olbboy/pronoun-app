@@ -149,9 +149,21 @@ export function AudioAuditStudioPage() {
   const [sequenceLabel, setSequenceLabel] = useState<string | null>(null);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const cleanupRef = useRef<(() => void) | null>(null);
   const seqTokenRef = useRef(0);
   const speedRef = useRef(qa.preferredSpeed);
   speedRef.current = qa.preferredSpeed;
+
+  const ensureAuditAudio = useCallback(() => {
+    if (!audioRef.current) {
+      const el = new Audio();
+      el.preload = 'auto';
+      el.setAttribute('playsinline', '');
+      el.setAttribute('webkit-playsinline', '');
+      audioRef.current = el;
+    }
+    return audioRef.current;
+  }, []);
 
   useEffect(() => {
     try {
@@ -187,10 +199,17 @@ export function AudioAuditStudioPage() {
 
   const stopPlayback = useCallback(() => {
     seqTokenRef.current += 1;
-    if (audioRef.current) {
-      audioRef.current.pause();
-      audioRef.current.currentTime = 0;
-      audioRef.current = null;
+    if (cleanupRef.current) {
+      const cleanup = cleanupRef.current;
+      cleanupRef.current = null;
+      cleanup();
+    } else if (audioRef.current) {
+      try {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+      } catch {
+        // ignore
+      }
     }
     setPlayingId(null);
     setSequenceLabel(null);
@@ -198,35 +217,53 @@ export function AudioAuditStudioPage() {
 
   useEffect(() => () => stopPlayback(), [stopPlayback]);
 
-  const playUrlOnce = useCallback((url: string, id: string, token: number): Promise<boolean> => {
-    return new Promise((resolve) => {
-      if (token !== seqTokenRef.current) {
-        resolve(false);
-        return;
-      }
-      if (audioRef.current) {
-        audioRef.current.pause();
-        audioRef.current = null;
-      }
-      const el = new Audio(url);
-      el.playbackRate = speedRef.current;
-      audioRef.current = el;
-      setPlayingId(id);
+  const playUrlOnce = useCallback(
+    (url: string, id: string, token: number): Promise<boolean> => {
+      return new Promise((resolve) => {
+        if (token !== seqTokenRef.current) {
+          resolve(false);
+          return;
+        }
+        if (cleanupRef.current) {
+          const prevCleanup = cleanupRef.current;
+          cleanupRef.current = null;
+          prevCleanup();
+        }
+        const el = ensureAuditAudio();
+        const effectiveRate = Math.abs(speedRef.current - 1.0) < 0.015 ? 1.0 : speedRef.current;
+        el.defaultPlaybackRate = effectiveRate;
+        el.playbackRate = effectiveRate;
+        el.src = url;
+        setPlayingId(id);
 
-      const finish = (ok: boolean) => {
-        el.removeEventListener('ended', onEnd);
-        el.removeEventListener('error', onErr);
-        if (audioRef.current === el) audioRef.current = null;
-        if (token === seqTokenRef.current) setPlayingId(null);
-        resolve(ok);
-      };
-      const onEnd = () => finish(true);
-      const onErr = () => finish(false);
-      el.addEventListener('ended', onEnd, { once: true });
-      el.addEventListener('error', onErr, { once: true });
-      el.play().catch(() => finish(false));
-    });
-  }, []);
+        let settled = false;
+        const finish = (ok: boolean, pauseEl = false) => {
+          if (settled) return;
+          settled = true;
+          el.removeEventListener('ended', onEnd);
+          el.removeEventListener('error', onErr);
+          if (pauseEl) {
+            try {
+              el.pause();
+            } catch {
+              // ignore
+            }
+          }
+          if (cleanupRef.current === stopHandler) cleanupRef.current = null;
+          if (token === seqTokenRef.current) setPlayingId(null);
+          resolve(ok);
+        };
+        const stopHandler = () => finish(false, true);
+        const onEnd = () => finish(true);
+        const onErr = () => finish(false);
+        cleanupRef.current = stopHandler;
+        el.addEventListener('ended', onEnd, { once: true });
+        el.addEventListener('error', onErr, { once: true });
+        el.play().catch(() => finish(false));
+      });
+    },
+    [ensureAuditAudio]
+  );
 
   const handlePlaySingle = useCallback(
     async (url: string, id: string) => {

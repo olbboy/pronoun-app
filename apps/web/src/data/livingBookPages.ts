@@ -151,17 +151,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "SÁCH MỚI",
     "coverPosClass": "left-[58%] top-[14%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-02-scene.webp",
-    "midSrc": "/3d/book-pages/td-02-mid.webp",
-    "nearSrc": "/3d/book-pages/td-02-near.webp",
-    "depthSrc": "/3d/book-pages/td-02-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-02-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "sách",
         "label": "Quyển sách mới",
         "hint": "Quyển sách mới tinh, mùi giấy thơm phức, nhiều tranh đẹp.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 53,
         "yPct": 72
       },
@@ -169,7 +168,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "bà",
         "label": "Bà hiền hậu",
         "hint": "Quỳnh chạy về nhà khoe sách mới với bà và chị.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 40,
         "yPct": 45
       },
@@ -177,7 +176,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chị",
         "label": "Chị gái",
         "hint": "Chị gái mỉm cười cùng Quỳnh ngắm từng trang tranh.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 62,
         "yPct": 50
       },
@@ -193,7 +192,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tranh",
         "label": "Tranh vẽ đẹp",
         "hint": "Những bức tranh màu nước rực rỡ mở ra thế giới mới.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 82,
         "yPct": 78
       }
@@ -226,17 +225,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÔ DẠY",
     "coverPosClass": "left-[42%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-03-scene.webp",
-    "midSrc": "/3d/book-pages/td-03-mid.webp",
-    "nearSrc": "/3d/book-pages/td-03-near.webp",
-    "depthSrc": "/3d/book-pages/td-03-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-03-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "ngay",
         "label": "Cô dạy · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"ngay\" trong bài Cô dạy.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 34,
         "yPct": 61
       },
@@ -244,7 +242,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tay",
         "label": "Cô dạy · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"tay\" trong bài Cô dạy.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 57,
         "yPct": 71
       },
@@ -252,7 +250,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "miệng",
         "label": "Cô dạy · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"miệng\" trong bài Cô dạy.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 77,
         "yPct": 59
       },
@@ -260,7 +258,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "phải",
         "label": "Cô dạy · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"phải\" trong bài Cô dạy.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 12,
         "yPct": 86
       },
@@ -268,7 +266,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "sạch",
         "label": "Cô dạy · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"sạch\" trong bài Cô dạy.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 85,
         "yPct": 86
       }
@@ -307,17 +305,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CHIM NON CHĂM",
     "coverPosClass": "left-[50%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-04-scene.webp",
-    "midSrc": "/3d/book-pages/td-04-mid.webp",
-    "nearSrc": "/3d/book-pages/td-04-near.webp",
-    "depthSrc": "/3d/book-pages/td-04-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-04-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "chim",
         "label": "Chim non chăm học · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chim\" trong bài Chim non chăm học.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 41,
         "yPct": 74
       },
@@ -325,7 +322,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "hoa",
         "label": "Chim non chăm học · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"hoa\" trong bài Chim non chăm học.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 56,
         "yPct": 72
       },
@@ -333,7 +330,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "thưởng",
         "label": "Chim non chăm học · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"thưởng\" trong bài Chim non chăm học.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 73,
         "yPct": 64
       },
@@ -341,7 +338,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "giọng",
         "label": "Chim non chăm học · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"giọng\" trong bài Chim non chăm học.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 16,
         "yPct": 77
       },
@@ -349,7 +346,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chiếc",
         "label": "Chim non chăm học · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chiếc\" trong bài Chim non chăm học.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 75,
         "yPct": 79
       }
@@ -388,10 +385,9 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "TẶNG CHÁU",
     "coverPosClass": "left-[42%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-05-scene.webp",
-    "midSrc": "/3d/book-pages/td-05-mid.webp",
-    "nearSrc": "/3d/book-pages/td-05-near.webp",
-    "depthSrc": "/3d/book-pages/td-05-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-05-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "fireflies",
     "relightPreset": {
       "enabled": true,
@@ -403,7 +399,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "yêu",
         "label": "Tặng cháu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"yêu\" trong bài Tặng cháu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 32,
         "yPct": 73
       },
@@ -411,7 +407,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "sau",
         "label": "Tặng cháu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"sau\" trong bài Tặng cháu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 62,
         "yPct": 71
       },
@@ -419,7 +415,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tặng",
         "label": "Tặng cháu · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"tặng\" trong bài Tặng cháu.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 79,
         "yPct": 86
       },
@@ -474,17 +470,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÂY BÀNG",
     "coverPosClass": "left-[64%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-06-scene.webp",
-    "midSrc": "/3d/book-pages/td-06-mid.webp",
-    "nearSrc": "/3d/book-pages/td-06-near.webp",
-    "depthSrc": "/3d/book-pages/td-06-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-06-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "khiu",
         "label": "Cây bàng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"khiu\" trong bài Cây bàng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 36,
         "yPct": 57
       },
@@ -492,7 +487,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "sang",
         "label": "Cây bàng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"sang\" trong bài Cây bàng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 57,
         "yPct": 56
       },
@@ -500,7 +495,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trường",
         "label": "Cây bàng · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"trường\" trong bài Cây bàng.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 20,
         "yPct": 86
       },
@@ -508,7 +503,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "khẳng",
         "label": "Cây bàng · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"khẳng\" trong bài Cây bàng.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 80,
         "yPct": 86
       },
@@ -555,10 +550,9 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "DƯỚI ÁNH TRĂNG",
     "coverPosClass": "left-[34%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#ffe8ad]",
-    "sceneSrc": "/3d/book-pages/td-07-scene.webp",
-    "midSrc": "/3d/book-pages/td-07-mid.webp",
-    "nearSrc": "/3d/book-pages/td-07-near.webp",
-    "depthSrc": "/3d/book-pages/td-07-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-07-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "fireflies",
     "relightPreset": {
       "enabled": true,
@@ -570,7 +564,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "hươu",
         "label": "Dưới ánh trăng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"hươu\" trong bài Dưới ánh trăng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 34,
         "yPct": 73
       },
@@ -578,7 +572,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chuyền",
         "label": "Dưới ánh trăng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chuyền\" trong bài Dưới ánh trăng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 56,
         "yPct": 72
       },
@@ -586,7 +580,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trăng",
         "label": "Dưới ánh trăng · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"trăng\" trong bài Dưới ánh trăng.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 16,
         "yPct": 84
       },
@@ -594,7 +588,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nhàng",
         "label": "Dưới ánh trăng · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"nhàng\" trong bài Dưới ánh trăng.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 86,
         "yPct": 78
       },
@@ -641,17 +635,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "HỠI EM ĐI",
     "coverPosClass": "left-[58%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-08-scene.webp",
-    "midSrc": "/3d/book-pages/td-08-mid.webp",
-    "nearSrc": "/3d/book-pages/td-08-near.webp",
-    "depthSrc": "/3d/book-pages/td-08-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-08-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "cây",
         "label": "Hỡi em đi học · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"cây\" trong bài Hỡi em đi học.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 36,
         "yPct": 75
       },
@@ -659,7 +652,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "hây",
         "label": "Hỡi em đi học · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"hây\" trong bài Hỡi em đi học.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 54,
         "yPct": 76
       },
@@ -667,7 +660,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trường",
         "label": "Hỡi em đi học · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"trường\" trong bài Hỡi em đi học.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 74,
         "yPct": 77
       },
@@ -675,7 +668,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "quýt",
         "label": "Hỡi em đi học · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"quýt\" trong bài Hỡi em đi học.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 13,
         "yPct": 86
       },
@@ -722,17 +715,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "HAI CON DÊ",
     "coverPosClass": "left-[50%] top-[16%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-09-scene.webp",
-    "midSrc": "/3d/book-pages/td-09-mid.webp",
-    "nearSrc": "/3d/book-pages/td-09-near.webp",
-    "depthSrc": "/3d/book-pages/td-09-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-09-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "nhường",
         "label": "Hai con dê · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nhường\" trong bài Hai con dê.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 36,
         "yPct": 67
       },
@@ -740,7 +732,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trắng",
         "label": "Hai con dê · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"trắng\" trong bài Hai con dê.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 56,
         "yPct": 67
       },
@@ -748,7 +740,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chiếc",
         "label": "Hai con dê · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chiếc\" trong bài Hai con dê.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 73,
         "yPct": 69
       },
@@ -756,7 +748,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tranh",
         "label": "Hai con dê · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"tranh\" trong bài Hai con dê.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 18,
         "yPct": 83
       },
@@ -764,7 +756,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trước",
         "label": "Hai con dê · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"trước\" trong bài Hai con dê.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 84,
         "yPct": 85
       }
@@ -803,10 +795,9 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CON QUẠ THÔNG",
     "coverPosClass": "left-[58%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-10-scene.webp",
-    "midSrc": "/3d/book-pages/td-10-mid.webp",
-    "nearSrc": "/3d/book-pages/td-10-near.webp",
-    "depthSrc": "/3d/book-pages/td-10-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-10-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "fireflies",
     "relightPreset": {
       "enabled": true,
@@ -818,7 +809,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "khát",
         "label": "Con quạ thông minh · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"khát\" trong bài Con quạ thông minh.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 32,
         "yPct": 74
       },
@@ -826,7 +817,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nước",
         "label": "Con quạ thông minh · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nước\" trong bài Con quạ thông minh.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 61,
         "yPct": 48
       },
@@ -834,7 +825,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "thấy",
         "label": "Con quạ thông minh · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"thấy\" trong bài Con quạ thông minh.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 72,
         "yPct": 71
       },
@@ -842,7 +833,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "song",
         "label": "Con quạ thông minh · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"song\" trong bài Con quạ thông minh.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 12,
         "yPct": 84
       },
@@ -850,7 +841,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "uống",
         "label": "Con quạ thông minh · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"uống\" trong bài Con quạ thông minh.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 88,
         "yPct": 85
       }
@@ -890,17 +881,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverPosClass": "left-[64%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
     "coverVeil": "radial-gradient(closest-side, rgba(255, 248, 232, 0.56), rgba(255, 248, 232, 0))",
-    "sceneSrc": "/3d/book-pages/td-11-scene.webp",
-    "midSrc": "/3d/book-pages/td-11-mid.webp",
-    "nearSrc": "/3d/book-pages/td-11-near.webp",
-    "depthSrc": "/3d/book-pages/td-11-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-11-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "tháng",
         "label": "Tay mẹ · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"tháng\" trong bài Tay mẹ.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 29,
         "yPct": 72
       },
@@ -908,7 +898,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chúng",
         "label": "Tay mẹ · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chúng\" trong bài Tay mẹ.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 62,
         "yPct": 57
       },
@@ -916,7 +906,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nước",
         "label": "Tay mẹ · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"nước\" trong bài Tay mẹ.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 20,
         "yPct": 86
       },
@@ -924,7 +914,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "uống",
         "label": "Tay mẹ · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"uống\" trong bài Tay mẹ.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 80,
         "yPct": 86
       },
@@ -972,17 +962,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverPosClass": "left-[34%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
     "coverVeil": "radial-gradient(closest-side, rgba(255, 248, 232, 0.56), rgba(255, 248, 232, 0))",
-    "sceneSrc": "/3d/book-pages/td-12-scene.webp",
-    "midSrc": "/3d/book-pages/td-12-mid.webp",
-    "nearSrc": "/3d/book-pages/td-12-near.webp",
-    "depthSrc": "/3d/book-pages/td-12-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-12-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "trưa",
         "label": "Cái võng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"trưa\" trong bài Cái võng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 66,
         "yPct": 33
       },
@@ -990,7 +979,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "ngon",
         "label": "Cái võng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"ngon\" trong bài Cái võng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 80,
         "yPct": 76
       },
@@ -998,7 +987,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "đưa",
         "label": "Cái võng · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"đưa\" trong bài Cái võng.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 12,
         "yPct": 86
       },
@@ -1053,17 +1042,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "BÁC ĐƯA THƯ",
     "coverPosClass": "left-[50%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-13-scene.webp",
-    "midSrc": "/3d/book-pages/td-13-mid.webp",
-    "nearSrc": "/3d/book-pages/td-13-near.webp",
-    "depthSrc": "/3d/book-pages/td-13-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-13-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "hoạch",
         "label": "Bác đưa thư · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"hoạch\" trong bài Bác đưa thư.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 39,
         "yPct": 75
       },
@@ -1071,7 +1059,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "quýnh",
         "label": "Bác đưa thư · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"quýnh\" trong bài Bác đưa thư.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 76,
         "yPct": 77
       },
@@ -1079,7 +1067,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nhanh",
         "label": "Bác đưa thư · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"nhanh\" trong bài Bác đưa thư.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 15,
         "yPct": 77
       },
@@ -1222,17 +1210,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CON CHUỘT PHÁT",
     "coverPosClass": "left-[50%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-15-scene.webp",
-    "midSrc": "/3d/book-pages/td-15-mid.webp",
-    "nearSrc": "/3d/book-pages/td-15-near.webp",
-    "depthSrc": "/3d/book-pages/td-15-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-15-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "chuột",
         "label": "Con chuột phát phì · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chuột\" trong bài Con chuột phát phì.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 38,
         "yPct": 75
       },
@@ -1240,7 +1227,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nhiều",
         "label": "Con chuột phát phì · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nhiều\" trong bài Con chuột phát phì.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 78,
         "yPct": 72
       },
@@ -1248,7 +1235,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "phình",
         "label": "Con chuột phát phì · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"phình\" trong bài Con chuột phát phì.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 13,
         "yPct": 77
       },
@@ -1303,17 +1290,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "BÀ VÀ CHÁU",
     "coverPosClass": "left-[42%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-16-scene.webp",
-    "midSrc": "/3d/book-pages/td-16-mid.webp",
-    "nearSrc": "/3d/book-pages/td-16-near.webp",
-    "depthSrc": "/3d/book-pages/td-16-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-16-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "thường",
         "label": "Bà và cháu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"thường\" trong bài Bà và cháu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 37,
         "yPct": 65
       },
@@ -1321,7 +1307,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chuyện",
         "label": "Bà và cháu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chuyện\" trong bài Bà và cháu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 56,
         "yPct": 67
       },
@@ -1329,7 +1315,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "truyện",
         "label": "Bà và cháu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"truyện\" trong bài Bà và cháu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 74,
         "yPct": 70
       },
@@ -1337,7 +1323,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "quyển",
         "label": "Bà và cháu · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"quyển\" trong bài Bà và cháu.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 15,
         "yPct": 83
       },
@@ -1345,7 +1331,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "mang",
         "label": "Bà và cháu · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"mang\" trong bài Bà và cháu.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 84,
         "yPct": 84
       }
@@ -1384,17 +1370,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "NẶN ĐỒ CHƠI",
     "coverPosClass": "left-[58%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-17-scene.webp",
-    "midSrc": "/3d/book-pages/td-17-mid.webp",
-    "nearSrc": "/3d/book-pages/td-17-near.webp",
-    "depthSrc": "/3d/book-pages/td-17-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-17-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "đuôi",
         "label": "Nặn đồ chơi · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"đuôi\" trong bài Nặn đồ chơi.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 37,
         "yPct": 63
       },
@@ -1402,7 +1387,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "xoe",
         "label": "Nặn đồ chơi · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"xoe\" trong bài Nặn đồ chơi.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 73,
         "yPct": 74
       },
@@ -1410,7 +1395,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "meo",
         "label": "Nặn đồ chơi · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"meo\" trong bài Nặn đồ chơi.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 21,
         "yPct": 86
       },
@@ -1465,17 +1450,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "TÌNH CẢM GIA",
     "coverPosClass": "left-[64%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-18-scene.webp",
-    "midSrc": "/3d/book-pages/td-18-mid.webp",
-    "nearSrc": "/3d/book-pages/td-18-near.webp",
-    "depthSrc": "/3d/book-pages/td-18-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-18-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "vui",
         "label": "Tình cảm gia đình · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"vui\" trong bài Tình cảm gia đình.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 70
       },
@@ -1483,7 +1467,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nghĩa",
         "label": "Tình cảm gia đình · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nghĩa\" trong bài Tình cảm gia đình.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 58,
         "yPct": 70
       },
@@ -1491,7 +1475,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nguồn",
         "label": "Tình cảm gia đình · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"nguồn\" trong bài Tình cảm gia đình.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 12,
         "yPct": 75
       },
@@ -1499,7 +1483,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "người",
         "label": "Tình cảm gia đình · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"người\" trong bài Tình cảm gia đình.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 88,
         "yPct": 83
       },
@@ -1546,17 +1530,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "MẸ ĐÃ VỀ",
     "coverPosClass": "left-[64%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-19-scene.webp",
-    "midSrc": "/3d/book-pages/td-19-mid.webp",
-    "nearSrc": "/3d/book-pages/td-19-near.webp",
-    "depthSrc": "/3d/book-pages/td-19-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-19-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "phượng",
         "label": "Mẹ đã về · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"phượng\" trong bài Mẹ đã về.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 38,
         "yPct": 69
       },
@@ -1564,7 +1547,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nhanh",
         "label": "Mẹ đã về · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nhanh\" trong bài Mẹ đã về.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 58,
         "yPct": 67
       },
@@ -1572,7 +1555,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chúng",
         "label": "Mẹ đã về · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chúng\" trong bài Mẹ đã về.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 26,
         "yPct": 86
       },
@@ -1580,7 +1563,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chạy",
         "label": "Mẹ đã về · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chạy\" trong bài Mẹ đã về.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 78,
         "yPct": 83
       },
@@ -1627,10 +1610,9 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "EM BÉ VÀ",
     "coverPosClass": "left-[50%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-20-scene.webp",
-    "midSrc": "/3d/book-pages/td-20-mid.webp",
-    "nearSrc": "/3d/book-pages/td-20-near.webp",
-    "depthSrc": "/3d/book-pages/td-20-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-20-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "fireflies",
     "relightPreset": {
       "enabled": true,
@@ -1642,7 +1624,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "sương",
         "label": "Em bé và bông hồng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"sương\" trong bài Em bé và bông hồng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 39,
         "yPct": 69
       },
@@ -1650,7 +1632,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "hương",
         "label": "Em bé và bông hồng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"hương\" trong bài Em bé và bông hồng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 75,
         "yPct": 71
       },
@@ -1658,7 +1640,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "bông",
         "label": "Em bé và bông hồng · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"bông\" trong bài Em bé và bông hồng.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 16,
         "yPct": 85
       },
@@ -1666,7 +1648,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "khum",
         "label": "Em bé và bông hồng · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"khum\" trong bài Em bé và bông hồng.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 83,
         "yPct": 85
       },
@@ -1713,17 +1695,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "EM YÊU MÙA",
     "coverPosClass": "left-[34%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-21-scene.webp",
-    "midSrc": "/3d/book-pages/td-21-mid.webp",
-    "nearSrc": "/3d/book-pages/td-21-near.webp",
-    "depthSrc": "/3d/book-pages/td-21-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-21-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "sim",
         "label": "Em yêu mùa hè · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"sim\" trong bài Em yêu mùa hè.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 36,
         "yPct": 74
       },
@@ -1731,7 +1712,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "thong",
         "label": "Em yêu mùa hè · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"thong\" trong bài Em yêu mùa hè.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 58,
         "yPct": 73
       },
@@ -1739,7 +1720,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chiều",
         "label": "Em yêu mùa hè · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chiều\" trong bài Em yêu mùa hè.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 75,
         "yPct": 68
       },
@@ -1747,7 +1728,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "rung",
         "label": "Em yêu mùa hè · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"rung\" trong bài Em yêu mùa hè.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 20,
         "yPct": 83
       },
@@ -1755,7 +1736,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "rinh",
         "label": "Em yêu mùa hè · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"rinh\" trong bài Em yêu mùa hè.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 85,
         "yPct": 85
       }
@@ -1794,17 +1775,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CHIM SƠN CA",
     "coverPosClass": "left-[64%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-22-scene.webp",
-    "midSrc": "/3d/book-pages/td-22-mid.webp",
-    "nearSrc": "/3d/book-pages/td-22-near.webp",
-    "depthSrc": "/3d/book-pages/td-22-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-22-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "chúng",
         "label": "Chim sơn ca · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chúng\" trong bài Chim sơn ca.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 30,
         "yPct": 67
       },
@@ -1812,7 +1792,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tiếng",
         "label": "Chim sơn ca · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"tiếng\" trong bài Chim sơn ca.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 58,
         "yPct": 66
       },
@@ -1820,7 +1800,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trưa",
         "label": "Chim sơn ca · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"trưa\" trong bài Chim sơn ca.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 75,
         "yPct": 67
       },
@@ -1828,7 +1808,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nắng",
         "label": "Chim sơn ca · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"nắng\" trong bài Chim sơn ca.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 18,
         "yPct": 84
       },
@@ -1836,7 +1816,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "vàng",
         "label": "Chim sơn ca · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"vàng\" trong bài Chim sơn ca.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 85,
         "yPct": 86
       }
@@ -1875,17 +1855,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "QUÊ EM",
     "coverPosClass": "left-[50%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-23-scene.webp",
-    "midSrc": "/3d/book-pages/td-23-mid.webp",
-    "nearSrc": "/3d/book-pages/td-23-near.webp",
-    "depthSrc": "/3d/book-pages/td-23-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-23-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "nương",
         "label": "Quê em · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nương\" trong bài Quê em.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 34,
         "yPct": 71
       },
@@ -1893,7 +1872,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "ngang",
         "label": "Quê em · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"ngang\" trong bài Quê em.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 57,
         "yPct": 70
       },
@@ -1901,7 +1880,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "đường",
         "label": "Quê em · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"đường\" trong bài Quê em.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 75,
         "yPct": 69
       },
@@ -1909,7 +1888,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "giọng",
         "label": "Quê em · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"giọng\" trong bài Quê em.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 16,
         "yPct": 84
       },
@@ -1917,7 +1896,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tiếng",
         "label": "Quê em · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"tiếng\" trong bài Quê em.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 88,
         "yPct": 86
       }
@@ -1956,17 +1935,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "SAU CƠN MƯA",
     "coverPosClass": "left-[50%] top-[16%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-24-scene.webp",
-    "midSrc": "/3d/book-pages/td-24-mid.webp",
-    "nearSrc": "/3d/book-pages/td-24-near.webp",
-    "depthSrc": "/3d/book-pages/td-24-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-24-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "rain",
     "hotspots": [
       {
         "word": "tươi",
         "label": "Sau cơn mưa · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"tươi\" trong bài Sau cơn mưa.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 72
       },
@@ -1974,7 +1952,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "quanh",
         "label": "Sau cơn mưa · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"quanh\" trong bài Sau cơn mưa.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 57,
         "yPct": 74
       },
@@ -1982,7 +1960,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trận",
         "label": "Sau cơn mưa · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"trận\" trong bài Sau cơn mưa.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 16,
         "yPct": 68
       },
@@ -1990,7 +1968,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "sáng",
         "label": "Sau cơn mưa · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"sáng\" trong bài Sau cơn mưa.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 87,
         "yPct": 73
       },
@@ -2037,17 +2015,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "ĐÔI BẠN",
     "coverPosClass": "left-[58%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-25-scene.webp",
-    "midSrc": "/3d/book-pages/td-25-mid.webp",
-    "nearSrc": "/3d/book-pages/td-25-near.webp",
-    "depthSrc": "/3d/book-pages/td-25-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-25-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "người",
         "label": "Đôi bạn · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"người\" trong bài Đôi bạn.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 36,
         "yPct": 66
       },
@@ -2055,7 +2032,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tưởng",
         "label": "Đôi bạn · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"tưởng\" trong bài Đôi bạn.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 54,
         "yPct": 71
       },
@@ -2063,7 +2040,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nhau",
         "label": "Đôi bạn · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nhau\" trong bài Đôi bạn.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 74,
         "yPct": 75
       },
@@ -2071,7 +2048,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "rừng",
         "label": "Đôi bạn · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"rừng\" trong bài Đôi bạn.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 14,
         "yPct": 85
       },
@@ -2118,17 +2095,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "NHÀ MÁY",
     "coverPosClass": "left-[58%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-26-scene.webp",
-    "midSrc": "/3d/book-pages/td-26-mid.webp",
-    "nearSrc": "/3d/book-pages/td-26-near.webp",
-    "depthSrc": "/3d/book-pages/td-26-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-26-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "ngoại",
         "label": "Nhà máy · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"ngoại\" trong bài Nhà máy.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 34,
         "yPct": 58
       },
@@ -2136,7 +2112,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "thiết",
         "label": "Nhà máy · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"thiết\" trong bài Nhà máy.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 57,
         "yPct": 60
       },
@@ -2144,7 +2120,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nhàng",
         "label": "Nhà máy · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"nhàng\" trong bài Nhà máy.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 22,
         "yPct": 84
       },
@@ -2152,7 +2128,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chữa",
         "label": "Nhà máy · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chữa\" trong bài Nhà máy.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 82,
         "yPct": 86
       },
@@ -2199,17 +2175,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "TÂY NGUYÊN GIÀU",
     "coverPosClass": "left-[58%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-27-scene.webp",
-    "midSrc": "/3d/book-pages/td-27-mid.webp",
-    "nearSrc": "/3d/book-pages/td-27-near.webp",
-    "depthSrc": "/3d/book-pages/td-27-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-27-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "nguyên",
         "label": "Tây Nguyên giàu đẹp · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nguyên\" trong bài Tây Nguyên giàu đẹp.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 34,
         "yPct": 61
       },
@@ -2217,7 +2192,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "thoang",
         "label": "Tây Nguyên giàu đẹp · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"thoang\" trong bài Tây Nguyên giàu đẹp.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 55,
         "yPct": 71
       },
@@ -2225,7 +2200,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "hươu",
         "label": "Tây Nguyên giàu đẹp · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"hươu\" trong bài Tây Nguyên giàu đẹp.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 74,
         "yPct": 69
       },
@@ -2233,7 +2208,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "thoảng",
         "label": "Tây Nguyên giàu đẹp · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"thoảng\" trong bài Tây Nguyên giàu đẹp.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 13,
         "yPct": 83
       },
@@ -2241,7 +2216,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "hương",
         "label": "Tây Nguyên giàu đẹp · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"hương\" trong bài Tây Nguyên giàu đẹp.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 84,
         "yPct": 83
       }
@@ -2280,17 +2255,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "ÔNG KÉ",
     "coverPosClass": "left-[64%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-28-scene.webp",
-    "midSrc": "/3d/book-pages/td-28-mid.webp",
-    "nearSrc": "/3d/book-pages/td-28-near.webp",
-    "depthSrc": "/3d/book-pages/td-28-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-28-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "khiêng",
         "label": "Ông Ké · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"khiêng\" trong bài Ông Ké.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 69
       },
@@ -2298,7 +2272,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chiều",
         "label": "Ông Ké · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chiều\" trong bài Ông Ké.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 52,
         "yPct": 75
       },
@@ -2306,7 +2280,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "người",
         "label": "Ông Ké · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"người\" trong bài Ông Ké.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 77,
         "yPct": 76
       },
@@ -2314,7 +2288,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chiếc",
         "label": "Ông Ké · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chiếc\" trong bài Ông Ké.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 16,
         "yPct": 84
       },
@@ -2544,10 +2518,9 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverPosClass": "left-[64%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#ffe8ad]",
     "coverVeil": "radial-gradient(closest-side, rgba(24, 18, 12, 0.54), rgba(24, 18, 12, 0))",
-    "sceneSrc": "/3d/book-pages/td-31-scene.webp",
-    "midSrc": "/3d/book-pages/td-31-mid.webp",
-    "nearSrc": "/3d/book-pages/td-31-near.webp",
-    "depthSrc": "/3d/book-pages/td-31-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-31-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "fireflies",
     "relightPreset": {
       "enabled": true,
@@ -2559,7 +2532,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "sâu",
         "label": "Cháu đi vào mỏ · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"sâu\" trong bài Cháu đi vào mỏ.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 33,
         "yPct": 68
       },
@@ -2567,7 +2540,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "người",
         "label": "Cháu đi vào mỏ · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"người\" trong bài Cháu đi vào mỏ.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 55,
         "yPct": 67
       },
@@ -2575,7 +2548,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "ngầm",
         "label": "Cháu đi vào mỏ · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"ngầm\" trong bài Cháu đi vào mỏ.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 15,
         "yPct": 84
       },
@@ -2583,7 +2556,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "lòng",
         "label": "Cháu đi vào mỏ · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"lòng\" trong bài Cháu đi vào mỏ.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 84,
         "yPct": 86
       },
@@ -2630,10 +2603,9 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CUA ĐỒNG THỨC",
     "coverPosClass": "left-[58%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-32-scene.webp",
-    "midSrc": "/3d/book-pages/td-32-mid.webp",
-    "nearSrc": "/3d/book-pages/td-32-near.webp",
-    "depthSrc": "/3d/book-pages/td-32-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-32-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "relightPreset": {
       "enabled": true,
@@ -2645,7 +2617,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "giương",
         "label": "Cua đồng thức giấc · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"giương\" trong bài Cua đồng thức giấc.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 34,
         "yPct": 66
       },
@@ -2653,7 +2625,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "choàng",
         "label": "Cua đồng thức giấc · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"choàng\" trong bài Cua đồng thức giấc.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 54,
         "yPct": 69
       },
@@ -2661,7 +2633,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nhiêu",
         "label": "Cua đồng thức giấc · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nhiêu\" trong bài Cua đồng thức giấc.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 75,
         "yPct": 71
       },
@@ -2669,7 +2641,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tiếng",
         "label": "Cua đồng thức giấc · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"tiếng\" trong bài Cua đồng thức giấc.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 12,
         "yPct": 80
       },
@@ -2716,10 +2688,9 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "BUỔI SÁNG TRÊN",
     "coverPosClass": "left-[58%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-33-scene.webp",
-    "midSrc": "/3d/book-pages/td-33-mid.webp",
-    "nearSrc": "/3d/book-pages/td-33-near.webp",
-    "depthSrc": "/3d/book-pages/td-33-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-33-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "fireflies",
     "relightPreset": {
       "enabled": true,
@@ -2731,7 +2702,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "thoáng",
         "label": "Buổi sáng trên đất bãi · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"thoáng\" trong bài Buổi sáng trên đất bãi.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 61
       },
@@ -2739,7 +2710,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chuyển",
         "label": "Buổi sáng trên đất bãi · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chuyển\" trong bài Buổi sáng trên đất bãi.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 55,
         "yPct": 67
       },
@@ -2747,7 +2718,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chúng",
         "label": "Buổi sáng trên đất bãi · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chúng\" trong bài Buổi sáng trên đất bãi.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 72,
         "yPct": 67
       },
@@ -2755,7 +2726,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trắng",
         "label": "Buổi sáng trên đất bãi · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"trắng\" trong bài Buổi sáng trên đất bãi.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 20,
         "yPct": 80
       },
@@ -2763,7 +2734,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trời",
         "label": "Buổi sáng trên đất bãi · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"trời\" trong bài Buổi sáng trên đất bãi.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 82,
         "yPct": 83
       }
@@ -2802,17 +2773,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CHỊ VÕ THỊ",
     "coverPosClass": "left-[58%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-34-scene.webp",
-    "midSrc": "/3d/book-pages/td-34-mid.webp",
-    "nearSrc": "/3d/book-pages/td-34-near.webp",
-    "depthSrc": "/3d/book-pages/td-34-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-34-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "dương",
         "label": "Chị Võ Thị Sáu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"dương\" trong bài Chị Võ Thị Sáu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 34,
         "yPct": 52
       },
@@ -2820,7 +2790,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tươi",
         "label": "Chị Võ Thị Sáu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"tươi\" trong bài Chị Võ Thị Sáu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 51,
         "yPct": 73
       },
@@ -2828,7 +2798,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "người",
         "label": "Chị Võ Thị Sáu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"người\" trong bài Chị Võ Thị Sáu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 71,
         "yPct": 76
       },
@@ -2836,7 +2806,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "ngẩng",
         "label": "Chị Võ Thị Sáu · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"ngẩng\" trong bài Chị Võ Thị Sáu.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 14,
         "yPct": 78
       },
@@ -2844,7 +2814,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "khuất",
         "label": "Chị Võ Thị Sáu · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"khuất\" trong bài Chị Võ Thị Sáu.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 86,
         "yPct": 79
       }
@@ -2883,17 +2853,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "NGƯỜI NÔNG DÂN",
     "coverPosClass": "left-[50%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-35-scene.webp",
-    "midSrc": "/3d/book-pages/td-35-mid.webp",
-    "nearSrc": "/3d/book-pages/td-35-near.webp",
-    "depthSrc": "/3d/book-pages/td-35-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-35-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "hoang",
         "label": "Người nông dân và con gấu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"hoang\" trong bài Người nông dân và con gấu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 37,
         "yPct": 65
       },
@@ -2901,7 +2870,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "người",
         "label": "Người nông dân và con gấu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"người\" trong bài Người nông dân và con gấu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 57,
         "yPct": 64
       },
@@ -2909,7 +2878,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nghèo",
         "label": "Người nông dân và con gấu · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"nghèo\" trong bài Người nông dân và con gấu.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 73,
         "yPct": 61
       },
@@ -2917,7 +2886,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "trồng",
         "label": "Người nông dân và con gấu · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"trồng\" trong bài Người nông dân và con gấu.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 21,
         "yPct": 86
       },
@@ -2925,7 +2894,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "thuộc",
         "label": "Người nông dân và con gấu · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"thuộc\" trong bài Người nông dân và con gấu.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 80,
         "yPct": 85
       }
@@ -2964,17 +2933,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "GỬI LỜI CHÀO",
     "coverPosClass": "left-[64%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/td-36-scene.webp",
-    "midSrc": "/3d/book-pages/td-36-mid.webp",
-    "nearSrc": "/3d/book-pages/td-36-near.webp",
-    "depthSrc": "/3d/book-pages/td-36-depth.webp",
+    "sceneSrc": "/3d/book-pages/td-36-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "trước",
         "label": "Gửi lời chào lớp Một · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"trước\" trong bài Gửi lời chào lớp Một.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 70
       },
@@ -2982,7 +2950,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chúng",
         "label": "Gửi lời chào lớp Một · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chúng\" trong bài Gửi lời chào lớp Một.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 58,
         "yPct": 69
       },
@@ -2990,7 +2958,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "phút",
         "label": "Gửi lời chào lớp Một · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"phút\" trong bài Gửi lời chào lớp Một.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 16,
         "yPct": 85
       },
@@ -2998,7 +2966,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chia",
         "label": "Gửi lời chào lớp Một · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chia\" trong bài Gửi lời chào lớp Một.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 77,
         "yPct": 86
       },
@@ -3046,17 +3014,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverPosClass": "left-[50%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
     "coverVeil": "radial-gradient(closest-side, rgba(255, 248, 232, 0.56), rgba(255, 248, 232, 0))",
-    "sceneSrc": "/3d/book-pages/em-yeu-co-giao-scene.webp",
-    "midSrc": "/3d/book-pages/em-yeu-co-giao-mid.webp",
-    "nearSrc": "/3d/book-pages/em-yeu-co-giao-near.webp",
-    "depthSrc": "/3d/book-pages/em-yeu-co-giao-depth.webp",
+    "sceneSrc": "/3d/book-pages/em-yeu-co-giao-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "yêu",
         "label": "Em yêu cô giáo · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"yêu\" trong bài Em yêu cô giáo.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 38,
         "yPct": 63
       },
@@ -3064,7 +3031,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chiều",
         "label": "Em yêu cô giáo · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chiều\" trong bài Em yêu cô giáo.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 53,
         "yPct": 59
       },
@@ -3072,7 +3039,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "giáo",
         "label": "Em yêu cô giáo · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"giáo\" trong bài Em yêu cô giáo.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 14,
         "yPct": 81
       },
@@ -3080,7 +3047,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chăm",
         "label": "Em yêu cô giáo · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chăm\" trong bài Em yêu cô giáo.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 79,
         "yPct": 83
       },
@@ -3127,17 +3094,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "HÈ VỀ TRÊN",
     "coverPosClass": "left-[58%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/he-ve-scene.webp",
-    "midSrc": "/3d/book-pages/he-ve-mid.webp",
-    "nearSrc": "/3d/book-pages/he-ve-near.webp",
-    "depthSrc": "/3d/book-pages/he-ve-depth.webp",
+    "sceneSrc": "/3d/book-pages/he-ve-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "sim",
         "label": "Hè về trên quê em · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"sim\" trong bài Hè về trên quê em.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 71
       },
@@ -3145,7 +3111,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "tim",
         "label": "Hè về trên quê em · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"tim\" trong bài Hè về trên quê em.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 58,
         "yPct": 65
       },
@@ -3153,7 +3119,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "um",
         "label": "Hè về trên quê em · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"um\" trong bài Hè về trên quê em.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 74,
         "yPct": 58
       },
@@ -3161,7 +3127,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chín",
         "label": "Hè về trên quê em · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chín\" trong bài Hè về trên quê em.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 19,
         "yPct": 84
       },
@@ -3169,7 +3135,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chen",
         "label": "Hè về trên quê em · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chen\" trong bài Hè về trên quê em.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 77,
         "yPct": 86
       }
@@ -3208,17 +3174,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÂU ĐỐ 1",
     "coverPosClass": "left-[50%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/do-em-chu-heo-scene.webp",
-    "midSrc": "/3d/book-pages/do-em-chu-heo-mid.webp",
-    "nearSrc": "/3d/book-pages/do-em-chu-heo-near.webp",
-    "depthSrc": "/3d/book-pages/do-em-chu-heo-depth.webp",
+    "sceneSrc": "/3d/book-pages/do-em-chu-heo-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "no",
         "label": "Câu đố 1: Con gì thở phì phò? · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"no\" trong bài Câu đố 1: Con gì thở phì phò?.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 75
       },
@@ -3226,7 +3191,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "to",
         "label": "Câu đố 1: Con gì thở phì phò? · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"to\" trong bài Câu đố 1: Con gì thở phì phò?.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 59,
         "yPct": 72
       },
@@ -3234,7 +3199,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "mắt",
         "label": "Câu đố 1: Con gì thở phì phò? · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"mắt\" trong bài Câu đố 1: Con gì thở phì phò?.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 76,
         "yPct": 58
       },
@@ -3242,7 +3207,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "híp",
         "label": "Câu đố 1: Con gì thở phì phò? · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"híp\" trong bài Câu đố 1: Con gì thở phì phò?.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 16,
         "yPct": 83
       },
@@ -3250,7 +3215,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "mồm",
         "label": "Câu đố 1: Con gì thở phì phò? · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"mồm\" trong bài Câu đố 1: Con gì thở phì phò?.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 85,
         "yPct": 86
       }
@@ -3289,17 +3254,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÂU ĐỐ 2",
     "coverPosClass": "left-[50%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/do-em-cai-tay-scene.webp",
-    "midSrc": "/3d/book-pages/do-em-cai-tay-mid.webp",
-    "nearSrc": "/3d/book-pages/do-em-cai-tay-near.webp",
-    "depthSrc": "/3d/book-pages/do-em-cai-tay-depth.webp",
+    "sceneSrc": "/3d/book-pages/do-em-cai-tay-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "giây",
         "label": "Câu đố 2: Nhỏ như cái kẹo · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"giây\" trong bài Câu đố 2: Nhỏ như cái kẹo.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 34,
         "yPct": 70
       },
@@ -3307,7 +3271,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "bánh",
         "label": "Câu đố 2: Nhỏ như cái kẹo · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"bánh\" trong bài Câu đố 2: Nhỏ như cái kẹo.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 56,
         "yPct": 68
       },
@@ -3315,7 +3279,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "giầy",
         "label": "Câu đố 2: Nhỏ như cái kẹo · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"giầy\" trong bài Câu đố 2: Nhỏ như cái kẹo.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 74,
         "yPct": 70
       },
@@ -3323,7 +3287,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "sạch",
         "label": "Câu đố 2: Nhỏ như cái kẹo · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"sạch\" trong bài Câu đố 2: Nhỏ như cái kẹo.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 15,
         "yPct": 81
       },
@@ -3331,7 +3295,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nhỏ",
         "label": "Câu đố 2: Nhỏ như cái kẹo · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"nhỏ\" trong bài Câu đố 2: Nhỏ như cái kẹo.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 73,
         "yPct": 86
       }
@@ -3370,17 +3334,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÂU ĐỐ 3",
     "coverPosClass": "left-[58%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/do-em-but-chi-scene.webp",
-    "midSrc": "/3d/book-pages/do-em-but-chi-mid.webp",
-    "nearSrc": "/3d/book-pages/do-em-but-chi-near.webp",
-    "depthSrc": "/3d/book-pages/do-em-but-chi-depth.webp",
+    "sceneSrc": "/3d/book-pages/do-em-but-chi-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "chân",
         "label": "Câu đố 3: Ruột dài từ mũi đến chân · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"chân\" trong bài Câu đố 3: Ruột dài từ mũi đến chân.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 33,
         "yPct": 69
       },
@@ -3388,7 +3351,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "ruột",
         "label": "Câu đố 3: Ruột dài từ mũi đến chân · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"ruột\" trong bài Câu đố 3: Ruột dài từ mũi đến chân.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 57,
         "yPct": 69
       },
@@ -3396,7 +3359,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "dài",
         "label": "Câu đố 3: Ruột dài từ mũi đến chân · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"dài\" trong bài Câu đố 3: Ruột dài từ mũi đến chân.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 77,
         "yPct": 69
       },
@@ -3404,7 +3367,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "mũi",
         "label": "Câu đố 3: Ruột dài từ mũi đến chân · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"mũi\" trong bài Câu đố 3: Ruột dài từ mũi đến chân.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 22,
         "yPct": 86
       },
@@ -3412,7 +3375,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "mòn",
         "label": "Câu đố 3: Ruột dài từ mũi đến chân · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"mòn\" trong bài Câu đố 3: Ruột dài từ mũi đến chân.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 75,
         "yPct": 85
       }
@@ -3451,17 +3414,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÂU ĐỐ 4",
     "coverPosClass": "left-[50%] top-[16%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/do-em-con-trau-scene.webp",
-    "midSrc": "/3d/book-pages/do-em-con-trau-mid.webp",
-    "nearSrc": "/3d/book-pages/do-em-con-trau-near.webp",
-    "depthSrc": "/3d/book-pages/do-em-con-trau-depth.webp",
+    "sceneSrc": "/3d/book-pages/do-em-con-trau-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "thừng",
         "label": "Câu đố 4: Đầu có hai sừng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"thừng\" trong bài Câu đố 4: Đầu có hai sừng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 37,
         "yPct": 59
       },
@@ -3469,7 +3431,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "sừng",
         "label": "Câu đố 4: Đầu có hai sừng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"sừng\" trong bài Câu đố 4: Đầu có hai sừng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 56,
         "yPct": 66
       },
@@ -3477,7 +3439,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "buộc",
         "label": "Câu đố 4: Đầu có hai sừng · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"buộc\" trong bài Câu đố 4: Đầu có hai sừng.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 74,
         "yPct": 66
       },
@@ -3485,7 +3447,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "khỏe",
         "label": "Câu đố 4: Đầu có hai sừng · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"khỏe\" trong bài Câu đố 4: Đầu có hai sừng.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 22,
         "yPct": 77
       },
@@ -3493,7 +3455,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "đầu",
         "label": "Câu đố 4: Đầu có hai sừng · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"đầu\" trong bài Câu đố 4: Đầu có hai sừng.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 65,
         "yPct": 86
       }
@@ -3532,17 +3494,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÂU ĐỐ 5",
     "coverPosClass": "left-[34%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/do-em-con-ong-scene.webp",
-    "midSrc": "/3d/book-pages/do-em-con-ong-mid.webp",
-    "nearSrc": "/3d/book-pages/do-em-con-ong-near.webp",
-    "depthSrc": "/3d/book-pages/do-em-con-ong-depth.webp",
+    "sceneSrc": "/3d/book-pages/do-em-con-ong-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "petals",
     "hotspots": [
       {
         "word": "bay",
         "label": "Câu đố 5: Bay khắp vườn cây · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"bay\" trong bài Câu đố 5: Bay khắp vườn cây.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 31,
         "yPct": 81
       },
@@ -3550,7 +3511,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "cây",
         "label": "Câu đố 5: Bay khắp vườn cây · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"cây\" trong bài Câu đố 5: Bay khắp vườn cây.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 62,
         "yPct": 74
       },
@@ -3558,7 +3519,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "gây",
         "label": "Câu đố 5: Bay khắp vườn cây · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"gây\" trong bài Câu đố 5: Bay khắp vườn cây.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 74,
         "yPct": 59
       },
@@ -3566,7 +3527,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "chăm",
         "label": "Câu đố 5: Bay khắp vườn cây · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"chăm\" trong bài Câu đố 5: Bay khắp vườn cây.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 15,
         "yPct": 79
       },
@@ -3574,7 +3535,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "suốt",
         "label": "Câu đố 5: Bay khắp vườn cây · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"suốt\" trong bài Câu đố 5: Bay khắp vườn cây.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 87,
         "yPct": 83
       }
@@ -3613,17 +3574,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÂU ĐỐ 6",
     "coverPosClass": "left-[34%] top-[13%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/do-em-ga-trong-scene.webp",
-    "midSrc": "/3d/book-pages/do-em-ga-trong-mid.webp",
-    "nearSrc": "/3d/book-pages/do-em-ga-trong-near.webp",
-    "depthSrc": "/3d/book-pages/do-em-ga-trong-depth.webp",
+    "sceneSrc": "/3d/book-pages/do-em-ga-trong-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "người",
         "label": "Câu đố 6: Sáng sớm tinh mơ · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"người\" trong bài Câu đố 6: Sáng sớm tinh mơ.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 71
       },
@@ -3631,7 +3591,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "lông",
         "label": "Câu đố 6: Sáng sớm tinh mơ · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"lông\" trong bài Câu đố 6: Sáng sớm tinh mơ.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 56,
         "yPct": 68
       },
@@ -3639,7 +3599,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "mượt",
         "label": "Câu đố 6: Sáng sớm tinh mơ · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"mượt\" trong bài Câu đố 6: Sáng sớm tinh mơ.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 17,
         "yPct": 81
       },
@@ -3647,7 +3607,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "sáng",
         "label": "Câu đố 6: Sáng sớm tinh mơ · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"sáng\" trong bài Câu đố 6: Sáng sớm tinh mơ.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 82,
         "yPct": 82
       },
@@ -3694,17 +3654,16 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÂU ĐỐ 7",
     "coverPosClass": "left-[50%] top-[16%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/do-em-luoi-cay-scene.webp",
-    "midSrc": "/3d/book-pages/do-em-luoi-cay-mid.webp",
-    "nearSrc": "/3d/book-pages/do-em-luoi-cay-near.webp",
-    "depthSrc": "/3d/book-pages/do-em-luoi-cay-depth.webp",
+    "sceneSrc": "/3d/book-pages/do-em-luoi-cay-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "sunbeams",
     "hotspots": [
       {
         "word": "gương",
         "label": "Câu đố 7: Lưỡi sáng bằng mặt gương · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"gương\" trong bài Câu đố 7: Lưỡi sáng bằng mặt gương.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 66
       },
@@ -3712,7 +3671,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "gang",
         "label": "Câu đố 7: Lưỡi sáng bằng mặt gương · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"gang\" trong bài Câu đố 7: Lưỡi sáng bằng mặt gương.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 56,
         "yPct": 65
       },
@@ -3720,7 +3679,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "thẳng",
         "label": "Câu đố 7: Lưỡi sáng bằng mặt gương · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"thẳng\" trong bài Câu đố 7: Lưỡi sáng bằng mặt gương.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 71,
         "yPct": 59
       },
@@ -3728,7 +3687,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "siêng",
         "label": "Câu đố 7: Lưỡi sáng bằng mặt gương · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"siêng\" trong bài Câu đố 7: Lưỡi sáng bằng mặt gương.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 17,
         "yPct": 83
       },
@@ -3736,7 +3695,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "lưỡi",
         "label": "Câu đố 7: Lưỡi sáng bằng mặt gương · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"lưỡi\" trong bài Câu đố 7: Lưỡi sáng bằng mặt gương.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 81,
         "yPct": 79
       }
@@ -3775,10 +3734,9 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
     "coverWord": "CÂU ĐỐ 8",
     "coverPosClass": "left-[50%] top-[19%] -translate-x-1/2",
     "coverColorClass": "text-[#2c1e16]/90",
-    "sceneSrc": "/3d/book-pages/do-em-hon-gach-scene.webp",
-    "midSrc": "/3d/book-pages/do-em-hon-gach-mid.webp",
-    "nearSrc": "/3d/book-pages/do-em-hon-gach-near.webp",
-    "depthSrc": "/3d/book-pages/do-em-hon-gach-depth.webp",
+    "sceneSrc": "/3d/book-pages/do-em-hon-gach-full.webp",
+    "midSrc": "",
+    "nearSrc": "",
     "atmosphere": "fireflies",
     "relightPreset": {
       "enabled": true,
@@ -3790,7 +3748,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "vuông",
         "label": "Câu đố 8: Nung ba bốn ngày · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"vuông\" trong bài Câu đố 8: Nung ba bốn ngày.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 35,
         "yPct": 66
       },
@@ -3798,7 +3756,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "hây",
         "label": "Câu đố 8: Nung ba bốn ngày · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"hây\" trong bài Câu đố 8: Nung ba bốn ngày.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 56,
         "yPct": 69
       },
@@ -3806,7 +3764,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "xây",
         "label": "Câu đố 8: Nung ba bốn ngày · Lớp giữa",
         "hint": "Chạm để nghe đánh vần tiếng \"xây\" trong bài Câu đố 8: Nung ba bốn ngày.",
-        "plane": "mid",
+        "plane": "scene",
         "xPct": 74,
         "yPct": 67
       },
@@ -3814,7 +3772,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "bằng",
         "label": "Câu đố 8: Nung ba bốn ngày · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"bằng\" trong bài Câu đố 8: Nung ba bốn ngày.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 16,
         "yPct": 83
       },
@@ -3822,7 +3780,7 @@ const RAW_LIVING_BOOK_PAGES: Record<string, LivingBookPageManifest> = {
         "word": "nung",
         "label": "Câu đố 8: Nung ba bốn ngày · Tiền cảnh",
         "hint": "Chạm để nghe đánh vần tiếng \"nung\" trong bài Câu đố 8: Nung ba bốn ngày.",
-        "plane": "near",
+        "plane": "scene",
         "xPct": 85,
         "yPct": 85
       }

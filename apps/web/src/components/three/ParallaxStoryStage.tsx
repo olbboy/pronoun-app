@@ -152,22 +152,21 @@ export function ParallaxStoryStage({
       const [midOx, midOy] = spec.midBaseOffset ?? [0, 0];
       const [nearOx, nearOy] = spec.nearBaseOffset ?? [0, 0];
 
-      // Distinct depth plane velocities following `nano-banana-parallax`
       const sx = px * 1.1;
-      const sy = py * 0.85;
-      const sScale = 1.07 + sc * 0.035;
+      const sy = py * 0.8;
+      const sScale = 1.06 + sc * 0.03;
 
-      const tx = px * 2.0;
-      const ty = py * 1.3 - sc * 3.5;
+      const tx = px * 1.9;
+      const ty = py * 1.2 - sc * 3.0;
 
-      const mx = midOx + px * 3.1;
-      const my = midOy + py * 2.0 - sc * 2.0;
-      const mScale = 1.07 + sc * 0.05;
+      const mx = midOx + px * 2.6;
+      const my = midOy + py * 1.6 - sc * 1.8;
+      const mScale = 1.06 + sc * 0.04;
 
-      // Near-lens foreground moves in OPPOSING direction for unmistakable 2.5D parallax
-      const nx = nearOx - px * 4.8;
-      const ny = nearOy - py * 2.8 - sc * 3.2;
-      const nScale = 1.08 + sc * 0.08;
+      // Crisp opposing foreground motion tuned for iPad Retina sharpness
+      const nx = nearOx - px * 3.4;
+      const ny = nearOy - py * 2.1 - sc * 2.6;
+      const nScale = 1.07 + sc * 0.06;
 
       if (sceneLayerRef.current) {
         sceneLayerRef.current.style.transform = `translate3d(${sx.toFixed(2)}%, ${sy.toFixed(2)}%, 0) scale(${sScale.toFixed(3)})`;
@@ -300,16 +299,16 @@ export function ParallaxStoryStage({
     const [nearOx, nearOy] = spec.nearBaseOffset ?? [0, 0];
     const px = val / 100;
     if (sceneLayerRef.current) {
-      sceneLayerRef.current.style.transform = `translate3d(${(px * 1.1).toFixed(2)}%, 0%, 0) scale(1.07)`;
+      sceneLayerRef.current.style.transform = `translate3d(${(px * 1.1).toFixed(2)}%, 0%, 0) scale(1.06)`;
     }
     if (titleLayerRef.current) {
-      titleLayerRef.current.style.transform = `translate3d(${(px * 2.0).toFixed(2)}%, 0%, 0)`;
+      titleLayerRef.current.style.transform = `translate3d(${(px * 1.9).toFixed(2)}%, 0%, 0)`;
     }
     if (midLayerRef.current) {
-      midLayerRef.current.style.transform = `translate3d(${(midOx + px * 3.1).toFixed(2)}%, ${midOy}%, 0) scale(1.07)`;
+      midLayerRef.current.style.transform = `translate3d(${(midOx + px * 2.6).toFixed(2)}%, ${midOy}%, 0) scale(1.06)`;
     }
     if (nearLayerRef.current) {
-      nearLayerRef.current.style.transform = `translate3d(${(nearOx - px * 4.8).toFixed(2)}%, ${nearOy}%, 0) scale(1.08)`;
+      nearLayerRef.current.style.transform = `translate3d(${(nearOx - px * 3.4).toFixed(2)}%, ${nearOy}%, 0) scale(1.07)`;
     }
   }
 
@@ -417,7 +416,7 @@ export function ParallaxStoryStage({
         {/* PLANE 1: z-scene (Opaque Background World) */}
         <div
           ref={sceneLayerRef}
-          className="pointer-events-none absolute inset-0 z-10 will-change-transform"
+          className="pointer-events-none absolute inset-0 z-10 [backface-visibility:hidden]"
           style={{ opacity: showScene ? 1 : 0, transition: 'opacity 260ms ease' }}
         >
           <img
@@ -428,12 +427,12 @@ export function ParallaxStoryStage({
           />
         </div>
 
-        {/* PLANE 2: Monumental Z-Sandwiched Typography (Behind z-mid & z-near, in front of z-scene!) */}
+        {/* PLANE 2: Monumental Z-Sandwiched Typography */}
         {layerFilter === 'all' && (
           <div
             ref={titleLayerRef}
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 z-20 will-change-transform"
+            className="pointer-events-none absolute inset-0 z-20 [backface-visibility:hidden]"
           >
             <div
               className={`absolute whitespace-nowrap font-display font-extrabold tracking-tight ${activeScene.coverPosClass} ${activeScene.coverColorClass}`}
@@ -456,7 +455,7 @@ export function ParallaxStoryStage({
         {/* PLANE 3: z-mid (Native RGBA Midground Grounded Subject) */}
         <div
           ref={midLayerRef}
-          className="pointer-events-none absolute inset-0 z-30 will-change-transform"
+          className="pointer-events-none absolute inset-0 z-30 [backface-visibility:hidden]"
           style={{ opacity: showMid ? 1 : 0, transition: 'opacity 260ms ease' }}
         >
           <img
@@ -468,10 +467,10 @@ export function ParallaxStoryStage({
           />
         </div>
 
-        {/* PLANE 4: z-near (Native RGBA Near-Lens Foreground Frame — Opposing Parallax + Optional Bokeh) */}
+        {/* PLANE 4: z-near (Native RGBA Near-Lens Foreground Frame) */}
         <div
           ref={nearLayerRef}
-          className="pointer-events-none absolute inset-0 z-40 will-change-transform"
+          className="pointer-events-none absolute inset-0 z-40 [backface-visibility:hidden]"
           style={{
             opacity: showNear ? 1 : 0,
             filter: dofBokeh ? 'blur(1.4px)' : 'none',

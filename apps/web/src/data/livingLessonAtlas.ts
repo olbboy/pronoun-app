@@ -45,8 +45,8 @@ const BIOME_WORLDS: Record<string, BiomeWorld> = {
   veranda: {
     id: 'veranda',
     label: 'Hiên Nhà Ấm',
-    sceneSrc: '/3d/book-pages/td-02-scene.webp',
-    nearSrc: '/3d/book-pages/td-02-near.webp',
+    sceneSrc: '/illustrations/hero-village.webp',
+    nearSrc: '/3d/book-pages/td-01-near.webp',
     coverColorClass: 'text-[#2c1e16]/90',
     atmosphere: 'sunbeams',
   },
