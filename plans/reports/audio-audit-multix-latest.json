@@ -1,5 +1,5 @@
 {
-  "auditedAt": "2026-12-20T02:44:13.960Z",
+  "auditedAt": "2026-12-20T03:20:16.906Z",
   "mode": "media-verify-only",
   "model": "gemini-2.5-flash",
   "clipsAudited": 294,
@@ -8,43 +8,43 @@
       "reelId": "letters",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -7.1
+      "truePeakDbtp": -2.4
     },
     {
       "reelId": "digraphs",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -6.7
+      "truePeakDbtp": -4
     },
     {
       "reelId": "tones",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -7.6
+      "truePeakDbtp": -2.1
     },
     {
       "reelId": "words",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -7
+      "truePeakDbtp": -2.3
     },
     {
       "reelId": "spell",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -6.2
+      "truePeakDbtp": -1.8
     },
     {
       "reelId": "tone-spell",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -7.6
+      "truePeakDbtp": -1.5
     },
     {
       "reelId": "rimes",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -4.6
+      "truePeakDbtp": -1.2
     },
     {
       "reelId": "praise",

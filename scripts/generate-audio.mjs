@@ -107,8 +107,8 @@ const VBEE_PRECISION_KEYS = new Set([
 /** Optional per-word [minRatio, maxRatio] overrides if carrier-syllable slicing is ever enabled for a word */
 const SLICE_RATIO_OVERRIDES = {};
 
-/** Escape hatch: words that specifically need "tiếng <word>." carrier slicing instead of native bare "<word>." on Vbee 2.0 */
-const CARRIER_SLICE_WORD_KEYS = new Set();
+/** Escape hatch: words that specifically need "tiếng <word>." carrier slicing instead of native bare "<word>." */
+const CARRIER_SLICE_WORD_KEYS = new Set(['words/cua']);
 
 // 29 MOET GDPT 2018 letters (Thông tư 17/2009, 28/2016, SGK Kết nối tri thức tr. 12–13)
 const LETTERS = [
