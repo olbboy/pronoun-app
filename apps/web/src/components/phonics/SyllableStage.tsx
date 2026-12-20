@@ -67,29 +67,29 @@ export function SyllableStage({
   return (
     <div
       className={cn(
-        'rounded-3xl bg-card shadow-craft-md border border-border/70',
-        compact ? 'p-4 sm:p-5' : 'p-5 sm:p-7'
+        'rounded-[28px] bg-card shadow-craft-md border border-border/75',
+        compact ? 'p-4 sm:p-5' : 'p-4 sm:p-6'
       )}
     >
-      {/* Montessori wooden blending rail */}
+      {/* Montessori wooden blending rail (stays balanced on a single row on 375px/390px mobile — zero orphan `=`!) */}
       <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-between">
-        <div className="flex flex-wrap items-center justify-center gap-2.5 sm:justify-start">
-          <div className="flex min-h-[60px] min-w-[64px] items-center justify-center rounded-2xl bg-ocean-soft px-3.5 font-display text-2xl font-bold text-ocean-ink">
+        <div className="flex flex-nowrap items-center justify-center gap-1.5 sm:gap-2.5 sm:justify-start">
+          <div className="flex min-h-[54px] min-w-[50px] items-center justify-center rounded-2xl bg-ocean-soft px-2.5 font-display text-xl font-bold text-ocean-ink sm:min-h-[60px] sm:min-w-[64px] sm:px-3.5 sm:text-2xl">
             {result.valid && result.autoFixed ? result.autoFixed.fixedOnset : onset || '—'}
           </div>
-          <span className="font-display text-2xl font-bold text-muted-foreground" aria-hidden="true">
+          <span className="font-display text-xl font-bold text-muted-foreground sm:text-2xl" aria-hidden="true">
             +
           </span>
-          <div className="flex min-h-[60px] min-w-[68px] items-center justify-center rounded-2xl bg-coral-soft px-3.5 font-display text-2xl font-bold text-coral-ink">
+          <div className="flex min-h-[54px] min-w-[52px] items-center justify-center rounded-2xl bg-coral-soft px-2.5 font-display text-xl font-bold text-coral-ink sm:min-h-[60px] sm:min-w-[68px] sm:px-3.5 sm:text-2xl">
             {rime}
           </div>
-          <span className="font-display text-2xl font-bold text-muted-foreground" aria-hidden="true">
+          <span className="font-display text-xl font-bold text-muted-foreground sm:text-2xl" aria-hidden="true">
             =
           </span>
           <div
             className={cn(
-              'flex min-h-[72px] min-w-[116px] items-center justify-center rounded-3xl px-5 font-display font-extrabold tracking-wide transition-transform duration-200',
-              compact ? 'text-4xl' : 'text-5xl sm:text-6xl',
+              'flex min-h-[62px] min-w-[92px] items-center justify-center rounded-[20px] px-3.5 font-display font-extrabold tracking-wide transition-transform duration-150 ease-[var(--ease-ui)] sm:min-h-[72px] sm:min-w-[116px] sm:rounded-3xl sm:px-5',
+              compact ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-6xl',
               result.valid
                 ? 'bg-honey-soft text-foreground ring-2 ring-honey/45'
                 : 'bg-muted text-muted-foreground'
@@ -99,12 +99,12 @@ export function SyllableStage({
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex w-full items-center justify-center gap-3 sm:w-auto sm:justify-end">
           {wordItem?.illustrationKey && !compact ? (
             <IllustrationFrame
               illustrationKey={wordItem.illustrationKey}
               alt={wordItem.meaning}
-              className="h-20 w-20 shrink-0 rounded-2xl"
+              className="h-16 w-16 shrink-0 rounded-2xl sm:h-20 sm:w-20"
             />
           ) : null}
 
@@ -115,7 +115,7 @@ export function SyllableStage({
             disabled={!result.valid}
             onClick={handleSpeakSlowly}
             aria-label={result.valid ? `Nghe đánh vần tiếng ${result.word}` : 'Chưa ghép được tiếng'}
-            className="min-h-14"
+            className="min-h-14 flex-1 ps-5 pe-6 sm:flex-initial"
           >
             <Volume2 className={cn('h-5 w-5', isPlaying && 'animate-pulse')} />
             <span>Nghe đánh vần</span>

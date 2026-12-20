@@ -69,7 +69,7 @@ const TAP1_SEEDS: readonly RawLessonSeed[] = [
   {
     n: 3, sec: 'sec-1', p: 'tr. 8', kind: 'letter',
     title: 'Bài 3: a', subtitle: 'cái ca → ca → a · bà · quả cà',
-    focus: ['a'], ladders: [['a', 'cái ca', 'ca', 'vowel']],
+    focus: ['a'], ladders: [['a', 'cái ca', 'ca', 'vowel', 'cai-ca']],
     words: ['ca', 'cà', 'bà'], trace: 'a',
   },
   {

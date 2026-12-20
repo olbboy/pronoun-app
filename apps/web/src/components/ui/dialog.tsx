@@ -32,7 +32,7 @@ export const DialogContent = React.forwardRef<
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
-        'fixed left-1/2 top-1/2 z-50 w-[min(92vw,30rem)] max-h-[88dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-3xl bg-card p-6 shadow-craft-lg border border-border focus:outline-none',
+        'fixed left-1/2 top-1/2 z-50 w-[min(92vw,30rem)] max-h-[88dvh] -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain rounded-[28px] bg-card p-6 shadow-craft-lg border border-border transition-[opacity,transform] duration-200 ease-[var(--ease-ui)] data-[state=open]:opacity-100 data-[state=open]:scale-100 data-[state=closed]:opacity-0 data-[state=closed]:scale-[0.96] focus:outline-none',
         className
       )}
       {...props}
@@ -40,7 +40,7 @@ export const DialogContent = React.forwardRef<
       {children}
       <DialogPrimitive.Close
         aria-label="Đóng hộp thoại"
-        className="absolute right-4 top-4 inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+        className="absolute right-4 top-4 inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl text-muted-foreground transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] hover:bg-muted hover:text-foreground enabled:active:scale-[0.96] cursor-pointer"
       >
         <X className="h-5 w-5" />
       </DialogPrimitive.Close>

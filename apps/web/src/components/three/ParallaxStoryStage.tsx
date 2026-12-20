@@ -1,6 +1,6 @@
 import { audioEngine } from '@/lib/audio-engine';
 import { getSpellAudioKeyForWord, spellSyllable } from '@vanvui/phonics-engine';
-import { Eye, Layers, MoveHorizontal, Sparkles, Volume2 } from 'lucide-react';
+import { Eye, Layers, MoveHorizontal, SlidersHorizontal, Sparkles, Volume2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
 export type ParallaxLayerFilter = 'all' | 'scene' | 'mid' | 'near';
@@ -117,6 +117,7 @@ export function ParallaxStoryStage({
   const [sceneId, setSceneId] = useState<ParallaxSceneSpec['id']>('s1');
   const [layerFilter, setLayerFilter] = useState<ParallaxLayerFilter>('all');
   const [dofBokeh, setDofBokeh] = useState<boolean>(false);
+  const [showControls, setShowControls] = useState<boolean>(false);
   const [sliderX, setSliderX] = useState<number>(0);
 
   const activeScene = PARALLAX_SCENES.find((s) => s.id === sceneId) ?? PARALLAX_SCENES[0]!;
@@ -318,10 +319,10 @@ export function ParallaxStoryStage({
 
   return (
     <div
-      className={`overflow-hidden rounded-[2rem] border border-border/80 bg-[#141a1d] text-white shadow-craft-lg ${className}`}
+      className={`overflow-hidden rounded-[28px] border border-border/80 bg-card text-foreground shadow-craft-lg ${className}`}
     >
-      {/* Top Scene Switcher + 3-Layer Depth Inspector */}
-      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-white/10 bg-[#182024] px-4 py-3">
+      {/* Warm Sunlit Scene Switcher + Quiet Collapsible Layer Controls */}
+      <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-border/70 bg-background/85 px-4 py-3">
         <div className="flex flex-wrap items-center gap-1.5">
           {PARALLAX_SCENES.map((s) => {
             const active = s.id === sceneId;
@@ -335,10 +336,10 @@ export function ParallaxStoryStage({
                   setLayerFilter('all');
                 }}
                 aria-pressed={active}
-                className={`min-h-9 rounded-full px-3.5 py-1.5 text-xs font-extrabold transition ${
+                className={`min-h-10 rounded-full px-3.5 py-1.5 font-display text-xs font-extrabold transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
                   active
-                    ? 'bg-amber-300 text-slate-950 shadow-sm'
-                    : 'bg-white/10 text-white/90 hover:bg-white/20'
+                    ? 'tile-honey-solid shadow-craft-sm'
+                    : 'border border-border/80 bg-card text-foreground hover:bg-muted'
                 }`}
               >
                 {s.shortTitle}
@@ -348,57 +349,76 @@ export function ParallaxStoryStage({
         </div>
 
         {!compact && (
-          <div className="flex flex-wrap items-center gap-1.5">
-            <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/15 bg-black/30 p-1">
-              <Layers className="ml-2 mr-1 hidden h-3.5 w-3.5 text-amber-200 sm:block" />
-              {(
-                [
-                  { id: 'all', label: 'Cả 3 lớp' },
-                  { id: 'scene', label: 'Nền xa' },
-                  { id: 'mid', label: 'Lớp giữa' },
-                  { id: 'near', label: 'Tiền cảnh' },
-                ] as const
-              ).map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => {
-                    audioEngine.playWoodTap(480);
-                    setLayerFilter(m.id);
-                  }}
-                  aria-pressed={layerFilter === m.id}
-                  className={`min-h-9 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
-                    layerFilter === m.id
-                      ? 'bg-white text-slate-950'
-                      : 'text-white/80 hover:bg-white/15'
-                  }`}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
-
-            <button
-              type="button"
-              onClick={() => {
-                audioEngine.playWoodTap(460);
-                setDofBokeh((v) => !v);
-              }}
-              aria-pressed={dofBokeh}
-              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-bold transition ${
-                dofBokeh
-                  ? 'border-teal-200 bg-teal-200 text-slate-950'
-                  : 'border-white/20 bg-white/8 text-white/85 hover:bg-white/15'
-              }`}
-            >
-              <Eye className="h-3.5 w-3.5" />
-              <span>Xóa phông</span>
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playWoodTap(470);
+              setShowControls((v) => !v);
+            }}
+            aria-expanded={showControls}
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-xs font-bold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
+              showControls
+                ? 'border-ocean/40 bg-ocean-soft text-ocean-ink'
+                : 'border-border/80 bg-card text-muted-foreground hover:bg-muted hover:text-foreground'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>Lớp tranh</span>
+          </button>
         )}
       </div>
 
-      {/* Shared 16:9 Multi-Plane 2.5D Elastic Overscan Stage */}
+      {!compact && showControls && (
+        <div className="flex flex-wrap items-center gap-2 border-b border-border/60 bg-muted/45 px-4 py-2">
+          <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-border/75 bg-card p-1">
+            <Layers className="ml-2 mr-0.5 hidden h-3.5 w-3.5 text-ocean sm:block" />
+            {(
+              [
+                { id: 'all', label: 'Cả 3 lớp' },
+                { id: 'scene', label: 'Nền xa' },
+                { id: 'mid', label: 'Lớp giữa' },
+                { id: 'near', label: 'Tiền cảnh' },
+              ] as const
+            ).map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                onClick={() => {
+                  audioEngine.playWoodTap(480);
+                  setLayerFilter(m.id);
+                }}
+                aria-pressed={layerFilter === m.id}
+                className={`min-h-9 rounded-full px-2.5 py-1 font-display text-[11px] font-bold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
+                  layerFilter === m.id
+                    ? 'bg-ocean text-primary-foreground shadow-craft-sm'
+                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                }`}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playWoodTap(460);
+              setDofBokeh((v) => !v);
+            }}
+            aria-pressed={dofBokeh}
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-[11px] font-bold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
+              dofBokeh
+                ? 'border-jade bg-jade text-primary-foreground'
+                : 'border-border/80 bg-card text-foreground hover:bg-muted'
+            }`}
+          >
+            <Eye className="h-3.5 w-3.5" />
+            <span>Xóa phông</span>
+          </button>
+        </div>
+      )}
+
+      {/* Shared 16:9 Multi-Plane Elastic Overscan Stage */}
       <div
         ref={containerRef}
         onPointerMove={handlePointerMove}
@@ -407,7 +427,7 @@ export function ParallaxStoryStage({
         style={{
           background:
             layerFilter === 'all' || layerFilter === 'scene'
-              ? '#0e1418'
+              ? '#f4ede0'
               : 'repeating-conic-gradient(#1c252f 0% 25%, #273340 0% 50%) 50% / 28px 28px',
         }}
         role="application"
@@ -503,10 +523,10 @@ export function ParallaxStoryStage({
                 }}
                 style={{ left: `${spot.xPct}%`, top: `${spot.yPct}%` }}
                 aria-label={`Nghe đánh vần tiếng ${spot.word} (${spot.label})`}
-                className={`absolute z-50 hidden min-h-9 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-extrabold shadow-lg backdrop-blur-md transition-colors hover:scale-105 sm:inline-flex ${
+                className={`absolute z-50 hidden min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-xs font-extrabold shadow-craft-md backdrop-blur-md transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] sm:inline-flex cursor-pointer ${
                   isSel
-                    ? 'border-amber-200 bg-amber-300/95 text-slate-950 ring-4 ring-amber-300/35'
-                    : 'border-white/55 bg-slate-950/74 text-white hover:border-amber-200 hover:bg-slate-900/92'
+                    ? 'border-honey bg-honey text-foreground ring-4 ring-honey/35'
+                    : 'border-black/12 bg-card/94 text-foreground hover:border-honey hover:bg-honey-soft'
                 }`}
               >
                 <Volume2 className="h-3.5 w-3.5 shrink-0" />
@@ -516,8 +536,8 @@ export function ParallaxStoryStage({
           })}
       </div>
 
-      {/* Mobile Clean Phonetic Word Pill Strip (< sm keeps the 16:9 2.5D artwork 100% uncluttered!) */}
-      <div className="flex flex-wrap items-center gap-1.5 border-t border-white/10 bg-[#172126] px-4 py-2.5 sm:hidden">
+      {/* Mobile Clean Phonetic Word Pill Strip (< sm keeps the 16:9 artwork 100% uncluttered!) */}
+      <div className="flex flex-wrap items-center gap-1.5 border-t border-border/65 bg-background/75 px-3.5 py-2.5 sm:hidden">
         {activeScene.hotspots.map((spot) => {
           const isSel = activeSpot.word === spot.word;
           return (
@@ -525,10 +545,10 @@ export function ParallaxStoryStage({
               key={`mob-${activeScene.id}-${spot.word}`}
               type="button"
               onClick={() => speakSpot(spot)}
-              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-extrabold transition ${
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-xs font-extrabold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
                 isSel
-                  ? 'border-amber-300 bg-amber-300 text-slate-950'
-                  : 'border-white/15 bg-white/10 text-white/90'
+                  ? 'border-honey bg-honey text-foreground shadow-craft-sm'
+                  : 'border-border/80 bg-card text-foreground'
               }`}
             >
               <Volume2 className="h-3.5 w-3.5" />
@@ -538,33 +558,33 @@ export function ParallaxStoryStage({
         })}
       </div>
 
-      {/* Bottom Interactive Word Callout + Mobile/Keyboard 2.5D Angle Slider */}
-      <div className="flex flex-col gap-3 border-t border-white/10 bg-[#141c20] px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+      {/* Bottom Interactive Word Callout + Warm Tilt Slider */}
+      <div className="flex flex-col gap-3 border-t border-border/70 bg-background/90 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={() => speakSpot(activeSpot)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-300 text-slate-950 shadow transition hover:scale-105"
+            className="tile-tactile tile-honey-solid flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl cursor-pointer"
             aria-label={`Đọc lại tiếng ${activeSpot.word}`}
           >
             <Volume2 className="h-5 w-5" />
           </button>
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-2">
-              <span className="font-display text-xl font-extrabold text-amber-200">
+              <span className="font-display text-xl font-extrabold text-foreground">
                 {activeSpot.word}
               </span>
-              <span className="text-xs font-bold text-white/75">({activeSpot.label})</span>
-              <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-teal-200">
+              <span className="text-xs font-bold text-muted-foreground">({activeSpot.label})</span>
+              <span className="inline-flex items-center gap-1 rounded-full bg-jade-soft px-2 py-0.5 text-[10px] font-bold text-jade-ink">
                 <Sparkles className="h-3 w-3" /> Tranh nhiều lớp
               </span>
             </div>
-            <p className="truncate text-xs text-slate-300">{activeSpot.hint}</p>
+            <p className="truncate text-xs text-muted-foreground">{activeSpot.hint}</p>
           </div>
         </div>
 
-        <label className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold text-amber-100">
-          <MoveHorizontal className="h-4 w-4 shrink-0 text-amber-300" />
+        <label className="flex items-center gap-2.5 rounded-2xl border border-border/75 bg-card px-3 py-1 font-display text-xs font-bold text-foreground shadow-craft-sm">
+          <MoveHorizontal className="h-4 w-4 shrink-0 text-coral" />
           <span className="whitespace-nowrap">Nghiêng tranh</span>
           <input
             type="range"
@@ -572,7 +592,7 @@ export function ParallaxStoryStage({
             max={100}
             value={sliderX}
             onChange={(e) => handleSliderChange(Number(e.target.value))}
-            className="h-9 w-24 cursor-pointer accent-amber-300 sm:w-28"
+            className="h-9 w-24 cursor-pointer accent-coral sm:w-28"
             aria-label="Nghiêng góc nhìn tranh nhiều lớp"
           />
         </label>

@@ -70,7 +70,7 @@ export function PhonemeTile({
           className="mt-1.5 h-1.5 w-10 overflow-hidden rounded-full bg-foreground/12"
         >
           <span
-            className="block h-full rounded-full bg-bamboo transition-all duration-300"
+            className="block h-full rounded-full bg-bamboo transition-[width] duration-300 ease-[var(--ease-ui)]"
             style={{ width: `${Math.round(Math.min(1, Math.max(0, masteryRatio)) * 100)}%` }}
           />
         </span>

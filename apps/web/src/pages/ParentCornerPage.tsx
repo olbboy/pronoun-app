@@ -539,7 +539,7 @@ export function ParentCornerPage() {
                       Giọng đọc Vùng miền &amp; Âm lượng riêng biệt
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Chọn giọng Miền Bắc (Cô Huyền) hoặc Miền Nam (Cô Mai) và chỉnh âm lượng độc lập tới 150%.
+                      Chọn giọng Miền Bắc (Cô Huyền) hoặc Miền Nam (Cô Mai) và chỉnh âm lượng riêng cho từng giọng (20%–100%).
                     </p>
                   </div>
                   <Badge variant="bamboo">Bắc · Nam</Badge>
@@ -682,7 +682,7 @@ export function ParentCornerPage() {
 
               {/* Voice speed */}
               <div className="space-y-1.5">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <Label>Tốc độ giọng đọc Tiếng Việt</Label>
                   <span className="font-display text-sm font-bold tabular-nums text-muted-foreground">
                     {Math.abs(state.settings.audioSpeed - 1.0) < 0.015
@@ -732,7 +732,7 @@ export function ParentCornerPage() {
 
                 <form onSubmit={handleRestoreSubmit} className="mt-3 flex gap-2">
                   <Input
-                    placeholder="Nhập mã máy khác (vd: GA-4829)"
+                    placeholder="VD: GA-4829"
                     value={syncInput}
                     onChange={(e) => setSyncInput(e.target.value.toUpperCase())}
                     aria-label="Nhập Mã gia đình để khôi phục"

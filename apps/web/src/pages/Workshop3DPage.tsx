@@ -1,22 +1,16 @@
 import { AppShell } from '@/components/layout/AppShell';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { audioEngine } from '@/lib/audio-engine';
 import {
-  ArrowRight,
-  Box,
-  Compass,
   Landmark,
   Layers,
-  Music,
   Sparkles,
   Sun,
   Wand2,
   Waves,
 } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
-import { Link } from 'react-router-dom';
 
 const ParallaxStoryStage = lazy(() =>
   import('@/components/three/ParallaxStoryStage').then((m) => ({ default: m.ParallaxStoryStage })),
@@ -57,33 +51,16 @@ export function Workshop3DPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        {/* Header — Clean Storybook 3D World Explorer */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div>
-            <Badge variant="honey">Thế Giới 3D Tương Tác</Badge>
-            <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-              Khám Phá Ngôi Làng &amp; Đồ Chơi 3D
-            </h1>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Dạo chơi qua làng quê mùa xuân, thuyền buồm trên biển hoàng hôn, đình làng cổ, bộ sưu tập 6 đồ chơi dân gian xoay mọi góc và góc tự tạo tranh nổi từ ảnh của bé.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            <Button asChild size="sm" variant="outline" className="min-h-11 rounded-2xl">
-              <Link to="/ghep-van">
-                <Box className="h-4 w-4 text-ocean" />
-                <span>Bàn ghép gỗ</span>
-              </Link>
-            </Button>
-            <Button asChild size="sm" variant="outline" className="min-h-11 rounded-2xl">
-              <Link to="/thanh-dieu">
-                <Music className="h-4 w-4 text-coral" />
-                <span>Đồi 6 dấu thanh</span>
-              </Link>
-            </Button>
-          </div>
+      <div className="space-y-5">
+        {/* Clean Storybook 3D World Explorer Header (Zero duplicate dock links!) */}
+        <div>
+          <Badge variant="honey">Thế Giới 3D Tương Tác</Badge>
+          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+            Khám Phá Ngôi Làng &amp; Đồ Chơi 3D
+          </h1>
+          <p className="mt-0.5 max-w-2xl text-sm text-muted-foreground">
+            Chạm vào từng cảnh vật trong làng quê, biển hoàng hôn, đình làng và đồ chơi dân gian để nghe đánh vần.
+          </p>
         </div>
 
         {/* 4-Tab Studio 3D Showcase */}
@@ -151,9 +128,9 @@ export function Workshop3DPage() {
                         setVisualMode('parallax');
                       }}
                       aria-pressed={visualMode === 'parallax'}
-                      className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition ${
+                      className={`inline-flex min-h-9 items-center gap-1.5 rounded-[10px] px-3 py-1.5 font-display text-xs font-extrabold transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
                         visualMode === 'parallax'
-                          ? 'bg-primary text-primary-foreground shadow-sm'
+                          ? 'bg-primary text-primary-foreground shadow-craft-sm'
                           : 'text-muted-foreground hover:bg-secondary'
                       }`}
                     >
@@ -167,9 +144,9 @@ export function Workshop3DPage() {
                         setVisualMode('relight');
                       }}
                       aria-pressed={visualMode === 'relight'}
-                      className={`inline-flex min-h-9 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-extrabold transition ${
+                      className={`inline-flex min-h-9 items-center gap-1.5 rounded-[10px] px-3 py-1.5 font-display text-xs font-extrabold transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
                         visualMode === 'relight'
-                          ? 'bg-primary text-primary-foreground shadow-sm'
+                          ? 'bg-primary text-primary-foreground shadow-craft-sm'
                           : 'text-muted-foreground hover:bg-secondary'
                       }`}
                     >
@@ -229,61 +206,6 @@ export function Workshop3DPage() {
             )}
           </TabsContent>
         </Tabs>
-
-        {/* Cross-Links to Dedicated Learning Labs */}
-        <section className="grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
-          <Link
-            to="/tap-doc"
-            className="group flex items-center justify-between gap-3 rounded-3xl border border-coral/35 bg-coral-soft/40 p-4 shadow-craft-sm transition hover:border-coral hover:shadow-craft-md"
-          >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-coral">Góc Tập Đọc</p>
-              <p className="mt-0.5 font-display text-base font-extrabold text-foreground">
-                Thơ vui, truyện ngắn &amp; câu đố
-              </p>
-            </div>
-            <ArrowRight className="h-5 w-5 shrink-0 text-coral transition group-hover:translate-x-1" />
-          </Link>
-
-          <Link
-            to="/ghep-van"
-            className="group flex items-center justify-between gap-3 rounded-3xl border border-border/80 bg-card p-4 shadow-craft-sm transition hover:border-ocean/60 hover:shadow-craft-md"
-          >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-ocean">Bàn Ghép Vần</p>
-              <p className="mt-0.5 font-display text-base font-extrabold text-foreground">
-                Chạm khối gỗ ghép chữ vui
-              </p>
-            </div>
-            <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-ocean" />
-          </Link>
-
-          <Link
-            to="/thanh-dieu"
-            className="group flex items-center justify-between gap-3 rounded-3xl border border-border/80 bg-card p-4 shadow-craft-sm transition hover:border-coral/60 hover:shadow-craft-md"
-          >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-coral">Đồi 6 Dấu Thanh</p>
-              <p className="mt-0.5 font-display text-base font-extrabold text-foreground">
-                Bi Nắng lăn theo 6 đường dấu
-              </p>
-            </div>
-            <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-coral" />
-          </Link>
-
-          <Link
-            to="/hoc"
-            className="group flex items-center justify-between gap-3 rounded-3xl border border-border/80 bg-card p-4 shadow-craft-sm transition hover:border-jade/60 hover:shadow-craft-md"
-          >
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-jade">Ngôi Làng Học Vần</p>
-              <p className="mt-0.5 font-display text-base font-extrabold text-foreground">
-                Lộ trình 6 chặng &amp; 125 bài
-              </p>
-            </div>
-            <Compass className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:rotate-12 group-hover:text-jade" />
-          </Link>
-        </section>
       </div>
     </AppShell>
   );

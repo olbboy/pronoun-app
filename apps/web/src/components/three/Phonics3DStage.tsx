@@ -1141,7 +1141,7 @@ export function Phonics3DStage({
             <button
               type="button"
               onClick={() => onBlockTap?.('result')}
-              className="ml-1 inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-amber-400 px-3 py-1 font-display text-xs font-extrabold text-stone-950 transition-transform active:scale-95 cursor-pointer"
+              className="ml-1 inline-flex min-h-9 items-center gap-1.5 rounded-xl bg-amber-400 px-3 py-1 font-display text-xs font-extrabold text-stone-950 transition-transform duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer"
             >
               <Volume2 className="h-3.5 w-3.5" />
               <span>Nghe</span>

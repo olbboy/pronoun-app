@@ -13,7 +13,6 @@ import {
 import { Input } from '@/components/ui/input';
 import { Progress } from '@/components/ui/progress';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { getExploreLandmarks, WORLD_ACCENT_STYLES } from '@/components/world/worldDestinations';
 import { audioEngine } from '@/lib/audio-engine';
 import { useAppStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
@@ -103,12 +102,10 @@ const STAGE_STYLES: Record<
 
 const WINDING_OFFSETS = [
   'translate-x-0',
-  'translate-x-6 sm:translate-x-12',
-  '-translate-x-6 sm:-translate-x-12',
-  'translate-x-3 sm:translate-x-7',
+  'translate-x-7 sm:translate-x-14',
+  '-translate-x-7 sm:-translate-x-14',
+  'translate-x-3 sm:translate-x-8',
 ];
-
-const VILLAGE_LANDMARKS = getExploreLandmarks();
 
 type VolumeFilter = 'all' | '1' | '2';
 
@@ -200,33 +197,34 @@ export function LearningMapPage() {
 
   return (
     <AppShell>
-      {/* 1. Illustrated Village World Welcome Banner (Full-Bleed Storybook Frame) */}
-      <section className="relative overflow-hidden rounded-[32px] border border-border/75 bg-card shadow-craft-lg">
+      {/* 1. Compact Illustrated Village World Welcome Banner (Keeps Stage 1 Trail Above the Fold!) */}
+      <section className="relative overflow-hidden rounded-[28px] border border-border/75 bg-card shadow-craft-lg">
         <img
           src="/illustrations/hero-village.webp"
           alt=""
           aria-hidden="true"
           loading="eager"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-28 sm:opacity-35"
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-28 sm:opacity-36"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-card/96 via-card/88 to-card/70"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-card/96 via-card/88 to-card/65"
         />
 
-        <div className="relative flex flex-col justify-between gap-5 p-5 sm:flex-row sm:items-center sm:p-7">
-          <div className="flex items-center gap-4">
+        <div className="relative flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-6">
+          <div className="flex items-center gap-3.5 sm:gap-4">
             <div className="relative shrink-0">
               <img
                 src={buddy.image}
                 alt={buddy.name}
-                className="h-18 w-18 rounded-3xl object-cover ring-4 ring-white shadow-craft-md sm:h-20 sm:w-20"
+                loading="eager"
+                className="h-16 w-16 rounded-[20px] object-cover outline outline-1 -outline-offset-1 outline-black/10 shadow-craft-md sm:h-18 sm:w-18"
               />
               <button
                 type="button"
                 onClick={() => void audioEngine.playPraise('welcome')}
                 aria-label="Nghe bạn đồng hành chào bé"
-                className="tile-tactile tile-honey-solid absolute -bottom-2 -right-2 inline-flex h-10 w-10 items-center justify-center rounded-full ring-2 ring-white cursor-pointer"
+                className="tile-tactile tile-honey-solid absolute -bottom-1.5 -right-1.5 inline-flex h-9 w-9 items-center justify-center rounded-full ring-2 ring-card cursor-pointer"
               >
                 <Volume2 className="h-4 w-4" />
               </button>
@@ -238,184 +236,116 @@ export function LearningMapPage() {
                   ? `Chuẩn bị Lớp 1 · ${sgkCompletedTotal}/125 bài`
                   : 'Ngôi Làng Vần Vui · 6 Chặng'}
               </Badge>
-              <h1 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+              <h1 className="mt-1 font-display text-xl font-extrabold text-foreground sm:text-2xl md:text-3xl">
                 {state.profile
                   ? `Chào bé ${state.profile.displayName}! Hôm nay chơi gì nào?`
                   : 'Chào mừng đến Ngôi Làng Vần Vui!'}
               </h1>
-              <p className="mt-1 text-sm font-semibold text-muted-foreground">
-                Bài tiếp theo: <strong className="text-foreground">{heroNextTitle}</strong> ·{' '}
+              <p className="mt-0.5 truncate text-xs font-semibold text-muted-foreground sm:text-sm">
+                Tiếp theo: <strong className="text-foreground">{heroNextTitle}</strong> ·{' '}
                 {heroNextSubtitle}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-            <Button asChild size="lg" variant="bamboo" className="min-h-14 flex-1 rounded-2xl sm:flex-initial">
-              <Link to={heroNextHref}>
-                <Play className="h-5 w-5 fill-current" />
-                <span>Chơi bài tiếp theo</span>
-              </Link>
-            </Button>
-          </div>
+          <Button
+            asChild
+            size="lg"
+            variant="bamboo"
+            className="min-h-13 shrink-0 rounded-2xl ps-5 pe-6 sm:min-h-14"
+          >
+            <Link to={heroNextHref}>
+              <Play className="h-5 w-5 translate-x-[1.5px] fill-current" />
+              <span>Chơi bài tiếp theo</span>
+            </Link>
+          </Button>
         </div>
       </section>
 
-      {/* 2. Illustrated "Đi Chơi Khắp Làng" Landmark Strip (Picture-First for Ages 3–6!) */}
-      <section aria-label="Các khu vui chơi trong Ngôi Làng" className="mt-6">
-        <div className="mb-3 flex items-center justify-between gap-2">
-          <h2 className="font-display text-lg font-extrabold text-foreground sm:text-xl">
-            Đi chơi khắp Ngôi Làng
-          </h2>
-          <span className="shrink-0 whitespace-nowrap text-xs font-bold text-muted-foreground">
-            Chạm hình để chơi
-          </span>
+      {/* 2. Unified Compact Control Strip (Track Switcher + Filter + 3D Mountain Map — Zero Vertical Bloat!) */}
+      <div className="mt-4 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Segmented Track Pill Toggle */}
+          <div
+            role="group"
+            aria-label="Chọn nhịp học phù hợp độ tuổi"
+            className="inline-flex w-full items-center gap-1 rounded-2xl border border-border/75 bg-card p-1 shadow-craft-sm sm:w-auto"
+          >
+            <button
+              type="button"
+              onClick={() => handleSwitchTrack('preschool')}
+              aria-pressed={activeTrack === 'preschool'}
+              className={cn(
+                'inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 font-display text-xs font-extrabold transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer sm:flex-initial sm:text-sm',
+                activeTrack === 'preschool'
+                  ? 'bg-coral text-primary-foreground shadow-craft-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              )}
+            >
+              <Sparkles className="h-3.5 w-3.5 shrink-0" />
+              <span>Mầm non (23 bài)</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleSwitchTrack('sgk_full')}
+              aria-pressed={activeTrack === 'sgk_full'}
+              className={cn(
+                'inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl px-3.5 py-1.5 font-display text-xs font-extrabold transition-[background-color,color,box-shadow,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer sm:flex-initial sm:text-sm',
+                activeTrack === 'sgk_full'
+                  ? 'bg-jade text-primary-foreground shadow-craft-sm'
+                  : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+              )}
+            >
+              <BookOpenText className="h-3.5 w-3.5 shrink-0" />
+              <span>Lớp 1 (125 bài)</span>
+            </button>
+          </div>
         </div>
 
-        <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0 sm:pb-0">
-          {VILLAGE_LANDMARKS.map((dest) => {
-            const Icon = dest.icon;
-            const styles = WORLD_ACCENT_STYLES[dest.accent];
-            return (
-              <Link
-                key={dest.id}
-                to={dest.to}
-                onClick={() => audioEngine.playWoodTap(500)}
-                className={cn(
-                  'group flex w-[148px] shrink-0 snap-start flex-col overflow-hidden rounded-[24px] border bg-card p-1.5 shadow-craft-sm transition-[transform,box-shadow,border-color] duration-150 hover:-translate-y-0.5 hover:shadow-craft-md active:scale-[0.97] sm:w-auto',
-                  styles.cardBorder
-                )}
-              >
-                <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[18px] bg-muted">
-                  <img
-                    src={dest.artwork}
-                    alt={dest.label}
-                    loading="eager"
-                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
-                  />
-                  <span
-                    className={cn(
-                      'absolute left-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-xl shadow-craft-sm',
-                      styles.badgeBg
-                    )}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </span>
-                </div>
-                <div className="px-1.5 pb-1.5 pt-2">
-                  <p className="truncate font-display text-sm font-extrabold text-foreground">
-                    {dest.label}
-                  </p>
-                  <p className="mt-0.5 line-clamp-1 text-[11px] font-semibold text-muted-foreground">
-                    {dest.kidSubtitle}
-                  </p>
-                </div>
-              </Link>
-            );
-          })}
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
+          <Tabs value={volumeFilter} onValueChange={(v) => setVolumeFilter(v as VolumeFilter)}>
+            <TabsList className="grid w-full grid-cols-3 sm:inline-flex sm:w-auto">
+              <TabsTrigger value="all" className="whitespace-nowrap px-2 text-xs sm:px-3.5">
+                Tất cả
+              </TabsTrigger>
+              <TabsTrigger value="1" className="whitespace-nowrap px-2 text-xs tabular-nums sm:px-3.5">
+                <span>Cơ bản</span>
+                <span className="ml-1 hidden sm:inline">
+                  {activeTrack === 'sgk_full' ? '(1–80)' : `(${vol1Stats.done}/${vol1Stats.total})`}
+                </span>
+              </TabsTrigger>
+              <TabsTrigger value="2" className="whitespace-nowrap px-2 text-xs tabular-nums sm:px-3.5">
+                <span>Nâng cao</span>
+                <span className="ml-1 hidden sm:inline">
+                  {activeTrack === 'sgk_full' ? '(81–125)' : `(${vol2Stats.done}/${vol2Stats.total})`}
+                </span>
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+
+          <Button
+            type="button"
+            size="sm"
+            variant={showTopo3D ? 'honey' : 'outline'}
+            className="min-h-11 shrink-0 rounded-2xl"
+            onClick={() => {
+              audioEngine.playWoodTap(520);
+              setShowTopo3D((v) => !v);
+            }}
+            aria-expanded={showTopo3D}
+          >
+            <Mountain className="h-4 w-4" />
+            <span>{showTopo3D ? 'Ẩn núi 3D' : 'Bản đồ núi 3D'}</span>
+          </Button>
         </div>
-      </section>
-
-      {/* 3. Age-Consistent Learning Track Switcher (3–5yo vs 5–6yo) */}
-      <section aria-label="Chọn nhịp học phù hợp độ tuổi" className="mt-6 grid gap-3 sm:grid-cols-2">
-        <button
-          type="button"
-          onClick={() => handleSwitchTrack('preschool')}
-          className={cn(
-            'tile-tactile flex min-h-16 items-center justify-between gap-3 rounded-3xl border p-4 text-left cursor-pointer',
-            activeTrack === 'preschool'
-              ? 'border-coral/50 bg-coral-soft/70 shadow-craft-sm ring-2 ring-coral/30'
-              : 'border-border bg-card hover:bg-muted/60'
-          )}
-        >
-          <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 font-display text-xs font-extrabold uppercase tracking-wider text-coral-ink">
-              <Sparkles className="h-3.5 w-3.5" /> Bé 3–5 tuổi · Làm quen
-            </span>
-            <p className="mt-0.5 font-display text-base font-extrabold text-foreground sm:text-lg">
-              6 Chặng vui (23 bài)
-            </p>
-            <p className="text-xs font-semibold text-muted-foreground">
-              Nhẹ nhàng, ghép tiếng nhanh, không bị ngợp.
-            </p>
-          </div>
-          {activeTrack === 'preschool' ? (
-            <Badge variant="default" className="shrink-0">
-              Đang chọn
-            </Badge>
-          ) : null}
-        </button>
-
-        <button
-          type="button"
-          onClick={() => handleSwitchTrack('sgk_full')}
-          className={cn(
-            'tile-tactile flex min-h-16 items-center justify-between gap-3 rounded-3xl border p-4 text-left cursor-pointer',
-            activeTrack === 'sgk_full'
-              ? 'border-jade/55 bg-jade-soft/70 shadow-craft-sm ring-2 ring-jade/30'
-              : 'border-border bg-card hover:bg-muted/60'
-          )}
-        >
-          <div className="min-w-0">
-            <span className="inline-flex items-center gap-1.5 font-display text-xs font-extrabold uppercase tracking-wider text-jade-ink">
-              <BookOpenText className="h-3.5 w-3.5 shrink-0" /> Bé 5–6 tuổi · Chuẩn bị Lớp 1
-            </span>
-            <p className="mt-0.5 font-display text-base font-extrabold text-foreground sm:text-lg">
-              Đầy đủ (125 bài)
-            </p>
-            <p className="text-xs font-semibold text-muted-foreground">
-              Trọn 29 chữ, 153 vần, tập đọc thơ &amp; câu đố.
-            </p>
-          </div>
-          {activeTrack === 'sgk_full' ? (
-            <Badge variant="jade" className="shrink-0">
-              Đang chọn
-            </Badge>
-          ) : null}
-        </button>
-      </section>
-
-      {/* Filter Bar + Optional 3D Mountain Map Toggle */}
-      <div className="mt-5 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <Tabs value={volumeFilter} onValueChange={(v) => setVolumeFilter(v as VolumeFilter)}>
-          <TabsList className="grid w-full grid-cols-3 sm:inline-flex sm:w-auto">
-            <TabsTrigger value="all" className="px-2 text-xs sm:px-4 sm:text-sm">
-              {activeTrack === 'sgk_full' ? 'Tất cả (125)' : 'Tất cả (6 chặng)'}
-            </TabsTrigger>
-            <TabsTrigger value="1" className="px-2 text-xs tabular-nums sm:px-4 sm:text-sm">
-              {activeTrack === 'sgk_full'
-                ? 'Cơ bản (1–80)'
-                : `Cơ bản (${vol1Stats.done}/${vol1Stats.total})`}
-            </TabsTrigger>
-            <TabsTrigger value="2" className="px-2 text-xs tabular-nums sm:px-4 sm:text-sm">
-              {activeTrack === 'sgk_full'
-                ? 'Nâng cao (81–125)'
-                : `Nâng cao (${vol2Stats.done}/${vol2Stats.total})`}
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-
-        <Button
-          type="button"
-          size="default"
-          variant={showTopo3D ? 'honey' : 'outline'}
-          className="min-h-11 shrink-0 rounded-2xl"
-          onClick={() => {
-            audioEngine.playWoodTap(520);
-            setShowTopo3D((v) => !v);
-          }}
-          aria-expanded={showTopo3D}
-        >
-          <Mountain className="h-4 w-4" />
-          <span>{showTopo3D ? 'Ẩn bản đồ núi 3D' : 'Xem bản đồ núi 3D'}</span>
-        </Button>
       </div>
 
       {showTopo3D ? (
-        <section className="mt-5" aria-label="Bản đồ 6 ngọn núi đánh vần">
+        <section className="mt-4" aria-label="Bản đồ 6 ngọn núi đánh vần">
           <Suspense
             fallback={
-              <div className="flex h-[320px] items-center justify-center rounded-[2rem] border border-slate-700 bg-[#0d1924] font-display text-sm font-bold text-teal-100">
+              <div className="flex h-[320px] items-center justify-center rounded-[28px] border border-border/80 bg-card font-display text-sm font-bold text-muted-foreground">
                 Đang mở Bản Đồ 6 Ngọn Núi...
               </div>
             }
@@ -427,30 +357,33 @@ export function LearningMapPage() {
 
       {/* ================= TRACK A: STORYBOOK BIOME WINDING PATH (23 LESSONS) ================= */}
       {activeTrack === 'preschool' ? (
-        <div className="mt-7 space-y-8">
+        <div className="mt-5 space-y-6">
           {visibleStages.map((stage) => {
             const style = STAGE_STYLES[stage.accentToken];
             const stageCompletedCount = stage.lessons.filter(
               (l) => (state.completedLessons[l.id] ?? 0) > 0
             ).length;
+            const stagePct = Math.round(
+              (stageCompletedCount / Math.max(1, stage.lessons.length)) * 100
+            );
 
             return (
               <section
                 key={stage.id}
                 aria-labelledby={`stage-heading-${stage.id}`}
                 className={cn(
-                  'overflow-hidden rounded-[32px] border p-4 shadow-craft-md sm:p-6',
+                  'relative overflow-hidden rounded-[28px] border p-4 shadow-craft-md sm:p-6',
                   style.biomeCard
                 )}
               >
-                {/* Clean Non-Sticky Stage Signpost (Zero collision with Floating Top HUD!) */}
+                {/* Clean Stage Signpost + Mini Progress Bar */}
                 <div
                   className={cn(
-                    'flex items-center justify-between gap-3 rounded-3xl px-4 py-3.5 shadow-craft-sm sm:px-5 sm:py-4',
+                    'flex items-center justify-between gap-3 rounded-[20px] px-4 py-3.5 shadow-craft-sm sm:px-5 sm:py-4',
                     style.banner
                   )}
                 >
-                  <div className="min-w-0">
+                  <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                       <span className="font-display text-[11px] font-extrabold uppercase tracking-wider opacity-95 sm:text-xs">
                         {stage.ageHint}
@@ -468,36 +401,54 @@ export function LearningMapPage() {
                     <p className="hidden text-xs font-semibold opacity-90 sm:block sm:text-sm">
                       {stage.subtitle}
                     </p>
+                    <div
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 max-w-[200px] overflow-hidden rounded-full bg-black/15"
+                    >
+                      <div
+                        className="h-full rounded-full bg-white/85 transition-[width] duration-300 ease-[var(--ease-ui)]"
+                        style={{ width: `${stagePct}%` }}
+                      />
+                    </div>
                   </div>
 
                   <button
                     type="button"
                     onClick={() => setGuideStage(stage)}
                     aria-label={`Mẹo cho ba mẹ ${stage.title}`}
-                    className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-2xl bg-black/15 px-3 py-2 font-display text-xs font-bold transition-colors hover:bg-black/25 cursor-pointer sm:min-h-12 sm:px-3.5 sm:text-sm"
+                    className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-2xl bg-black/15 px-3 py-2 font-display text-xs font-bold transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] hover:bg-black/25 enabled:active:scale-[0.96] cursor-pointer sm:min-h-12 sm:px-3.5 sm:text-sm"
                   >
                     <BookOpen className="h-4 w-4" />
                     <span className="hidden sm:inline">Mẹo ba mẹ</span>
                   </button>
                 </div>
 
-                {/* Storybook Stepping-Stone Winding Trail (Duolingo ABC-inspired with Buddy marker!) */}
+                {/* Illustrated Curved Stepping-Stone Village Trail */}
                 <div className="relative mx-auto mt-6 flex max-w-lg flex-col items-center gap-7 py-2">
+                  {/* Soft Double-Layer Storybook Footpath Ribbon */}
                   <svg
                     aria-hidden="true"
-                    viewBox="0 0 120 400"
+                    viewBox="0 0 180 420"
                     preserveAspectRatio="none"
                     className={cn(
-                      'pointer-events-none absolute inset-y-8 left-1/2 z-0 h-[calc(100%-4rem)] w-32 -translate-x-1/2',
+                      'pointer-events-none absolute inset-y-8 left-1/2 z-0 h-[calc(100%-4rem)] w-48 -translate-x-1/2',
                       style.pathStroke
                     )}
                   >
                     <path
-                      d="M 60 0 C 110 90, 10 180, 60 270 C 100 330, 40 360, 60 400"
+                      d="M 90 0 C 165 95, 15 190, 90 285 C 145 345, 55 380, 90 420"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="22"
+                      strokeLinecap="round"
+                      opacity="0.22"
+                    />
+                    <path
+                      d="M 90 0 C 165 95, 15 190, 90 285 C 145 345, 55 380, 90 420"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="5"
-                      strokeDasharray="10 12"
+                      strokeDasharray="10 14"
                       strokeLinecap="round"
                     />
                   </svg>
@@ -534,7 +485,8 @@ export function LearningMapPage() {
                             <img
                               src={buddy.image}
                               alt={`${buddy.name} đang chờ bé ở bài này`}
-                              className="pointer-events-none absolute -left-14 top-1/2 h-12 w-12 -translate-y-1/2 rounded-full object-cover ring-3 ring-white shadow-craft-md sm:-left-16 sm:h-14 sm:w-14"
+                              loading="eager"
+                              className="pointer-events-none absolute -left-16 top-1/2 h-13 w-13 -translate-y-1/2 rounded-full object-cover outline outline-1 -outline-offset-1 outline-black/10 ring-3 ring-card shadow-craft-md sm:-left-18 sm:h-15 sm:w-15"
                             />
                           ) : null}
 
@@ -542,7 +494,7 @@ export function LearningMapPage() {
                             to={`/bai-hoc/${lesson.id}`}
                             onClick={() => audioEngine.playWoodTap(480 + idx * 45)}
                             className={cn(
-                              'tile-tactile group flex h-24 w-24 flex-col items-center justify-center font-display font-extrabold',
+                              'tile-tactile group flex h-24 w-24 flex-col items-center justify-center font-display font-extrabold active:scale-[0.96]',
                               isReview ? 'rounded-3xl' : isReading ? 'rounded-[28px]' : 'rounded-full',
                               stars > 0 ? 'tile-bamboo-solid' : style.node,
                               isCurrent && 'ring-4 ring-honey/80 ring-offset-4 ring-offset-card'
@@ -561,7 +513,7 @@ export function LearningMapPage() {
                           </Link>
                         </div>
 
-                        <div className="mt-2.5 max-w-[260px] rounded-2xl bg-card/85 px-3 py-1.5 text-center shadow-craft-sm backdrop-blur-xs">
+                        <div className="mt-2.5 max-w-[260px] rounded-2xl border border-border/60 bg-card/92 px-3.5 py-2 text-center shadow-craft-sm backdrop-blur-xs">
                           <p className="font-display text-base font-extrabold text-foreground">
                             {lesson.title}
                           </p>

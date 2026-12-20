@@ -47,13 +47,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               to="/hoc"
               onClick={() => audioEngine.playWoodTap(470)}
-              className="flex min-h-11 min-w-0 items-center gap-2 rounded-full pr-2.5 transition-colors hover:bg-muted/70 active:scale-[0.97]"
+              className="flex min-h-11 min-w-0 items-center gap-2 rounded-full pr-2.5 transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] hover:bg-muted/70 active:scale-[0.96]"
               aria-label="Về Ngôi Làng Vần Vui"
             >
               <img
                 src={buddy.image}
                 alt={state.profile ? `Bé ${state.profile.displayName}` : 'Bé Gà Nắng'}
-                className="h-10 w-10 shrink-0 rounded-full object-cover ring-2 ring-white shadow-craft-sm"
+                className="h-10 w-10 shrink-0 rounded-full object-cover outline outline-1 -outline-offset-1 outline-black/10 shadow-craft-sm"
               />
               <div className="min-w-0">
                 <span className="block truncate font-display text-sm font-extrabold leading-tight text-foreground sm:text-base">
@@ -96,7 +96,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={toggleMute}
               aria-label={state.muted ? 'Bật âm thanh' : 'Tắt âm thanh'}
-              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border/75 bg-card/90 text-foreground shadow-craft-sm transition-transform hover:bg-muted active:scale-[0.95] cursor-pointer"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-border/75 bg-card/90 text-foreground shadow-craft-sm transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] hover:bg-muted enabled:active:scale-[0.96] cursor-pointer"
             >
               {state.muted ? <VolumeX className="h-5 w-5 text-muted-foreground" /> : <Volume2 className="h-5 w-5 text-ocean" />}
             </button>
@@ -106,7 +106,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={handleParentNav}
               aria-label="Mở Góc Ba Mẹ"
               className={cn(
-                'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border px-2.5 font-display text-xs font-extrabold transition-colors active:scale-[0.96] cursor-pointer sm:px-3.5',
+                'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border px-2.5 font-display text-xs font-extrabold transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer sm:px-3.5',
                 onParentRoute
                   ? 'border-ocean/40 bg-ocean-soft text-ocean-ink shadow-craft-sm'
                   : 'border-border/75 bg-card/80 text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -159,7 +159,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => audioEngine.playWoodTap(490)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center gap-1 rounded-[20px] px-1 font-display text-[11px] font-extrabold transition-[background-color,color,transform] duration-150 active:scale-[0.95] select-none',
+                  'flex min-h-14 flex-col items-center justify-center gap-1 rounded-[22px] px-1 font-display text-[11px] font-extrabold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] active:scale-[0.96] select-none',
                   active ? accent.activePill : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                 )}
               >

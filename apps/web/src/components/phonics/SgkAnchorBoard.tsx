@@ -15,7 +15,7 @@ import {
   tokenizeVietnameseLine,
   type AnchorLadder,
 } from '@vanvui/phonics-engine';
-import { BookOpen, PencilLine, Puzzle, Volume2 } from 'lucide-react';
+import { ArrowRight, BookOpen, PencilLine, Puzzle, Volume2 } from 'lucide-react';
 import { useState } from 'react';
 import { IllustrationFrame } from './IllustrationCard';
 
@@ -68,7 +68,15 @@ function playSyllableWord(word: string) {
   void audioEngine.playClipOrSpeak(null, spellSyllable(clean).ttsText);
 }
 
-function HighlightFocusText({ text, focus, role }: { text: string; focus: string; role: AnchorLadder['role'] }) {
+function HighlightFocusText({
+  text,
+  focus,
+  role,
+}: {
+  text: string;
+  focus: string;
+  role: AnchorLadder['role'];
+}) {
   const normText = text.normalize('NFC');
   const chars = [...normText];
   const baseChars = chars.map((ch) => stripTone(ch).base);
@@ -100,10 +108,9 @@ function HighlightFocusText({ text, focus, role }: { text: string; focus: string
 }
 
 /**
- * Deep UI Module: Authentic SGK Tiếng Việt 1 (1990 & 1996 #p=19) Open-Page Anchor Board.
- * Presents the iconic visual word-to-phoneme decomposition ladder (`cánh diều → diều → iêu`),
- * classic 3-symbol pedagogy legend (`Em đọc · Em ghép · Em viết`), clickable application words,
- * and optional highlighted poetry excerpt.
+ * Deep UI Module: Picture-First Vietnamese Storybook Discovery Flashcards (Ages 3–6).
+ * Replaces dense textbook tables with large sunlit gouache flashcards, giant wooden phoneme tiles,
+ * and 3-step visual zoom-in stepping stones (`cái ca → ca → a`) that speak on every tap.
  */
 export function SgkAnchorBoard({
   title,
@@ -114,138 +121,182 @@ export function SgkAnchorBoard({
   compact = false,
 }: SgkAnchorBoardProps) {
   const [activeSpellingWord, setActiveSpellingWord] = useState<string | null>(null);
+  const [activeStoneKey, setActiveStoneKey] = useState<string | null>(null);
   const activeSpelling = activeSpellingWord ? spellSyllable(activeSpellingWord) : null;
 
   return (
-    <div className="space-y-4">
-      {/* Classic SGK 1990/1996 Header + 3 Pedagogical Symbols Legend */}
+    <div className="space-y-5">
+      {/* Warm Storybook Header + Compact Kid Activity Badges */}
       <div className="flex flex-col items-center justify-between gap-2.5 text-center sm:flex-row sm:text-left">
         <div>
           <Badge variant="jade">{sgkBadge}</Badge>
           {!compact ? (
-            <h2 className="mt-2 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
-              Mở trang sách: {title}
+            <h2 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+              Cùng làm quen: {title}
             </h2>
           ) : null}
         </div>
 
         <div
-          aria-label="Ký hiệu học tập"
-          className="inline-flex shrink-0 flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-2xl border border-border/70 bg-card px-3.5 py-2 text-xs font-bold text-muted-foreground shadow-craft-sm"
+          aria-label="Hoạt động trong bài"
+          className="inline-flex shrink-0 flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-full border border-border/70 bg-card/90 px-3.5 py-2 text-xs font-bold text-muted-foreground shadow-craft-sm"
         >
           <span className="inline-flex items-center gap-1 text-coral-ink">
-            <BookOpen className="h-3.5 w-3.5" /> Em đọc
+            <BookOpen className="h-3.5 w-3.5" /> Nghe
           </span>
-          <span aria-hidden="true" className="opacity-40">·</span>
+          <span aria-hidden="true" className="opacity-35">·</span>
           <span className="inline-flex items-center gap-1 text-ocean-ink">
-            <Puzzle className="h-3.5 w-3.5" /> Em ghép
+            <Puzzle className="h-3.5 w-3.5" /> Ghép
           </span>
-          <span aria-hidden="true" className="opacity-40">·</span>
+          <span aria-hidden="true" className="opacity-35">·</span>
           <span className="inline-flex items-center gap-1 text-bamboo-ink">
-            <PencilLine className="h-3.5 w-3.5" /> Em viết
+            <PencilLine className="h-3.5 w-3.5" /> Tô chữ
           </span>
         </div>
       </div>
 
-      {/* Twin or Single Decomposition Ladder Card (Direct homage to Tập 1 p.6–87 & Tập 2 #p=19) */}
+      {/* Picture-First Storybook Flashcards */}
       <div
         className={cn(
           'grid gap-4',
-          ladders.length >= 2 ? 'md:grid-cols-2' : 'mx-auto max-w-md grid-cols-1'
+          ladders.length >= 2 ? 'md:grid-cols-2' : 'mx-auto max-w-lg grid-cols-1'
         )}
       >
         {ladders.map((ladder) => {
           const isConsonant = ladder.role === 'consonant' || ladder.role === 'digraph';
-          const accentText = isConsonant ? 'text-ocean' : 'text-coral';
           const accentTile = isConsonant ? 'tile-ocean' : 'tile-coral';
+          const accentSoft = isConsonant
+            ? 'bg-ocean-soft/65 border-ocean/20 text-ocean-ink'
+            : 'bg-coral-soft/65 border-coral/20 text-coral-ink';
+          const accentRing = isConsonant ? 'ring-ocean/45' : 'ring-coral/45';
+          const cardId = `${ladder.targetToken}-${ladder.syllable}`;
 
           return (
             <Card
-              key={`${ladder.targetToken}-${ladder.syllable}`}
-              className="relative overflow-hidden border border-border/80 bg-card p-5 shadow-craft-md"
+              key={cardId}
+              className="relative overflow-hidden rounded-[28px] border border-border/75 bg-card p-4 shadow-craft-md sm:p-5"
             >
-              {/* Top giant target phoneme token + illustration or phonetic gloss for symmetric height */}
-              <div className="flex min-h-20 items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    audioEngine.playWoodTap(520);
-                    playFocusAudio(ladder.targetToken, ladder.role);
-                  }}
-                  className={cn(
-                    'tile-tactile inline-flex min-h-16 min-w-24 shrink-0 items-center justify-center gap-2 rounded-2xl px-4 font-display text-4xl font-extrabold leading-[1.24] cursor-pointer',
-                    accentTile
-                  )}
-                  aria-label={`Nghe âm ${ladder.targetToken}`}
-                >
-                  <span>{ladder.targetToken}</span>
-                  <Volume2 className="h-5 w-5 shrink-0 opacity-80" />
-                </button>
-
+              {/* Picture-First Hero Row: Large Gouache Artwork + Giant Tactile Phoneme Tile */}
+              <div className="flex items-center gap-4">
                 {ladder.illustrationKey ? (
-                  <IllustrationFrame
-                    illustrationKey={ladder.illustrationKey}
-                    alt={ladder.phrase}
-                    priority
-                    className="h-20 w-20 shrink-0 rounded-2xl"
-                  />
-                ) : (
-                  <div className="rounded-2xl border border-border/70 bg-muted/55 px-3 py-2 text-right">
-                    <span className="block text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                      Đánh vần mẫu
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveSpellingWord(ladder.syllable);
+                      setActiveStoneKey(`${cardId}-phrase`);
+                      playSyllableWord(ladder.syllable);
+                    }}
+                    aria-label={`Nghe từ ${ladder.phrase}`}
+                    className="group relative shrink-0 rounded-[20px] transition-transform duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer"
+                  >
+                    <IllustrationFrame
+                      illustrationKey={ladder.illustrationKey}
+                      alt={ladder.phrase}
+                      priority
+                      className="h-24 w-24 rounded-[20px] shadow-craft-sm sm:h-28 sm:w-28"
+                    />
+                    <span className="absolute -bottom-1.5 -right-1.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-honey text-foreground shadow-craft-sm ring-2 ring-card">
+                      <Volume2 className="h-4 w-4" />
                     </span>
-                    <span className="mt-0.5 block font-display text-xs font-extrabold text-ocean-ink">
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setActiveSpellingWord(ladder.syllable);
+                      setActiveStoneKey(`${cardId}-phrase`);
+                      playSyllableWord(ladder.syllable);
+                    }}
+                    className={cn(
+                      'flex h-24 w-24 shrink-0 flex-col items-center justify-center rounded-[20px] border px-2 text-center transition-transform duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer sm:h-28 sm:w-28',
+                      accentSoft
+                    )}
+                  >
+                    <span className="font-display text-2xl font-extrabold text-foreground">
+                      {ladder.syllable}
+                    </span>
+                    <span className="mt-1 line-clamp-2 text-[11px] font-bold leading-snug opacity-85">
                       {spellSyllable(ladder.syllable).displayText}
                     </span>
-                  </div>
+                  </button>
                 )}
+
+                <div className="flex min-w-0 flex-1 flex-col items-start gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      audioEngine.playWoodTap(520);
+                      setActiveStoneKey(`${cardId}-unit`);
+                      playFocusAudio(ladder.targetToken, ladder.role);
+                    }}
+                    className={cn(
+                      'tile-tactile inline-flex min-h-16 min-w-24 items-center justify-center gap-2.5 rounded-[20px] px-5 font-display text-4xl font-extrabold leading-[1.22] cursor-pointer sm:min-h-[72px] sm:text-5xl',
+                      accentTile
+                    )}
+                    aria-label={`Nghe âm ${ladder.targetToken}`}
+                  >
+                    <span>{ladder.targetToken}</span>
+                    <Volume2 className="h-5 w-5 shrink-0 opacity-80" />
+                  </button>
+                  <p className="font-display text-base font-bold text-muted-foreground sm:text-lg">
+                    <HighlightFocusText text={ladder.phrase} focus={ladder.focusUnit} role={ladder.role} />
+                  </p>
+                </div>
               </div>
 
-              {/* 3-Rung Visual Decomposition Ladder: Phrase -> Syllable -> Focus Unit */}
-              <div className="mt-4 divide-y divide-border/60 rounded-2xl border border-border/70 bg-background/75">
+              {/* 3-Step Visual Zoom-In Stepping Stones: Phrase → Syllable → Focus Sound */}
+              <div className="mt-4 grid grid-cols-[1fr_auto_1fr_auto_auto] items-center gap-1.5 rounded-[18px] bg-muted/55 p-2 sm:gap-2">
                 <button
                   type="button"
                   onClick={() => {
                     setActiveSpellingWord(ladder.syllable);
+                    setActiveStoneKey(`${cardId}-phrase`);
                     playSyllableWord(ladder.syllable);
                   }}
-                  className="flex min-h-12 w-full items-center justify-between px-4 py-2.5 text-left transition-colors hover:bg-muted/70 cursor-pointer"
+                  className={cn(
+                    'flex min-h-12 flex-col items-center justify-center rounded-xl bg-card px-2 py-1.5 text-center shadow-craft-sm transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-ui)] hover:bg-honey-soft/60 enabled:active:scale-[0.96] cursor-pointer',
+                    activeStoneKey === `${cardId}-phrase` && `ring-2 ${accentRing}`
+                  )}
                 >
-                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Từ khóa
-                  </span>
-                  <span className="font-display text-xl font-bold text-foreground">
+                  <span className="font-display text-sm font-extrabold text-foreground sm:text-base">
                     <HighlightFocusText text={ladder.phrase} focus={ladder.focusUnit} role={ladder.role} />
                   </span>
                 </button>
 
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/65" aria-hidden="true" />
+
                 <button
                   type="button"
                   onClick={() => {
                     setActiveSpellingWord(ladder.syllable);
+                    setActiveStoneKey(`${cardId}-syllable`);
                     playSyllableWord(ladder.syllable);
                   }}
-                  className="flex min-h-12 w-full items-center justify-between px-4 py-2.5 text-left transition-colors hover:bg-muted/70 cursor-pointer"
+                  className={cn(
+                    'flex min-h-12 flex-col items-center justify-center rounded-xl bg-card px-2 py-1.5 text-center shadow-craft-sm transition-[transform,background-color,box-shadow] duration-150 ease-[var(--ease-ui)] hover:bg-honey-soft/60 enabled:active:scale-[0.96] cursor-pointer',
+                    activeStoneKey === `${cardId}-syllable` && `ring-2 ${accentRing}`
+                  )}
                 >
-                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Tiếng
-                  </span>
-                  <span className="font-display text-2xl font-extrabold text-foreground">
+                  <span className="font-display text-lg font-extrabold text-foreground sm:text-xl">
                     <HighlightFocusText text={ladder.syllable} focus={ladder.focusUnit} role={ladder.role} />
                   </span>
                 </button>
 
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/65" aria-hidden="true" />
+
                 <button
                   type="button"
-                  onClick={() => playFocusAudio(ladder.targetToken, ladder.role)}
-                  className="flex min-h-12 w-full items-center justify-between px-4 py-2.5 text-left transition-colors hover:bg-muted/70 cursor-pointer"
+                  onClick={() => {
+                    setActiveStoneKey(`${cardId}-unit`);
+                    playFocusAudio(ladder.targetToken, ladder.role);
+                  }}
+                  className={cn(
+                    'flex min-h-12 min-w-14 items-center justify-center rounded-xl border px-3 py-1.5 font-display text-xl font-extrabold shadow-craft-sm transition-[transform,box-shadow] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer sm:min-w-16 sm:text-2xl',
+                    accentSoft,
+                    activeStoneKey === `${cardId}-unit` && `ring-2 ${accentRing}`
+                  )}
                 >
-                  <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                    Âm / Vần mới
-                  </span>
-                  <span className={cn('font-display text-2xl font-extrabold', accentText)}>
-                    {ladder.focusUnit}
-                  </span>
+                  {ladder.focusUnit}
                 </button>
               </div>
             </Card>
@@ -253,12 +304,12 @@ export function SgkAnchorBoard({
         })}
       </div>
 
-      {/* Application Words Strip (Từ ứng dụng) */}
+      {/* Application Words Strip */}
       {applicationWords.length > 0 ? (
-        <Card className="border border-border/70 p-4 shadow-craft-sm">
+        <Card className="rounded-[24px] border border-border/70 p-4 shadow-craft-sm">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-display text-xs font-bold uppercase tracking-wider text-muted-foreground">
-              Chạm tiếng để nghe đánh vần mẫu:
+            <span className="font-display text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
+              Chạm để nghe đánh vần:
             </span>
             {activeSpelling ? (
               <span className="rounded-full bg-ocean-soft px-3 py-1 font-display text-xs font-bold text-ocean-ink">
@@ -270,7 +321,7 @@ export function SgkAnchorBoard({
           <div className="mt-3 flex flex-wrap gap-2">
             {applicationWords.map((word) => {
               const firstSyllable = word.trim().split(/\s+/)[0] ?? word;
-              const isSelected = activeSpellingWord === word;
+              const isSelected = activeSpellingWord === word || activeSpellingWord === firstSyllable;
               return (
                 <button
                   key={word}
@@ -281,7 +332,7 @@ export function SgkAnchorBoard({
                     playSyllableWord(target);
                   }}
                   className={cn(
-                    'tile-tactile inline-flex min-h-11 items-center gap-2 rounded-2xl px-4 py-2 font-display text-lg font-bold cursor-pointer',
+                    'tile-tactile inline-flex min-h-12 items-center gap-2 rounded-2xl px-4 py-2 font-display text-lg font-bold cursor-pointer',
                     isSelected ? 'tile-honey-solid' : 'tile-honey'
                   )}
                 >
@@ -294,9 +345,9 @@ export function SgkAnchorBoard({
         </Card>
       ) : null}
 
-      {/* Optional Highlighted Poem Excerpt (e.g. Bài 96 #p=19 "Em yêu cô giáo" or Bài 53 "Hè về") */}
+      {/* Optional Highlighted Poem Excerpt */}
       {poemExcerpt ? (
-        <Card className="border border-jade/30 bg-jade-soft/45 p-5 shadow-craft-sm">
+        <Card className="rounded-[24px] border border-jade/30 bg-jade-soft/45 p-5 shadow-craft-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <Badge variant="jade">Khổ thơ luyện đọc</Badge>
@@ -338,7 +389,7 @@ export function SgkAnchorBoard({
                             playSyllableWord(tok.cleanWord);
                           }}
                           className={cn(
-                            'inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2 py-1 transition-colors hover:bg-honey-soft cursor-pointer',
+                            'inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2 py-1 transition-[background-color,transform] duration-150 ease-[var(--ease-ui)] hover:bg-honey-soft enabled:active:scale-[0.96] cursor-pointer',
                             tok.matchedRime ? 'bg-coral-soft/85 text-coral-ink font-extrabold' : 'text-foreground'
                           )}
                         >

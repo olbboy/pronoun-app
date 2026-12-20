@@ -108,7 +108,7 @@ export const CURRICULUM_STAGES: readonly LearningStage[] = [
             syllable: 'ca',
             focusUnit: 'a',
             role: 'vowel',
-            illustrationKey: 'ca',
+            illustrationKey: 'cai-ca',
             applicationWords: ['ba', 'bà', 'cá'],
           },
           {

@@ -253,7 +253,7 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
                 }}
                 style={{ left: `${spot.xPct}%`, top: `${spot.yPct}%` }}
                 aria-label={`Nghe đánh vần tiếng ${spot.word} (${spot.label})`}
-                className={`group absolute -translate-x-1/2 -translate-y-1/2 inline-flex min-h-9 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-extrabold shadow-lg backdrop-blur-md transition hover:scale-105 ${
+                className={`group absolute -translate-x-1/2 -translate-y-1/2 inline-flex min-h-9 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-extrabold shadow-lg backdrop-blur-md transition-[transform,background-color,border-color] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
                   isSel
                     ? 'border-amber-200 bg-amber-300/95 text-slate-950 ring-4 ring-amber-300/35'
                     : 'border-white/50 bg-slate-950/72 text-white hover:border-amber-200 hover:bg-slate-900/90'
@@ -272,7 +272,7 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
           <button
             type="button"
             onClick={() => speakSpot(activeSpot)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-300 text-slate-950 shadow transition hover:scale-105"
+            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-300 text-slate-950 shadow transition-transform duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer"
             aria-label={`Đọc lại tiếng ${activeSpot.word}`}
           >
             <Volume2 className="h-5 w-5" />

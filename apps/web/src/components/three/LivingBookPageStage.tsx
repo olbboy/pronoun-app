@@ -5,6 +5,7 @@ import {
   Eye,
   Layers,
   MoveHorizontal,
+  SlidersHorizontal,
   Sparkles,
   Sun,
   Volume2,
@@ -176,6 +177,7 @@ export function LivingBookPageStage({
   const [dofBokeh, setDofBokeh] = useState(false);
   const [showAtmosphere, setShowAtmosphere] = useState(true);
   const [relightOn, setRelightOn] = useState(Boolean(page.relightPreset?.enabled));
+  const [showControls, setShowControls] = useState(false);
   const [sliderX, setSliderX] = useState(0);
   const [activeSpot, setActiveSpot] = useState<LivingBookHotspot>(page.hotspots[0]!);
 
@@ -419,128 +421,146 @@ export function LivingBookPageStage({
   const showMid = isMultiPlane && (layerFilter === 'all' || layerFilter === 'mid');
   const showNear = isMultiPlane && (layerFilter === 'all' || layerFilter === 'near');
 
-  const trackBadgeLabel =
-    page.sourceTrack === 'scan_decomposed'
-      ? 'Tranh minh họa sắc nét'
-      : page.sourceTrack === 'modular_biome'
-        ? 'Tranh bài học'
-        : 'Tranh nghệ thuật 3 lớp';
+  const hasAdvancedControls = isMultiPlane || page.atmosphere !== 'none' || Boolean(page.relightPreset?.enabled);
 
   return (
     <div
-      className={`overflow-hidden rounded-[1.75rem] border border-border/80 bg-[#141a1d] text-white shadow-craft-lg ${className}`}
+      className={`overflow-hidden rounded-[28px] border border-border/80 bg-card text-foreground shadow-craft-lg ${className}`}
     >
-      {/* Top Controls Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#182024] px-3.5 py-2.5 sm:px-4">
+      {/* Top Sunlit Storybook Bar (Calm default for ages 3–6; advanced layer controls tucked behind 1 quiet button) */}
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/70 bg-background/85 px-3.5 py-2.5 sm:px-4">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/15 px-3 py-1 text-[11px] font-extrabold text-amber-200 ring-1 ring-amber-300/30">
-            <Sparkles className="h-3.5 w-3.5" />
-            <span>Tranh sống động · {trackBadgeLabel}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-honey-soft px-3 py-1 font-display text-xs font-extrabold text-honey-ink">
+            <Sparkles className="h-3.5 w-3.5 text-coral" />
+            <span>Tranh sống động</span>
           </span>
           {calmFocusMode && (
-            <span className="inline-flex items-center rounded-full bg-teal-300/15 px-2.5 py-1 text-[11px] font-bold text-teal-200">
-              Giảm chuyển động để dễ tìm chữ
+            <span className="inline-flex items-center rounded-full bg-jade-soft px-2.5 py-1 text-[11px] font-bold text-jade-ink">
+              Chế độ tập trung đọc
             </span>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {isMultiPlane && (
-            <div className="inline-flex flex-wrap items-center gap-0.5 rounded-2xl border border-white/15 bg-black/30 p-0.5 sm:rounded-full">
-              <Layers className="ml-2 mr-1 hidden h-3.5 w-3.5 text-amber-200 sm:block" />
-              {(
-                [
-                  { id: 'all', label: 'Cả 3 lớp' },
-                  { id: 'scene', label: 'Nền xa' },
-                  { id: 'mid', label: 'Lớp giữa' },
-                  { id: 'near', label: 'Tiền cảnh' },
-                ] as const
-              ).map((m) => (
-                <button
-                  key={m.id}
-                  type="button"
-                  onClick={() => {
-                    audioEngine.playWoodTap(480);
-                    setLayerFilter(m.id);
-                  }}
-                  aria-pressed={layerFilter === m.id}
-                  className={`min-h-9 rounded-xl px-2 py-1 text-[11px] font-bold transition sm:rounded-full sm:px-2.5 ${
-                    layerFilter === m.id
-                      ? 'bg-white text-slate-950'
-                      : 'text-white/80 hover:bg-white/15'
-                  }`}
-                >
-                  {m.label}
-                </button>
-              ))}
-            </div>
-          )}
-
-          {isMultiPlane && (
-            <button
-              type="button"
-              onClick={() => {
-                audioEngine.playWoodTap(460);
-                setDofBokeh((v) => !v);
-              }}
-              aria-pressed={dofBokeh}
-              className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${
-                dofBokeh
-                  ? 'border-teal-200 bg-teal-200 text-slate-950'
-                  : 'border-white/20 bg-white/8 text-white/85 hover:bg-white/15'
-              }`}
-            >
-              <Eye className="h-3.5 w-3.5" />
-              <span className="hidden sm:inline">Xóa phông</span>
-            </button>
-          )}
-
-          {page.atmosphere !== 'none' && (
-            <button
-              type="button"
-              onClick={() => {
-                audioEngine.playWoodTap(470);
-                setShowAtmosphere((v) => !v);
-              }}
-              aria-pressed={showAtmosphere}
-              className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${
-                showAtmosphere
-                  ? 'border-amber-200 bg-amber-200 text-slate-950'
-                  : 'border-white/20 bg-white/8 text-white/85 hover:bg-white/15'
-              }`}
-              aria-label="Bật tắt hiệu ứng không gian"
-            >
-              {page.atmosphere === 'rain' ? (
-                <CloudRain className="h-3.5 w-3.5" />
-              ) : (
-                <Wind className="h-3.5 w-3.5" />
-              )}
-              <span className="hidden sm:inline">Không khí</span>
-            </button>
-          )}
-
-          {page.relightPreset?.enabled && (
-            <button
-              type="button"
-              onClick={() => {
-                audioEngine.playWoodTap(500);
-                setRelightOn((v) => !v);
-              }}
-              aria-pressed={relightOn}
-              className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold transition ${
-                relightOn
-                  ? 'border-yellow-200 bg-yellow-200 text-slate-950'
-                  : 'border-white/20 bg-white/8 text-white/85 hover:bg-white/15'
-              }`}
-            >
-              <Sun className="h-3.5 w-3.5" />
-              <span>Ánh trăng</span>
-            </button>
-          )}
-        </div>
+        {hasAdvancedControls && (
+          <button
+            type="button"
+            onClick={() => {
+              audioEngine.playWoodTap(470);
+              setShowControls((v) => !v);
+            }}
+            aria-expanded={showControls}
+            className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-xs font-bold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
+              showControls
+                ? 'border-ocean/40 bg-ocean-soft text-ocean-ink'
+                : 'border-border/80 bg-card text-muted-foreground hover:bg-muted hover:text-foreground'
+            }`}
+          >
+            <SlidersHorizontal className="h-3.5 w-3.5" />
+            <span>Tùy chỉnh cảnh</span>
+          </button>
+        )}
       </div>
 
-      {/* Shared 16:9 Multi-Plane 2.5D Living Picture-Book Stage */}
+      {showControls && hasAdvancedControls && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 bg-muted/45 px-3.5 py-2 sm:px-4">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {isMultiPlane && (
+              <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-border/75 bg-card p-1">
+                <Layers className="ml-2 mr-0.5 hidden h-3.5 w-3.5 text-ocean sm:block" />
+                {(
+                  [
+                    { id: 'all', label: 'Cả 3 lớp' },
+                    { id: 'scene', label: 'Nền xa' },
+                    { id: 'mid', label: 'Lớp giữa' },
+                    { id: 'near', label: 'Tiền cảnh' },
+                  ] as const
+                ).map((m) => (
+                  <button
+                    key={m.id}
+                    type="button"
+                    onClick={() => {
+                      audioEngine.playWoodTap(480);
+                      setLayerFilter(m.id);
+                    }}
+                    aria-pressed={layerFilter === m.id}
+                    className={`min-h-9 rounded-full px-2.5 py-1 font-display text-[11px] font-bold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
+                      layerFilter === m.id
+                        ? 'bg-ocean text-primary-foreground shadow-craft-sm'
+                        : 'text-muted-foreground hover:bg-muted hover:text-foreground'
+                    }`}
+                  >
+                    {m.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {isMultiPlane && (
+              <button
+                type="button"
+                onClick={() => {
+                  audioEngine.playWoodTap(460);
+                  setDofBokeh((v) => !v);
+                }}
+                aria-pressed={dofBokeh}
+                className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1 font-display text-[11px] font-bold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
+                  dofBokeh
+                    ? 'border-jade bg-jade text-primary-foreground'
+                    : 'border-border/80 bg-card text-foreground hover:bg-muted'
+                }`}
+              >
+                <Eye className="h-3.5 w-3.5" />
+                <span>Xóa phông</span>
+              </button>
+            )}
+
+            {page.atmosphere !== 'none' && (
+              <button
+                type="button"
+                onClick={() => {
+                  audioEngine.playWoodTap(470);
+                  setShowAtmosphere((v) => !v);
+                }}
+                aria-pressed={showAtmosphere}
+                className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1 font-display text-[11px] font-bold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
+                  showAtmosphere
+                    ? 'border-honey/60 bg-honey-soft text-honey-ink'
+                    : 'border-border/80 bg-card text-foreground hover:bg-muted'
+                }`}
+                aria-label="Bật tắt hiệu ứng không gian"
+              >
+                {page.atmosphere === 'rain' ? (
+                  <CloudRain className="h-3.5 w-3.5" />
+                ) : (
+                  <Wind className="h-3.5 w-3.5" />
+                )}
+                <span>Không khí</span>
+              </button>
+            )}
+
+            {page.relightPreset?.enabled && (
+              <button
+                type="button"
+                onClick={() => {
+                  audioEngine.playWoodTap(500);
+                  setRelightOn((v) => !v);
+                }}
+                aria-pressed={relightOn}
+                className={`inline-flex min-h-9 items-center gap-1 rounded-full border px-3 py-1 font-display text-[11px] font-bold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
+                  relightOn
+                    ? 'border-honey/60 bg-honey-soft text-honey-ink'
+                    : 'border-border/80 bg-card text-foreground hover:bg-muted'
+                }`}
+              >
+                <Sun className="h-3.5 w-3.5" />
+                <span>Ánh trăng</span>
+              </button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Shared 16:9 Multi-Plane Living Picture-Book Stage */}
       <div
         ref={containerRef}
         onPointerMove={handlePointerMove}
@@ -549,8 +569,8 @@ export function LivingBookPageStage({
         style={{
           background:
             layerFilter === 'all' || layerFilter === 'scene'
-              ? '#0e1418'
-              : 'repeating-conic-gradient(#1c252f 0% 25%, #273340 0% 50%) 50% / 28px 28px',
+              ? '#f4ede0'
+              : 'repeating-conic-gradient(#efe7d8 0% 25%, #e6dcc8 0% 50%) 50% / 28px 28px',
         }}
         role="application"
         aria-label={`Tranh sống động: ${page.title}`}
@@ -673,10 +693,10 @@ export function LivingBookPageStage({
                 }}
                 style={{ left: `${spot.xPct}%`, top: `${spot.yPct}%` }}
                 aria-label={`Nghe đánh vần tiếng ${spot.word} (${spot.label})`}
-                className={`absolute z-50 hidden min-h-9 items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-extrabold shadow-lg backdrop-blur-md transition-colors hover:scale-105 sm:inline-flex cursor-pointer ${
+                className={`absolute z-50 hidden min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-xs font-extrabold shadow-craft-md backdrop-blur-md transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] sm:inline-flex cursor-pointer ${
                   isSel
-                    ? 'border-amber-200 bg-amber-300/95 text-slate-950 ring-4 ring-amber-300/40'
-                    : 'border-white/55 bg-slate-950/74 text-white hover:border-amber-200 hover:bg-slate-900/92'
+                    ? 'border-honey bg-honey text-foreground ring-4 ring-honey/35'
+                    : 'border-black/12 bg-card/94 text-foreground hover:border-honey hover:bg-honey-soft'
                 }`}
               >
                 <Volume2 className="h-3.5 w-3.5 shrink-0" />
@@ -686,8 +706,8 @@ export function LivingBookPageStage({
           })}
       </div>
 
-      {/* Mobile Clean Phonetic Word Pill Strip (< sm keeps the 16:9 2.5D artwork 100% uncluttered!) */}
-      <div className="flex flex-wrap items-center gap-1.5 border-t border-white/10 bg-[#172126] px-4 py-2.5 sm:hidden">
+      {/* Mobile Clean Phonetic Word Pill Strip (< sm keeps the 16:9 artwork 100% uncluttered!) */}
+      <div className="flex flex-wrap items-center gap-1.5 border-t border-border/65 bg-background/75 px-3.5 py-2.5 sm:hidden">
         {page.hotspots.map((spot) => {
           const isSel = activeSpot.word === spot.word;
           return (
@@ -695,10 +715,10 @@ export function LivingBookPageStage({
               key={`mob-${page.pageId}-${spot.word}`}
               type="button"
               onClick={() => speakSpot(spot)}
-              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-extrabold transition ${
+              className={`inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-xs font-extrabold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
                 isSel
-                  ? 'border-amber-300 bg-amber-300 text-slate-950'
-                  : 'border-white/15 bg-white/10 text-white/90'
+                  ? 'border-honey bg-honey text-foreground shadow-craft-sm'
+                  : 'border-border/80 bg-card text-foreground'
               }`}
             >
               <Volume2 className="h-3.5 w-3.5" />
@@ -708,33 +728,30 @@ export function LivingBookPageStage({
         })}
       </div>
 
-      {/* Bottom Active Word Callout + Touch-Safe 2.5D Angle Slider */}
-      <div className="flex flex-col gap-3 border-t border-white/10 bg-[#141c20] px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      {/* Bottom Active Word Callout + Warm Tilt Slider */}
+      <div className="flex flex-col gap-3 border-t border-border/70 bg-background/90 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex min-w-0 items-center gap-3">
           <button
             type="button"
             onClick={() => speakSpot(activeSpot)}
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-300 text-slate-950 shadow transition hover:scale-105 cursor-pointer"
+            className="tile-tactile tile-honey-solid flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl cursor-pointer"
             aria-label={`Đọc lại tiếng ${activeSpot.word}`}
           >
             <Volume2 className="h-5 w-5" />
           </button>
           <div className="min-w-0">
             <div className="flex flex-wrap items-baseline gap-2">
-              <span className="font-display text-lg font-extrabold text-amber-200 sm:text-xl">
+              <span className="font-display text-lg font-extrabold text-foreground sm:text-xl">
                 {activeSpot.word}
               </span>
-              <span className="text-xs font-bold text-white/75">({activeSpot.label})</span>
-              <span className="hidden text-[11px] font-semibold text-teal-200 sm:inline">
-                · Chạm chữ bên dưới để tranh tự xoay theo
-              </span>
+              <span className="text-xs font-bold text-muted-foreground">({activeSpot.label})</span>
             </div>
-            <p className="truncate text-xs text-slate-300">{activeSpot.hint}</p>
+            <p className="truncate text-xs text-muted-foreground">{activeSpot.hint}</p>
           </div>
         </div>
 
-        <label className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold text-amber-100">
-          <MoveHorizontal className="h-4 w-4 shrink-0 text-amber-300" />
+        <label className="flex items-center gap-2.5 rounded-2xl border border-border/75 bg-card px-3 py-1 font-display text-xs font-bold text-foreground shadow-craft-sm">
+          <MoveHorizontal className="h-4 w-4 shrink-0 text-coral" />
           <span className="whitespace-nowrap">Nghiêng tranh</span>
           <input
             type="range"
@@ -742,7 +759,7 @@ export function LivingBookPageStage({
             max={100}
             value={sliderX}
             onChange={(e) => handleSliderChange(Number(e.target.value))}
-            className="h-9 w-24 cursor-pointer accent-amber-300 sm:w-28"
+            className="h-9 w-24 cursor-pointer accent-coral sm:w-28"
             aria-label="Nghiêng góc nhìn tranh sống động"
           />
         </label>

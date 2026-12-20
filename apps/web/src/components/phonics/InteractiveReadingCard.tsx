@@ -165,7 +165,6 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={passage.kind === 'riddle' ? 'honey' : 'jade'}>{kindLabel}</Badge>
-                {livingPage ? <Badge variant="default">Tranh sống động</Badge> : null}
               </div>
               <h2 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
                 {passage.title}
@@ -243,7 +242,7 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
                           type="button"
                           onClick={() => handleTapWord(clean, tok.matchedRime)}
                           className={cn(
-                            'inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2 py-1 transition-[background-color,transform,box-shadow] duration-150 cursor-pointer active:scale-95',
+                            'inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2 py-1 transition-[background-color,transform,box-shadow] duration-150 ease-[var(--ease-ui)] cursor-pointer enabled:active:scale-[0.96]',
                             isFound
                               ? 'bg-bamboo-soft text-bamboo-ink ring-2 ring-bamboo/45 font-extrabold'
                               : tok.matchedRime

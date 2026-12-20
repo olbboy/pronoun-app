@@ -3,7 +3,6 @@ import { InteractiveReadingCard } from '@/components/phonics/InteractiveReadingC
 import { SpellingDrillCard } from '@/components/phonics/SpellingDrillCard';
 import { SynthesisMatrixBoard } from '@/components/phonics/SynthesisMatrixBoard';
 import { Badge } from '@/components/ui/badge';
-import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { getLivingBookPage } from '@/data/livingBookPages';
@@ -14,9 +13,8 @@ import {
   SPELLING_DRILLS,
   SYNTHESIS_MATRICES,
 } from '@vanvui/phonics-engine';
-import { ArrowRight, BookOpenText, Grid2x2, HelpCircle, PencilLine, Search } from 'lucide-react';
+import { BookOpenText, Grid2x2, HelpCircle, PencilLine, Search, SlidersHorizontal } from 'lucide-react';
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
 
 const WEEK_FILTERS = [
   { id: 'all', label: 'Tất cả' },
@@ -43,6 +41,7 @@ export function ReadingCornerPage() {
 
   const [weekFilter, setWeekFilter] = useState<string>('all');
   const [searchText, setSearchText] = useState('');
+  const [showFilters, setShowFilters] = useState(false);
   const [selectedReadingId, setSelectedReadingId] = useState('td-01');
   const [selectedRiddleId, setSelectedRiddleId] = useState(riddles[0]?.id ?? 'do-em-chu-heo');
   const [selectedDrillId, setSelectedDrillId] = useState(SPELLING_DRILLS[0]?.id ?? 'drill-w27');
@@ -55,7 +54,13 @@ export function ReadingCornerPage() {
     return readingList.filter((p) => {
       if (weekFilter === 'living25d' && !getLivingBookPage(p.id)) return false;
       if (weekFilter === 'van' && p.week !== undefined) return false;
-      if (weekFilter !== 'all' && weekFilter !== 'van' && weekFilter !== 'living25d' && String(p.week) !== weekFilter) return false;
+      if (
+        weekFilter !== 'all' &&
+        weekFilter !== 'van' &&
+        weekFilter !== 'living25d' &&
+        String(p.week) !== weekFilter
+      )
+        return false;
       if (!q) return true;
       return (
         p.title.toLowerCase().includes(q) ||
@@ -75,92 +80,118 @@ export function ReadingCornerPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6">
-        {/* Editorial Heritage Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+      <div className="space-y-4 sm:space-y-5">
+        {/* Compact Picture-Book Header (Keeps the Living Storybook Above the Fold!) */}
+        <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
-            <Badge variant="jade">Góc Đọc Thơ &amp; Giải Đố</Badge>
-            <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-              Thư Viện Tập Đọc, Câu Đố &amp; Chính Tả
+            <Badge variant="jade">Góc Tập Đọc &amp; Giải Đố</Badge>
+            <h1 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+              Sách Tranh Thơ Vui &amp; Câu Đố
             </h1>
-            <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Đọc thơ vui, giải câu đố dân gian và chơi điền chữ chính tả. Chạm vào bất kỳ tiếng nào để nghe đánh vần chuẩn Bắc – Nam.
+            <p className="mt-0.5 text-sm text-muted-foreground">
+              Chạm bất kỳ tiếng nào trong bài thơ để nghe đánh vần chuẩn Bắc – Nam.
             </p>
           </div>
-
-          <Button asChild variant="bamboo" size="default" className="shrink-0 rounded-2xl">
-            <Link to="/hoc?track=sgk_full">
-              <span>Mở đủ 125 bài học</span>
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </Button>
         </div>
 
-        <Tabs defaultValue="poems" className="space-y-5">
-          <TabsList className="grid w-full grid-cols-2 gap-1.5 sm:inline-flex sm:w-auto">
-            <TabsTrigger value="poems" className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm">
-              <BookOpenText className="h-4 w-4 shrink-0" />
-              <span className="truncate">Tập đọc ({readingList.length})</span>
-            </TabsTrigger>
-            <TabsTrigger value="riddles" data-testid="tab-riddles" className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm">
-              <HelpCircle className="h-4 w-4 shrink-0" />
-              <span className="truncate">Câu đố ({riddles.length})</span>
-            </TabsTrigger>
-            <TabsTrigger value="drills" className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm">
-              <PencilLine className="h-4 w-4 shrink-0" />
-              <span className="truncate">Chính tả ({SPELLING_DRILLS.length})</span>
-            </TabsTrigger>
-            <TabsTrigger value="matrices" className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm">
-              <Grid2x2 className="h-4 w-4 shrink-0" />
-              <span className="truncate">Bảng ôn ({SYNTHESIS_MATRICES.length})</span>
-            </TabsTrigger>
-          </TabsList>
+        <Tabs defaultValue="poems" className="space-y-4">
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
+            <TabsList className="grid w-full grid-cols-2 gap-1.5 sm:inline-flex sm:w-auto">
+              <TabsTrigger value="poems" className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm">
+                <BookOpenText className="h-4 w-4 shrink-0" />
+                <span className="truncate">Tập đọc ({readingList.length})</span>
+              </TabsTrigger>
+              <TabsTrigger
+                value="riddles"
+                data-testid="tab-riddles"
+                className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm"
+              >
+                <HelpCircle className="h-4 w-4 shrink-0" />
+                <span className="truncate">Câu đố ({riddles.length})</span>
+              </TabsTrigger>
+              <TabsTrigger value="drills" className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm">
+                <PencilLine className="h-4 w-4 shrink-0" />
+                <span className="truncate">Chính tả ({SPELLING_DRILLS.length})</span>
+              </TabsTrigger>
+              <TabsTrigger value="matrices" className="gap-1.5 px-3 text-xs sm:px-4 sm:text-sm">
+                <Grid2x2 className="h-4 w-4 shrink-0" />
+                <span className="truncate">Bảng ôn ({SYNTHESIS_MATRICES.length})</span>
+              </TabsTrigger>
+            </TabsList>
+          </div>
 
-          {/* Tab 1: Mobbin Headway-style 36+2 Reading Library */}
-          <TabsContent value="poems" className="space-y-4">
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-              <div className="flex flex-wrap gap-1.5">
-                {WEEK_FILTERS.map((wf) => (
-                  <button
-                    key={wf.id}
-                    type="button"
-                    onClick={() => {
-                      audioEngine.playWoodTap(460);
-                      setWeekFilter(wf.id);
-                    }}
-                    className={cn(
-                      'min-h-10 rounded-xl px-2.5 py-1.5 font-display text-xs font-bold transition-colors cursor-pointer whitespace-nowrap',
-                      weekFilter === wf.id
-                        ? 'bg-jade text-primary-foreground shadow-craft-sm'
-                        : 'border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground'
-                    )}
-                  >
-                    {wf.id === 'all'
-                      ? `Tất cả (${readingList.length})`
-                      : wf.id === 'living25d'
-                        ? `Tranh sống động (${readingList.filter((p) => Boolean(getLivingBookPage(p.id))).length})`
-                        : wf.label}
-                  </button>
-                ))}
+          {/* Tab 1: Picture-Book-First Reading Library */}
+          <TabsContent value="poems" className="mt-0 space-y-4">
+            {/* Compact Illustrated Book-Cover Carousel + Optional Parent Filter Toggle */}
+            <div className="space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-display text-xs font-extrabold uppercase tracking-wider text-muted-foreground">
+                  Chọn trang sách ({filteredReadings.length} bài)
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    audioEngine.playWoodTap(470);
+                    setShowFilters((v) => !v);
+                  }}
+                  aria-expanded={showFilters}
+                  className={cn(
+                    'inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1 font-display text-xs font-bold transition-[background-color,border-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer',
+                    showFilters || weekFilter !== 'all' || searchText
+                      ? 'border-jade/40 bg-jade-soft text-jade-ink'
+                      : 'border-border/80 bg-card text-muted-foreground hover:bg-muted hover:text-foreground'
+                  )}
+                >
+                  <SlidersHorizontal className="h-3.5 w-3.5" />
+                  <span>Lọc &amp; Tìm bài</span>
+                </button>
               </div>
 
-              <div className="relative w-full shrink-0 sm:w-52">
-                <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
-                <Input
-                  value={searchText}
-                  onChange={(e) => setSearchText(e.target.value)}
-                  placeholder="Tìm tên bài đọc..."
-                  aria-label="Tìm kiếm bài tập đọc"
-                  className="h-11 rounded-xl bg-card pl-9 text-base font-semibold"
-                />
-              </div>
-            </div>
+              {showFilters && (
+                <div className="space-y-2.5 rounded-2xl border border-border/75 bg-card/90 p-3 shadow-craft-sm">
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      value={searchText}
+                      onChange={(e) => setSearchText(e.target.value)}
+                      placeholder="Tìm tên bài thơ, câu chuyện..."
+                      aria-label="Tìm kiếm bài tập đọc"
+                      className="h-11 rounded-xl bg-background pl-9 text-base font-semibold"
+                    />
+                  </div>
+                  <div className="flex flex-wrap gap-1.5">
+                    {WEEK_FILTERS.map((wf) => (
+                      <button
+                        key={wf.id}
+                        type="button"
+                        onClick={() => {
+                          audioEngine.playWoodTap(460);
+                          setWeekFilter(wf.id);
+                        }}
+                        className={cn(
+                          'min-h-9 rounded-full px-3 py-1 font-display text-xs font-bold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer whitespace-nowrap',
+                          weekFilter === wf.id
+                            ? 'bg-jade text-primary-foreground shadow-craft-sm'
+                            : 'border border-border bg-background text-muted-foreground hover:bg-muted hover:text-foreground'
+                        )}
+                      >
+                        {wf.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
 
-            {/* Compact Headway Library Selector Strip (Scrollable inside rounded shelf, zero overflow!) */}
-            <div className="rounded-2xl border border-border/75 bg-card/80 p-3 shadow-craft-sm">
-              <div className="grid max-h-[240px] gap-2 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+              {/* Horizontal Picture-Book Cover Shelf (Shows real artwork thumbnails; keeps all data-testid buttons directly clickable!) */}
+              <div className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0">
                 {filteredReadings.map((p) => {
                   const active = p.id === activeReading.id;
+                  const living = getLivingBookPage(p.id);
+                  const coverSrc =
+                    living?.sceneSrc ??
+                    (p.illustrationKey
+                      ? `/illustrations/${p.illustrationKey}.webp`
+                      : '/illustrations/hero-village.webp');
                   return (
                     <button
                       key={p.id}
@@ -171,59 +202,37 @@ export function ReadingCornerPage() {
                         setSelectedReadingId(p.id);
                       }}
                       className={cn(
-                        'flex min-h-12 items-center justify-between gap-2 rounded-xl border px-3 py-2 text-left transition-colors cursor-pointer',
+                        'group flex w-[132px] shrink-0 snap-start flex-col overflow-hidden rounded-[18px] border p-1.5 text-left transition-[transform,border-color,background-color,box-shadow] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer sm:w-[144px]',
                         active
-                          ? 'border-jade bg-jade text-primary-foreground shadow-craft-sm'
-                          : 'border-border/70 bg-background text-foreground hover:bg-muted/70'
+                          ? 'border-jade bg-jade text-primary-foreground shadow-craft-md ring-2 ring-jade/30'
+                          : 'border-border/80 bg-card text-foreground shadow-craft-sm hover:border-jade/50'
                       )}
                     >
-                      <div className="min-w-0">
-                        <p className="truncate font-display text-sm font-extrabold">
-                          {p.readingNumber ? `${p.readingNumber}. ` : ''}
-                          {p.title}
-                        </p>
-                        <p
-                          className={cn(
-                            'truncate text-[11px] font-semibold',
-                            active ? 'opacity-90' : 'text-muted-foreground'
-                          )}
-                        >
-                          {p.week ? `Chủ đề ${p.week - 26}` : 'Thơ luyện vần'}
-                          {p.memorize ? ' · Học thuộc lòng' : p.readMore ? ' · Đọc thêm' : ''}
-                        </p>
+                      <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[12px] bg-muted outline outline-1 -outline-offset-1 outline-black/10">
+                        <img
+                          src={coverSrc}
+                          alt={p.title}
+                          loading="eager"
+                          className="h-full w-full object-cover"
+                        />
                       </div>
-                      <div className="flex shrink-0 items-center gap-1">
-                        {getLivingBookPage(p.id) ? (
-                          <span
-                            className={cn(
-                              'rounded-lg px-1.5 py-0.5 font-display text-[10px] font-extrabold',
-                              active ? 'bg-amber-300 text-slate-950' : 'bg-coral-soft text-coral-ink'
-                            )}
-                          >
-                            Nổi
-                          </span>
-                        ) : null}
-                        <span
-                          className={cn(
-                            'rounded-lg px-2 py-0.5 font-display text-[10px] font-extrabold uppercase',
-                            active ? 'bg-black/20 text-white' : 'bg-muted text-muted-foreground'
-                          )}
-                        >
-                          {p.kind === 'story' ? 'Truyện' : p.kind === 'dong_dao' ? 'Đồng dao' : 'Thơ'}
-                        </span>
-                      </div>
+                      <p className="mt-1.5 truncate px-1 font-display text-xs font-extrabold leading-tight">
+                        {p.readingNumber ? `${p.readingNumber}. ` : ''}
+                        {p.title}
+                      </p>
                     </button>
                   );
                 })}
               </div>
             </div>
 
+            {/* Hero Living Picture-Book Card (Immediately Above the Fold!) */}
             <InteractiveReadingCard passage={activeReading} />
           </TabsContent>
 
-          {/* Tab 2: ALL 8/8 Verbatim SGK Folk Riddles */}
-          <TabsContent value="riddles" className="space-y-4">
-            <div className="flex flex-wrap gap-2">
+          {/* Tab 2: Folk Riddles */}
+          <TabsContent value="riddles" className="mt-0 space-y-4">
+            <div className="no-scrollbar -mx-4 flex snap-x gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
               {riddles.map((r) => {
                 const active = r.id === activeRiddle.id;
                 return (
@@ -235,18 +244,13 @@ export function ReadingCornerPage() {
                       setSelectedRiddleId(r.id);
                     }}
                     className={cn(
-                      'inline-flex min-h-11 items-center gap-1.5 rounded-2xl px-4 py-2 font-display text-sm font-bold transition-colors cursor-pointer',
+                      'inline-flex min-h-11 shrink-0 snap-start items-center gap-1.5 rounded-2xl px-4 py-2 font-display text-sm font-bold transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer',
                       active
                         ? 'tile-tactile tile-honey-solid'
                         : 'border border-border bg-card text-foreground shadow-craft-sm hover:bg-muted'
                     )}
                   >
                     <span>{r.title}</span>
-                    {getLivingBookPage(r.id) ? (
-                      <span className="rounded-md bg-coral-soft px-1.5 py-0.5 text-[10px] font-extrabold text-coral-ink">
-                        Tranh nổi
-                      </span>
-                    ) : null}
                   </button>
                 );
               })}
@@ -255,8 +259,8 @@ export function ReadingCornerPage() {
             <InteractiveReadingCard passage={activeRiddle} />
           </TabsContent>
 
-          {/* Tab 3: 6 Weekly Tập chép – Chính tả Interactive Fill-in-the-Blank Drills */}
-          <TabsContent value="drills" className="space-y-4">
+          {/* Tab 3: Interactive Spelling Drills */}
+          <TabsContent value="drills" className="mt-0 space-y-4">
             <div className="flex flex-wrap gap-2">
               {SPELLING_DRILLS.map((d) => {
                 const active = d.id === activeDrill.id;
@@ -269,7 +273,7 @@ export function ReadingCornerPage() {
                       setSelectedDrillId(d.id);
                     }}
                     className={cn(
-                      'min-h-11 rounded-2xl px-4 py-2 font-display text-sm font-bold transition-colors cursor-pointer',
+                      'min-h-11 rounded-2xl px-4 py-2 font-display text-sm font-bold transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer',
                       active
                         ? 'tile-tactile tile-ocean-solid'
                         : 'border border-border bg-card text-foreground shadow-craft-sm hover:bg-muted'
@@ -284,8 +288,8 @@ export function ReadingCornerPage() {
             <SpellingDrillCard drill={activeDrill} />
           </TabsContent>
 
-          {/* Tab 4: 4 Interactive SGK Synthesis Matrices */}
-          <TabsContent value="matrices" className="space-y-4">
+          {/* Tab 4: Interactive Synthesis Matrices */}
+          <TabsContent value="matrices" className="mt-0 space-y-4">
             <div className="flex flex-wrap gap-2">
               {SYNTHESIS_MATRICES.map((m) => {
                 const active = m.id === activeMatrix.id;
@@ -306,7 +310,7 @@ export function ReadingCornerPage() {
                       setSelectedMatrixId(m.id);
                     }}
                     className={cn(
-                      'min-h-11 rounded-2xl px-4 py-2 font-display text-sm font-bold transition-colors cursor-pointer',
+                      'min-h-11 rounded-2xl px-4 py-2 font-display text-sm font-bold transition-[background-color,color,transform,box-shadow] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer',
                       active
                         ? 'tile-tactile tile-ocean-solid'
                         : 'border border-border bg-card text-foreground shadow-craft-sm hover:bg-muted'

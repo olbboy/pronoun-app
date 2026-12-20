@@ -460,7 +460,7 @@ export function BlenderToysGallery3D() {
               type="button"
               onClick={() => selectToy(toy)}
               aria-pressed={active}
-              className={`group flex flex-col overflow-hidden rounded-3xl border text-left transition ${
+              className={`group flex flex-col overflow-hidden rounded-[24px] border text-left transition-[transform,box-shadow,border-color,background-color] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer ${
                 active
                   ? 'border-amber-400 bg-[#182634] text-white shadow-craft-md ring-2 ring-amber-300/60'
                   : 'border-border/80 bg-card text-foreground hover:border-primary/50 hover:shadow-craft-sm'
@@ -471,7 +471,7 @@ export function BlenderToysGallery3D() {
                   src={toy.thumbUrl}
                   alt={`Mô hình 3D ${toy.title}`}
                   loading="eager"
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-300 ease-[var(--ease-ui)] group-hover:scale-105"
                 />
                 <span
                   className={`absolute right-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full shadow ${
