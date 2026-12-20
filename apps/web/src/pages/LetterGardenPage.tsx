@@ -25,10 +25,15 @@ export function LetterGardenPage() {
   const { state } = useAppStore();
   const [selectedLetter, setSelectedLetter] = useState<LetterEntry | null>(null);
   const [selectedDigraph, setSelectedDigraph] = useState<DigraphEntry | null>(null);
-  const [rimeVolume, setRimeVolume] = useState<'all' | 1 | 2>('all');
+  const [rimeVolume, setRimeVolume] = useState<'all' | 1 | 2 | 'rare'>('all');
+  const [activeRimeNote, setActiveRimeNote] = useState<string | null>(null);
 
   const filteredRimes =
-    rimeVolume === 'all' ? RIME_CATALOG : RIME_CATALOG.filter((r) => r.volume === rimeVolume);
+    rimeVolume === 'all'
+      ? RIME_CATALOG
+      : rimeVolume === 'rare'
+        ? RIME_CATALOG.filter((r) => r.isRare)
+        : RIME_CATALOG.filter((r) => r.volume === rimeVolume);
 
   function getMasteryRatio(key: string): number {
     const rec = state.mastery[key];
@@ -102,14 +107,15 @@ export function LetterGardenPage() {
             </div>
           </TabsContent>
 
-          {/* 136 Rimes (Tập 1 + Tập 2) */}
+          {/* 153 Rimes (Tập 1 + Tập 2 + 18 Vần ít dùng Bài 121–122) */}
           <TabsContent value="rimes" className="space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               {(
                 [
                   { id: 'all', label: `Tất cả (${RIME_CATALOG.length} vần)` },
-                  { id: 1, label: `Tập 1 · Vần cơ bản (${RIME_CATALOG.filter((r) => r.volume === 1).length})` },
-                  { id: 2, label: `Tập 2 · Vần khó & đệm (${RIME_CATALOG.filter((r) => r.volume === 2).length})` },
+                  { id: 1, label: `Tập 1 (${RIME_CATALOG.filter((r) => r.volume === 1).length})` },
+                  { id: 2, label: `Tập 2 (${RIME_CATALOG.filter((r) => r.volume === 2).length})` },
+                  { id: 'rare', label: `Vần ít dùng Bài 121–122 (${RIME_CATALOG.filter((r) => r.isRare).length})` },
                 ] as const
               ).map((opt) => (
                 <button
@@ -127,6 +133,15 @@ export function LetterGardenPage() {
               ))}
             </div>
 
+            {activeRimeNote ? (
+              <div
+                role="status"
+                className="rounded-2xl border border-jade/35 bg-jade-soft/55 px-4 py-3 font-display text-sm font-bold text-jade-ink"
+              >
+                {activeRimeNote}
+              </div>
+            ) : null}
+
             <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5 md:grid-cols-6">
               {filteredRimes.map((r) => (
                 <button
@@ -134,13 +149,18 @@ export function LetterGardenPage() {
                   type="button"
                   onClick={() => {
                     audioEngine.playSparklePop();
+                    setActiveRimeNote(
+                      r.sampleSentence
+                        ? `Vần "${r.rime}" (${r.displayText}) — Câu mẫu SGK: ${r.sampleSentence}`
+                        : `Vần "${r.rime}" (${r.displayText}) — Từ mẫu: ${r.exampleWord}`
+                    );
                     void audioEngine.playClipOrSpeak(getRimeAudioKey(r.rime), r.ttsText);
                   }}
                   className="tile-tactile tile-coral flex min-h-[76px] flex-col items-center justify-center rounded-2xl p-2.5 text-center cursor-pointer"
                 >
                   <span className="font-display text-2xl font-extrabold leading-tight">{r.rime}</span>
                   <span className="mt-1 text-[11px] font-semibold opacity-80">
-                    {r.exampleWord} · T{r.volume}
+                    {r.exampleWord} · {r.isRare ? 'Ít dùng' : `T${r.volume}`}
                   </span>
                 </button>
               ))}

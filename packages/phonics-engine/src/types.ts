@@ -56,7 +56,8 @@ export type RimeCodaGroup =
   | 'checked'
   | 'offglide'
   | 'diphthong'
-  | 'glide';
+  | 'glide'
+  | 'rare';
 
 export interface RimeEntry {
   id: string;
@@ -66,6 +67,8 @@ export interface RimeEntry {
   volume: 1 | 2;
   stage: number;
   isChecked: boolean;
+  isRare?: boolean;
+  sampleSentence?: string;
   spokenRime: string;
   displayText: string;
   ttsText: string;
@@ -170,14 +173,67 @@ export interface ReadingPassage {
   id: string;
   title: string;
   author?: string;
-  kind: 'poem' | 'dong_dao' | 'riddle';
+  kind: 'poem' | 'dong_dao' | 'riddle' | 'story';
   volume: 1 | 2;
+  week?: number;
+  readingNumber?: number;
+  memorize?: boolean;
+  readMore?: boolean;
   sgkSource: string;
   audioKey: string;
   targetRimes: string[];
   lines: string[];
   illustrationKey?: string;
   questions: ReadingQuestion[];
+}
+
+export type CurriculumTrack = 'preschool' | 'sgk_full';
+
+export interface SgkSection {
+  id: string;
+  volume: 1 | 2;
+  title: string;
+  subtitle: string;
+  lessonRange: [number, number];
+  accentToken: LearningStage['accentToken'];
+  description: string;
+}
+
+export interface SgkFullLesson {
+  id: string;
+  lessonNumber: number;
+  volume: 1 | 2;
+  sectionId: string;
+  pageRange: string;
+  kind: 'letter' | 'tone' | 'rime' | 'rare_rimes' | 'review' | 'uppercase';
+  title: string;
+  subtitle: string;
+  focusItems: string[];
+  anchorLadders: AnchorLadder[];
+  applicationWords: string[];
+  readingLines?: string[];
+  traceLetter: string;
+  reviewMatrixId?: string;
+  linkedReadingId?: string;
+}
+
+export interface SpellingDrillItem {
+  id: string;
+  prompt: string;
+  blankWord: string;
+  choices: string[];
+  answer: string;
+  fullWord: string;
+  explanation: string;
+}
+
+export interface SpellingDrillSet {
+  id: string;
+  week: number;
+  title: string;
+  sgkSource: string;
+  ruleHint: string;
+  items: SpellingDrillItem[];
 }
 
 export interface SynthesisMatrixCell {

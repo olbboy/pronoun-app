@@ -17,6 +17,8 @@ import {
   blendSyllable,
   DIGRAPH_CATALOG,
   findLessonById,
+  findSgkLessonById,
+  findSgkLessonByNumber,
   findWordItem,
   generateLessonExercises,
   getRimeAudioKey,
@@ -248,14 +250,27 @@ export function LessonPage() {
           </div>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button asChild variant="bamboo" size="lg" className="flex-1">
-              <Link to="/hoc">
-                <span>Về Lộ trình học</span>
-                <ArrowRight className="h-5 w-5" />
-              </Link>
-            </Button>
+            {(() => {
+              const sgkCur = findSgkLessonById(lesson.id);
+              const sgkNext = sgkCur ? findSgkLessonByNumber(sgkCur.lessonNumber + 1) : undefined;
+              return sgkNext ? (
+                <Button asChild variant="bamboo" size="lg" className="flex-1">
+                  <Link to={`/bai-hoc/${sgkNext.id}`}>
+                    <span>Sang Bài {sgkNext.lessonNumber}</span>
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
+                </Button>
+              ) : (
+                <Button asChild variant="bamboo" size="lg" className="flex-1">
+                  <Link to="/hoc">
+                    <span>Về Lộ trình học</span>
+                    <ArrowRight className="h-5 w-5" />
+                  </Link>
+                </Button>
+              );
+            })()}
             <Button asChild variant="outline" size="lg">
-              <Link to="/ghep-van">Chơi Bàn Ghép Vần</Link>
+              <Link to="/hoc">Danh sách bài học</Link>
             </Button>
           </div>
         </Card>

@@ -111,7 +111,7 @@ export function LandingPage() {
           <div className="lg:col-span-6">
             <div className="hero-stagger inline-flex items-center gap-2 rounded-full bg-honey-soft px-3.5 py-1.5 font-display text-xs font-bold text-honey-ink">
               <Sparkles className="h-4 w-4 text-coral" />
-              <span>Di sản SGK 1990–1996 × GDPT 2018 · 2 Tập · 136 Vần</span>
+              <span>Trọn bộ SGK 1990–1996 × GDPT 2018 · 125 Bài · 153 Vần · 36 Tập đọc</span>
             </div>
 
             <h1 className="hero-stagger mt-5 font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem]">
@@ -119,7 +119,7 @@ export function LandingPage() {
             </h1>
 
             <p className="hero-stagger mt-5 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Kết hợp phép phân tích bậc thang & đồng dao kinh điển của <strong className="text-foreground">SGK Tiếng Việt 1 (1990–1996)</strong> cùng giọng đọc song miền Bắc – Nam (<strong className="text-foreground">bờ, cờ, chờ</strong>), chữ viết nét đơn và 6 chặng học trọn vẹn cho trẻ 3–6 tuổi.
+              Số hóa 100% <strong className="text-foreground">SGK Tiếng Việt 1 Tập 1 (1990) & Tập 2 (1996)</strong> với 2 chế độ: <strong className="text-foreground">Rút gọn 23 bài (3–5 tuổi)</strong> và <strong className="text-foreground">Đầy đủ 125 bài + 36 Tập đọc + 8 Câu đố (5–7 tuổi)</strong> cùng giọng đọc song miền Bắc – Nam.
             </p>
 
             <div className="hero-stagger mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
@@ -130,9 +130,9 @@ export function LandingPage() {
                 </Link>
               </Button>
               <Button asChild size="lg" variant="outline" className="min-h-14 text-base">
-                <Link to="/ghep-van">
-                  <Volume2 className="h-5 w-5 text-coral" />
-                  <span>Mở Bàn Ghép Vần</span>
+                <Link to="/hoc?track=sgk_full">
+                  <BookOpenText className="h-5 w-5 text-jade" />
+                  <span>Mở trọn 125 bài SGK</span>
                 </Link>
               </Button>
             </div>
@@ -346,10 +346,10 @@ export function LandingPage() {
                   <Volume2 className="h-6 w-6" />
                 </div>
                 <h3 className="mt-4 font-display text-xl font-bold text-foreground">
-                  Đánh vần chuẩn âm vị & trọn bộ 136 vần
+                  Trọn bộ 153 vần & 36 bài Tập đọc SGK
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                  Hỗ trợ đầy đủ 29 chữ cái, 11 phụ âm ghép, 136 vần Tập 1–Tập 2 và 5 nhóm ngoại lệ chính tả (<strong className="text-foreground">iê/yê, giếng/gì, quạt/quyển, c/k/q, g/gh, ng/ngh</strong>) kèm giọng đọc song miền Bắc – Nam.
+                  Hỗ trợ đầy đủ 29 chữ cái, 11 phụ âm ghép, trọn 153 vần (gồm cả 18 vần ít dùng Bài 121–122), 36 bài Tập đọc Tuần 27–33, 8 câu đố và 6 tuần Chính tả với giọng đọc song miền Bắc – Nam.
                 </p>
               </CardContent>
             </Card>

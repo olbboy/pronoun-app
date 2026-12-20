@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-20T04:26:05.309Z",
-  "total": 335,
+  "generatedAt": "2026-12-20T05:43:13.854Z",
+  "total": 390,
   "categories": [
     {
       "id": "letters",
@@ -35,12 +35,12 @@
     {
       "id": "rimes",
       "label": "Vần SGK",
-      "count": 127
+      "count": 144
     },
     {
       "id": "readings",
-      "label": "Thơ & Câu đố SGK",
-      "count": 8
+      "label": "Tập đọc, Thơ & Câu đố SGK",
+      "count": 46
     },
     {
       "id": "praise",
@@ -3592,6 +3592,193 @@
       ]
     },
     {
+      "key": "rimes/oay",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o a i oay.",
+      "rawWord": null,
+      "rawRime": "oay",
+      "segments": [
+        "o a i oay."
+      ]
+    },
+    {
+      "key": "rimes/oam",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o a mờ oam.",
+      "rawWord": null,
+      "rawRime": "oam",
+      "segments": [
+        "o a mờ oam."
+      ]
+    },
+    {
+      "key": "rimes/oao",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o a o oao.",
+      "rawWord": null,
+      "rawRime": "oao",
+      "segments": [
+        "o a o oao."
+      ]
+    },
+    {
+      "key": "rimes/oawc",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o á cờ oắc.",
+      "rawWord": null,
+      "rawRime": "oăc",
+      "segments": [
+        "o á cờ oắc."
+      ]
+    },
+    {
+      "key": "rimes/oawm",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o á mờ oăm.",
+      "rawWord": null,
+      "rawRime": "oăm",
+      "segments": [
+        "o á mờ oăm."
+      ]
+    },
+    {
+      "key": "rimes/oen",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o e nờ oen.",
+      "rawWord": null,
+      "rawRime": "oen",
+      "segments": [
+        "o e nờ oen."
+      ]
+    },
+    {
+      "key": "rimes/oeo",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o e o oeo.",
+      "rawWord": null,
+      "rawRime": "oeo",
+      "segments": [
+        "o e o oeo."
+      ]
+    },
+    {
+      "key": "rimes/oet",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o e tờ oét.",
+      "rawWord": null,
+      "rawRime": "oet",
+      "segments": [
+        "o e tờ oét."
+      ]
+    },
+    {
+      "key": "rimes/o2ng",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o o ngờ oong.",
+      "rawWord": null,
+      "rawRime": "oong",
+      "segments": [
+        "o o ngờ oong."
+      ]
+    },
+    {
+      "key": "rimes/o2c",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "o o cờ oóc.",
+      "rawWord": null,
+      "rawRime": "ooc",
+      "segments": [
+        "o o cờ oóc."
+      ]
+    },
+    {
+      "key": "rimes/uyu",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u i u uyu.",
+      "rawWord": null,
+      "rawRime": "uyu",
+      "segments": [
+        "u i u uyu."
+      ]
+    },
+    {
+      "key": "rimes/uyt",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u i tờ uýt.",
+      "rawWord": null,
+      "rawRime": "uyt",
+      "segments": [
+        "u i tờ uýt."
+      ]
+    },
+    {
+      "key": "rimes/uynh",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u i nhờ uynh.",
+      "rawWord": null,
+      "rawRime": "uynh",
+      "segments": [
+        "u i nhờ uynh."
+      ]
+    },
+    {
+      "key": "rimes/uych",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u i chờ uých.",
+      "rawWord": null,
+      "rawRime": "uych",
+      "segments": [
+        "u i chờ uých."
+      ]
+    },
+    {
+      "key": "rimes/uaang",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ớ ngờ uâng.",
+      "rawWord": null,
+      "rawRime": "uâng",
+      "segments": [
+        "u ớ ngờ uâng."
+      ]
+    },
+    {
+      "key": "rimes/ueenh",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ê nhờ uênh.",
+      "rawWord": null,
+      "rawRime": "uênh",
+      "segments": [
+        "u ê nhờ uênh."
+      ]
+    },
+    {
+      "key": "rimes/ueech",
+      "category": "rimes",
+      "role": "teacher",
+      "text": "u ê chờ uếch.",
+      "rawWord": null,
+      "rawRime": "uêch",
+      "segments": [
+        "u ê chờ uếch."
+      ]
+    },
+    {
       "key": "readings/em-yeu-co-giao",
       "category": "readings",
       "role": "teacher",
@@ -3603,53 +3790,6 @@
         "Chăm chỉ sớm chiều",
         "Dạy bảo mọi điều",
         "Cho em khôn lớn."
-      ]
-    },
-    {
-      "key": "readings/cai-bong",
-      "category": "readings",
-      "role": "teacher",
-      "text": "Cái bống là cái bống bang Khéo sảy, khéo sàng cho mẹ nấu cơm. Mẹ bống đi chợ đường trơn, Bống ra gánh đỡ chạy cơn mưa ròng.",
-      "rawWord": null,
-      "rawRime": null,
-      "segments": [
-        "Cái bống là cái bống bang",
-        "Khéo sảy, khéo sàng cho mẹ nấu cơm.",
-        "Mẹ bống đi chợ đường trơn,",
-        "Bống ra gánh đỡ chạy cơn mưa ròng."
-      ]
-    },
-    {
-      "key": "readings/chim-sau",
-      "category": "readings",
-      "role": "teacher",
-      "text": "Chim sâu nho nhỏ, Cái mỏ xinh xinh, Chăm nhặt, chăm tìm Bắt sâu cho lá. Cây yêu chim quá! Cây vẫy, cây vui, Búp nở, hoa cười Chào chim sâu đấy.",
-      "rawWord": null,
-      "rawRime": null,
-      "segments": [
-        "Chim sâu nho nhỏ,",
-        "Cái mỏ xinh xinh,",
-        "Chăm nhặt, chăm tìm",
-        "Bắt sâu cho lá.",
-        "Cây yêu chim quá!",
-        "Cây vẫy, cây vui,",
-        "Búp nở, hoa cười",
-        "Chào chim sâu đấy."
-      ]
-    },
-    {
-      "key": "readings/trang-sang",
-      "category": "readings",
-      "role": "teacher",
-      "text": "Ông trăng tròn sáng tỏ Soi rõ sân nhà em, Trăng khuya sáng hơn đèn, Ơi ông trăng sáng tỏ Soi rõ sân nhà em.",
-      "rawWord": null,
-      "rawRime": null,
-      "segments": [
-        "Ông trăng tròn sáng tỏ",
-        "Soi rõ sân nhà em,",
-        "Trăng khuya sáng hơn đèn,",
-        "Ơi ông trăng sáng tỏ",
-        "Soi rõ sân nhà em."
       ]
     },
     {
@@ -3680,31 +3820,677 @@
       ]
     },
     {
-      "key": "readings/do-em-con-ong",
+      "key": "readings/do-em-cai-tay",
       "category": "readings",
       "role": "teacher",
-      "text": "Con gì bé nhỏ Bay lượn vườn hoa, Chăm chỉ gần xa Làm nên mật ngọt?",
+      "text": "Nhỏ như cái kẹo, Dẻo như bánh giầy, Ở đâu mực giây Có em là sạch.",
       "rawWord": null,
       "rawRime": null,
       "segments": [
-        "Con gì bé nhỏ",
-        "Bay lượn vườn hoa,",
-        "Chăm chỉ gần xa",
-        "Làm nên mật ngọt?"
+        "Nhỏ như cái kẹo,",
+        "Dẻo như bánh giầy,",
+        "Ở đâu mực giây",
+        "Có em là sạch."
+      ]
+    },
+    {
+      "key": "readings/do-em-but-chi",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Ruột dài từ mũi đến chân Mũi mòn, ruột cũng dần dần mòn theo.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Ruột dài từ mũi đến chân",
+        "Mũi mòn, ruột cũng dần dần mòn theo."
+      ]
+    },
+    {
+      "key": "readings/do-em-con-trau",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Con gì ăn cỏ, Đầu có hai sừng, Lỗ mũi buộc thừng, Cày bừa rất khỏe?",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Con gì ăn cỏ,",
+        "Đầu có hai sừng,",
+        "Lỗ mũi buộc thừng,",
+        "Cày bừa rất khỏe?"
+      ]
+    },
+    {
+      "key": "readings/do-em-con-ong",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Con gì bé tí, Chăm chỉ suốt ngày, Bay khắp vườn cây, Tìm hoa gây mật?",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Con gì bé tí,",
+        "Chăm chỉ suốt ngày,",
+        "Bay khắp vườn cây,",
+        "Tìm hoa gây mật?"
       ]
     },
     {
       "key": "readings/do-em-ga-trong",
       "category": "readings",
       "role": "teacher",
-      "text": "Con gì mào đỏ Gáy vang ò ó o, Gọi ông mặt trời Thức dậy sớm mai?",
+      "text": "Con gì mào đỏ, Lông mượt như tơ, Sáng sớm tinh mơ Gọi người thức dậy?",
       "rawWord": null,
       "rawRime": null,
       "segments": [
-        "Con gì mào đỏ",
-        "Gáy vang ò ó o,",
-        "Gọi ông mặt trời",
-        "Thức dậy sớm mai?"
+        "Con gì mào đỏ,",
+        "Lông mượt như tơ,",
+        "Sáng sớm tinh mơ",
+        "Gọi người thức dậy?"
+      ]
+    },
+    {
+      "key": "readings/do-em-luoi-cay",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Cái gì mà lưỡi bằng gang, Xới lên mặt đất những hàng thẳng băng, Giúp nhà có gạo để ăn, Siêng làm thì lưỡi sáng bằng mặt gương?",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Cái gì mà lưỡi bằng gang,",
+        "Xới lên mặt đất những hàng thẳng băng,",
+        "Giúp nhà có gạo để ăn,",
+        "Siêng làm thì lưỡi sáng bằng mặt gương?"
+      ]
+    },
+    {
+      "key": "readings/do-em-hon-gach",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Hòn gì bằng đất nặn ra, Xếp vào lò lửa nung ba bốn ngày, Khi ra da đỏ hây hây, Thân hình vuông vắn đem xây cửa nhà?",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Hòn gì bằng đất nặn ra,",
+        "Xếp vào lò lửa nung ba bốn ngày,",
+        "Khi ra da đỏ hây hây,",
+        "Thân hình vuông vắn đem xây cửa nhà?"
+      ]
+    },
+    {
+      "key": "readings/td-01",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Trường em ngói mới đỏ hồng Mọc lên tươi thắm giữa đồng lúa xanh. Gió về đồng lúa reo quanh Vẫy chào những bước chân nhanh tới trường.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Trường em ngói mới đỏ hồng",
+        "Mọc lên tươi thắm giữa đồng lúa xanh.",
+        "Gió về đồng lúa reo quanh",
+        "Vẫy chào những bước chân nhanh tới trường."
+      ]
+    },
+    {
+      "key": "readings/td-02",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Hôm nay cô giáo phát cho Quỳnh quyển sách mới: sách Tiếng Việt 1. Ra khỏi lớp, Quỳnh chạy một mạch về nhà khoe với bà, với chị rồi giở sách ra xem. Ô! Sách mới tinh, mùi giấy thơm phức, nhiều tranh vẽ rất đẹp.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Hôm nay cô giáo phát cho Quỳnh quyển sách mới: sách Tiếng Việt 1.",
+        "Ra khỏi lớp, Quỳnh chạy một mạch về nhà khoe với bà, với chị rồi giở sách ra xem.",
+        "Ô! Sách mới tinh, mùi giấy thơm phức, nhiều tranh vẽ rất đẹp."
+      ]
+    },
+    {
+      "key": "readings/td-03",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Mẹ, mẹ ơi! Cô dạy: Phải giữ sạch đôi tay, Bàn tay mà giây bẩn, Sách, áo cũng bẩn ngay. Mẹ, mẹ ơi! Cô dạy: Cãi nhau là không vui, Cái miệng nó xinh thế Chỉ nói điều hay thôi.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Mẹ, mẹ ơi! Cô dạy:",
+        "Phải giữ sạch đôi tay,",
+        "Bàn tay mà giây bẩn,",
+        "Sách, áo cũng bẩn ngay.",
+        "Mẹ, mẹ ơi! Cô dạy:",
+        "Cãi nhau là không vui,",
+        "Cái miệng nó xinh thế",
+        "Chỉ nói điều hay thôi."
+      ]
+    },
+    {
+      "key": "readings/td-04",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Sáng nào, Chim non cũng dậy sớm học bài. Chim non đã chăm học lại có giọng đọc rất hay. Khi Chim non cất giọng đọc, các bạn khác cũng dậy đọc theo. Cuối năm học, Chim non được thưởng chiếc áo hoa đẹp nhất.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Sáng nào, Chim non cũng dậy sớm học bài.",
+        "Chim non đã chăm học lại có giọng đọc rất hay.",
+        "Khi Chim non cất giọng đọc, các bạn khác cũng dậy đọc theo.",
+        "Cuối năm học, Chim non được thưởng chiếc áo hoa đẹp nhất."
+      ]
+    },
+    {
+      "key": "readings/td-05",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Vở này ta tặng cháu yêu ta Tỏ chút lòng yêu cháu gọi là Mong cháu ra công mà học tập Mai sau cháu giúp nước non nhà.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Vở này ta tặng cháu yêu ta",
+        "Tỏ chút lòng yêu cháu gọi là",
+        "Mong cháu ra công mà học tập",
+        "Mai sau cháu giúp nước non nhà."
+      ]
+    },
+    {
+      "key": "readings/td-06",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Ngay giữa sân trường, sừng sững một cây bàng. Mùa đông, cây vươn dài những cành khẳng khiu, trụi lá. Xuân sang, cành trên, cành dưới chi chít những lộc non mơn mởn. Hè về, những tán lá xanh um che mát cả sân trường. Thu đến, từng chùm quả chín vàng trong kẽ lá.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Ngay giữa sân trường, sừng sững một cây bàng.",
+        "Mùa đông, cây vươn dài những cành khẳng khiu, trụi lá.",
+        "Xuân sang, cành trên, cành dưới chi chít những lộc non mơn mởn.",
+        "Hè về, những tán lá xanh um che mát cả sân trường.",
+        "Thu đến, từng chùm quả chín vàng trong kẽ lá."
+      ]
+    },
+    {
+      "key": "readings/td-07",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Mặt trăng tròn nhô lên từ phía đằng đông. Ánh sáng trong xanh tỏa khắp khu rừng. Thỏ mẹ cùng đàn con nắm tay nhau vui múa. Chân Thỏ nhịp nhàng lướt theo nhịp trống. Trong khu rừng vắng, Hươu, Nai yên lặng ngắm nhìn; Chim, Sóc cũng chuyền cành xuống trông cho rõ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Mặt trăng tròn nhô lên từ phía đằng đông.",
+        "Ánh sáng trong xanh tỏa khắp khu rừng.",
+        "Thỏ mẹ cùng đàn con nắm tay nhau vui múa.",
+        "Chân Thỏ nhịp nhàng lướt theo nhịp trống.",
+        "Trong khu rừng vắng, Hươu, Nai yên lặng ngắm nhìn; Chim, Sóc cũng chuyền cành xuống trông cho rõ."
+      ]
+    },
+    {
+      "key": "readings/td-08",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Quýt nhà ai chín đỏ cây, Hỡi em đi học hây hây má tròn Trường em mấy tổ trong thôn Ríu ra ríu rít chim non đầu mùa.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Quýt nhà ai chín đỏ cây,",
+        "Hỡi em đi học hây hây má tròn",
+        "Trường em mấy tổ trong thôn",
+        "Ríu ra ríu rít chim non đầu mùa."
+      ]
+    },
+    {
+      "key": "readings/td-09",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Dê đen và dê trắng cùng qua một chiếc cầu hẹp. Dê đen đi đằng này lại. Dê trắng đi đằng kia sang. Con nào cũng muốn tranh sang trước, không con nào chịu nhường con nào. Chúng húc nhau, cả hai đều rơi tòm xuống suối.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Dê đen và dê trắng cùng qua một chiếc cầu hẹp.",
+        "Dê đen đi đằng này lại. Dê trắng đi đằng kia sang.",
+        "Con nào cũng muốn tranh sang trước, không con nào chịu nhường con nào.",
+        "Chúng húc nhau, cả hai đều rơi tòm xuống suối."
+      ]
+    },
+    {
+      "key": "readings/td-10",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Một con quạ khát nước. Nó tìm thấy một cái lọ có nước. Song nước trong lọ ít quá, cổ lọ lại cao, nó không thò mỏ vào uống được. Quạ bèn nghĩ ra một cách. Nó lấy mỏ gắp từng hòn sỏi bỏ vào trong lọ. Một lúc sau nước dâng lên. Quạ tha hồ uống.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Một con quạ khát nước. Nó tìm thấy một cái lọ có nước.",
+        "Song nước trong lọ ít quá, cổ lọ lại cao, nó không thò mỏ vào uống được.",
+        "Quạ bèn nghĩ ra một cách. Nó lấy mỏ gắp từng hòn sỏi bỏ vào trong lọ.",
+        "Một lúc sau nước dâng lên. Quạ tha hồ uống."
+      ]
+    },
+    {
+      "key": "readings/td-11",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Bao tháng, bao năm, mẹ bế anh em chúng con trên đôi tay mềm mại ấy! Cơm chúng con ăn, tay mẹ nấu; nước chúng con uống, tay mẹ xách, mẹ đun. Trời nóng, gió từ tay mẹ đưa chúng con vào giấc ngủ. Trời rét, vòng tay mẹ lại ủ ấm cho chúng con.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Bao tháng, bao năm, mẹ bế anh em chúng con trên đôi tay mềm mại ấy!",
+        "Cơm chúng con ăn, tay mẹ nấu; nước chúng con uống, tay mẹ xách, mẹ đun.",
+        "Trời nóng, gió từ tay mẹ đưa chúng con vào giấc ngủ.",
+        "Trời rét, vòng tay mẹ lại ủ ấm cho chúng con."
+      ]
+    },
+    {
+      "key": "readings/td-12",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Đều đều võng đưa Giữa trưa êm ả, Ru bé ngủ say, Sân tròn bóng lá. Bé ngủ ngon quá Đầy cả giấc trưa Cái võng thương bé Thức hoài đưa đưa.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Đều đều võng đưa",
+        "Giữa trưa êm ả,",
+        "Ru bé ngủ say,",
+        "Sân tròn bóng lá.",
+        "Bé ngủ ngon quá",
+        "Đầy cả giấc trưa",
+        "Cái võng thương bé",
+        "Thức hoài đưa đưa."
+      ]
+    },
+    {
+      "key": "readings/td-13",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Bác đưa thư trao cho Hoạch một bức thư. Đúng là thư của bố rồi. Hoạch mừng quýnh. Hoạch muốn chạy thật nhanh vào khoe với mẹ, nhưng em chợt thấy bác đưa thư mồ hôi nhễ nhại. Hoạch vội chạy vào nhà, rót một cốc nước lọc mát lạnh, hai tay bưng ra, lễ phép mời bác uống.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Bác đưa thư trao cho Hoạch một bức thư. Đúng là thư của bố rồi. Hoạch mừng quýnh.",
+        "Hoạch muốn chạy thật nhanh vào khoe với mẹ, nhưng em chợt thấy bác đưa thư mồ hôi nhễ nhại.",
+        "Hoạch vội chạy vào nhà, rót một cốc nước lọc mát lạnh, hai tay bưng ra, lễ phép mời bác uống."
+      ]
+    },
+    {
+      "key": "readings/cai-bong",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Cái bống là cái bống bang Khéo sảy, khéo sàng cho mẹ nấu cơm. Mẹ bống đi chợ đường trơn, Bống ra gánh đỡ chạy cơn mưa ròng.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Cái bống là cái bống bang",
+        "Khéo sảy, khéo sàng cho mẹ nấu cơm.",
+        "Mẹ bống đi chợ đường trơn,",
+        "Bống ra gánh đỡ chạy cơn mưa ròng."
+      ]
+    },
+    {
+      "key": "readings/td-15",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Chuột ta gặm vách nhà. Một cái khe hở hiện ra. Chuột chui qua khe hở và tìm được rất nhiều thức ăn. Là một con chuột tham lam nên nó ăn nhiều quá, nhiều đến mức bụng nó phình to ra. Đến sáng, chuột tìm đường trở về ổ, nhưng bụng to quá, nó không sao lách qua khe hở được.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Chuột ta gặm vách nhà. Một cái khe hở hiện ra.",
+        "Chuột chui qua khe hở và tìm được rất nhiều thức ăn.",
+        "Là một con chuột tham lam nên nó ăn nhiều quá, nhiều đến mức bụng nó phình to ra.",
+        "Đến sáng, chuột tìm đường trở về ổ, nhưng bụng to quá, nó không sao lách qua khe hở được."
+      ]
+    },
+    {
+      "key": "readings/td-16",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Mẹ mang về cho Diệu Thu một quyển sách. Mẹ nói: Khi con còn nhỏ, bà thường đọc sách và kể chuyện cho con nghe. Bây giờ con đã lớn, con đã biết đọc, biết viết. Con hãy đọc sách cho bà nghe. Diệu Thu chạy đến bên bà: Bà ngồi xuống đây, cháu đọc truyện cho bà nghe nhé!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Mẹ mang về cho Diệu Thu một quyển sách. Mẹ nói:",
+        "Khi con còn nhỏ, bà thường đọc sách và kể chuyện cho con nghe.",
+        "Bây giờ con đã lớn, con đã biết đọc, biết viết. Con hãy đọc sách cho bà nghe.",
+        "Diệu Thu chạy đến bên bà:",
+        "Bà ngồi xuống đây, cháu đọc truyện cho bà nghe nhé!"
+      ]
+    },
+    {
+      "key": "readings/td-17",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Bên thềm gió mát Bé nặn đồ chơi, Mèo nằm vẫy đuôi Tròn xoe đôi mắt. Đây là quả thị, Đây là quả na, Quả này phần mẹ, Quả này phần cha. Đây là thằng Chuột Tặng riêng chú Mèo, Mèo ta thích chí Vểnh râu meo, meo!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Bên thềm gió mát",
+        "Bé nặn đồ chơi,",
+        "Mèo nằm vẫy đuôi",
+        "Tròn xoe đôi mắt.",
+        "Đây là quả thị,",
+        "Đây là quả na,",
+        "Quả này phần mẹ,",
+        "Quả này phần cha.",
+        "Đây là thằng Chuột",
+        "Tặng riêng chú Mèo,",
+        "Mèo ta thích chí",
+        "Vểnh râu meo, meo!"
+      ]
+    },
+    {
+      "key": "readings/td-18",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Công cha như núi Thái Sơn, Nghĩa mẹ như nước trong nguồn chảy ra. Con ơi, muốn nên thân người Lắng tai nghe lấy những lời mẹ cha. Anh em như thể tay chân, Anh em hòa thuận, hai thân vui vầy.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Công cha như núi Thái Sơn,",
+        "Nghĩa mẹ như nước trong nguồn chảy ra.",
+        "Con ơi, muốn nên thân người",
+        "Lắng tai nghe lấy những lời mẹ cha.",
+        "Anh em như thể tay chân,",
+        "Anh em hòa thuận, hai thân vui vầy."
+      ]
+    },
+    {
+      "key": "readings/td-19",
+      "category": "readings",
+      "role": "teacher",
+      "text": "A! Mẹ đã về! Phượng, Hà cùng reo lên rồi chạy nhanh ra cổng đón mẹ. Mẹ đã gánh lúa về. Áo mẹ ướt đẫm mồ hôi. Mặt mẹ đỏ bừng. Hà chạy ù vào nhà lấy quạt, rối rít hỏi: Mẹ có mệt lắm không? Sao mẹ gánh nặng thế? Mẹ ngồi xuống đây, chúng con quạt cho mẹ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "A! Mẹ đã về!",
+        "Phượng, Hà cùng reo lên rồi chạy nhanh ra cổng đón mẹ. Mẹ đã gánh lúa về.",
+        "Áo mẹ ướt đẫm mồ hôi. Mặt mẹ đỏ bừng.",
+        "Hà chạy ù vào nhà lấy quạt, rối rít hỏi:",
+        "Mẹ có mệt lắm không? Sao mẹ gánh nặng thế? Mẹ ngồi xuống đây, chúng con quạt cho mẹ."
+      ]
+    },
+    {
+      "key": "readings/td-20",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Giữa vườn lá um tùm xanh mướt còn ướt đẫm sương đêm, một bông hoa rập rờn trước gió. Màu hoa đỏ thắm. Cánh hoa mịn màng, khum khum úp sát vào nhau như còn ngập ngừng chưa muốn nở hết. Đóa hoa tỏa hương thơm ngát. Bé khẽ reo lên: \"Ôi! Bông hồng đẹp quá!\".",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Giữa vườn lá um tùm xanh mướt còn ướt đẫm sương đêm, một bông hoa rập rờn trước gió.",
+        "Màu hoa đỏ thắm. Cánh hoa mịn màng, khum khum úp sát vào nhau như còn ngập ngừng chưa muốn nở hết.",
+        "Đóa hoa tỏa hương thơm ngát. Bé khẽ reo lên: \"Ôi! Bông hồng đẹp quá!\"."
+      ]
+    },
+    {
+      "key": "readings/td-21",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Em yêu mùa hè Có hoa sim tím Mọc trên đồi quê Rung rinh bướm lượn. Thong thả dắt trâu Trong chiều nắng xế, Em hái sim ăn. Trời, sao ngọt thế! Gió mát lưng đồi, Ve ngân ra rả. Trên cao lưng trời Diều ai vừa thả.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Em yêu mùa hè",
+        "Có hoa sim tím",
+        "Mọc trên đồi quê",
+        "Rung rinh bướm lượn.",
+        "Thong thả dắt trâu",
+        "Trong chiều nắng xế,",
+        "Em hái sim ăn.",
+        "Trời, sao ngọt thế!",
+        "Gió mát lưng đồi,",
+        "Ve ngân ra rả.",
+        "Trên cao lưng trời",
+        "Diều ai vừa thả."
+      ]
+    },
+    {
+      "key": "readings/td-22",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Trưa mùa hè, nắng vàng như mật ong trải nhẹ trên khắp các cánh đồng cỏ. Những con sơn ca đang nhảy nhót trên sườn đồi. Chúng bay lên cao và cất tiếng hót. Tiếng hót lúc trầm, lúc bổng, lảnh lót vang mãi đi xa. Bỗng dưng lũ sơn ca không hót nữa mà bay vút lên nền trời xanh thẳm.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Trưa mùa hè, nắng vàng như mật ong trải nhẹ trên khắp các cánh đồng cỏ.",
+        "Những con sơn ca đang nhảy nhót trên sườn đồi. Chúng bay lên cao và cất tiếng hót.",
+        "Tiếng hót lúc trầm, lúc bổng, lảnh lót vang mãi đi xa.",
+        "Bỗng dưng lũ sơn ca không hót nữa mà bay vút lên nền trời xanh thẳm."
+      ]
+    },
+    {
+      "key": "readings/td-23",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Quê em đồng lúa, nương dâu Bên dòng sông nhỏ nhịp cầu bắc ngang. Dừa xanh tỏa mát đường làng Ngân nga giọng hát, rộn ràng tiếng thoi.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Quê em đồng lúa, nương dâu",
+        "Bên dòng sông nhỏ nhịp cầu bắc ngang.",
+        "Dừa xanh tỏa mát đường làng",
+        "Ngân nga giọng hát, rộn ràng tiếng thoi."
+      ]
+    },
+    {
+      "key": "readings/td-24",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Sau trận mưa rào, mọi vật đều sáng và tươi. Những đóa râm bụt thêm đỏ chói. Bầu trời xanh bóng như vừa được giội rửa. Mấy đám mây bông trôi nhởn nhơ, sáng rực lên trong ánh mặt trời. Mẹ gà mừng rỡ \"tục tục\" dắt bầy con quây quanh vũng nước đọng trong vườn.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Sau trận mưa rào, mọi vật đều sáng và tươi. Những đóa râm bụt thêm đỏ chói.",
+        "Bầu trời xanh bóng như vừa được giội rửa. Mấy đám mây bông trôi nhởn nhơ, sáng rực lên trong ánh mặt trời.",
+        "Mẹ gà mừng rỡ \"tục tục\" dắt bầy con quây quanh vũng nước đọng trong vườn."
+      ]
+    },
+    {
+      "key": "readings/td-25",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Đôi bạn rủ nhau vào rừng chơi. Đang đi, hai người bỗng gặp một con gấu. Họ sợ quá. Một người bỏ mặc bạn, chạy trốn, trèo tót lên cây cao. Người kia, bí quá, vội nằm lăn xuống đất, nín thở, giả vờ chết. Gấu ngửi ngửi vào mặt người nằm nín thở, tưởng là đã chết bèn bỏ đi. Người ở trên cây tụt xuống, hỏi: - Gấu nói gì vào tai cậu thế? Bạn kia mỉm cười trả lời: - Gấu bảo: Ai bỏ bạn lúc gặp nguy là người không tốt.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Đôi bạn rủ nhau vào rừng chơi. Đang đi, hai người bỗng gặp một con gấu. Họ sợ quá.",
+        "Một người bỏ mặc bạn, chạy trốn, trèo tót lên cây cao. Người kia, bí quá, vội nằm lăn xuống đất, nín thở, giả vờ chết.",
+        "Gấu ngửi ngửi vào mặt người nằm nín thở, tưởng là đã chết bèn bỏ đi.",
+        "Người ở trên cây tụt xuống, hỏi: - Gấu nói gì vào tai cậu thế?",
+        "Bạn kia mỉm cười trả lời: - Gấu bảo: Ai bỏ bạn lúc gặp nguy là người không tốt."
+      ]
+    },
+    {
+      "key": "readings/td-26",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Vào xem nhà máy Sửa chữa ô tô Ở vùng ngoại ô Mới vừa kiến thiết, Tôi thấy la liệt Máy nhỏ, máy to... Cái quay ro ro, Cái kêu huýt huýt, Cái thổi xuýt xuýt, Cái thét ào ào. Rầm rập, xôn xao Nhịp nhàng, răm rắp.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Vào xem nhà máy",
+        "Sửa chữa ô tô",
+        "Ở vùng ngoại ô",
+        "Mới vừa kiến thiết,",
+        "Tôi thấy la liệt",
+        "Máy nhỏ, máy to...",
+        "Cái quay ro ro,",
+        "Cái kêu huýt huýt,",
+        "Cái thổi xuýt xuýt,",
+        "Cái thét ào ào.",
+        "Rầm rập, xôn xao",
+        "Nhịp nhàng, răm rắp."
+      ]
+    },
+    {
+      "key": "readings/td-27",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Tây Nguyên đẹp lắm. Mùa xuân và mùa thu ở đây trời mát dịu, hương rừng thoang thoảng đưa. Bầu trời trong xanh, tuyệt đẹp. Bên bờ suối, những khóm hoa đủ màu sắc đua nở. Rừng Tây Nguyên còn là quê hương của nhiều giống thú quý và hiếm: cọp, voi, trâu rừng, tê giác, nai, hươu sao, gấu đen.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Tây Nguyên đẹp lắm. Mùa xuân và mùa thu ở đây trời mát dịu, hương rừng thoang thoảng đưa.",
+        "Bầu trời trong xanh, tuyệt đẹp. Bên bờ suối, những khóm hoa đủ màu sắc đua nở.",
+        "Rừng Tây Nguyên còn là quê hương của nhiều giống thú quý và hiếm: cọp, voi, trâu rừng, tê giác, nai, hươu sao, gấu đen."
+      ]
+    },
+    {
+      "key": "readings/td-28",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Một buổi chiều hè, trời nắng to, ông Ké nhờ mấy người khiêng chiếc loỏng ra suối. Ông cọ sạch rồi múc nước đổ đầy vào. Một lát sau, ông Ké dắt theo sau một đàn cháu nhỏ. Tự tay ông múc nước tắm cho từng cháu. Ông Ké đó là Bác Hồ muôn vàn kính yêu của chúng ta.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Một buổi chiều hè, trời nắng to, ông Ké nhờ mấy người khiêng chiếc loỏng ra suối.",
+        "Ông cọ sạch rồi múc nước đổ đầy vào. Một lát sau, ông Ké dắt theo sau một đàn cháu nhỏ.",
+        "Tự tay ông múc nước tắm cho từng cháu.",
+        "Ông Ké đó là Bác Hồ muôn vàn kính yêu của chúng ta."
+      ]
+    },
+    {
+      "key": "readings/chim-sau",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Chim sâu nho nhỏ, Cái mỏ xinh xinh, Chăm nhặt, chăm tìm Bắt sâu cho lá. Cây yêu chim quá! Cây vẫy, cây vui, Búp nở, hoa cười Chào chim sâu đấy.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Chim sâu nho nhỏ,",
+        "Cái mỏ xinh xinh,",
+        "Chăm nhặt, chăm tìm",
+        "Bắt sâu cho lá.",
+        "Cây yêu chim quá!",
+        "Cây vẫy, cây vui,",
+        "Búp nở, hoa cười",
+        "Chào chim sâu đấy."
+      ]
+    },
+    {
+      "key": "readings/trang-sang",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Ông trăng tròn sáng tỏ Soi rõ sân nhà em, Trăng khuya sáng hơn đèn, Ơi ông trăng sáng tỏ Soi rõ sân nhà em... Hàng cây cau lặng đứng, Hàng cây chuối đứng im, Con chim quên không kêu, Con sâu quên không kêu, Chỉ có trăng sáng tỏ Soi rõ sân nhà em.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Ông trăng tròn sáng tỏ",
+        "Soi rõ sân nhà em,",
+        "Trăng khuya sáng hơn đèn,",
+        "Ơi ông trăng sáng tỏ",
+        "Soi rõ sân nhà em...",
+        "Hàng cây cau lặng đứng,",
+        "Hàng cây chuối đứng im,",
+        "Con chim quên không kêu,",
+        "Con sâu quên không kêu,",
+        "Chỉ có trăng sáng tỏ",
+        "Soi rõ sân nhà em."
+      ]
+    },
+    {
+      "key": "readings/td-31",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Ngầm trong lòng đất, Vào mãi hầm sâu, Ơi chú thợ mỏ Chú đi về đâu? Ở sâu dưới đất, Chú có mỏi mắt, Chú có mỏi người, Mà sao cháu thấy Các chú vẫn cười? Mai lớn lên rồi, Cháu cũng làm thợ, Trên đầu đèn soi, Cháu đi vào mỏ.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Ngầm trong lòng đất,",
+        "Vào mãi hầm sâu,",
+        "Ơi chú thợ mỏ",
+        "Chú đi về đâu?",
+        "Ở sâu dưới đất,",
+        "Chú có mỏi mắt,",
+        "Chú có mỏi người,",
+        "Mà sao cháu thấy",
+        "Các chú vẫn cười?",
+        "Mai lớn lên rồi,",
+        "Cháu cũng làm thợ,",
+        "Trên đầu đèn soi,",
+        "Cháu đi vào mỏ."
+      ]
+    },
+    {
+      "key": "readings/td-32",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Lũ Cua con đang ngủ bỗng choàng dậy gọi: Mẹ ơi! Mẹ ơi! Bao nhiêu là ông mặt trời mẹ ạ! Cua mẹ bò ra xem. Ô! Lạ nhỉ? Lại có tiếng gì ầm ầm vang khắp cánh đồng. Chú Rô phi liền bảo: - Máy cày và đèn điện đấy. Mẹ con nhà Cua vẫn giương mắt lên ngơ ngác. Còn bác Trâu thì khoái chí lăn ra cười. Có máy cày, bác ấy đỡ vất vả.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Lũ Cua con đang ngủ bỗng choàng dậy gọi:",
+        "Mẹ ơi! Mẹ ơi! Bao nhiêu là ông mặt trời mẹ ạ!",
+        "Cua mẹ bò ra xem. Ô! Lạ nhỉ? Lại có tiếng gì ầm ầm vang khắp cánh đồng.",
+        "Chú Rô phi liền bảo: - Máy cày và đèn điện đấy.",
+        "Mẹ con nhà Cua vẫn giương mắt lên ngơ ngác. Còn bác Trâu thì khoái chí lăn ra cười. Có máy cày, bác ấy đỡ vất vả."
+      ]
+    },
+    {
+      "key": "readings/td-33",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Trời sắp sáng. Phía chân trời đằng đông có những đám mây đen, hình thù kì quái. Chúng như từ trong lòng đất ùn lên. Một thoáng sau, những đám mây đen ấy liền chuyển màu. Từ màu đen sang màu tím, sang màu vàng nhợt, rồi màu da cam. Sau cùng là màu đỏ thẫm. Lúc này cảnh vật cũng dần dần hiện ra rất rõ trong một màu xám trắng.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Trời sắp sáng. Phía chân trời đằng đông có những đám mây đen, hình thù kì quái. Chúng như từ trong lòng đất ùn lên.",
+        "Một thoáng sau, những đám mây đen ấy liền chuyển màu. Từ màu đen sang màu tím, sang màu vàng nhợt, rồi màu da cam. Sau cùng là màu đỏ thẫm.",
+        "Lúc này cảnh vật cũng dần dần hiện ra rất rõ trong một màu xám trắng."
+      ]
+    },
+    {
+      "key": "readings/td-34",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Người con gái trẻ măng Giặc đem ra bãi bắn, Đi giữa hai hàng lính Vẫn ung dung mỉm cười. Ngắt một đóa hoa tươi, Chị gài lên mái tóc, Đầu ngẩng cao bất khuất Ngay trong phút hi sinh. Bây giờ dưới gốc dương Chị nằm nghe biển hát.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Người con gái trẻ măng",
+        "Giặc đem ra bãi bắn,",
+        "Đi giữa hai hàng lính",
+        "Vẫn ung dung mỉm cười.",
+        "Ngắt một đóa hoa tươi,",
+        "Chị gài lên mái tóc,",
+        "Đầu ngẩng cao bất khuất",
+        "Ngay trong phút hi sinh.",
+        "Bây giờ dưới gốc dương",
+        "Chị nằm nghe biển hát."
+      ]
+    },
+    {
+      "key": "readings/td-35",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Ngày xưa, có một người nông dân nghèo đói. Anh ta phải bỏ làng vào rừng vỡ hoang, trồng trỉa. Một hôm anh đang gieo hạt cải củ. Bỗng có một con gấu to ở đâu chạy đến quát lớn: Anh kia! Ai cho phép anh vào rừng của ta? Người nông dân bình tĩnh đáp lại: - Ông Gấu ơi! Ông để cho tôi gieo ít cải. Khi cải lớn, tôi chỉ lấy gốc thôi. Còn tất cả thuộc về phần ông. Gấu nghe bùi tai, nói: - Thế cũng được. Nhưng anh phải giữ đúng lời hứa. Nếu không, ta sẽ xé xác. Cải củ lớn. Người nông dân đào lấy củ đem về ăn. Còn ngọn để lại cho gấu. Gấu ăn thấy đắng, tức lắm, nhưng không làm gì được.",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Ngày xưa, có một người nông dân nghèo đói. Anh ta phải bỏ làng vào rừng vỡ hoang, trồng trỉa.",
+        "Một hôm anh đang gieo hạt cải củ. Bỗng có một con gấu to ở đâu chạy đến quát lớn:",
+        "Anh kia! Ai cho phép anh vào rừng của ta?",
+        "Người nông dân bình tĩnh đáp lại: - Ông Gấu ơi! Ông để cho tôi gieo ít cải. Khi cải lớn, tôi chỉ lấy gốc thôi. Còn tất cả thuộc về phần ông.",
+        "Gấu nghe bùi tai, nói: - Thế cũng được. Nhưng anh phải giữ đúng lời hứa. Nếu không, ta sẽ xé xác.",
+        "Cải củ lớn. Người nông dân đào lấy củ đem về ăn. Còn ngọn để lại cho gấu. Gấu ăn thấy đắng, tức lắm, nhưng không làm gì được."
+      ]
+    },
+    {
+      "key": "readings/td-36",
+      "category": "readings",
+      "role": "teacher",
+      "text": "Lớp Một ơi! Lớp Một! Đón em vào năm trước, Nay giờ phút chia tay, Gửi lời chào tiến bước! Chào bảng đen, cửa sổ, Chào chỗ ngồi thân quen. Tất cả! Chào ở lại Đón các bạn nhỏ lên. Chào cô giáo kính mến, Cô sẽ xa chúng em... Làm theo lời cô dạy, Cô sẽ luôn ở bên. Lớp Một ơi! Lớp Một! Đón em vào năm trước, Nay giờ phút chia tay, Gửi lời chào tiến bước!",
+      "rawWord": null,
+      "rawRime": null,
+      "segments": [
+        "Lớp Một ơi! Lớp Một!",
+        "Đón em vào năm trước,",
+        "Nay giờ phút chia tay,",
+        "Gửi lời chào tiến bước!",
+        "Chào bảng đen, cửa sổ,",
+        "Chào chỗ ngồi thân quen.",
+        "Tất cả! Chào ở lại",
+        "Đón các bạn nhỏ lên.",
+        "Chào cô giáo kính mến,",
+        "Cô sẽ xa chúng em...",
+        "Làm theo lời cô dạy,",
+        "Cô sẽ luôn ở bên.",
+        "Lớp Một ơi! Lớp Một!",
+        "Đón em vào năm trước,",
+        "Nay giờ phút chia tay,",
+        "Gửi lời chào tiến bước!"
       ]
     },
     {

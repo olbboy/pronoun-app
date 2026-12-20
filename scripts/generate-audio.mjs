@@ -296,8 +296,42 @@ export function buildJobs() {
       ...PACING_PROFILES.rimes,
     });
   }
+function chunkLongSegments(lines, maxChars = 220) {
+  const out = [];
+  for (const raw of lines) {
+    const clean = raw.replace(/^[-–—]\s*/, '').trim();
+    if (!clean) continue;
+    if (clean.length <= maxChars) {
+      out.push(clean);
+      continue;
+    }
+    const sentences = clean
+      .split(/(?<=[.!?…])\s+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    for (const s of sentences) {
+      if (s.length <= maxChars) {
+        out.push(s);
+      } else {
+        const clauses = s.split(/(?<=[,;:])\s+/).map((c) => c.trim()).filter(Boolean);
+        let buf = '';
+        for (const c of clauses) {
+          if (buf && buf.length + c.length + 1 > maxChars) {
+            out.push(buf);
+            buf = c;
+          } else {
+            buf = buf ? `${buf} ${c}` : c;
+          }
+        }
+        if (buf) out.push(buf);
+      }
+    }
+  }
+  return out;
+}
+
   for (const passage of READING_PASSAGES) {
-    const segments = passage.lines.map((line) => line.trim()).filter(Boolean);
+    const segments = chunkLongSegments(passage.lines, 220);
     jobs.push({
       key: passage.audioKey,
       category: 'readings',
@@ -1128,7 +1162,7 @@ async function verifyAllClips(jobs, regionId = null) {
           : job.category === 'rimes' || job.category === 'letters' || job.category === 'digraphs'
             ? 0.40
             : 0.45;
-      const maxAllowed = job.category === 'readings' ? 25.0 : 12.0;
+      const maxAllowed = job.category === 'readings' ? 120.0 : 12.0;
       if (info.codec !== 'mp3') {
         failures.push(`${job.key}: unexpected codec "${info.codec}"`);
       } else if (info.size < 800) {

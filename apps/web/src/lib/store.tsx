@@ -1,4 +1,4 @@
-import { computeNextMastery, spellSyllable } from '@vanvui/phonics-engine';
+import { computeNextMastery, spellSyllable, type CurriculumTrack } from '@vanvui/phonics-engine';
 import type {
   AvatarId,
   ChildProfile,
@@ -24,6 +24,7 @@ interface LocalAppState {
   pendingSessions: CompletedSessionEvent[];
   customWords: CustomWord[];
   completedLessons: Record<string, number>; // lessonId -> best stars (1..3)
+  curriculumTrack: CurriculumTrack;
   muted: boolean;
   sessionStartMs: number;
   lastSyncedAt: string | null;
@@ -62,6 +63,7 @@ function createInitialState(): LocalAppState {
           pendingSessions: parsed.pendingSessions ?? [],
           customWords: parsed.customWords ?? [],
           completedLessons: parsed.completedLessons ?? {},
+          curriculumTrack: parsed.curriculumTrack === 'sgk_full' ? 'sgk_full' : 'preschool',
           muted: parsed.muted ?? false,
           sessionStartMs: Date.now(),
           lastSyncedAt: parsed.lastSyncedAt ?? null,
@@ -81,6 +83,7 @@ function createInitialState(): LocalAppState {
     pendingSessions: [],
     customWords: [],
     completedLessons: {},
+    curriculumTrack: 'preschool',
     muted: false,
     sessionStartMs: Date.now(),
     lastSyncedAt: null,
@@ -94,6 +97,7 @@ interface AppStoreValue {
   screenTimeReached: boolean;
   dismissScreenTimeReminder: () => void;
   toggleMute: () => void;
+  setCurriculumTrack: (track: CurriculumTrack) => void;
   onboardChild: (input: {
     role: 'parent' | 'teacher';
     displayName: string;
@@ -174,6 +178,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
 
   const toggleMute = useCallback(() => {
     setState((prev) => ({ ...prev, muted: !prev.muted }));
+  }, []);
+
+  const setCurriculumTrack = useCallback((curriculumTrack: CurriculumTrack) => {
+    setState((prev) => ({ ...prev, curriculumTrack }));
   }, []);
 
   const onboardChild = useCallback(
@@ -459,6 +467,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       screenTimeReached,
       dismissScreenTimeReminder,
       toggleMute,
+      setCurriculumTrack,
       onboardChild,
       restoreBySyncCode,
       recordLessonCompleted,
@@ -474,6 +483,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       screenTimeReached,
       dismissScreenTimeReminder,
       toggleMute,
+      setCurriculumTrack,
       onboardChild,
       restoreBySyncCode,
       recordLessonCompleted,

@@ -1,13 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
   READING_PASSAGES,
+  SGK_125_LESSONS,
+  SGK_SECTIONS,
+  SPELLING_DRILLS,
   SYNTHESIS_MATRICES,
+  TAP_DOC_36_PASSAGES,
   TONE_PLAYGROUND_BASES,
   WORD_BANK,
   applyToneToSyllable,
   blendSyllable,
   computeNextMastery,
   findLessonById,
+  findSgkLessonByNumber,
   generateLessonExercises,
   getCurriculumStages,
   getDigraphCatalog,
@@ -17,6 +22,7 @@ import {
   getSpellAudioKeyForWord,
   getToneCatalog,
   getTonePlaygroundExtraSyllables,
+  searchSgkLessons,
   spellRime,
   spellSyllable,
   toRimeAudioSlug,
@@ -240,9 +246,21 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
     if (hoang.valid) expect(hoang.word).toBe('hoẵng');
   });
 
-  it('tokenizes SGK poems accurately to highlight target rimes regardless of tone', () => {
-    expect(READING_PASSAGES).toHaveLength(8);
+  it('tokenizes SGK poems accurately and includes all 36 Tập đọc + 8 riddles + 2 rime poems (46 total) & 6 Chính tả drills', () => {
+    expect(TAP_DOC_36_PASSAGES).toHaveLength(36);
+    expect(READING_PASSAGES).toHaveLength(46);
+    expect(READING_PASSAGES.filter((p) => p.kind === 'riddle')).toHaveLength(8);
     expect(SYNTHESIS_MATRICES).toHaveLength(4);
+    expect(SPELLING_DRILLS).toHaveLength(6);
+
+    // Every single reading passage has unique audioKey, non-empty lines, and >=1 interactive question
+    const audioKeys = new Set<string>();
+    for (const p of READING_PASSAGES) {
+      expect(p.lines.length).toBeGreaterThan(0);
+      expect(p.questions.length).toBeGreaterThanOrEqual(1);
+      expect(audioKeys.has(p.audioKey)).toBe(false);
+      audioKeys.add(p.audioKey);
+    }
 
     const eycg = READING_PASSAGES.find((p) => p.id === 'em-yeu-co-giao')!;
     const matchedWords = eycg.lines
@@ -262,11 +280,54 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
     expect(cbMatched).toContain('trơn');
   });
 
-  it('maps all 136 rimes (Tập 1 + Tập 2) and 42 Tone Playground syllables to unique ASCII audio keys without collisions', () => {
+  it('exposes complete 125-lesson SGK 1990–1996 Full Edition (80 Tập 1 + 45 Tập 2) across 8 sections with valid exercises for every lesson', () => {
+    expect(SGK_SECTIONS).toHaveLength(8);
+    expect(SGK_125_LESSONS).toHaveLength(125);
+    expect(SGK_125_LESSONS.filter((l) => l.volume === 1)).toHaveLength(80);
+    expect(SGK_125_LESSONS.filter((l) => l.volume === 2)).toHaveLength(45);
+
+    // Continuous numbering 1..125 and every lesson generates >= 4 valid exercises without throwing
+    for (let n = 1; n <= 125; n++) {
+      const lesson = findSgkLessonByNumber(n);
+      expect(lesson).toBeDefined();
+      expect(lesson?.id).toBe(`sgk-${String(n).padStart(3, '0')}`);
+      expect(findLessonById(lesson!.id)).toBeDefined();
+      const exercises = generateLessonExercises(lesson!.id, '5-6');
+      expect(exercises.length).toBeGreaterThanOrEqual(4);
+    }
+
+    // Spot-check #p=19 (Bài 96) and rare rimes (Bài 121-122)
+    expect(searchSgkLessons('cánh diều').some((l) => l.lessonNumber === 96)).toBe(true);
+    expect(searchSgkLessons('oay').some((l) => l.lessonNumber === 121)).toBe(true);
+    expect(searchSgkLessons('uynh').some((l) => l.lessonNumber === 122)).toBe(true);
+  });
+
+  it('maps all 153 rimes (Tập 1 + Tập 2 + 17 rare Bài 121-122) and 42 Tone Playground syllables to unique ASCII audio keys without collisions', () => {
     const rimes = getRimeCatalog();
-    expect(rimes).toHaveLength(136);
+    expect(rimes).toHaveLength(153);
     for (const tap2Rime of ['eng', 'yêm', 'yêt', 'yêng', 'oac', 'oanh', 'oăng', 'uơ', 'uây']) {
       expect(rimes.find((r) => r.rime === tap2Rime)?.volume).toBe(2);
+    }
+
+    // Rare rimes (Bài 121–122) and collision-free oo -> o2 slug rule
+    expect(toRimeAudioSlug('ông')).toBe('oong');
+    expect(toRimeAudioSlug('ôc')).toBe('ooc');
+    expect(toRimeAudioSlug('oong')).toBe('o2ng');
+    expect(toRimeAudioSlug('ooc')).toBe('o2c');
+
+    const rareCheck: Array<[string, string, 'ngang' | 'huyen' | 'sac' | 'hoi' | 'nga' | 'nang', string]> = [
+      ['oay', 'ng', 'sac', 'ngoáy'],
+      ['oong', 'g', 'huyen', 'goòng'],
+      ['ooc', 's', 'sac', 'soóc'],
+      ['uyu', 'kh', 'hoi', 'khuỷu'],
+      ['uynh', 'h', 'ngang', 'huynh'],
+      ['uêch', 'ng', 'nang', 'nguệch'],
+    ];
+    for (const [r, on, tone, expected] of rareCheck) {
+      expect(rimes.find((item) => item.rime === r)?.isRare).toBe(true);
+      const bl = blendSyllable(on, r, tone);
+      expect(bl.valid).toBe(true);
+      if (bl.valid) expect(bl.word).toBe(expected);
     }
 
     const keys = new Set<string>();
@@ -281,7 +342,7 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
       else if (key.startsWith('rimes/')) rimeCount++;
     }
     expect(letterCount).toBe(9);
-    expect(rimeCount).toBe(127);
+    expect(rimeCount).toBe(144);
     expect(toRimeAudioSlug('ươp')).toBe('uwowp');
     expect(toRimeAudioSlug('oăng')).toBe('oawng');
 

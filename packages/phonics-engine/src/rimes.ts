@@ -6,11 +6,14 @@ interface RimeSeed {
   family: RimeEntry['family'];
   stage: number;
   exampleWord: string;
+  isRare?: boolean;
+  sampleSentence?: string;
 }
 
 const TAP2_CODA_ENDINGS = ['nh', 'ch', 'ng'] as const;
 
 function resolveRimeVolume(seed: RimeSeed): 1 | 2 {
+  if (seed.isRare) return 2;
   if (seed.family === 'diphthong' || seed.family === 'glide') return 2;
   if (seed.family === 'coda' && TAP2_CODA_ENDINGS.some((end) => seed.rime.endsWith(end))) {
     return 2;
@@ -19,6 +22,7 @@ function resolveRimeVolume(seed: RimeSeed): 1 | 2 {
 }
 
 function resolveCodaGroup(seed: RimeSeed, isChecked: boolean): RimeCodaGroup {
+  if (seed.isRare) return 'rare';
   if (seed.family === 'simple') return 'simple';
   if (seed.family === 'diphthong') return 'diphthong';
   if (seed.family === 'glide') return 'glide';
@@ -168,7 +172,26 @@ const RIME_SEEDS: readonly RimeSeed[] = [
   { rime: 'uây', family: 'glide', stage: 5, exampleWord: 'khuấy' },
   { rime: 'uyên', family: 'glide', stage: 5, exampleWord: 'thuyền' },
   { rime: 'uyêt', family: 'glide', stage: 5, exampleWord: 'tuyết' },
-  { rime: 'uya', family: 'glide', stage: 5, exampleWord: 'khuya' },
+  { rime: 'uya', family: 'glide', stage: 5, exampleWord: 'khuya', isRare: true, sampleSentence: 'Mẹ thức khuya vá áo.' },
+  // SGK Tập 2 (1996) Bài 121 — Những vần ít dùng có o ở đầu (tr. 84–85)
+  { rime: 'oay', family: 'glide', stage: 5, exampleWord: 'ngoáy', isRare: true, sampleSentence: 'Không nên viết ngoáy.' },
+  { rime: 'oam', family: 'glide', stage: 5, exampleWord: 'ngoạm', isRare: true, sampleSentence: 'Cần cẩu ngoạm kiện hàng.' },
+  { rime: 'oao', family: 'glide', stage: 5, exampleWord: 'ngoao', isRare: true, sampleSentence: 'Mèo kêu ngoao ngoao.' },
+  { rime: 'oăc', family: 'glide', stage: 5, exampleWord: 'ngoắc', isRare: true, sampleSentence: 'Cái đầu ngúc ngoắc.' },
+  { rime: 'oăm', family: 'glide', stage: 5, exampleWord: 'hoắm', isRare: true, sampleSentence: 'Giếng khoan sâu hoắm.' },
+  { rime: 'oen', family: 'glide', stage: 5, exampleWord: 'nhoẻn', isRare: true, sampleSentence: 'Bé nhoẻn miệng cười.' },
+  { rime: 'oeo', family: 'glide', stage: 5, exampleWord: 'ngoèo', isRare: true, sampleSentence: 'Con đường ngoằn ngoèo.' },
+  { rime: 'oet', family: 'glide', stage: 5, exampleWord: 'xoẹt', isRare: true, sampleSentence: 'Máy cưa chạy xoèn xoẹt.' },
+  { rime: 'oong', family: 'glide', stage: 5, exampleWord: 'goòng', isRare: true, sampleSentence: 'Xe goòng chở than.' },
+  { rime: 'ooc', family: 'glide', stage: 5, exampleWord: 'soóc', isRare: true, sampleSentence: 'Bé mặc quần soóc.' },
+  // SGK Tập 2 (1996) Bài 122 — Những vần ít dùng có u ở đầu (tr. 86–87)
+  { rime: 'uyu', family: 'glide', stage: 5, exampleWord: 'khuỷu', isRare: true, sampleSentence: 'Đường đi khúc khuỷu.' },
+  { rime: 'uyt', family: 'glide', stage: 5, exampleWord: 'huýt', isRare: true, sampleSentence: 'Bé tập huýt sáo.' },
+  { rime: 'uynh', family: 'glide', stage: 5, exampleWord: 'huynh', isRare: true, sampleSentence: 'Phụ huynh đi họp.' },
+  { rime: 'uych', family: 'glide', stage: 5, exampleWord: 'huỵch', isRare: true, sampleSentence: 'Các em chạy huỳnh huỵch.' },
+  { rime: 'uâng', family: 'glide', stage: 5, exampleWord: 'khuâng', isRare: true, sampleSentence: 'Bâng khuâng tiễn bạn đi xa.' },
+  { rime: 'uênh', family: 'glide', stage: 5, exampleWord: 'huênh', isRare: true, sampleSentence: 'Chớ nói huênh hoang.' },
+  { rime: 'uêch', family: 'glide', stage: 5, exampleWord: 'nguệch', isRare: true, sampleSentence: 'Chữ viết nguệch ngoạc.' },
 ];
 
 const SIMPLE_VOWEL_LETTER_MAP: Readonly<Record<string, string>> = {
@@ -183,12 +206,13 @@ const SIMPLE_VOWEL_LETTER_MAP: Readonly<Record<string, string>> = {
   ư: 'uw',
 };
 
-/** Deterministic ASCII-only slug for any SGK rime (0 collisions across all 136 rimes) */
+/** Deterministic ASCII-only slug for any SGK rime (0 collisions across all 153 rimes) */
 export function toRimeAudioSlug(rime: string): string {
   return rime
     .normalize('NFC')
     .trim()
     .toLowerCase()
+    .replace(/oo/g, 'o2')
     .replace(/ă/g, 'aw')
     .replace(/â/g, 'aa')
     .replace(/ê/g, 'ee')
@@ -216,6 +240,8 @@ export const RIME_CATALOG: readonly RimeEntry[] = RIME_SEEDS.map((seed) => {
     volume: resolveRimeVolume(seed),
     stage: seed.stage,
     isChecked: spelled.isChecked,
+    isRare: seed.isRare,
+    sampleSentence: seed.sampleSentence,
     spokenRime: spelled.spokenRime,
     displayText: spelled.displayText,
     ttsText: spelled.ttsText,

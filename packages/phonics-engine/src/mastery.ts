@@ -1,9 +1,11 @@
 import { DIGRAPH_CATALOG, LETTER_CATALOG } from './alphabet.ts';
 import { findLessonById, findWordItem, WORD_BANK } from './curriculum.ts';
 import { findReadingPassageById, findSynthesisMatrixById } from './readings.ts';
+import { getRimeAudioKey, RIME_CATALOG } from './rimes.ts';
+import { buildDynamicReviewMatrix, findSgkLessonById } from './sgk-lessons.ts';
 import { spellSyllable } from './speller.ts';
 import { TONE_ORDER } from './tones.ts';
-import type { AgeBand, AnchorLadder, ExerciseItem, MasteryState, MicroLesson, ToneId } from './types.ts';
+import type { AgeBand, AnchorLadder, ExerciseItem, MasteryState, MicroLesson, ToneId, WordItem } from './types.ts';
 
 const LEITNER_INTERVAL_HOURS: Record<MasteryState['box'], number> = {
   1: 4,
@@ -80,6 +82,7 @@ function buildListenPickExercise(lesson: MicroLesson, primaryWord: string): Exer
   const firstFocus = lesson.focusPhonemes[0] ?? 'a';
   const matchedLetter = LETTER_CATALOG.find((l) => l.letter === firstFocus);
   const matchedDigraph = DIGRAPH_CATALOG.find((d) => d.digraph === firstFocus);
+  const matchedRime = RIME_CATALOG.find((r) => r.rime === firstFocus && r.family !== 'simple');
 
   if (matchedLetter) {
     const distractors = LETTER_CATALOG.filter((l) => l.letter !== matchedLetter.letter).slice(0, 6);
@@ -117,6 +120,26 @@ function buildListenPickExercise(lesson: MicroLesson, primaryWord: string): Exer
       })),
     };
   }
+  if (matchedRime && lesson.id.startsWith('sgk-')) {
+    const sameFamily = RIME_CATALOG.filter(
+      (r) => r.rime !== matchedRime.rime && r.family === matchedRime.family
+    );
+    const picked = uniquePick(matchedRime, sameFamily, 3);
+    return {
+      id: `${lesson.id}-listen`,
+      kind: 'listen_pick',
+      promptText: `Bé nghe và chạm vào vần "${matchedRime.rime}" nhé!`,
+      spokenPrompt: matchedRime.ttsText,
+      targetAudioKey: getRimeAudioKey(matchedRime.rime),
+      targetValue: matchedRime.rime,
+      options: picked.map((r) => ({
+        value: r.rime,
+        label: r.rime,
+        role: 'vowel',
+        hint: r.exampleWord,
+      })),
+    };
+  }
   const primaryItem = findWordItem(primaryWord) ?? WORD_BANK[0]!;
   const distractorWords = WORD_BANK.filter((w) => w.word !== primaryItem.word).slice(0, 5);
   const picked = uniquePick(primaryItem, distractorWords, 3);
@@ -138,8 +161,8 @@ function buildListenPickExercise(lesson: MicroLesson, primaryWord: string): Exer
 
 function buildBlendExercise(lesson: MicroLesson, targetWord: string, ageBand: AgeBand): ExerciseItem {
   const blendSpelling = spellSyllable(targetWord);
-  const onsetPool = ['b', 'c', 'm', 'd', 'g', 'nh', 'th', 'ch', 'tr', 'k', 'gh', 'qu', 'ph', 'gi'];
-  const rimePool = ['a', 'o', 'e', 'ê', 'am', 'eo', 'anh', 'im', 'um', 'iêu', 'yêu', 'uôi', 'ươi', 'ươp', 'iêng', 'uyên'];
+  const onsetPool = ['b', 'c', 'm', 'd', 'g', 'nh', 'th', 'ch', 'tr', 'k', 'gh', 'qu', 'ph', 'gi', 'l', 'n', 's', 't', 'v', 'h', 'kh'];
+  const rimePool = ['a', 'o', 'e', 'ê', 'am', 'an', 'eo', 'anh', 'im', 'um', 'iêu', 'yêu', 'uôi', 'ươi', 'ươp', 'iêng', 'uyên', 'oa'];
   const onsetTarget = blendSpelling.onset ?? 'b';
   const onsetOptions = uniquePick(onsetTarget, onsetPool, ageBand === '3-4' ? 3 : 4);
   const rimeOptions = uniquePick(blendSpelling.rime, rimePool, ageBand === '3-4' ? 3 : 4);
@@ -174,8 +197,20 @@ function buildToneExercise(lesson: MicroLesson, secondaryWord: string): Exercise
   };
 }
 
-function buildStoryExercise(lesson: MicroLesson, storyWord: string): ExerciseItem {
-  const storyItem = findWordItem(storyWord) ?? WORD_BANK[0]!;
+function buildStoryExercise(lesson: MicroLesson, storyWord: string, fallbackSentence?: string): ExerciseItem {
+  const existing = findWordItem(storyWord);
+  const cleanWord = storyWord.normalize('NFC').trim().toLowerCase();
+  const storyItem: WordItem =
+    existing ?? {
+      slug: cleanWord,
+      word: cleanWord,
+      category: 'Đồ vật',
+      meaning: `Tiếng mẫu trong ${lesson.title}`,
+      sentence: fallbackSentence ?? `Bé tập đánh vần và đọc trơn tiếng "${cleanWord}" trong ${lesson.title}.`,
+      stage: lesson.stageId,
+      ageBand: '5-6',
+      illustrationKey: lesson.anchorLadders?.[0]?.illustrationKey,
+    };
   return {
     id: `${lesson.id}-story`,
     kind: 'word_story',
@@ -188,15 +223,22 @@ export function generateLessonExercises(lessonId: string, ageBand: AgeBand = '4-
   const lesson = findLessonById(lessonId);
   if (!lesson) return [];
 
+  const sgkFull = findSgkLessonById(lessonId);
   const exercises: ExerciseItem[] = [];
-  const primaryWord = lesson.targetWords[0] ?? 'ba';
-  const secondaryWord = lesson.targetWords[1] ?? primaryWord;
+  // Prefer a word with an onset for blend_build so kids can pick both onset + rime cleanly
+  const blendableWord =
+    lesson.targetWords.find((w) => Boolean(spellSyllable(w).onset)) ?? lesson.targetWords[0] ?? 'ba';
+  const primaryWord = blendableWord;
+  const secondaryWord = lesson.targetWords.find((w) => w !== primaryWord) ?? primaryWord;
   const storyWord = lesson.targetWords[lesson.targetWords.length - 1] ?? primaryWord;
   const lessonKind = lesson.kind ?? 'standard';
+  const fallbackSentence = sgkFull?.readingLines?.[0];
 
-  // Review lessons (Ôn tập Ma trận SGK 1990 Bài 7, Bài 22)
+  // Review lessons (Ôn tập Ma trận SGK 1990/1996)
   if (lessonKind === 'review') {
-    const matrix = lesson.reviewMatrixId ? findSynthesisMatrixById(lesson.reviewMatrixId) : undefined;
+    const matrix =
+      (lesson.reviewMatrixId ? findSynthesisMatrixById(lesson.reviewMatrixId) : undefined) ??
+      (sgkFull ? buildDynamicReviewMatrix(sgkFull) : undefined);
     if (matrix) {
       exercises.push({
         id: `${lesson.id}-matrix`,
@@ -205,10 +247,25 @@ export function generateLessonExercises(lessonId: string, ageBand: AgeBand = '4-
         minExplorations: ageBand === '3-4' ? 2 : 3,
       });
     }
+    if (sgkFull?.readingLines && sgkFull.readingLines.length > 0 && sgkFull.lessonNumber >= 123) {
+      exercises.push({
+        id: `${lesson.id}-anchor`,
+        kind: 'sgk_anchor',
+        title: lesson.title,
+        sgkBadge: lesson.sgkBadge ?? 'Ôn luyện SGK Tiếng Việt 1',
+        ladders: buildDefaultLadders(lesson),
+        applicationWords: lesson.applicationWords ?? lesson.targetWords,
+        poemExcerpt: {
+          title: lesson.title,
+          lines: sgkFull.readingLines,
+          targetRimes: lesson.focusPhonemes,
+        },
+      });
+    }
     exercises.push(buildListenPickExercise(lesson, primaryWord));
     exercises.push(buildBlendExercise(lesson, primaryWord, ageBand));
     exercises.push(buildToneExercise(lesson, secondaryWord));
-    exercises.push(buildStoryExercise(lesson, storyWord));
+    exercises.push(buildStoryExercise(lesson, storyWord, fallbackSentence));
     return exercises;
   }
 
@@ -224,12 +281,27 @@ export function generateLessonExercises(lessonId: string, ageBand: AgeBand = '4-
     }
     exercises.push(buildBlendExercise(lesson, primaryWord, ageBand));
     exercises.push(buildToneExercise(lesson, secondaryWord));
-    exercises.push(buildStoryExercise(lesson, storyWord));
+    exercises.push(buildStoryExercise(lesson, storyWord, fallbackSentence));
     return exercises;
   }
 
   // Standard lessons: Step 0 SGK Visual Anchor Ladder + 5 multi-sensory practice steps
   const linkedPassage = lesson.readingPassageId ? findReadingPassageById(lesson.readingPassageId) : undefined;
+  const poemExcerpt = linkedPassage
+    ? {
+        title: linkedPassage.title,
+        lines: linkedPassage.lines,
+        targetRimes: linkedPassage.targetRimes,
+        audioKey: linkedPassage.audioKey,
+      }
+    : sgkFull?.readingLines && sgkFull.readingLines.length > 0
+      ? {
+          title: sgkFull.kind === 'rare_rimes' ? 'Bảng câu mẫu vần ít dùng SGK' : 'Câu / Thơ ứng dụng SGK',
+          lines: sgkFull.readingLines,
+          targetRimes: lesson.focusPhonemes,
+        }
+      : undefined;
+
   exercises.push({
     id: `${lesson.id}-anchor`,
     kind: 'sgk_anchor',
@@ -237,17 +309,10 @@ export function generateLessonExercises(lessonId: string, ageBand: AgeBand = '4-
     sgkBadge: lesson.sgkBadge ?? 'Trang sách mẫu SGK Tiếng Việt 1',
     ladders: buildDefaultLadders(lesson),
     applicationWords: lesson.applicationWords ?? lesson.targetWords,
-    poemExcerpt: linkedPassage
-      ? {
-          title: linkedPassage.title,
-          lines: linkedPassage.lines,
-          targetRimes: linkedPassage.targetRimes,
-          audioKey: linkedPassage.audioKey,
-        }
-      : undefined,
+    poemExcerpt,
   });
 
-  // 1. Listen & Pick phoneme/word
+  // 1. Listen & Pick phoneme/rime/word
   exercises.push(buildListenPickExercise(lesson, primaryWord));
 
   // 2. Blend Build exercise (signature Montessori rail)
@@ -265,8 +330,8 @@ export function generateLessonExercises(lessonId: string, ageBand: AgeBand = '4-
     letter: traceLetter,
   });
 
-  // 5. Word Story Reveal (bespoke illustration + synchronized karaoke spelling)
-  exercises.push(buildStoryExercise(lesson, storyWord));
+  // 5. Word Story Reveal
+  exercises.push(buildStoryExercise(lesson, storyWord, fallbackSentence));
 
   return exercises;
 }

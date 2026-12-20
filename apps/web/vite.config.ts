@@ -15,8 +15,21 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          'vendor-gsap': ['gsap'],
+        manualChunks(id) {
+          if (id.includes('node_modules/gsap')) return 'vendor-gsap';
+          if (id.includes('node_modules/react') || id.includes('node_modules/scheduler')) {
+            return 'vendor-react';
+          }
+          if (id.includes('node_modules/@radix-ui')) return 'vendor-radix';
+          if (
+            id.includes('sgk-lessons-tap1') ||
+            id.includes('sgk-lessons-tap2') ||
+            id.includes('readings-tapdoc') ||
+            id.includes('spelling-drills')
+          ) {
+            return 'sgk-full-data';
+          }
+          return undefined;
         },
       },
     },

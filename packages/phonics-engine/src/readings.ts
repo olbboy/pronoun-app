@@ -1,12 +1,13 @@
+import { TAP_DOC_36_PASSAGES } from './readings-tapdoc.ts';
 import { splitSyllable } from './speller.ts';
 import type { LineToken, ReadingPassage, SynthesisMatrix } from './types.ts';
 
 /**
- * Curated classic Vietnamese poems, đồng dao, and folk riddles directly sourced from:
- * - SGK Tiếng Việt 1 · Tập Một (1990, NXB Giáo dục — Chủ biên Phạm Bích Hợp)
- * - SGK Tiếng Việt 1 · Tập Hai (1996, NXB Giáo dục — Trần Mạnh Hưởng, Nguyễn Có)
+ * 2 Iconic Rime-Section Poems + ALL 8/8 Verbatim Riddles directly transcribed from:
+ * - SGK Tiếng Việt 1 · Tập Một (1990, Bài 53 tr. 67, Bài 80 tr. 119)
+ * - SGK Tiếng Việt 1 · Tập Hai (1996, Bài 96 #p=19 tr. 35, Câu đố tr. 102, 115, 128, 138)
  */
-export const READING_PASSAGES: readonly ReadingPassage[] = [
+const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
   {
     id: 'em-yeu-co-giao',
     title: 'Em yêu cô giáo',
@@ -57,161 +58,6 @@ export const READING_PASSAGES: readonly ReadingPassage[] = [
     ],
   },
   {
-    id: 'cai-bong',
-    title: 'Cái Bống',
-    author: 'Đồng dao',
-    kind: 'dong_dao',
-    volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Tập đọc Bài 14, tr. 107',
-    audioKey: 'readings/cai-bong',
-    targetRimes: ['ong', 'ông', 'ơn', 'eo'],
-    illustrationKey: 'nha',
-    lines: [
-      'Cái bống là cái bống bang',
-      'Khéo sảy, khéo sàng cho mẹ nấu cơm.',
-      'Mẹ bống đi chợ đường trơn,',
-      'Bống ra gánh đỡ chạy cơn mưa ròng.',
-    ],
-    questions: [
-      {
-        id: 'q-cb-hunt',
-        kind: 'phoneme_hunt',
-        prompt: 'Tìm và chạm vào 3 tiếng có vần "ong", "ông", "ơn" hoặc "eo" trong bài đồng dao!',
-        targetRimes: ['ong', 'ông', 'ơn', 'eo'],
-        requiredCount: 3,
-        hint: 'Hãy chạm vào các tiếng như bống, khéo, trơn, cơn hoặc ròng nhé!',
-      },
-      {
-        id: 'q-cb-comp',
-        kind: 'comprehension',
-        prompt: 'Bống ngoan giúp mẹ làm những việc gì?',
-        options: [
-          {
-            label: 'Sảy sàng gạo và ra gánh đỡ mẹ khi mưa',
-            correct: true,
-            explanation: 'Giỏi quá! Bống vừa khéo sảy sàng cho mẹ nấu cơm, vừa ra gánh đỡ mẹ chạy mưa.',
-          },
-          {
-            label: 'Đi bắt cá vàng ngoài ao',
-            correct: false,
-            explanation: 'Bé đọc lại dòng 2 và dòng 4 xem Bống giúp mẹ việc gì nhé!',
-          },
-          {
-            label: 'Ngồi xem trăng sáng ngoài sân',
-            correct: false,
-            explanation: 'Bống rất chăm chỉ giúp mẹ nấu cơm và gánh đỡ khi đi chợ về đó!',
-          },
-        ],
-        hint: 'Bé nghe lại câu "Khéo sảy, khéo sàng..." và "Bống ra gánh đỡ..." nhé!',
-      },
-    ],
-  },
-  {
-    id: 'chim-sau',
-    title: 'Chim sâu',
-    author: 'Phong Thu',
-    kind: 'poem',
-    volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Tập đọc Bài 29, tr. 126',
-    audioKey: 'readings/chim-sau',
-    targetRimes: ['ăt', 'ươi', 'im'],
-    illustrationKey: 'tre',
-    lines: [
-      'Chim sâu nho nhỏ,',
-      'Cái mỏ xinh xinh,',
-      'Chăm nhặt, chăm tìm',
-      'Bắt sâu cho lá.',
-      'Cây yêu chim quá!',
-      'Cây vẫy, cây vui,',
-      'Búp nở, hoa cười',
-      'Chào chim sâu đấy.',
-    ],
-    questions: [
-      {
-        id: 'q-cs-hunt',
-        kind: 'phoneme_hunt',
-        prompt: 'Chạm vào các tiếng có vần "im", "ăt" hoặc "ươi" trong bài thơ Chim sâu!',
-        targetRimes: ['ăt', 'ươi', 'im'],
-        requiredCount: 3,
-        hint: 'Tìm các tiếng: chim, tìm, nhặt, bắt, cười nhé bé ơi!',
-      },
-      {
-        id: 'q-cs-comp',
-        kind: 'comprehension',
-        prompt: 'Chim sâu giúp cây việc gì để cây vui nở hoa?',
-        options: [
-          {
-            label: 'Chăm nhặt, bắt sâu bảo vệ lá xanh',
-            correct: true,
-            explanation: 'Đúng rồi! Chim sâu chăm nhặt bắt sâu cho lá nên cây yêu chim quá!',
-          },
-          {
-            label: 'Tưới nước giếng cho cây',
-            correct: false,
-            explanation: 'Bé nghe lại dòng 3 và 4 xem chim sâu làm gì cho lá nhé!',
-          },
-          {
-            label: 'Hái quả cam chín trên cành',
-            correct: false,
-            explanation: 'Chim sâu có chiếc mỏ xinh xinh để bắt sâu giúp lá xanh tươi đó!',
-          },
-        ],
-        hint: 'Bé nghe lại khổ thơ đầu nhé!',
-      },
-    ],
-  },
-  {
-    id: 'trang-sang',
-    title: 'Trăng sáng sân nhà em',
-    author: 'Trần Đăng Khoa',
-    kind: 'poem',
-    volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Tập đọc Bài 30, tr. 127',
-    audioKey: 'readings/trang-sang',
-    targetRimes: ['ăng', 'ang', 'en'],
-    illustrationKey: 'den-long',
-    lines: [
-      'Ông trăng tròn sáng tỏ',
-      'Soi rõ sân nhà em,',
-      'Trăng khuya sáng hơn đèn,',
-      'Ơi ông trăng sáng tỏ',
-      'Soi rõ sân nhà em.',
-    ],
-    questions: [
-      {
-        id: 'q-ts-hunt',
-        kind: 'phoneme_hunt',
-        prompt: 'Bé hãy chạm vào 3 tiếng có vần "ăng", "ang" hoặc "en" nhé!',
-        targetRimes: ['ăng', 'ang', 'en'],
-        requiredCount: 3,
-        hint: 'Chạm vào tiếng trăng, sáng hoặc đèn trong khổ thơ nhé!',
-      },
-      {
-        id: 'q-ts-comp',
-        kind: 'comprehension',
-        prompt: 'Trong bài thơ, ánh trăng khuya được so sánh sáng hơn vật gì?',
-        options: [
-          {
-            label: 'Sáng hơn ánh đèn',
-            correct: true,
-            explanation: 'Chính xác! "Trăng khuya sáng hơn đèn" — hình ảnh thật đẹp của nhà thơ Trần Đăng Khoa.',
-          },
-          {
-            label: 'Sáng hơn bông hoa đỏ',
-            correct: false,
-            explanation: 'Bé nghe lại dòng thơ thứ 3 nhé!',
-          },
-          {
-            label: 'Sáng hơn con cá vàng',
-            correct: false,
-            explanation: 'Bé tìm tiếng mang vần "en" ở dòng 3 nhé!',
-          },
-        ],
-        hint: 'Đọc lại dòng thứ 3: "Trăng khuya sáng hơn..."',
-      },
-    ],
-  },
-  {
     id: 'he-ve',
     title: 'Hè về trên quê em',
     kind: 'poem',
@@ -236,9 +82,10 @@ export const READING_PASSAGES: readonly ReadingPassage[] = [
       },
     ],
   },
+  // ================= ALL 8/8 VERBATIM SGK RIDDLES =================
   {
     id: 'do-em-chu-heo',
-    title: 'Đố em: Ai thở phì phò?',
+    title: 'Câu đố 1: Con gì thở phì phò?',
     kind: 'riddle',
     volume: 1,
     sgkSource: 'SGK Tiếng Việt 1 · Tập 1 (1990), Bài 80 Ôn tập cuối HK I, tr. 119',
@@ -280,92 +127,313 @@ export const READING_PASSAGES: readonly ReadingPassage[] = [
     ],
   },
   {
-    id: 'do-em-con-ong',
-    title: 'Đố em: Ai làm mật ngọt?',
+    id: 'do-em-cai-tay',
+    title: 'Câu đố 2: Nhỏ như cái kẹo',
     kind: 'riddle',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Mục Câu đố, tr. 115 & 138',
+    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 102 & 138',
+    audioKey: 'readings/do-em-cai-tay',
+    targetRimes: ['eo', 'ây', 'ach'],
+    illustrationKey: 'nha',
+    lines: [
+      'Nhỏ như cái kẹo,',
+      'Dẻo như bánh giầy,',
+      'Ở đâu mực giây',
+      'Có em là sạch.',
+    ],
+    questions: [
+      {
+        id: 'q-riddle-tay',
+        kind: 'riddle_choice',
+        prompt: 'Đố bé: Đồ dùng học tập nào nhỏ, dẻo, giúp tẩy sạch vết bẩn?',
+        options: [
+          {
+            label: 'Cái tẩy (cục gôm)',
+            correct: true,
+            explanation: 'Chính xác! Đáp án tr. 138 SGK: Cái tẩy!',
+          },
+          {
+            label: 'Chiếc ghế gỗ',
+            correct: false,
+            explanation: 'Ghế gỗ không nhỏ dẻo như cái kẹo đâu bé ơi!',
+            illustrationKey: 'ghe',
+          },
+          {
+            label: 'Ổ bánh mì',
+            correct: false,
+            explanation: 'Đồ dùng học tập giúp xóa sạch vết mực/bút chì đó!',
+            illustrationKey: 'banh-mi',
+          },
+        ],
+        hint: 'Món đồ nhỏ xinh nằm trong hộp bút của bé!',
+      },
+    ],
+  },
+  {
+    id: 'do-em-but-chi',
+    title: 'Câu đố 3: Ruột dài từ mũi đến chân',
+    kind: 'riddle',
+    volume: 2,
+    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 102 & 138',
+    audioKey: 'readings/do-em-but-chi',
+    targetRimes: ['uôt', 'ui', 'ân'],
+    illustrationKey: 'nha',
+    lines: [
+      'Ruột dài từ mũi đến chân',
+      'Mũi mòn, ruột cũng dần dần mòn theo.',
+    ],
+    questions: [
+      {
+        id: 'q-riddle-butchi',
+        kind: 'riddle_choice',
+        prompt: 'Đố bé: Là cái gì dùng để tập viết mỗi ngày?',
+        options: [
+          {
+            label: 'Bút chì (viết chì)',
+            correct: true,
+            explanation: 'Đúng rồi! Đáp án tr. 138 SGK: Bút chì (viết chì)!',
+          },
+          {
+            label: 'Đèn lồng đỏ',
+            correct: false,
+            explanation: 'Đèn lồng không có ruột chì mòn dần khi viết đâu nhé!',
+            illustrationKey: 'den-long',
+          },
+          {
+            label: 'Cây tre xanh',
+            correct: false,
+            explanation: 'Đồ vật bé cầm trên tay để tập viết nét chữ đó!',
+            illustrationKey: 'tre',
+          },
+        ],
+        hint: 'Càng viết nhiều, đầu nhọn và ruột đen bên trong càng ngắn lại!',
+      },
+    ],
+  },
+  {
+    id: 'do-em-con-trau',
+    title: 'Câu đố 4: Đầu có hai sừng',
+    kind: 'riddle',
+    volume: 2,
+    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 115 & 138',
+    audioKey: 'readings/do-em-con-trau',
+    targetRimes: ['ưng', 'uôc', 'oe'],
+    illustrationKey: 'bo',
+    lines: [
+      'Con gì ăn cỏ,',
+      'Đầu có hai sừng,',
+      'Lỗ mũi buộc thừng,',
+      'Cày bừa rất khỏe?',
+    ],
+    questions: [
+      {
+        id: 'q-riddle-trau',
+        kind: 'riddle_choice',
+        prompt: 'Đố bé: Bạn nhà nông nào đầu có hai sừng, cày bừa rất khỏe?',
+        options: [
+          {
+            label: 'Con trâu (hoặc con bò)',
+            correct: true,
+            explanation: 'Hoan hô! Đáp án tr. 138 SGK: Trâu (hoặc bò)!',
+            illustrationKey: 'bo',
+          },
+          {
+            label: 'Con thỏ trắng',
+            correct: false,
+            explanation: 'Thỏ có đôi tai dài chứ không có hai sừng cày ruộng nhé!',
+            illustrationKey: 'tho',
+          },
+          {
+            label: 'Con cá vàng',
+            correct: false,
+            explanation: 'Bé nghe lại câu "Con gì ăn cỏ, đầu có hai sừng" nhé!',
+            illustrationKey: 'ca',
+          },
+        ],
+        hint: 'Bạn vật khỏe mạnh giúp bác nông dân cày ruộng!',
+      },
+    ],
+  },
+  {
+    id: 'do-em-con-ong',
+    title: 'Câu đố 5: Bay khắp vườn cây',
+    kind: 'riddle',
+    volume: 2,
+    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 115 & 138',
     audioKey: 'readings/do-em-con-ong',
-    targetRimes: ['ong', 'oa', 'ot'],
+    targetRimes: ['ay', 'ây', 'ât'],
     illustrationKey: 'hoa',
     lines: [
-      'Con gì bé nhỏ',
-      'Bay lượn vườn hoa,',
-      'Chăm chỉ gần xa',
-      'Làm nên mật ngọt?',
+      'Con gì bé tí,',
+      'Chăm chỉ suốt ngày,',
+      'Bay khắp vườn cây,',
+      'Tìm hoa gây mật?',
     ],
     questions: [
       {
         id: 'q-riddle-ong',
         kind: 'riddle_choice',
-        prompt: 'Đố bé: Bạn nhỏ chăm chỉ nào làm ra mật ngọt?',
+        prompt: 'Đố bé: Bạn nhỏ chăm chỉ nào bay tìm hoa gây mật?',
         options: [
           {
             label: 'Con ong',
             correct: true,
-            explanation: 'Đúng rồi! Chú ong chăm chỉ bay khắp vườn hoa tạo nên mật ngọt thơm ngon!',
+            explanation: 'Đúng rồi! Đáp án tr. 138 SGK: Con ong chăm chỉ tìm hoa gây mật!',
           },
           {
             label: 'Con cua đỏ',
             correct: false,
-            explanation: 'Cua đỏ bò ngang trên cát chứ không bay lượn vườn hoa đâu nhé!',
+            explanation: 'Cua đỏ bò ngang trên cát chứ không bay tìm hoa đâu nhé!',
             illustrationKey: 'cua',
           },
           {
             label: 'Con thỏ trắng',
             correct: false,
-            explanation: 'Thỏ bông thích ăn cà rốt, không biết bay làm mật đâu bé ơi!',
+            explanation: 'Thỏ bông không biết bay gây mật đâu bé ơi!',
             illustrationKey: 'tho',
           },
         ],
-        hint: 'Bạn nào bay quanh vườn hoa và làm mật vàng ngọt lịm?',
+        hint: 'Bạn nào bé tí, bay khắp vườn cây làm mật vàng ngọt lịm?',
       },
     ],
   },
   {
     id: 'do-em-ga-trong',
-    title: 'Đố em: Ai gáy ò ó o?',
+    title: 'Câu đố 6: Sáng sớm tinh mơ',
     kind: 'riddle',
     volume: 2,
-    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Mục Câu đố, tr. 115 & 138',
+    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 115 & 138',
     audioKey: 'readings/do-em-ga-trong',
-    targetRimes: ['o', 'ao', 'ơi'],
+    targetRimes: ['ao', 'ươt', 'ây'],
     illustrationKey: 'ga',
     lines: [
-      'Con gì mào đỏ',
-      'Gáy vang ò ó o,',
-      'Gọi ông mặt trời',
-      'Thức dậy sớm mai?',
+      'Con gì mào đỏ,',
+      'Lông mượt như tơ,',
+      'Sáng sớm tinh mơ',
+      'Gọi người thức dậy?',
     ],
     questions: [
       {
         id: 'q-riddle-ga',
         kind: 'riddle_choice',
-        prompt: 'Đố bé: Bạn nào có chiếc mào đỏ gáy vang mỗi sáng?',
+        prompt: 'Đố bé: Bạn nào có mào đỏ, sáng sớm tinh mơ gọi người thức dậy?',
         options: [
           {
             label: 'Gà trống',
             correct: true,
-            explanation: 'Tuyệt vời! Chú gà trống gáy "ò ó o" — cũng chính là hình mở đầu Bài 1 chữ o SGK 1990!',
+            explanation: 'Tuyệt vời! Đáp án tr. 138 SGK: Gà trống — cũng là hình mở đầu Bài 1 chữ o!',
             illustrationKey: 'ga',
           },
           {
             label: 'Con bò sữa',
             correct: false,
-            explanation: 'Bò sữa kêu ùm bò ngoài bãi cỏ chứ không có mào đỏ gáy sớm nhé!',
+            explanation: 'Bò sữa không có mào đỏ và lông mượt gọi mọi người dậy sớm nhé!',
             illustrationKey: 'bo',
           },
           {
             label: 'Con cá vàng',
             correct: false,
-            explanation: 'Cá vàng bơi dưới nước không gáy "ò ó o" đâu bé ơi!',
+            explanation: 'Cá vàng bơi dưới nước không có mào đỏ đâu bé ơi!',
             illustrationKey: 'ca',
           },
         ],
-        hint: 'Nghe tiếng gáy "ò ó o" quen thuộc của Bài 1 chữ o nhé!',
+        hint: 'Bạn thân của Bé Gà Nắng có chiếc mào đỏ tươi trên đầu!',
       },
     ],
   },
+  {
+    id: 'do-em-luoi-cay',
+    title: 'Câu đố 7: Lưỡi sáng bằng mặt gương',
+    kind: 'riddle',
+    volume: 2,
+    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 128 & 138',
+    audioKey: 'readings/do-em-luoi-cay',
+    targetRimes: ['ươi', 'ang', 'ương'],
+    illustrationKey: 'bo',
+    lines: [
+      'Cái gì mà lưỡi bằng gang,',
+      'Xới lên mặt đất những hàng thẳng băng,',
+      'Giúp nhà có gạo để ăn,',
+      'Siêng làm thì lưỡi sáng bằng mặt gương?',
+    ],
+    questions: [
+      {
+        id: 'q-riddle-luoicay',
+        kind: 'riddle_choice',
+        prompt: 'Đố bé: Vật gì xới lên mặt đất những hàng thẳng băng giúp nhà có gạo ăn?',
+        options: [
+          {
+            label: 'Lưỡi cày',
+            correct: true,
+            explanation: 'Giỏi quá! Đáp án tr. 138 SGK: Lưỡi cày càng chăm làm càng sáng bóng!',
+          },
+          {
+            label: 'Quả cam chín',
+            correct: false,
+            explanation: 'Quả cam là trái cây, không xới đất cày ruộng được nhé!',
+            illustrationKey: 'cam',
+          },
+          {
+            label: 'Cái ghế gỗ',
+            correct: false,
+            explanation: 'Đây là nông cụ bằng gang giúp bác nông dân cày ruộng đó!',
+            illustrationKey: 'ghe',
+          },
+        ],
+        hint: 'Vật gắn sau chú trâu để xới đất thành luống thẳng tắp!',
+      },
+    ],
+  },
+  {
+    id: 'do-em-hon-gach',
+    title: 'Câu đố 8: Nung ba bốn ngày',
+    kind: 'riddle',
+    volume: 2,
+    sgkSource: 'SGK Tiếng Việt 1 · Tập 2 (1996), Câu đố tr. 128 & 138',
+    audioKey: 'readings/do-em-hon-gach',
+    targetRimes: ['ưa', 'ây', 'uông'],
+    illustrationKey: 'nha',
+    lines: [
+      'Hòn gì bằng đất nặn ra,',
+      'Xếp vào lò lửa nung ba bốn ngày,',
+      'Khi ra da đỏ hây hây,',
+      'Thân hình vuông vắn đem xây cửa nhà?',
+    ],
+    questions: [
+      {
+        id: 'q-riddle-gach',
+        kind: 'riddle_choice',
+        prompt: 'Đố bé: Hòn gì nung đỏ hây hây, hình vuông vắn đem xây nhà?',
+        options: [
+          {
+            label: 'Hòn gạch',
+            correct: true,
+            explanation: 'Chính xác! Đáp án tr. 138 SGK: Hòn gạch dùng để xây nên những ngôi nhà vững chắc!',
+            illustrationKey: 'nha',
+          },
+          {
+            label: 'Quả chuối chín',
+            correct: false,
+            explanation: 'Quả chuối màu vàng ngọt thơm, không đem nung xây nhà nhé!',
+            illustrationKey: 'chuoi',
+          },
+          {
+            label: 'Quả bưởi xanh',
+            correct: false,
+            explanation: 'Vật hình vuông vắn màu đỏ dùng để xây tường nhà đó bé!',
+            illustrationKey: 'buoi',
+          },
+        ],
+        hint: 'Vật màu đỏ hình khối chữ nhật mà các bác thợ xây dùng xây tường!',
+      },
+    ],
+  },
+];
+
+/** Complete 46 passages: 36/36 Tập đọc + 2 iconic Rime Poems + 8/8 Verbatim SGK Riddles */
+export const READING_PASSAGES: readonly ReadingPassage[] = [
+  ...RIME_POEMS_AND_8_RIDDLES,
+  ...TAP_DOC_36_PASSAGES,
 ];
 
 /**

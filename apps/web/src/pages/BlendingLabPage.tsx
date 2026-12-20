@@ -38,7 +38,8 @@ const MAGIC_PRESETS = [
   { label: 'd + yêu → diều!', onset: 'd', rime: 'yêu', tone: 'huyen' as ToneId },
   { label: 'giếng (lược i)', onset: 'gi', rime: 'iêng', tone: 'sac' as ToneId },
   { label: 'quyển (quờ)', onset: 'qu', rime: 'uyên', tone: 'hoi' as ToneId },
-  { label: 'mướp (vần khép)', onset: 'm', rime: 'ươp', tone: 'sac' as ToneId },
+  { label: 'ngoáy (Bài 121)', onset: 'ng', rime: 'oay', tone: 'sac' as ToneId },
+  { label: 'khuỷu (Bài 122)', onset: 'kh', rime: 'uyu', tone: 'hoi' as ToneId },
 ];
 
 export function BlendingLabPage() {
@@ -57,9 +58,10 @@ export function BlendingLabPage() {
     [allCodaRimes, codaFilter]
   );
   const diphthongRimes = useMemo(
-    () => RIME_CATALOG.filter((r) => r.family === 'diphthong' || r.family === 'glide'),
+    () => RIME_CATALOG.filter((r) => (r.family === 'diphthong' || r.family === 'glide') && !r.isRare),
     []
   );
+  const rareRimes = useMemo(() => RIME_CATALOG.filter((r) => r.isRare), []);
 
   return (
     <AppShell>
@@ -200,10 +202,11 @@ export function BlendingLabPage() {
             </div>
 
             <Tabs defaultValue="simple">
-              <TabsList className="grid w-full grid-cols-3">
+              <TabsList className="grid w-full grid-cols-2 gap-1 sm:grid-cols-4">
                 <TabsTrigger value="simple" className="px-2 text-xs sm:text-sm">Nguyên âm ({simpleRimes.length})</TabsTrigger>
                 <TabsTrigger value="coda" className="px-2 text-xs sm:text-sm">Vần ghép ({allCodaRimes.length})</TabsTrigger>
                 <TabsTrigger value="diphthong" className="px-2 text-xs sm:text-sm">Vần đôi ({diphthongRimes.length})</TabsTrigger>
+                <TabsTrigger value="rare" className="px-2 text-xs sm:text-sm">Ít dùng ({rareRimes.length})</TabsTrigger>
               </TabsList>
 
               <TabsContent value="simple">
@@ -264,6 +267,28 @@ export function BlendingLabPage() {
                     <PhonemeTile
                       key={r.id}
                       label={r.rime}
+                      roleType="vowel"
+                      size="md"
+                      selected={rime === r.rime}
+                      onClick={() => {
+                        setRime(r.rime);
+                        void audioEngine.playClipOrSpeak(getRimeAudioKey(r.rime), r.ttsText);
+                      }}
+                    />
+                  ))}
+                </div>
+              </TabsContent>
+
+              <TabsContent value="rare">
+                <p className="mb-2.5 text-xs font-semibold text-muted-foreground">
+                  Trọn bộ 18 vần ít dùng Bài 121–122 SGK Tập 2 (có âm đệm o và u):
+                </p>
+                <div className="grid max-h-[380px] grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
+                  {rareRimes.map((r) => (
+                    <PhonemeTile
+                      key={r.id}
+                      label={r.rime}
+                      sublabel={r.exampleWord}
                       roleType="vowel"
                       size="md"
                       selected={rime === r.rime}

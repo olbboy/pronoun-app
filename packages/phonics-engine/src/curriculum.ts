@@ -1,3 +1,4 @@
+import { findSgkLessonById, toMicroLesson } from './sgk-lessons.ts';
 import { spellSyllable } from './speller.ts';
 import { TONE_CATALOG, applyToneToSyllable } from './tones.ts';
 import type { LearningStage, MicroLesson, ToneId, WordItem } from './types.ts';
@@ -720,7 +721,8 @@ export function findLessonById(lessonId: string): MicroLesson | undefined {
     const found = stage.lessons.find((l) => l.id === lessonId);
     if (found) return found;
   }
-  return undefined;
+  const sgk = findSgkLessonById(lessonId);
+  return sgk ? toMicroLesson(sgk) : undefined;
 }
 
 export function findWordItem(word: string): WordItem | undefined {
