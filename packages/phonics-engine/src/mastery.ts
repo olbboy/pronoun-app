@@ -102,7 +102,7 @@ export function generateLessonExercises(lessonId: string, ageBand: AgeBand = '4-
       id: `${lesson.id}-listen`,
       kind: 'listen_pick',
       promptText: `Bé nghe và chọn tiếng "${primaryItem.word}" nhé!`,
-      spokenPrompt: primaryItem.word,
+      spokenPrompt: `tiếng ${primaryItem.word}.`,
       targetAudioKey: `words/${primaryItem.slug}`,
       targetValue: primaryItem.word,
       options: picked.map((w) => ({

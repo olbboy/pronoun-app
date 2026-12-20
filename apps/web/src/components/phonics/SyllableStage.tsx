@@ -37,11 +37,14 @@ export function SyllableStage({
     setIsPlaying(true);
     const { spelling, word } = result;
     const item = findWordItem(word);
+    const clipKey = item ? `spell/${item.slug}` : null;
 
-    // Highlight steps sequentially synchronized with audio playback
+    // Synchronize karaoke step highlights dynamically with real clip duration (zero overlapping marimba noise)
     const totalSteps = spelling.steps.length;
-    const stepMs = Math.max(380, Math.round(1450 / Math.max(1, totalSteps)));
-    let timerIds: number[] = [];
+    const clipDurSec = await audioEngine.getClipDuration(clipKey);
+    const targetMs = clipDurSec ? Math.max(900, clipDurSec * 1000 - 220) : Math.max(1600, totalSteps * 460);
+    const stepMs = Math.max(300, Math.round(targetMs / Math.max(1, totalSteps)));
+    const timerIds: number[] = [];
 
     spelling.steps.forEach((_, idx) => {
       const id = window.setTimeout(() => setActiveStepIdx(idx), idx * stepMs);
@@ -49,8 +52,7 @@ export function SyllableStage({
     });
 
     try {
-      audioEngine.playToneContour(spelling.tone);
-      await audioEngine.playClipOrSpeak(item ? `spell/${item.slug}` : null, spelling.ttsText);
+      await audioEngine.playClipOrSpeak(clipKey, spelling.ttsText);
     } finally {
       timerIds.forEach((id) => window.clearTimeout(id));
       setActiveStepIdx(totalSteps - 1);

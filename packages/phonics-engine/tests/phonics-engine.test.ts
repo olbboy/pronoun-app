@@ -15,10 +15,18 @@ import {
 
 describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () => {
   it('exposes exactly 29 letters, 11 digraphs, 6 tones, and 115+ rimes', () => {
-    expect(getLetterCatalog()).toHaveLength(29);
+    const letters = getLetterCatalog();
+    expect(letters).toHaveLength(29);
     expect(getDigraphCatalog()).toHaveLength(11);
     expect(getToneCatalog()).toHaveLength(6);
     expect(getRimeCatalog().length).toBeGreaterThanOrEqual(115);
+
+    const q = letters.find((l) => l.id === 'q');
+    const y = letters.find((l) => l.id === 'y');
+    expect(q?.phoneme).toBe('quờ');
+    expect(q?.isolatedSpeech).toBe('chữ quờ');
+    expect(y?.phoneme).toBe('i');
+    expect(y?.isolatedSpeech).toBe('chữ i dài');
   });
 
   it('spells simple syllables and tones using pedagogical phonemes (not letter names)', () => {

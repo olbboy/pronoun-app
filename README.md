@@ -11,7 +11,7 @@
 │  apps/web (Cloudflare Workers Static Assets — UNLIMITED) │
 │  React 19 · Vite 6 · Tailwind v4 · shadcn/ui · GSAP · PWA│
 │  + 20 tranh gouache WebP (440 KB)                        │
-│  + 135 file âm thanh Vbee HN Ngọc Lan (1.45 MB, cache)   │
+│  + 135 file âm thanh VieNeu Trúc Ly + multix QA (1.47 MB)│
 │  + Offline-first localStorage + Batched Sync Queue       │
 └───────────────────────────┬──────────────────────────────┘
                             │ REST /api/v1/* (JSON + Zod)
@@ -65,10 +65,10 @@ pnpm dev:api
 # 4. Mở terminal thứ hai chạy Frontend (port 5173, tự proxy /api -> 8787)
 pnpm dev:web
 
-# (Tùy chọn) Sinh lại 135 clip âm thanh đánh vần bằng Vbee hoặc VieNeu-TTS
-cp .env.example .env        # Điền VBEE_APP_ID / VBEE_API_TOKEN hoặc VIENEU_PYTHON
-pnpm audio:gen -- --force   # Mặc định theo TTS_ENGINE trong .env (vbee | vieneu | edge)
-pnpm audio:gen -- --engine=vieneu --voice="Ngọc Huyền" --force
+# (Tùy chọn) Sinh lại & kiểm định tự động 135 clip đánh vần chuẩn nhịp mầm non (1.6–2.6 syll/s)
+cp .env.example .env        # Cấu hình VIENEU_PYTHON (mặc định Trúc Ly) hoặc VBEE_APP_ID/VBEE_API_TOKEN
+pnpm audio:gen -- --force   # Sinh 135 clip + ghép khoảng nghỉ 320–420ms + ffprobe check
+pnpm audio:audit            # Kiểm định toàn bộ 135 clip bằng @mrgoonie/multix (media verify + gemini analyze)
 ```
 
 ---
@@ -81,6 +81,7 @@ pnpm test                   # Chạy toàn bộ Vitest seam tests (phonics-engin
 pnpm build                  # Build production bundle web + dry-run Cloudflare Worker
 pnpm eval:verify            # Kiểm tra đồng bộ data/eval-decisions.sqlite <-> .csv
 pnpm qa:visual              # Chạy kiểm định D1 + Chrome đa màn hình (375/390/768/1440px)
+pnpm audio:audit            # Cổng kiểm định âm thanh 2 lớp qua @mrgoonie/multix (5 cuộn / 135 clip)
 ```
 
 ---
@@ -112,7 +113,7 @@ VITE_API_BASE_URL=https://van-vui-api.<subdomain>.workers.dev pnpm --filter @van
 
 - **Cơ sở dữ liệu quyết định tự chủ (Eval DB):** `data/eval-decisions.sqlite` & `data/eval-decisions.csv`
 - **Essential Questions Inquiry Charter:** `plans/reports/essential-questions-charter.md`
-- **Deep Research Findings Packet & Verification Log:** `plans/reports/findings-packet-261220-0200-vietnamese-kids-phonics.md` · `plans/reports/verification-log-261220-0200-vietnamese-kids-phonics.md`
+- **Deep Research Findings Packet & Verification Log:** `plans/reports/findings-packet-261220-0200-vietnamese-kids-phonics.md` · `plans/reports/findings-packet-261220-0255-vietnamese-preschool-phonics-speech-rate.md` · `plans/reports/verification-log-261220-0255-vietnamese-preschool-phonics-speech-rate.md` · `plans/reports/audio-audit-multix-latest.json`
 - **Mobbin MCP UX Architecture Study:** `plans/reports/mobbin-ux-architecture-261220.md`
 - **Đánh giá `/so-chon-skill` & Nhật ký Kiểm định Awwwards:** `docs/ui-so-chon-skill-audit.md`
 - **Thuật ngữ miền & ADRs (Matt Pocock):** `GLOSSARY.md` · `docs/adr/` · `.scratch/van-vui-mvp/spec.md`

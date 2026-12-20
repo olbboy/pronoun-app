@@ -11,6 +11,7 @@
     "test": "pnpm --filter @vanvui/phonics-engine test && pnpm --filter @vanvui/api test",
     "db:migrate:local": "pnpm --filter @vanvui/api db:migrate:local",
     "audio:gen": "node scripts/generate-audio.mjs",
+    "audio:audit": "node scripts/audit-audio-multix.mjs",
     "eval:verify": "node scripts/eval-db.mjs verify",
     "qa:visual": "node scripts/qa-visual-audit.mjs"
   },

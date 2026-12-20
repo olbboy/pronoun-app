@@ -2,7 +2,7 @@ import type { DigraphEntry, LetterEntry } from './types.ts';
 
 /**
  * 29 standard Vietnamese letters (GDPT 2018 — SGK Tiếng Việt 1 Kết nối tri thức)
- * Phonemes follow pedagogical Grade 1 pronunciation (`bờ, cờ, ca, á, ớ, i dài`).
+ * Phonemes follow pedagogical Grade 1 & preschool MOET pronunciation (`bờ, cờ, ca, quờ, á, ớ, i`).
  */
 export const LETTER_CATALOG: readonly LetterEntry[] = [
   {
@@ -278,8 +278,8 @@ export const LETTER_CATALOG: readonly LetterEntry[] = [
     id: 'q',
     letter: 'q',
     uppercase: 'Q',
-    phoneme: 'cu',
-    isolatedSpeech: 'chữ cu',
+    phoneme: 'quờ',
+    isolatedSpeech: 'chữ quờ',
     role: 'consonant',
     stage: 3,
     exampleWord: 'quả',
@@ -386,8 +386,8 @@ export const LETTER_CATALOG: readonly LetterEntry[] = [
     id: 'y',
     letter: 'y',
     uppercase: 'Y',
-    phoneme: 'i dài',
-    isolatedSpeech: 'i dài',
+    phoneme: 'i',
+    isolatedSpeech: 'chữ i dài',
     role: 'vowel',
     stage: 3,
     exampleWord: 'yếm',

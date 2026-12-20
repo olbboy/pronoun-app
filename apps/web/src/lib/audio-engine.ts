@@ -2,6 +2,9 @@ import { TONE_CATALOG, type ToneId } from '@vanvui/phonics-engine';
 
 interface AudioManifest {
   engine: string;
+  voice?: string;
+  version?: string;
+  durations?: Record<string, number>;
   clips: Record<string, string>;
 }
 
@@ -142,6 +145,16 @@ class PhonicsAudioEngine {
     gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.46);
+  }
+
+  /** Returns real playback duration (seconds) of a pre-rendered clip adjusted for current rate */
+  async getClipDuration(clipKey: string | null): Promise<number | null> {
+    if (!clipKey) return null;
+    const manifest = await this.loadManifest();
+    const rawSec = manifest?.durations?.[clipKey];
+    if (typeof rawSec !== 'number' || !Number.isFinite(rawSec) || rawSec <= 0) return null;
+    const playbackRate = Math.max(0.75, Math.min(1.15, this.rate / 0.88));
+    return rawSec / playbackRate;
   }
 
   /** Plays pre-rendered MP3 clip by manifest key; falls back to Web Speech `vi-VN` */

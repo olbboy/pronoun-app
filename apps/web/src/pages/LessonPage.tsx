@@ -85,7 +85,7 @@ export function LessonPage() {
       void audioEngine.playClipOrSpeak(item ? `spell/${item.slug}` : null, current.spelling.ttsText);
     } else if (current.kind === 'tone_match') {
       const item = findWordItem(current.targetWord);
-      void audioEngine.playClipOrSpeak(item ? `words/${item.slug}` : null, current.targetWord);
+      void audioEngine.playClipOrSpeak(item ? `words/${item.slug}` : null, `tiếng ${current.targetWord}.`);
     } else if (current.kind === 'trace_letter') {
       void audioEngine.playClipOrSpeak(`letters/${current.letter.id}`, current.letter.isolatedSpeech);
     } else if (current.kind === 'word_story') {

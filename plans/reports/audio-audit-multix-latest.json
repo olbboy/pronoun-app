@@ -1,0 +1,79 @@
+{
+  "auditedAt": "2026-12-20T00:51:06.707Z",
+  "mode": "blind-6clip-micro-reel-diacritic-diff",
+  "model": "gemini-2.5-flash",
+  "clipsAudited": 6,
+  "passedCount": 5,
+  "failedCount": 1,
+  "failedKeys": [
+    "words/ca-sac"
+  ],
+  "mediaVerify": [
+    {
+      "reelId": "words",
+      "status": "pass",
+      "ok": true,
+      "truePeakDbtp": -1.4
+    }
+  ],
+  "failures": [
+    {
+      "key": "words/ca-sac",
+      "category": "words",
+      "expected": "tiếng cá.",
+      "heard": "tiếng bả",
+      "match": false,
+      "reason": "Expected final word \"cá\", blindly heard \"tiếng bả\""
+    }
+  ],
+  "results": [
+    {
+      "key": "words/ba",
+      "category": "words",
+      "expected": "tiếng ba.",
+      "heard": "tiếng ba",
+      "match": true,
+      "reason": "Exact word & tone match"
+    },
+    {
+      "key": "words/ba-huyen",
+      "category": "words",
+      "expected": "tiếng bà.",
+      "heard": "tiếng bà",
+      "match": true,
+      "reason": "Exact word & tone match"
+    },
+    {
+      "key": "words/ca-sac",
+      "category": "words",
+      "expected": "tiếng cá.",
+      "heard": "tiếng bả",
+      "match": false,
+      "reason": "Expected final word \"cá\", blindly heard \"tiếng bả\""
+    },
+    {
+      "key": "words/bo-huyen",
+      "category": "words",
+      "expected": "tiếng bò.",
+      "heard": "tiếng bò",
+      "match": true,
+      "reason": "Exact word & tone match"
+    },
+    {
+      "key": "words/co-hoi",
+      "category": "words",
+      "expected": "tiếng cỏ.",
+      "heard": "tiếng cỏ",
+      "match": true,
+      "reason": "Exact word & tone match"
+    },
+    {
+      "key": "words/co-huyen",
+      "category": "words",
+      "expected": "tiếng cờ.",
+      "heard": "tiếng cờ",
+      "match": true,
+      "reason": "Exact word & tone match"
+    }
+  ]
+}
