@@ -248,6 +248,8 @@ const ROUTES = [
   { slug: 'reading-corner', path: '/tap-doc', viewports: [[390, 844], [820, 1180], [1024, 768], [1440, 900]] },
   { slug: 'reading-td02-trackA', path: '/tap-doc', clickSelector: '[data-testid="reading-td-02"]', viewports: [[390, 844], [1440, 900]] },
   { slug: 'reading-trang-sang', path: '/tap-doc', clickSelector: '[data-testid="reading-trang-sang"]', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'reading-ethics', path: '/tap-doc', clickSelector: '[data-testid="tab-ethics"]', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'reading-stories', path: '/tap-doc', clickSelector: '[data-testid="tab-stories"]', viewports: [[390, 844], [820, 1180], [1440, 900]] },
   { slug: 'reading-riddles', path: '/tap-doc', clickSelector: '[data-testid="tab-riddles"]', viewports: [[390, 844], [1440, 900]] },
   { slug: 'lesson-stage-1-1', path: '/bai-hoc/stage-1-1', viewports: [[390, 844], [820, 1180], [1440, 900]] },
   { slug: 'lesson-stage-5-4', path: '/bai-hoc/stage-5-4', viewports: [[390, 844], [1440, 900]] },

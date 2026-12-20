@@ -187,6 +187,66 @@ export interface ReadingPassage {
   questions: ReadingQuestion[];
 }
 
+export type MoralTheme = 'nep_song' | 'truong_lop' | 'gia_dinh' | 'an_toan_thien_nhien';
+
+export interface MoralStoryPanel {
+  step: number;
+  heading?: string;
+  lines: string[];
+  kind?: 'story' | 'should_do' | 'avoid';
+}
+
+export interface MoralScenario {
+  id: string;
+  situation: string;
+  shouldDo: boolean;
+  feedback: string;
+}
+
+export interface MoralLesson {
+  id: string;
+  lessonNumber: number;
+  title: string;
+  subtitle: string;
+  theme: MoralTheme;
+  themeLabel: string;
+  audioKey: string;
+  illustrationKey: string;
+  accent: 'coral' | 'ocean' | 'honey' | 'bamboo' | 'plum' | 'jade';
+  targetRimes: string[];
+  panels: MoralStoryPanel[];
+  takeaway: string;
+  scenarios: MoralScenario[];
+}
+
+export type StoryTheme = 'gia_dinh' | 'loai_vat' | 'tri_khon' | 'truyen_thuyet';
+
+export interface StoryChapter {
+  number: number;
+  paragraphs: string[];
+}
+
+export interface StoryGlossaryItem {
+  word: string;
+  meaning: string;
+}
+
+export interface StoryTale {
+  id: string;
+  storyNumber: number;
+  title: string;
+  subtitle: string;
+  theme: StoryTheme;
+  themeLabel: string;
+  audioKey: string;
+  illustrationKey: string;
+  targetRimes: string[];
+  chapters: StoryChapter[];
+  glossary: StoryGlossaryItem[];
+  moral: string;
+  questions: ReadingQuestion[];
+}
+
 export type CurriculumTrack = 'preschool' | 'sgk_full';
 
 export interface SgkSection {

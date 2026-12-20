@@ -75,6 +75,8 @@ export function App() {
               <Route path="/thanh-dieu" element={<TonePlaygroundPage />} />
               <Route path="/kho-chu" element={<LetterGardenPage />} />
               <Route path="/tap-doc" element={<ReadingCornerPage />} />
+              <Route path="/dao-duc" element={<Navigate to="/tap-doc?tab=ethics" replace />} />
+              <Route path="/truyen-ke" element={<Navigate to="/tap-doc?tab=stories" replace />} />
               <Route path="/xuong-3d" element={<Workshop3DPage />} />
               <Route path="/phu-huynh" element={<ParentCornerPage />} />
               <Route path="/kiem-dinh-am-thanh" element={<AudioAuditStudioPage />} />

@@ -18,7 +18,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 1 · Bài đọc 1',
     audioKey: 'readings/td-01',
     targetRimes: ['ương', 'ươi', 'anh'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-01',
     lines: [
       'Trường em ngói mới đỏ hồng',
       'Mọc lên tươi thắm giữa đồng lúa xanh.',
@@ -69,7 +69,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 1 · Bài đọc 2',
     audioKey: 'readings/td-02',
     targetRimes: ['uyên', 'uynh', 'ach'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-02',
     lines: [
       'Hôm nay cô giáo phát cho Quỳnh quyển sách mới: sách Tiếng Việt 1.',
       'Ra khỏi lớp, Quỳnh chạy một mạch về nhà khoe với bà, với chị rồi giở sách ra xem.',
@@ -120,7 +120,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 1 · Bài đọc 3 · Học thuộc lòng',
     audioKey: 'readings/td-03',
     targetRimes: ['ay', 'ai', 'iêu'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-03',
     lines: [
       'Mẹ, mẹ ơi! Cô dạy:',
       'Phải giữ sạch đôi tay,',
@@ -175,7 +175,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 1 · Bài đọc 4',
     audioKey: 'readings/td-04',
     targetRimes: ['ao', 'oa', 'im'],
-    illustrationKey: 'tre',
+    illustrationKey: 'rd-td-04',
     lines: [
       'Sáng nào, Chim non cũng dậy sớm học bài.',
       'Chim non đã chăm học lại có giọng đọc rất hay.',
@@ -227,7 +227,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 1 · Bài đọc 5 · Đọc thêm',
     audioKey: 'readings/td-05',
     targetRimes: ['au', 'yêu', 'ươc'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-05',
     lines: [
       'Vở này ta tặng cháu yêu ta',
       'Tỏ chút lòng yêu cháu gọi là',
@@ -257,7 +257,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 2 · Bài đọc 6',
     audioKey: 'readings/td-06',
     targetRimes: ['iu', 'ui', 'ang'],
-    illustrationKey: 'tre',
+    illustrationKey: 'rd-td-06',
     lines: [
       'Ngay giữa sân trường, sừng sững một cây bàng.',
       'Mùa đông, cây vươn dài những cành khẳng khiu, trụi lá.',
@@ -309,7 +309,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 2 · Bài đọc 7',
     audioKey: 'readings/td-07',
     targetRimes: ['ươu', 'ươt', 'uyên'],
-    illustrationKey: 'tho',
+    illustrationKey: 'rd-td-07',
     lines: [
       'Mặt trăng tròn nhô lên từ phía đằng đông.',
       'Ánh sáng trong xanh tỏa khắp khu rừng.',
@@ -362,7 +362,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 2 · Bài đọc 8 · Học thuộc lòng',
     audioKey: 'readings/td-08',
     targetRimes: ['ai', 'ây', 'uyt'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-08',
     lines: [
       'Quýt nhà ai chín đỏ cây,',
       'Hỡi em đi học hây hây má tròn',
@@ -390,7 +390,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 2 · Bài đọc 9',
     audioKey: 'readings/td-09',
     targetRimes: ['ương', 'ươc', 'uông', 'uôi'],
-    illustrationKey: 'bo',
+    illustrationKey: 'rd-td-09',
     lines: [
       'Dê đen và dê trắng cùng qua một chiếc cầu hẹp.',
       'Dê đen đi đằng này lại. Dê trắng đi đằng kia sang.',
@@ -442,7 +442,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 2 · Bài đọc 10 · Đọc thêm',
     audioKey: 'readings/td-10',
     targetRimes: ['ươc', 'uông', 'oi'],
-    illustrationKey: 'tre',
+    illustrationKey: 'rd-td-10',
     lines: [
       'Một con quạ khát nước. Nó tìm thấy một cái lọ có nước.',
       'Song nước trong lọ ít quá, cổ lọ lại cao, nó không thò mỏ vào uống được.',
@@ -487,7 +487,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 3 · Bài đọc 11',
     audioKey: 'readings/td-11',
     targetRimes: ['anh', 'ach', 'ươc', 'uông'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-11',
     lines: [
       'Bao tháng, bao năm, mẹ bế anh em chúng con trên đôi tay mềm mại ấy!',
       'Cơm chúng con ăn, tay mẹ nấu; nước chúng con uống, tay mẹ xách, mẹ đun.',
@@ -538,7 +538,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 3 · Bài đọc 12',
     audioKey: 'readings/td-12',
     targetRimes: ['on', 'ưa', 'oai'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-12',
     lines: [
       'Đều đều võng đưa',
       'Giữa trưa êm ả,',
@@ -570,7 +570,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 3 · Bài đọc 13',
     audioKey: 'readings/td-13',
     targetRimes: ['oach', 'uynh', 'ươc'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-13',
     lines: [
       'Bác đưa thư trao cho Hoạch một bức thư. Đúng là thư của bố rồi. Hoạch mừng quýnh.',
       'Hoạch muốn chạy thật nhanh vào khoe với mẹ, nhưng em chợt thấy bác đưa thư mồ hôi nhễ nhại.',
@@ -621,7 +621,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 3 · Bài đọc 14 · Học thuộc lòng',
     audioKey: 'readings/cai-bong',
     targetRimes: ['ong', 'ông', 'ơn', 'eo'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-cai-bong',
     lines: [
       'Cái bống là cái bống bang',
       'Khéo sảy, khéo sàng cho mẹ nấu cơm.',
@@ -673,7 +673,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 3 · Bài đọc 15 · Đọc thêm',
     audioKey: 'readings/td-15',
     targetRimes: ['uôt', 'ach', 'inh'],
-    illustrationKey: 'meo',
+    illustrationKey: 'rd-td-15',
     lines: [
       'Chuột ta gặm vách nhà. Một cái khe hở hiện ra.',
       'Chuột chui qua khe hở và tìm được rất nhiều thức ăn.',
@@ -718,7 +718,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 4 · Bài đọc 16',
     audioKey: 'readings/td-16',
     targetRimes: ['uyên', 'uông', 'iêt'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-16',
     lines: [
       'Mẹ mang về cho Diệu Thu một quyển sách. Mẹ nói:',
       '- Khi con còn nhỏ, bà thường đọc sách và kể chuyện cho con nghe.',
@@ -747,7 +747,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 4 · Bài đọc 17',
     audioKey: 'readings/td-17',
     targetRimes: ['uôi', 'uôt', 'oe', 'eo'],
-    illustrationKey: 'meo',
+    illustrationKey: 'rd-td-17',
     lines: [
       'Bên thềm gió mát',
       'Bé nặn đồ chơi,',
@@ -807,7 +807,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 4 · Bài đọc 18 · Học thuộc lòng',
     audioKey: 'readings/td-18',
     targetRimes: ['uôn', 'ươi', 'ui', 'uân'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-18',
     lines: [
       'Công cha như núi Thái Sơn,',
       'Nghĩa mẹ như nước trong nguồn chảy ra.',
@@ -837,7 +837,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 4 · Bài đọc 19',
     audioKey: 'readings/td-19',
     targetRimes: ['at', 'ăt', 'êt', 'it'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-19',
     lines: [
       '- A! Mẹ đã về!',
       'Phượng, Hà cùng reo lên rồi chạy nhanh ra cổng đón mẹ. Mẹ đã gánh lúa về.',
@@ -867,7 +867,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 4 · Bài đọc 20 · Đọc thêm',
     audioKey: 'readings/td-20',
     targetRimes: ['um', 'ương', 'ông'],
-    illustrationKey: 'hoa',
+    illustrationKey: 'rd-td-20',
     lines: [
       'Giữa vườn lá um tùm xanh mướt còn ướt đẫm sương đêm, một bông hoa rập rờn trước gió.',
       'Màu hoa đỏ thắm. Cánh hoa mịn màng, khum khum úp sát vào nhau như còn ngập ngừng chưa muốn nở hết.',
@@ -896,7 +896,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 5 · Bài đọc 21',
     audioKey: 'readings/td-21',
     targetRimes: ['im', 'iêu', 'ot', 'oc'],
-    illustrationKey: 'hoa',
+    illustrationKey: 'rd-td-21',
     lines: [
       'Em yêu mùa hè',
       'Có hoa sim tím',
@@ -932,7 +932,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 5 · Bài đọc 22',
     audioKey: 'readings/td-22',
     targetRimes: ['ut', 'ăp', 'ât', 'ên'],
-    illustrationKey: 'tre',
+    illustrationKey: 'rd-td-22',
     lines: [
       'Trưa mùa hè, nắng vàng như mật ong trải nhẹ trên khắp các cánh đồng cỏ.',
       'Những con sơn ca đang nhảy nhót trên sườn đồi. Chúng bay lên cao và cất tiếng hót.',
@@ -961,7 +961,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 5 · Bài đọc 23 · Học thuộc lòng',
     audioKey: 'readings/td-23',
     targetRimes: ['ip', 'ăc', 'ên', 'at'],
-    illustrationKey: 'tre',
+    illustrationKey: 'rd-td-23',
     lines: [
       'Quê em đồng lúa, nương dâu',
       'Bên dòng sông nhỏ nhịp cầu bắc ngang.',
@@ -989,7 +989,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 5 · Bài đọc 24',
     audioKey: 'readings/td-24',
     targetRimes: ['ươi', 'ưc', 'ươn', 'êu'],
-    illustrationKey: 'ga',
+    illustrationKey: 'rd-td-24',
     lines: [
       'Sau trận mưa rào, mọi vật đều sáng và tươi. Những đóa râm bụt thêm đỏ chói.',
       'Bầu trời xanh bóng như vừa được giội rửa. Mấy đám mây bông trôi nhởn nhơ, sáng rực lên trong ánh mặt trời.',
@@ -1017,7 +1017,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 5 · Bài đọc 25 · Đọc thêm',
     audioKey: 'readings/td-25',
     targetRimes: ['âu', 'eo', 'ươi'],
-    illustrationKey: 'tre',
+    illustrationKey: 'rd-td-25',
     lines: [
       'Đôi bạn rủ nhau vào rừng chơi. Đang đi, hai người bỗng gặp một con gấu. Họ sợ quá.',
       'Một người bỏ mặc bạn, chạy trốn, trèo tót lên cây cao. Người kia, bí quá, vội nằm lăn xuống đất, nín thở, giả vờ chết.',
@@ -1063,7 +1063,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 6 · Bài đọc 26',
     audioKey: 'readings/td-26',
     targetRimes: ['oai', 'iên', 'iêt', 'uyt'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-26',
     lines: [
       'Vào xem nhà máy',
       'Sửa chữa ô tô',
@@ -1099,7 +1099,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 6 · Bài đọc 27',
     audioKey: 'readings/td-27',
     targetRimes: ['uyên', 'oang', 'iêm', 'ươu'],
-    illustrationKey: 'hoa',
+    illustrationKey: 'rd-td-27',
     lines: [
       'Tây Nguyên đẹp lắm. Mùa xuân và mùa thu ở đây trời mát dịu, hương rừng thoang thoảng đưa.',
       'Bầu trời trong xanh, tuyệt đẹp. Bên bờ suối, những khóm hoa đủ màu sắc đua nở.',
@@ -1126,7 +1126,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 6 · Bài đọc 28',
     audioKey: 'readings/td-28',
     targetRimes: ['oong', 'iêng', 'uôi'],
-    illustrationKey: 'tre',
+    illustrationKey: 'rd-td-28',
     lines: [
       'Một buổi chiều hè, trời nắng to, ông Ké nhờ mấy người khiêng chiếc loỏng ra suối.',
       'Ông cọ sạch rồi múc nước đổ đầy vào. Một lát sau, ông Ké dắt theo sau một đàn cháu nhỏ.',
@@ -1155,7 +1155,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 6 · Bài đọc 29 · Học thuộc lòng',
     audioKey: 'readings/chim-sau',
     targetRimes: ['ăt', 'ươi', 'im'],
-    illustrationKey: 'tre',
+    illustrationKey: 'rd-chim-sau',
     lines: [
       'Chim sâu nho nhỏ,',
       'Cái mỏ xinh xinh,',
@@ -1211,7 +1211,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 6 · Bài đọc 30 · Đọc thêm',
     audioKey: 'readings/trang-sang',
     targetRimes: ['ăng', 'ang', 'en'],
-    illustrationKey: 'den-long',
+    illustrationKey: 'rd-trang-sang',
     lines: [
       'Ông trăng tròn sáng tỏ',
       'Soi rõ sân nhà em,',
@@ -1271,7 +1271,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 7 · Bài đọc 31',
     audioKey: 'readings/td-31',
     targetRimes: ['âu', 'ươi'],
-    illustrationKey: 'den-long',
+    illustrationKey: 'rd-td-31',
     lines: [
       'Ngầm trong lòng đất,',
       'Vào mãi hầm sâu,',
@@ -1308,7 +1308,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 7 · Bài đọc 32',
     audioKey: 'readings/td-32',
     targetRimes: ['oang', 'oai', 'ương', 'ươi'],
-    illustrationKey: 'cua',
+    illustrationKey: 'rd-td-32',
     lines: [
       'Lũ Cua con đang ngủ bỗng choàng dậy gọi:',
       '- Mẹ ơi! Mẹ ơi! Bao nhiêu là ông mặt trời mẹ ạ!',
@@ -1360,7 +1360,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 7 · Bài đọc 33',
     audioKey: 'readings/td-33',
     targetRimes: ['oang', 'uyên', 'iên'],
-    illustrationKey: 'mat-troi',
+    illustrationKey: 'rd-td-33',
     lines: [
       'Trời sắp sáng. Phía chân trời đằng đông có những đám mây đen, hình thù kì quái. Chúng như từ trong lòng đất ùn lên.',
       'Một thoáng sau, những đám mây đen ấy liền chuyển màu. Từ màu đen sang màu tím, sang màu vàng nhợt, rồi màu da cam. Sau cùng là màu đỏ thẫm.',
@@ -1388,7 +1388,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 7 · Bài đọc 34 · Học thuộc lòng',
     audioKey: 'readings/td-34',
     targetRimes: ['ươi', 'ương', 'iên'],
-    illustrationKey: 'hoa',
+    illustrationKey: 'rd-td-34',
     lines: [
       'Người con gái trẻ măng',
       'Giặc đem ra bãi bắn,',
@@ -1423,7 +1423,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 7 · Bài đọc 35 · Đọc thêm',
     audioKey: 'readings/td-35',
     targetRimes: ['âu', 'oang', 'ươi'],
-    illustrationKey: 'tre',
+    illustrationKey: 'rd-td-35',
     lines: [
       'Ngày xưa, có một người nông dân nghèo đói. Anh ta phải bỏ làng vào rừng vỡ hoang, trồng trỉa.',
       'Một hôm anh đang gieo hạt cải củ. Bỗng có một con gấu to ở đâu chạy đến quát lớn:',
@@ -1469,7 +1469,7 @@ export const TAP_DOC_36_PASSAGES: readonly ReadingPassage[] = [
     sgkSource: 'Chủ đề 7 · Bài đọc 36 · Đọc thêm',
     audioKey: 'readings/td-36',
     targetRimes: ['ươc', 'iên', 'ên'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-td-36',
     lines: [
       'Lớp Một ơi! Lớp Một!',
       'Đón em vào năm trước,',

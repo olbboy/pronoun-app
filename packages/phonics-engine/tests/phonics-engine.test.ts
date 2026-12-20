@@ -1,15 +1,22 @@
+import { existsSync, readdirSync, statSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import {
+  MORAL_LESSONS,
   READING_PASSAGES,
   SGK_125_LESSONS,
   SGK_SECTIONS,
   SPELLING_DRILLS,
+  STORY_TALES,
   SYNTHESIS_MATRICES,
   TAP_DOC_36_PASSAGES,
   TONE_PLAYGROUND_BASES,
   WORD_BANK,
   applyToneToSyllable,
   blendSyllable,
+  buildMoralLessonAudioScript,
+  buildStoryTaleAudioScript,
   computeNextMastery,
   findLessonById,
   findSgkLessonByNumber,
@@ -395,8 +402,136 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
       stringsToCheck.push(d.title, d.sgkSource, d.ruleHint);
       for (const item of d.items) stringsToCheck.push(item.prompt, item.explanation);
     }
+    for (const m of MORAL_LESSONS) {
+      stringsToCheck.push(m.title, m.subtitle, m.themeLabel, m.takeaway);
+      for (const panel of m.panels) stringsToCheck.push(panel.heading ?? '', ...panel.lines);
+      for (const sc of m.scenarios) stringsToCheck.push(sc.situation, sc.feedback);
+    }
+    for (const st of STORY_TALES) {
+      stringsToCheck.push(st.title, st.subtitle, st.themeLabel, st.moral);
+      for (const ch of st.chapters) stringsToCheck.push(...ch.paragraphs);
+      for (const g of st.glossary) stringsToCheck.push(g.word, g.meaning);
+      for (const q of st.questions) {
+        stringsToCheck.push(q.prompt, q.hint ?? '');
+        for (const o of q.options ?? []) stringsToCheck.push(o.label, o.explanation);
+      }
+    }
 
     const leaks = stringsToCheck.filter((str) => forbidden.test(str));
     expect(leaks).toEqual([]);
+  });
+
+  it('exposes complete 15 Moral Lessons (dd-01..dd-15), 34 Story Tales (tr-01..tr-34), 46 Reading Passages, and 54 Word Bank items with 100% unique on-disk WebP illustrations (zero reuse)', () => {
+    const illusDir = resolve(
+      dirname(fileURLToPath(import.meta.url)),
+      '../../../apps/web/public/illustrations'
+    );
+    const validIllustrations = new Set(
+      readdirSync(illusDir)
+        .filter((f) => f.endsWith('.webp') && statSync(resolve(illusDir, f)).size >= 4000)
+        .map((f) => f.replace(/\.webp$/, ''))
+    );
+
+    expect(MORAL_LESSONS).toHaveLength(15);
+    const moralKeys = new Set<string>();
+    const moralIllus = new Set<string>();
+    MORAL_LESSONS.forEach((m, idx) => {
+      expect(m.id).toBe(`dd-${String(idx + 1).padStart(2, '0')}`);
+      expect(m.lessonNumber).toBe(idx + 1);
+      expect(m.panels.length).toBeGreaterThanOrEqual(2);
+      expect(m.scenarios.length).toBeGreaterThanOrEqual(2);
+      expect(m.takeaway.length).toBeGreaterThan(10);
+      expect(validIllustrations.has(m.illustrationKey)).toBe(true);
+      expect(moralIllus.has(m.illustrationKey)).toBe(false);
+      moralIllus.add(m.illustrationKey);
+      expect(moralKeys.has(m.audioKey)).toBe(false);
+      moralKeys.add(m.audioKey);
+    });
+
+    expect(STORY_TALES).toHaveLength(34);
+    const storyKeys = new Set<string>();
+    const storyIllus = new Set<string>();
+    STORY_TALES.forEach((s, idx) => {
+      expect(s.id).toBe(`tr-${String(idx + 1).padStart(2, '0')}`);
+      expect(s.storyNumber).toBe(idx + 1);
+      expect(s.chapters.length).toBeGreaterThanOrEqual(1);
+      expect(s.moral.length).toBeGreaterThan(10);
+      expect(s.questions.length).toBeGreaterThanOrEqual(1);
+      expect(validIllustrations.has(s.illustrationKey)).toBe(true);
+      expect(storyIllus.has(s.illustrationKey)).toBe(false);
+      storyIllus.add(s.illustrationKey);
+      expect(storyKeys.has(s.audioKey)).toBe(false);
+      storyKeys.add(s.audioKey);
+    });
+
+    // 46/46 Reading Passages: unique bespoke on-disk WebP per passage
+    const readingIllus = new Set<string>();
+    for (const p of READING_PASSAGES) {
+      expect(p.illustrationKey).toBeTruthy();
+      expect(validIllustrations.has(p.illustrationKey!)).toBe(true);
+      expect(readingIllus.has(p.illustrationKey!)).toBe(false);
+      readingIllus.add(p.illustrationKey!);
+    }
+
+    // 54/54 Word Bank items: unique bespoke on-disk WebP per word
+    const wordIllus = new Set<string>();
+    for (const w of WORD_BANK) {
+      expect(w.illustrationKey).toBeTruthy();
+      expect(validIllustrations.has(w.illustrationKey!)).toBe(true);
+      expect(wordIllus.has(w.illustrationKey!)).toBe(false);
+      wordIllus.add(w.illustrationKey!);
+    }
+
+    // World Destination bespoke landmarks on disk
+    for (const landmark of ['world-reading', 'world-tones', 'world-workshop']) {
+      expect(existsSync(resolve(illusDir, `${landmark}.webp`))).toBe(true);
+    }
+  });
+
+  it('builds structured stanza-paused audio scripts for every MoralLesson and StoryTale without merging across panels or chapters', () => {
+    for (const lesson of MORAL_LESSONS) {
+      const segs = buildMoralLessonAudioScript(lesson);
+      expect(segs[0]?.sectionKind).toBe('title');
+      expect(segs[0]?.pauseAfterMs).toBeGreaterThanOrEqual(700);
+
+      // Every panel has individual line segments and ends with a clear >= 900ms stanza break
+      for (const panel of lesson.panels) {
+        const panelSegs = segs.filter(
+          (s) => s.sectionKind === 'panel' && s.sectionNumber === panel.step
+        );
+        const expectedLines = panel.lines.map((l) => l.replace(/^[-–—]\s*/, '').trim()).filter(Boolean);
+        expect(panelSegs.length).toBe(expectedLines.length);
+        for (let i = 0; i < panelSegs.length - 1; i++) {
+          expect(panelSegs[i]!.pauseAfterMs).toBeGreaterThanOrEqual(380);
+          expect(panelSegs[i]!.pauseAfterMs).toBeLessThan(900);
+        }
+        expect(panelSegs[panelSegs.length - 1]!.pauseAfterMs).toBeGreaterThanOrEqual(900);
+      }
+
+      const takeawaySegs = segs.filter((s) => s.sectionKind === 'takeaway');
+      expect(takeawaySegs.length).toBe(2);
+      expect(takeawaySegs[0]?.text).toBe('Lời dặn bé ngoan.');
+      expect(takeawaySegs[0]?.pauseAfterMs).toBeGreaterThanOrEqual(400);
+      expect(takeawaySegs[1]?.text).toBe(lesson.takeaway);
+    }
+
+    for (const story of STORY_TALES) {
+      const segs = buildStoryTaleAudioScript(story);
+      expect(segs[0]?.sectionKind).toBe('title');
+      expect(segs[0]?.pauseAfterMs).toBeGreaterThanOrEqual(700);
+
+      for (const ch of story.chapters) {
+        const chSegs = segs.filter(
+          (s) => s.sectionKind === 'chapter' && s.sectionNumber === ch.number
+        );
+        expect(chSegs.length).toBeGreaterThanOrEqual(1);
+        expect(chSegs[chSegs.length - 1]!.pauseAfterMs).toBeGreaterThanOrEqual(900);
+      }
+
+      const moralSegs = segs.filter((s) => s.sectionKind === 'moral');
+      expect(moralSegs.length).toBe(2);
+      expect(moralSegs[0]?.text).toBe('Ý nghĩa câu chuyện.');
+      expect(moralSegs[1]?.text).toBe(story.moral);
+    }
   });
 });

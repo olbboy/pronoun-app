@@ -34,9 +34,13 @@ import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import {
+  MORAL_LESSONS,
   READING_PASSAGES,
   RIME_CATALOG,
+  STORY_TALES,
   WORD_BANK,
+  buildMoralLessonAudioScript,
+  buildStoryTaleAudioScript,
   getTonePlaygroundExtraSyllables,
   spellSyllable,
   toRimeAudioSlug,
@@ -59,6 +63,7 @@ export const REGIONS = {
     voiceName: 'Cô Ngọc Huyền 2.0',
     voiceCode: 'hn_female_ngochuyen_full_24k-st',
     gainDb: 5.5,
+    speedOverrides: { ethics: 0.76, stories: 0.82 },
   },
   south: {
     id: 'south',
@@ -66,6 +71,7 @@ export const REGIONS = {
     voiceName: 'Cô Thanh Mai Pro',
     voiceCode: 'sg_female_thanhmai_yt_24k-pre',
     gainDb: 0.0,
+    speedOverrides: { ethics: 0.80, stories: 0.86 },
   },
 };
 
@@ -199,6 +205,8 @@ const PACING_PROFILES = {
   'tone-spell': { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 360, padMs: 80 },
   rimes: { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 0, padMs: 80 },
   readings: { vieneuAtempo: 0.90, vbeeSpeed: 0.88, pauseMs: 280, padMs: 100 },
+  ethics: { vieneuAtempo: 0.90, vbeeSpeed: 0.88, pauseMs: 280, padMs: 100 },
+  stories: { vieneuAtempo: 0.92, vbeeSpeed: 0.90, pauseMs: 260, padMs: 100 },
   praise: { vieneuAtempo: 0.94, vbeeSpeed: 0.96, pauseMs: 0, padMs: 80 },
 };
 
@@ -296,13 +304,13 @@ export function buildJobs() {
       ...PACING_PROFILES.rimes,
     });
   }
-function chunkLongSegments(lines, maxChars = 220) {
-  const out = [];
+function chunkLongSegments(lines, maxChars = 220, mergeShort = false) {
+  const pieces = [];
   for (const raw of lines) {
     const clean = raw.replace(/^[-–—]\s*/, '').trim();
     if (!clean) continue;
     if (clean.length <= maxChars) {
-      out.push(clean);
+      pieces.push(clean);
       continue;
     }
     const sentences = clean
@@ -311,23 +319,36 @@ function chunkLongSegments(lines, maxChars = 220) {
       .filter(Boolean);
     for (const s of sentences) {
       if (s.length <= maxChars) {
-        out.push(s);
+        pieces.push(s);
       } else {
         const clauses = s.split(/(?<=[,;:])\s+/).map((c) => c.trim()).filter(Boolean);
         let buf = '';
         for (const c of clauses) {
           if (buf && buf.length + c.length + 1 > maxChars) {
-            out.push(buf);
+            pieces.push(buf);
             buf = c;
           } else {
             buf = buf ? `${buf} ${c}` : c;
           }
         }
-        if (buf) out.push(buf);
+        if (buf) pieces.push(buf);
       }
     }
   }
-  return out;
+  if (!mergeShort) return pieces;
+  const merged = [];
+  let acc = '';
+  for (const p of pieces) {
+    const normalized = /[.!?…]$/.test(p) ? p : `${p}.`;
+    if (acc && acc.length + normalized.length + 1 > maxChars) {
+      merged.push(acc);
+      acc = normalized;
+    } else {
+      acc = acc ? `${acc} ${normalized}` : normalized;
+    }
+  }
+  if (acc) merged.push(acc);
+  return merged;
 }
 
   for (const passage of READING_PASSAGES) {
@@ -339,6 +360,32 @@ function chunkLongSegments(lines, maxChars = 220) {
       text: segments.join(' '),
       segments,
       ...PACING_PROFILES.readings,
+    });
+  }
+  for (const lesson of MORAL_LESSONS) {
+    const timedSegments = buildMoralLessonAudioScript(lesson);
+    const segments = timedSegments.map((s) => s.text);
+    jobs.push({
+      key: lesson.audioKey,
+      category: 'ethics',
+      role: 'teacher',
+      text: segments.join(' '),
+      segments,
+      timedSegments,
+      ...PACING_PROFILES.ethics,
+    });
+  }
+  for (const story of STORY_TALES) {
+    const timedSegments = buildStoryTaleAudioScript(story);
+    const segments = timedSegments.map((s) => s.text);
+    jobs.push({
+      key: story.audioKey,
+      category: 'stories',
+      role: 'teacher',
+      text: segments.join(' '),
+      segments,
+      timedSegments,
+      ...PACING_PROFILES.stories,
     });
   }
   for (const [id, text] of PRAISE) {
@@ -446,6 +493,9 @@ function sha1Hex(str) {
 
 function cachePathFor(engine, voice, speedFactor, refAudio, job, seedBump = 0) {
   const sliceKey = job.sliceLastSyllable ? `slice:${(job.sliceRatios || [0.36, 0.64]).join('-')}` : 'noslice';
+  const pauseSig = job.timedSegments
+    ? `timed:${job.timedSegments.map((s) => s.pauseAfterMs).join(',')}`
+    : String(job.pauseMs);
   const key = [
     PIPELINE_REV,
     engine,
@@ -453,7 +503,7 @@ function cachePathFor(engine, voice, speedFactor, refAudio, job, seedBump = 0) {
     voice || '',
     Number(speedFactor).toFixed(3),
     refAudio || '',
-    String(job.pauseMs),
+    pauseSig,
     String(job.padMs),
     sliceKey,
     String(seedBump),
@@ -625,13 +675,14 @@ async function slicePureSecondSyllable(
 async function assembleSegmentsToMp3(
   rawSegmentPaths,
   outMp3,
-  { atempo = 1.0, pauseMs = 0, padMs = 80, gainDb = 0.0 }
+  { atempo = 1.0, pauseMs = 0, padMs = 80, gainDb = 0.0, timedSegments = null }
 ) {
   const ffmpegBin = process.env.FFMPEG_BIN || 'ffmpeg';
   const workDir = join(tmpdir(), `vanvui-asm-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   mkdirSync(workDir, { recursive: true });
   try {
     const cleanWavs = [];
+    const segDurations = [];
     for (let i = 0; i < rawSegmentPaths.length; i++) {
       const cleanWav = join(workDir, `seg_${i}.wav`);
       const filters = [
@@ -650,6 +701,10 @@ async function assembleSegmentsToMp3(
         { timeout: 30000 }
       );
       cleanWavs.push(cleanWav);
+      if (timedSegments) {
+        const info = await probeAudio(cleanWav);
+        segDurations.push(info.duration);
+      }
     }
 
     const padWav = join(workDir, 'pad.wav');
@@ -659,21 +714,54 @@ async function assembleSegmentsToMp3(
       { timeout: 15000 }
     );
 
-    let pauseWav = null;
-    if (cleanWavs.length > 1 && pauseMs > 0) {
-      pauseWav = join(workDir, 'pause.wav');
+    // Create one reusable silence WAV for each distinct pause duration needed
+    const pauseCache = new Map();
+    const getPauseWav = async (ms) => {
+      if (!ms || ms <= 0) return null;
+      if (pauseCache.has(ms)) return pauseCache.get(ms);
+      const pWav = join(workDir, `pause_${ms}.wav`);
       await execFileAsync(
         ffmpegBin,
-        ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', (pauseMs / 1000).toFixed(3), pauseWav],
+        ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', 'anullsrc=r=24000:cl=mono', '-t', (ms / 1000).toFixed(3), pWav],
         { timeout: 15000 }
       );
-    }
+      pauseCache.set(ms, pWav);
+      return pWav;
+    };
 
     const sequence = [padWav];
+    let cursorSec = padMs / 1000;
+    const sectionMap = new Map();
+
     for (let i = 0; i < cleanWavs.length; i++) {
       sequence.push(cleanWavs[i]);
-      if (i < cleanWavs.length - 1 && pauseWav) {
-        sequence.push(pauseWav);
+      const pMs =
+        i < cleanWavs.length - 1
+          ? timedSegments?.[i]?.pauseAfterMs ?? pauseMs
+          : 0;
+
+      if (timedSegments && timedSegments[i]) {
+        const spec = timedSegments[i];
+        const segStart = cursorSec;
+        const segEnd = cursorSec + (segDurations[i] ?? 0);
+        const mapKey = `${spec.sectionKind}:${spec.sectionNumber}`;
+        const existing = sectionMap.get(mapKey);
+        if (!existing) {
+          sectionMap.set(mapKey, {
+            kind: spec.sectionKind,
+            number: spec.sectionNumber,
+            start: Number(segStart.toFixed(2)),
+            end: Number(segEnd.toFixed(2)),
+          });
+        } else {
+          existing.end = Number(segEnd.toFixed(2));
+        }
+        cursorSec = segEnd + pMs / 1000;
+      }
+
+      if (pMs > 0) {
+        const pWav = await getPauseWav(pMs);
+        if (pWav) sequence.push(pWav);
       }
     }
     sequence.push(padWav);
@@ -683,7 +771,9 @@ async function assembleSegmentsToMp3(
     const filterComplex = `${sequence.map((_, i) => `[${i}:a]`).join('')}concat=n=${sequence.length}:v=0:a=1[out]`;
     mkdirSync(dirname(outMp3), { recursive: true });
     args.push('-filter_complex', filterComplex, '-map', '[out]', '-c:a', 'libmp3lame', '-b:a', '96k', outMp3);
-    await execFileAsync(ffmpegBin, args, { timeout: 30000 });
+    await execFileAsync(ffmpegBin, args, { timeout: 120000 });
+
+    return timedSegments ? { sections: [...sectionMap.values()] } : null;
   } finally {
     rmSync(workDir, { recursive: true, force: true });
   }
@@ -803,12 +893,16 @@ async function synthVbeeJob(job, { appId, token, voice, speedOverride, gainDb = 
         pythonBin,
       });
     } else {
-      await assembleSegmentsToMp3(segFiles, cacheFile, {
+      const asmRes = await assembleSegmentsToMp3(segFiles, cacheFile, {
         atempo: 1.0,
         pauseMs: job.pauseMs,
         padMs: job.padMs,
         gainDb,
+        timedSegments: job.timedSegments || null,
       });
+      if (asmRes?.sections) {
+        writeFileSync(`${cacheFile}.timings.json`, JSON.stringify(asmRes.sections), 'utf8');
+      }
     }
   } finally {
     rmSync(workDir, { recursive: true, force: true });
@@ -994,7 +1088,8 @@ async function runVbeeRegion(regionCfg, targetJobs, env, cli) {
 
   await runPool(targetJobs, 4, async (job) => {
     const outPath = resolve(AUDIO_ROOT, regionCfg.id, `${job.key}.mp3`);
-    const jobSpeed = speedOverride ?? job.vbeeSpeed;
+    const regionalDefaultSpeed = regionCfg.speedOverrides?.[job.category] ?? job.vbeeSpeed;
+    const jobSpeed = speedOverride ?? regionalDefaultSpeed;
     const cacheFile = cachePathFor(`vbee-${regionCfg.id}`, voice, jobSpeed, String(gainDb), job, cli.seedBump);
 
     if (!cli.forceUncached && existsSync(outPath) && statSync(outPath).size >= 800) {
@@ -1004,7 +1099,7 @@ async function runVbeeRegion(regionCfg, targetJobs, env, cli) {
       copyFileSync(cacheFile, outPath);
       cachedCount += 1;
     } else {
-      await synthVbeeJob(job, { appId, token, voice, speedOverride, gainDb, pythonBin }, cacheFile);
+      await synthVbeeJob(job, { appId, token, voice, speedOverride: jobSpeed, gainDb, pythonBin }, cacheFile);
       mkdirSync(dirname(outPath), { recursive: true });
       copyFileSync(cacheFile, outPath);
       synthCount += 1;
@@ -1162,7 +1257,10 @@ async function verifyAllClips(jobs, regionId = null) {
           : job.category === 'rimes' || job.category === 'letters' || job.category === 'digraphs'
             ? 0.40
             : 0.45;
-      const maxAllowed = job.category === 'readings' ? 120.0 : 12.0;
+      const maxAllowed =
+        job.category === 'readings' || job.category === 'ethics' || job.category === 'stories'
+          ? 360.0
+          : 12.0;
       if (info.codec !== 'mp3') {
         failures.push(`${job.key}: unexpected codec "${info.codec}"`);
       } else if (info.size < 800) {
@@ -1295,11 +1393,36 @@ async function main() {
     `${PIPELINE_REV}|${primaryEngine}|${primaryVoice}|${allJobs.length}|${generatedAt}`
   ).slice(0, 8);
 
+  let prevManifest = null;
+  if (existsSync(manifestPath)) {
+    try {
+      prevManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
+    } catch {
+      prevManifest = null;
+    }
+  }
+
   const buildRegionManifest = (rid, durs) => {
     const cfg = REGIONS[rid];
     const clips = {};
+    const timings = {};
+    const prevTimings = prevManifest?.regions?.[rid]?.timings || {};
     for (const job of allJobs) {
       clips[job.key] = `/audio/${rid}/${job.key}.mp3?v=${version}`;
+      if (job.timedSegments) {
+        const jobSpeed = cfg.speedOverrides?.[job.category] ?? job.vbeeSpeed;
+        const cFile = cachePathFor(`vbee-${rid}`, cfg.voiceCode, jobSpeed, String(cfg.gainDb), job, cli.seedBump);
+        const sidecar = `${cFile}.timings.json`;
+        if (existsSync(sidecar)) {
+          try {
+            timings[job.key] = JSON.parse(readFileSync(sidecar, 'utf8'));
+          } catch {
+            if (prevTimings[job.key]) timings[job.key] = prevTimings[job.key];
+          }
+        } else if (prevTimings[job.key]) {
+          timings[job.key] = prevTimings[job.key];
+        }
+      }
     }
     return {
       id: cfg.id,
@@ -1307,6 +1430,7 @@ async function main() {
       voiceName: cfg.voiceName,
       voiceCode: cfg.voiceCode,
       durations: durs,
+      timings,
       clips,
     };
   };

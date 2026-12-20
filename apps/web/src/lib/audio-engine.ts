@@ -7,12 +7,26 @@ export interface VoiceRoleMeta {
   role: string;
 }
 
+export interface AudioSectionTiming {
+  kind: 'title' | 'panel' | 'chapter' | 'takeaway' | 'moral';
+  number: number;
+  start: number;
+  end: number;
+}
+
+export interface PlayClipOptions {
+  startSec?: number;
+  endSec?: number;
+  onTimeUpdate?: (currentSec: number, durationSec: number) => void;
+}
+
 export interface RegionManifestPack {
   id: VoiceRegion;
   label: string;
   voiceName: string;
   voiceCode: string;
   durations: Record<string, number>;
+  timings?: Record<string, AudioSectionTiming[]>;
   clips: Record<string, string>;
 }
 
@@ -555,22 +569,35 @@ class PhonicsAudioEngine {
     return this.playClipOrSpeak(picked.key, picked.fallback);
   }
 
+  /** Returns precomputed section start/end timestamps (seconds) for stanza/chapter sync */
+  getClipTimings(clipKey: string | null): AudioSectionTiming[] {
+    if (!clipKey || !this.manifest?.regions) return [];
+    const role = this.roleForClipKey(clipKey);
+    const region = this.regionForRole(role);
+    return this.manifest.regions[region]?.timings?.[clipKey] ?? [];
+  }
+
   /**
    * Plays pre-rendered MP3 clip in the selected region & role volume; falls back to Web Speech ONLY when absent/broken.
    * Executes `.play()` SYNCHRONOUSLY inside the user tap call stack whenever manifest is already loaded (99.9% of taps).
    */
-  playClipOrSpeak(clipKey: string | null, fallbackText: string): Promise<void> {
+  playClipOrSpeak(
+    clipKey: string | null,
+    fallbackText: string,
+    opts?: PlayClipOptions
+  ): Promise<void> {
     if (this.muted) return Promise.resolve();
     this.stopAll();
     const token = this.playToken;
     this.activatePlaybackAudioSession();
-    return this.playClipWithToken(clipKey, fallbackText, token);
+    return this.playClipWithToken(clipKey, fallbackText, token, opts);
   }
 
   private playClipWithToken(
     clipKey: string | null,
     fallbackText: string,
-    token: number
+    token: number,
+    opts?: PlayClipOptions
   ): Promise<void> {
     if (this.muted || token !== this.playToken) return Promise.resolve();
     const role = this.roleForClipKey(clipKey);
@@ -579,7 +606,7 @@ class PhonicsAudioEngine {
       // Fast synchronous path: manifest is already preloaded at boot (ZERO await before el.play()!)
       const syncUrl = this.resolveClipUrlSync(clipKey, role);
       if (syncUrl) {
-        return this.playSingletonVoiceUrl(syncUrl, role, token, clipKey, fallbackText);
+        return this.playSingletonVoiceUrl(syncUrl, role, token, clipKey, fallbackText, opts);
       }
 
       // First-tap race protection: if manifest is still fetching, prime singleton element synchronously first
@@ -589,7 +616,7 @@ class PhonicsAudioEngine {
           if (this.muted || token !== this.playToken) return;
           const loadedUrl = this.resolveClipUrlSync(clipKey, role);
           if (loadedUrl) {
-            return this.playSingletonVoiceUrl(loadedUrl, role, token, clipKey, fallbackText);
+            return this.playSingletonVoiceUrl(loadedUrl, role, token, clipKey, fallbackText, opts);
           }
           return this.speakVietnamese(fallbackText, token, role);
         });
@@ -605,7 +632,8 @@ class PhonicsAudioEngine {
     role: 'teacher' | 'buddy',
     token: number,
     clipKey: string | null,
-    fallbackText: string
+    fallbackText: string,
+    opts?: PlayClipOptions
   ): Promise<void> {
     if (this.muted || token !== this.playToken) return Promise.resolve();
     const el = this.ensureVoiceElement();
@@ -618,9 +646,20 @@ class PhonicsAudioEngine {
     el.defaultPlaybackRate = effectiveRate;
     el.playbackRate = effectiveRate;
 
-    if (this.currentVoiceSrc === url && el.readyState >= 2) {
+    const startSec =
+      opts?.startSec !== undefined && Number.isFinite(opts.startSec) && opts.startSec > 0
+        ? opts.startSec
+        : 0;
+    const endSec =
+      opts?.endSec !== undefined && Number.isFinite(opts.endSec) && opts.endSec > startSec
+        ? opts.endSec
+        : null;
+
+    let seekApplied = false;
+    if (this.currentVoiceSrc === url && el.readyState >= 1) {
       try {
-        el.currentTime = 0;
+        el.currentTime = startSec;
+        seekApplied = true;
       } catch {
         this.currentVoiceSrc = url;
         el.src = url;
@@ -643,9 +682,36 @@ class PhonicsAudioEngine {
         resolve();
       };
 
+      const onLoadedMetadata = () => {
+        if (settled || seekApplied || startSec <= 0) return;
+        try {
+          el.currentTime = startSec;
+          seekApplied = true;
+        } catch {
+          // ignore
+        }
+      };
+
+      const onTimeUpdate = () => {
+        if (settled) return;
+        const dur =
+          Number.isFinite(el.duration) && el.duration > 0
+            ? el.duration
+            : this.getClipDurationSync(clipKey) ?? 0;
+        if (opts?.onTimeUpdate) {
+          opts.onTimeUpdate(el.currentTime, dur);
+        }
+        if (endSec !== null && el.currentTime >= endSec - 0.05) {
+          cleanup(true);
+          settle();
+        }
+      };
+
       const cleanup = (pauseEl: boolean) => {
         el.removeEventListener('ended', onEnded);
         el.removeEventListener('error', onError);
+        el.removeEventListener('loadedmetadata', onLoadedMetadata);
+        el.removeEventListener('timeupdate', onTimeUpdate);
         if (safetyTimer !== null && typeof window !== 'undefined') {
           window.clearTimeout(safetyTimer);
           safetyTimer = null;
@@ -685,10 +751,17 @@ class PhonicsAudioEngine {
       this.activeCleanup = stopHandler;
       el.addEventListener('ended', onEnded, { once: true });
       el.addEventListener('error', onError, { once: true });
+      if (startSec > 0 && !seekApplied) {
+        el.addEventListener('loadedmetadata', onLoadedMetadata, { once: true });
+      }
+      if (opts?.onTimeUpdate || endSec !== null) {
+        el.addEventListener('timeupdate', onTimeUpdate);
+      }
 
       if (typeof window !== 'undefined') {
         const durSec = this.getClipDurationSync(clipKey);
-        const timeoutMs = Math.max(18000, Math.round((durSec ?? 15) * 1000 + 8000));
+        const spanSec = endSec !== null ? Math.max(4, endSec - startSec + 4) : (durSec ?? 15);
+        const timeoutMs = Math.max(18000, Math.round(spanSec * 1000 + 8000));
         safetyTimer = window.setTimeout(() => {
           cleanup(true);
           settle();

@@ -16,7 +16,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Thơ luyện vần · Vần iêu / yêu',
     audioKey: 'readings/em-yeu-co-giao',
     targetRimes: ['iêu', 'yêu'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-em-yeu-co-giao',
     lines: [
       'Em yêu cô giáo',
       'Chăm chỉ sớm chiều',
@@ -65,7 +65,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Thơ luyện vần · Vần im / um',
     audioKey: 'readings/he-ve',
     targetRimes: ['im', 'um'],
-    illustrationKey: 'hoa',
+    illustrationKey: 'rd-he-ve',
     lines: [
       'Hè về trên quê em,',
       'Quả sim chín tim tím,',
@@ -91,7 +91,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Câu đố dân gian · Đố em 1',
     audioKey: 'readings/do-em-chu-heo',
     targetRimes: ['o', 'it', 'ip'],
-    illustrationKey: 'bo',
+    illustrationKey: 'rd-do-em-chu-heo',
     lines: [
       'Con gì ăn no',
       'Má to mắt híp,',
@@ -134,7 +134,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Câu đố dân gian · Đố em 2',
     audioKey: 'readings/do-em-cai-tay',
     targetRimes: ['eo', 'ây', 'ach'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-do-em-cai-tay',
     lines: [
       'Nhỏ như cái kẹo,',
       'Dẻo như bánh giầy,',
@@ -177,7 +177,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Câu đố dân gian · Đố em 2',
     audioKey: 'readings/do-em-but-chi',
     targetRimes: ['uôt', 'ui', 'ân'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-do-em-but-chi',
     lines: [
       'Ruột dài từ mũi đến chân',
       'Mũi mòn, ruột cũng dần dần mòn theo.',
@@ -218,7 +218,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-con-trau',
     targetRimes: ['ưng', 'uôc', 'oe'],
-    illustrationKey: 'bo',
+    illustrationKey: 'rd-do-em-con-trau',
     lines: [
       'Con gì ăn cỏ,',
       'Đầu có hai sừng,',
@@ -262,7 +262,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-con-ong',
     targetRimes: ['ay', 'ây', 'ât'],
-    illustrationKey: 'hoa',
+    illustrationKey: 'rd-do-em-con-ong',
     lines: [
       'Con gì bé tí,',
       'Chăm chỉ suốt ngày,',
@@ -305,7 +305,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-ga-trong',
     targetRimes: ['ao', 'ươt', 'ây'],
-    illustrationKey: 'ga',
+    illustrationKey: 'rd-do-em-ga-trong',
     lines: [
       'Con gì mào đỏ,',
       'Lông mượt như tơ,',
@@ -349,7 +349,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-luoi-cay',
     targetRimes: ['ươi', 'ang', 'ương'],
-    illustrationKey: 'bo',
+    illustrationKey: 'rd-do-em-luoi-cay',
     lines: [
       'Cái gì mà lưỡi bằng gang,',
       'Xới lên mặt đất những hàng thẳng băng,',
@@ -392,7 +392,7 @@ const RIME_POEMS_AND_8_RIDDLES: readonly ReadingPassage[] = [
     sgkSource: 'Câu đố dân gian · Đố em',
     audioKey: 'readings/do-em-hon-gach',
     targetRimes: ['ưa', 'ây', 'uông'],
-    illustrationKey: 'nha',
+    illustrationKey: 'rd-do-em-hon-gach',
     lines: [
       'Hòn gì bằng đất nặn ra,',
       'Xếp vào lò lửa nung ba bốn ngày,',

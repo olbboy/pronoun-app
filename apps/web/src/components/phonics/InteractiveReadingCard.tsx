@@ -159,7 +159,7 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
                 illustrationKey={passage.illustrationKey}
                 alt={passage.title}
                 priority
-                className="h-20 w-20 shrink-0 rounded-2xl sm:h-24 sm:w-24"
+                className="h-24 w-24 shrink-0 rounded-[20px] shadow-craft-md sm:h-32 sm:w-32"
               />
             ) : null}
             <div>
@@ -222,8 +222,8 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
         </div>
 
         {/* Interactive Tap-to-Spell Poem / Riddle Lines */}
-        <div className="mt-4 rounded-3xl border border-border/70 bg-background/85 bg-paper-dots p-5 sm:p-7">
-          <div className="space-y-2 font-display text-xl font-bold leading-[1.6] text-foreground sm:text-2xl">
+        <div className="mt-4 rounded-3xl border border-border/70 bg-background/85 bg-paper-dots p-4 sm:p-7">
+          <div className="space-y-2 font-display text-[17px] font-bold leading-[1.55] text-foreground sm:text-2xl sm:leading-[1.6]">
             {passage.lines.map((line, lineIdx) => {
               const tokens = tokenizeVietnameseLine(line, passage.targetRimes);
               return (
@@ -237,12 +237,12 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
                     const isSelected = selectedWord === clean;
 
                     return (
-                      <span key={tokIdx} className="mr-1 inline-flex items-baseline whitespace-nowrap">
+                      <span key={tokIdx} className="mr-0.5 inline-flex items-baseline whitespace-nowrap sm:mr-1">
                         <button
                           type="button"
                           onClick={() => handleTapWord(clean, tok.matchedRime)}
                           className={cn(
-                            'inline-flex min-h-11 min-w-11 items-center justify-center rounded-xl px-2 py-1 transition-[background-color,transform,box-shadow] duration-150 ease-[var(--ease-ui)] cursor-pointer enabled:active:scale-[0.96]',
+                            'inline-flex min-h-10 min-w-[38px] items-center justify-center rounded-xl px-1.5 py-0.5 transition-[background-color,transform,box-shadow] duration-150 ease-[var(--ease-ui)] cursor-pointer enabled:active:scale-[0.96] sm:min-h-11 sm:min-w-11 sm:px-2 sm:py-1',
                             isFound
                               ? 'bg-bamboo-soft text-bamboo-ink ring-2 ring-bamboo/45 font-extrabold'
                               : tok.matchedRime
