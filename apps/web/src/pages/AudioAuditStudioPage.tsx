@@ -76,6 +76,16 @@ interface LiveManifest {
   engine?: string;
   voice?: string;
   version?: string;
+  regions?: Record<
+    'north' | 'south',
+    {
+      id: 'north' | 'south';
+      label: string;
+      voiceName: string;
+      durations?: Record<string, number>;
+      clips: Record<string, string>;
+    }
+  >;
   durations?: Record<string, number>;
   clips: Record<string, string>;
 }
@@ -132,6 +142,7 @@ export function AudioAuditStudioPage() {
   const [loading, setLoading] = useState(true);
 
   const [qa, setQa] = useState<QaPersistedState>(loadPersisted);
+  const [activeRegion, setActiveRegion] = useState<'north' | 'south'>('north');
   const [activeCategory, setActiveCategory] = useState<string>('letters');
   const [filterMode, setFilterMode] = useState<'all' | 'pending' | 'pass' | 'fail'>('all');
   const [playingId, setPlayingId] = useState<string | null>(null);
@@ -660,6 +671,29 @@ export function AudioAuditStudioPage() {
                   <Card className="p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3">
                       <div className="flex flex-wrap items-center gap-2">
+                        {liveManifest.regions ? (
+                          <div className="inline-flex rounded-xl border border-border bg-muted/40 p-1">
+                            {(['north', 'south'] as const).map((rid) => (
+                              <button
+                                key={rid}
+                                type="button"
+                                onClick={() => {
+                                  stopPlayback();
+                                  setActiveRegion(rid);
+                                }}
+                                className={cn(
+                                  'min-h-8 rounded-lg px-3 font-display text-xs font-bold transition-colors cursor-pointer',
+                                  activeRegion === rid
+                                    ? 'bg-card text-foreground shadow-craft-sm'
+                                    : 'text-muted-foreground hover:text-foreground'
+                                )}
+                              >
+                                {liveManifest.regions?.[rid]?.label} ({liveManifest.regions?.[rid]?.voiceName})
+                              </button>
+                            ))}
+                          </div>
+                        ) : null}
+
                         <Button
                           type="button"
                           variant="honey"
@@ -667,8 +701,11 @@ export function AudioAuditStudioPage() {
                           onClick={() => {
                             const seq = categoryItems
                               .map((it) => ({
-                                id: `live:${it.key}`,
-                                url: liveManifest.clips[it.key] ?? `/audio/${it.key}.mp3`,
+                                id: `live:${activeRegion}:${it.key}`,
+                                url:
+                                  liveManifest.regions?.[activeRegion]?.clips?.[it.key] ??
+                                  liveManifest.clips[it.key] ??
+                                  `/audio/${activeRegion}/${it.key}.mp3`,
                               }))
                               .filter((x) => Boolean(x.url));
                             void handlePlaySequence(seq, `Đang phát hạng mục (${seq.length} file)`, 650);
@@ -682,7 +719,7 @@ export function AudioAuditStudioPage() {
                           <Badge variant="default">{sequenceLabel}</Badge>
                         ) : (
                           <span className="text-xs text-muted-foreground">
-                            Pipeline đang chạy: <strong className="text-foreground">{liveManifest.pipeline}</strong> ({liveManifest.voice})
+                            Pipeline: <strong className="text-foreground">{liveManifest.pipeline}</strong>
                           </span>
                         )}
                       </div>
@@ -717,10 +754,15 @@ export function AudioAuditStudioPage() {
                   {/* Clip Grid */}
                   <div className="grid gap-3 md:grid-cols-2">
                     {categoryItems.map((item) => {
-                      const url = liveManifest.clips[item.key] ?? `/audio/${item.key}.mp3`;
-                      const dur = liveManifest.durations?.[item.key];
+                      const url =
+                        liveManifest.regions?.[activeRegion]?.clips?.[item.key] ??
+                        liveManifest.clips[item.key] ??
+                        `/audio/${activeRegion}/${item.key}.mp3`;
+                      const dur =
+                        liveManifest.regions?.[activeRegion]?.durations?.[item.key] ??
+                        liveManifest.durations?.[item.key];
                       const rev = qa.reviews[item.key];
-                      const cellId = `live:${item.key}`;
+                      const cellId = `live:${activeRegion}:${item.key}`;
                       const isPlaying = playingId === cellId;
 
                       return (

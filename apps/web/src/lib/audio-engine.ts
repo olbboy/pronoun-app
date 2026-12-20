@@ -1,9 +1,19 @@
 import { TONE_CATALOG, type ToneId } from '@vanvui/phonics-engine';
+import type { VoiceRegion } from '@vanvui/shared-contracts';
 
 export interface VoiceRoleMeta {
   code: string;
   label: string;
   role: string;
+}
+
+export interface RegionManifestPack {
+  id: VoiceRegion;
+  label: string;
+  voiceName: string;
+  voiceCode: string;
+  durations: Record<string, number>;
+  clips: Record<string, string>;
 }
 
 export interface AudioManifest {
@@ -14,6 +24,7 @@ export interface AudioManifest {
     teacher: VoiceRoleMeta;
     buddy: VoiceRoleMeta;
   };
+  regions?: Record<VoiceRegion, RegionManifestPack>;
   clipCount?: number;
   version?: string;
   durations?: Record<string, number>;
@@ -21,6 +32,13 @@ export interface AudioManifest {
 }
 
 export type PraiseKind = 'correct' | 'retry' | 'finish' | 'welcome' | 'onboard';
+
+export interface VoicePreferences {
+  teacherRegion?: VoiceRegion;
+  praiseRegion?: VoiceRegion;
+  teacherVolume?: number;
+  praiseVolume?: number;
+}
 
 const PRAISE_POOLS: Record<PraiseKind, readonly { key: string; fallback: string }[]> = {
   correct: [
@@ -55,20 +73,32 @@ const PRAISE_POOLS: Record<PraiseKind, readonly { key: string; fallback: string 
   ],
 };
 
+interface CachedAudioNode {
+  el: HTMLAudioElement;
+  gain: GainNode | null;
+}
+
 /**
- * Deep Module: Multi-tier Vietnamese Phonics Audio Engine
- * Tier 1: Unified 2-role Vbee studio MP3 cast (Cô Ngọc Lan teacher + Bé Ngân Hà buddy) served free from Cloudflare Static Assets
- * Tier 2: Warm Web Speech API (`vi-VN`) fallback ONLY for custom parent words or arbitrary unseen free-form blends
- * Tier 3: Zero-latency Web Audio API Montessori wooden marimba, sparkle pops & 6-tone pitch glide synth
+ * Deep Module: Multi-tier Bi-Regional Vietnamese Phonics Audio Engine
+ * Tier 1: Gain-balanced 96kbps studio MP3 packs for BOTH Miền Bắc (Cô Ngọc Huyền 2.0)
+ *         and Miền Nam (Cô Thanh Mai Pro) with independent Web Audio GainNode volume (20%–150%)
+ * Tier 2: Warm Web Speech API (`vi-VN`) fallback ONLY for custom parent words or unseen blends
+ * Tier 3: Zero-latency Web Audio API Montessori wooden marimba, sparkle pops & 6-tone pitch glide
  */
 class PhonicsAudioEngine {
   private manifest: AudioManifest | null = null;
   private manifestPromise: Promise<AudioManifest | null> | null = null;
-  private audioCache = new Map<string, HTMLAudioElement>();
-  private activeAudio: HTMLAudioElement | null = null;
+  private audioCache = new Map<string, CachedAudioNode>();
+  private activeNode: CachedAudioNode | null = null;
+  private activeRole: 'teacher' | 'buddy' = 'teacher';
   private audioCtx: AudioContext | null = null;
+  private masterLimiter: DynamicsCompressorNode | null = null;
   private muted = false;
   private rate = 1.0;
+  private teacherRegion: VoiceRegion = 'north';
+  private praiseRegion: VoiceRegion = 'south';
+  private teacherVolume = 1.0;
+  private praiseVolume = 1.0;
   private playToken = 0;
   private pendingTimer: number | null = null;
   private lastPraiseIdx = new Map<PraiseKind, number>();
@@ -90,6 +120,38 @@ class PhonicsAudioEngine {
     return this.rate;
   }
 
+  setVoicePreferences(prefs: VoicePreferences) {
+    if (prefs.teacherRegion === 'north' || prefs.teacherRegion === 'south') {
+      this.teacherRegion = prefs.teacherRegion;
+    }
+    if (prefs.praiseRegion === 'north' || prefs.praiseRegion === 'south') {
+      this.praiseRegion = prefs.praiseRegion;
+    }
+    if (typeof prefs.teacherVolume === 'number' && Number.isFinite(prefs.teacherVolume)) {
+      this.teacherVolume = Math.max(0.2, Math.min(1.5, prefs.teacherVolume));
+    }
+    if (typeof prefs.praiseVolume === 'number' && Number.isFinite(prefs.praiseVolume)) {
+      this.praiseVolume = Math.max(0.2, Math.min(1.5, prefs.praiseVolume));
+    }
+    // Apply live volume immediately if audio is currently playing
+    if (this.activeNode) {
+      const targetVol = this.activeRole === 'buddy' ? this.praiseVolume : this.teacherVolume;
+      this.applyNodeVolume(this.activeNode, targetVol);
+    }
+  }
+
+  private roleForClipKey(clipKey: string | null): 'teacher' | 'buddy' {
+    return clipKey?.startsWith('praise/') ? 'buddy' : 'teacher';
+  }
+
+  private volumeForRole(role: 'teacher' | 'buddy'): number {
+    return role === 'buddy' ? this.praiseVolume : this.teacherVolume;
+  }
+
+  private regionForRole(role: 'teacher' | 'buddy'): VoiceRegion {
+    return role === 'buddy' ? this.praiseRegion : this.teacherRegion;
+  }
+
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
     if (!this.audioCtx) {
@@ -98,10 +160,30 @@ class PhonicsAudioEngine {
         (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (Ctx) this.audioCtx = new Ctx();
     }
+    if (this.audioCtx && !this.masterLimiter) {
+      const limiter = this.audioCtx.createDynamicsCompressor();
+      limiter.threshold.value = -1.0;
+      limiter.knee.value = 4.0;
+      limiter.ratio.value = 12.0;
+      limiter.attack.value = 0.003;
+      limiter.release.value = 0.05;
+      limiter.connect(this.audioCtx.destination);
+      this.masterLimiter = limiter;
+    }
     if (this.audioCtx && this.audioCtx.state === 'suspended') {
       void this.audioCtx.resume().catch(() => {});
     }
     return this.audioCtx;
+  }
+
+  private applyNodeVolume(node: CachedAudioNode, vol: number) {
+    const clamped = Math.max(0.2, Math.min(1.5, vol));
+    if (node.gain && this.audioCtx) {
+      node.el.volume = 1.0;
+      node.gain.gain.setTargetAtTime(clamped, this.audioCtx.currentTime, 0.01);
+    } else {
+      node.el.volume = Math.min(1.0, clamped);
+    }
   }
 
   async loadManifest(): Promise<AudioManifest | null> {
@@ -118,39 +200,16 @@ class PhonicsAudioEngine {
     return this.manifestPromise;
   }
 
-  async getVoiceCastInfo(): Promise<{
-    teacher: VoiceRoleMeta;
-    buddy: VoiceRoleMeta;
-    clipCount: number;
-    pipeline: string;
-  }> {
-    const m = await this.loadManifest();
-    return {
-      teacher: m?.voices?.teacher ?? {
-        code: 'hn_female_ngochuyen_full_24k-st',
-        label: 'Cô Ngọc Huyền 2.0',
-        role: 'Giảng bài, đọc chữ & đánh vần chuẩn SGK',
-      },
-      buddy: m?.voices?.buddy ?? {
-        code: 'sg_female_thanhmai_yt_24k-pre',
-        label: 'Cô Thanh Mai Pro',
-        role: 'Chào mừng, khen ngợi & cổ vũ bé',
-      },
-      clipCount: m?.clipCount ?? Object.keys(m?.clips ?? {}).length,
-      pipeline: m?.pipeline ?? 'v7-ngochuyen2-thanhmaipro-clean',
-    };
-  }
-
   stopAll() {
     this.playToken += 1;
     if (this.pendingTimer !== null && typeof window !== 'undefined') {
       window.clearTimeout(this.pendingTimer);
       this.pendingTimer = null;
     }
-    if (this.activeAudio) {
-      this.activeAudio.pause();
-      this.activeAudio.currentTime = 0;
-      this.activeAudio = null;
+    if (this.activeNode) {
+      this.activeNode.el.pause();
+      this.activeNode.el.currentTime = 0;
+      this.activeNode = null;
     }
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
@@ -271,17 +330,20 @@ class PhonicsAudioEngine {
     osc.stop(now + 0.46);
   }
 
-  /** Returns real playback duration (seconds) of a pre-rendered clip adjusted for current rate */
+  /** Returns real playback duration (seconds) of a pre-rendered clip for the active region & rate */
   async getClipDuration(clipKey: string | null): Promise<number | null> {
     if (!clipKey) return null;
     const manifest = await this.loadManifest();
-    const rawSec = manifest?.durations?.[clipKey];
+    const role = this.roleForClipKey(clipKey);
+    const region = this.regionForRole(role);
+    const rawSec =
+      manifest?.regions?.[region]?.durations?.[clipKey] ?? manifest?.durations?.[clipKey];
     if (typeof rawSec !== 'number' || !Number.isFinite(rawSec) || rawSec <= 0) return null;
     const playbackRate = Math.max(0.75, Math.min(1.15, this.rate));
     return rawSec / playbackRate;
   }
 
-  /** Plays a varied Bé Ngân Hà buddy praise/encouragement clip without repeating the previous one */
+  /** Plays a varied praise/encouragement clip in the active praiseRegion & praiseVolume */
   async playPraise(kind: PraiseKind, opts?: { delayMs?: number }): Promise<void> {
     if (this.muted) return;
     const pool = PRAISE_POOLS[kind];
@@ -314,7 +376,7 @@ class PhonicsAudioEngine {
     await this.playClipOrSpeak(picked.key, picked.fallback);
   }
 
-  /** Plays pre-rendered MP3 clip by manifest key; falls back to Web Speech ONLY when clip is absent/broken */
+  /** Plays pre-rendered MP3 clip in the selected region & role volume; falls back to Web Speech ONLY when absent/broken */
   async playClipOrSpeak(clipKey: string | null, fallbackText: string): Promise<void> {
     if (this.muted) return;
     this.stopAll();
@@ -322,20 +384,25 @@ class PhonicsAudioEngine {
     await this.playClipInternal(clipKey, fallbackText, token);
   }
 
-  private async playClipInternal(clipKey: string | null, fallbackText: string, token: number): Promise<void> {
+  private async playClipInternal(
+    clipKey: string | null,
+    fallbackText: string,
+    token: number
+  ): Promise<void> {
     if (this.muted || token !== this.playToken) return;
+    const role = this.roleForClipKey(clipKey);
 
     if (clipKey) {
       const manifest = await this.loadManifest();
       if (this.muted || token !== this.playToken) return;
-      const url = manifest?.clips[clipKey];
+      const region = this.regionForRole(role);
+      const url = manifest?.regions?.[region]?.clips?.[clipKey] ?? manifest?.clips[clipKey];
       if (url) {
         try {
-          await this.playAudioUrl(url, token);
+          await this.playAudioUrl(url, role, token);
           return;
         } catch (err) {
           const name = err instanceof Error ? err.name : '';
-          // Never fall back to robotic Web Speech on rapid-tap interruption or autoplay lock
           if (name === 'AbortError' || name === 'NotAllowedError' || token !== this.playToken) {
             return;
           }
@@ -344,10 +411,33 @@ class PhonicsAudioEngine {
     }
 
     if (this.muted || token !== this.playToken) return;
-    await this.speakVietnamese(fallbackText, token);
+    await this.speakVietnamese(fallbackText, token, role);
   }
 
-  private playAudioUrl(url: string, token: number): Promise<void> {
+  private getOrCreateAudioNode(url: string): CachedAudioNode {
+    let cached = this.audioCache.get(url);
+    if (cached) return cached;
+
+    const el = new Audio(url);
+    el.preload = 'auto';
+    let gain: GainNode | null = null;
+    const ctx = this.ensureContext();
+    if (ctx && this.masterLimiter) {
+      try {
+        const src = ctx.createMediaElementSource(el);
+        gain = ctx.createGain();
+        src.connect(gain);
+        gain.connect(this.masterLimiter);
+      } catch {
+        gain = null;
+      }
+    }
+    cached = { el, gain };
+    this.audioCache.set(url, cached);
+    return cached;
+  }
+
+  private playAudioUrl(url: string, role: 'teacher' | 'buddy', token: number): Promise<void> {
     return new Promise((resolve, reject) => {
       if (token !== this.playToken) {
         const abort = new Error('Playback superseded');
@@ -356,41 +446,48 @@ class PhonicsAudioEngine {
         return;
       }
 
-      let el = this.audioCache.get(url);
-      if (!el) {
-        el = new Audio(url);
-        el.preload = 'auto';
-        this.audioCache.set(url, el);
+      const ctx = this.ensureContext();
+      if (ctx && ctx.state === 'suspended') {
+        void ctx.resume().catch(() => {});
       }
+
+      const node = this.getOrCreateAudioNode(url);
+      const { el } = node;
       el.currentTime = 0;
       el.playbackRate = Math.max(0.75, Math.min(1.15, this.rate));
-      this.activeAudio = el;
+      this.applyNodeVolume(node, this.volumeForRole(role));
+      this.activeNode = node;
+      this.activeRole = role;
 
       const cleanup = () => {
-        el?.removeEventListener('ended', onEnd);
-        el?.removeEventListener('error', onErr);
+        el.removeEventListener('ended', onEnd);
+        el.removeEventListener('error', onErr);
       };
       const onEnd = () => {
         cleanup();
-        if (this.activeAudio === el) this.activeAudio = null;
+        if (this.activeNode === node) this.activeNode = null;
         resolve();
       };
       const onErr = () => {
         cleanup();
-        if (this.activeAudio === el) this.activeAudio = null;
+        if (this.activeNode === node) this.activeNode = null;
         reject(new Error(`Audio failed: ${url}`));
       };
       el.addEventListener('ended', onEnd, { once: true });
       el.addEventListener('error', onErr, { once: true });
       el.play().catch((err) => {
         cleanup();
-        if (this.activeAudio === el) this.activeAudio = null;
+        if (this.activeNode === node) this.activeNode = null;
         reject(err);
       });
     });
   }
 
-  speakVietnamese(text: string, token?: number): Promise<void> {
+  speakVietnamese(
+    text: string,
+    token?: number,
+    role: 'teacher' | 'buddy' = 'teacher'
+  ): Promise<void> {
     if (this.muted || typeof window === 'undefined' || !('speechSynthesis' in window)) {
       return Promise.resolve();
     }
@@ -406,6 +503,7 @@ class PhonicsAudioEngine {
         utter.lang = 'vi-VN';
         utter.rate = this.rate;
         utter.pitch = 1.06;
+        utter.volume = Math.min(1.0, this.volumeForRole(role));
         const voices = window.speechSynthesis.getVoices();
         const viVoices = voices.filter((v) => v.lang.toLowerCase().startsWith('vi'));
         const preferred =

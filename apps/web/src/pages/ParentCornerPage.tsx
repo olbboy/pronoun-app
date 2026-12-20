@@ -498,43 +498,153 @@ export function ParentCornerPage() {
                 </div>
               </div>
 
-              {/* Unified 2-Role Voice Cast Info & Preview */}
-              <div className="rounded-2xl border border-honey/35 bg-honey-soft/45 p-4 space-y-3">
+              {/* Regional Voice & Independent Volume Controls (Teacher + Praise) */}
+              <div className="space-y-4 rounded-2xl border border-honey/35 bg-honey-soft/35 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <p className="font-display text-sm font-extrabold text-foreground">
-                      Dàn giọng đọc thống nhất (2 vai rõ ràng)
+                      Giọng đọc Vùng miền &amp; Âm lượng riêng biệt
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      <strong className="text-foreground">Cô Ngọc Huyền 2.0</strong> giảng bài, đọc chữ &amp; đánh vần chuẩn SGK ·{' '}
-                      <strong className="text-foreground">Cô Thanh Mai Pro</strong> chào mừng &amp; cổ vũ bé (mộc 96kbps).
+                      Chọn giọng Miền Bắc (Ngọc Huyền 2.0) hoặc Miền Nam (Thanh Mai Pro) và chỉnh âm lượng độc lập tới 150%.
                     </p>
                   </div>
-                  <Badge variant="bamboo">100% đồng nhất</Badge>
+                  <Badge variant="bamboo">Bắc · Nam</Badge>
                 </div>
-                <div className="flex flex-wrap gap-2">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => void audioEngine.playClipOrSpeak('spell/bo-huyen', 'bờ o bo. huyền bò.')}
-                  >
-                    <Volume2 className="h-4 w-4 text-ocean" />
-                    <span>Nghe thử Cô Ngọc Huyền 2.0</span>
-                  </Button>
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => void audioEngine.playPraise('welcome')}
-                  >
-                    <Volume2 className="h-4 w-4 text-coral" />
-                    <span>Nghe thử Cô Thanh Mai Pro</span>
-                  </Button>
-                  <Button asChild variant="honey" size="sm">
-                    <Link to="/kiem-dinh-am-thanh">Mở Phòng Kiểm Định &amp; Thử Giọng</Link>
-                  </Button>
+
+                {/* Role 1: Teacher (Letters, Words, Spelling, Rimes) */}
+                <div className="space-y-2.5 rounded-xl border border-border/70 bg-card/90 p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Label className="text-ocean-ink">1. Giọng Giảng bài &amp; Đánh vần</Label>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-8 px-2.5 text-xs"
+                      onClick={() => void audioEngine.playClipOrSpeak('spell/bo-huyen', 'bờ o bo. huyền bò.')}
+                    >
+                      <Volume2 className="h-3.5 w-3.5 text-ocean" />
+                      <span>Nghe thử</span>
+                    </Button>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    {(
+                      [
+                        ['north', 'Miền Bắc · Ngọc Huyền 2.0'],
+                        ['south', 'Miền Nam · Thanh Mai Pro'],
+                      ] as const
+                    ).map(([region, label]) => (
+                      <button
+                        key={region}
+                        type="button"
+                        onClick={() => {
+                          audioEngine.setVoicePreferences({ teacherRegion: region });
+                          void updateParentSettings({ teacherRegion: region });
+                          void audioEngine.playClipOrSpeak('spell/bo-huyen', 'bờ o bo. huyền bò.');
+                        }}
+                        className={cn(
+                          'min-h-11 rounded-xl px-2.5 py-2 font-display text-xs font-bold transition-colors cursor-pointer sm:text-sm',
+                          state.settings.teacherRegion === region
+                            ? 'tile-ocean-solid tile-tactile'
+                            : 'border border-border bg-card text-foreground hover:bg-muted'
+                        )}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="space-y-1 pt-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-muted-foreground">Âm lượng giọng đánh vần</span>
+                      <span className="font-display font-extrabold tabular-nums text-ocean-ink">
+                        {Math.round((state.settings.teacherVolume ?? 1.0) * 100)}%
+                      </span>
+                    </div>
+                    <Slider
+                      min={0.2}
+                      max={1.5}
+                      step={0.05}
+                      value={[state.settings.teacherVolume ?? 1.0]}
+                      onValueChange={([v]) => {
+                        if (typeof v === 'number') {
+                          audioEngine.setVoicePreferences({ teacherVolume: v });
+                          void updateParentSettings({ teacherVolume: v });
+                        }
+                      }}
+                    />
+                  </div>
                 </div>
+
+                {/* Role 2: Praise & Buddy */}
+                <div className="space-y-2.5 rounded-xl border border-border/70 bg-card/90 p-3.5">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Label className="text-coral-ink">2. Giọng Khen ngợi &amp; Cổ vũ bé</Label>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="h-8 px-2.5 text-xs"
+                      onClick={() => void audioEngine.playPraise('correct')}
+                    >
+                      <Volume2 className="h-3.5 w-3.5 text-coral" />
+                      <span>Nghe thử</span>
+                    </Button>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    {(
+                      [
+                        ['north', 'Miền Bắc · Ngọc Huyền 2.0'],
+                        ['south', 'Miền Nam · Thanh Mai Pro'],
+                      ] as const
+                    ).map(([region, label]) => (
+                      <button
+                        key={region}
+                        type="button"
+                        onClick={() => {
+                          audioEngine.setVoicePreferences({ praiseRegion: region });
+                          void updateParentSettings({ praiseRegion: region });
+                          void audioEngine.playPraise('correct');
+                        }}
+                        className={cn(
+                          'min-h-11 rounded-xl px-2.5 py-2 font-display text-xs font-bold transition-colors cursor-pointer sm:text-sm',
+                          state.settings.praiseRegion === region
+                            ? 'tile-coral-solid tile-tactile'
+                            : 'border border-border bg-card text-foreground hover:bg-muted'
+                        )}
+                      >
+                        {label}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="space-y-1 pt-1">
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-muted-foreground">Âm lượng giọng khen ngợi</span>
+                      <span className="font-display font-extrabold tabular-nums text-coral-ink">
+                        {Math.round((state.settings.praiseVolume ?? 1.0) * 100)}%
+                      </span>
+                    </div>
+                    <Slider
+                      min={0.2}
+                      max={1.5}
+                      step={0.05}
+                      value={[state.settings.praiseVolume ?? 1.0]}
+                      onValueChange={([v]) => {
+                        if (typeof v === 'number') {
+                          audioEngine.setVoicePreferences({ praiseVolume: v });
+                          void updateParentSettings({ praiseVolume: v });
+                        }
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <Button asChild variant="honey" size="sm" className="w-full sm:w-auto">
+                  <Link to="/kiem-dinh-am-thanh">Mở Phòng Kiểm Định &amp; Thử Giọng</Link>
+                </Button>
               </div>
 
               {/* Voice speed */}

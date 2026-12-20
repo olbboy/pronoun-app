@@ -44,10 +44,27 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const AUDIO_ROOT = resolve(ROOT, 'apps/web/public/audio');
 const CACHE_ROOT = resolve(ROOT, 'cache/tts-cache');
 const VBEE_API = 'https://vbee.vn/api/v1/tts';
-const PIPELINE_REV = 'v7-ngochuyen2-thanhmaipro-clean';
+const PIPELINE_REV = 'v8-biregional-balanced-96k';
 
 const DEFAULT_TEACHER_VOICE = 'hn_female_ngochuyen_full_24k-st';
 const DEFAULT_BUDDY_VOICE = 'sg_female_thanhmai_yt_24k-pre';
+
+export const REGIONS = {
+  north: {
+    id: 'north',
+    label: 'Miền Bắc',
+    voiceName: 'Cô Ngọc Huyền 2.0',
+    voiceCode: 'hn_female_ngochuyen_full_24k-st',
+    gainDb: 5.5,
+  },
+  south: {
+    id: 'south',
+    label: 'Miền Nam',
+    voiceName: 'Cô Thanh Mai Pro',
+    voiceCode: 'sg_female_thanhmai_yt_24k-pre',
+    gainDb: 0.0,
+  },
+};
 
 const ROLE_META = {
   teacher: {
@@ -364,6 +381,7 @@ function parseCliArgs(argv) {
     speed: null,
     refAudio: null,
     only: null,
+    region: 'all',
     seedBump: 0,
     force: false,
     forceUncached: false,
@@ -378,6 +396,10 @@ function parseCliArgs(argv) {
       opts.forceUncached = true;
     } else if (arg === '--verify-only') {
       opts.verifyOnly = true;
+    } else if (arg.startsWith('--region=')) {
+      opts.region = arg.slice('--region='.length).trim().toLowerCase();
+    } else if (arg === '--region' && argv[i + 1]) {
+      opts.region = argv[++i].trim().toLowerCase();
     } else if (arg.startsWith('--engine=')) {
       opts.engine = arg.slice('--engine='.length).trim().toLowerCase();
       opts.engineExplicit = true;
@@ -507,11 +529,12 @@ const VALLEY_SLICE_PY = `
 import subprocess, sys, wave, numpy as np
 from pathlib import Path
 
-in_audio, out_mp3, atempo_s, pad_ms_s, min_r_s, max_r_s, ffmpeg_bin = sys.argv[1:8]
+in_audio, out_mp3, atempo_s, pad_ms_s, min_r_s, max_r_s, gain_db_s, ffmpeg_bin = sys.argv[1:9]
 atempo = float(atempo_s)
 pad_ms = int(pad_ms_s)
 min_r = float(min_r_s)
 max_r = float(max_r_s)
+gain_db = float(gain_db_s)
 
 tmp_wav = Path(out_mp3).with_suffix(".valley16k.wav")
 try:
@@ -544,6 +567,8 @@ try:
     ]
     if 0.72 <= atempo <= 1.25 and abs(atempo - 1.0) > 0.005:
         filters.append(f"atempo={atempo:.3f}")
+    if abs(gain_db) > 0.05:
+        filters.append(f"volume={gain_db:.1f}dB")
     filters.append(f"adelay={pad_ms}|{pad_ms}")
     filters.append(f"apad=pad_dur={pad_ms / 1000.0:.3f}")
     filters.append("alimiter=limit=0.92:attack=5:release=50")
@@ -568,7 +593,7 @@ finally:
 async function slicePureSecondSyllable(
   carrierAudioPath,
   outMp3,
-  { atempo = 1.0, padMs = 80, sliceRatios = [0.36, 0.64], pythonBin = 'python3' }
+  { atempo = 1.0, padMs = 80, sliceRatios = [0.36, 0.64], gainDb = 0.0, pythonBin = 'python3' }
 ) {
   const ffmpegBin = process.env.FFMPEG_BIN || 'ffmpeg';
   const [minR, maxR] = sliceRatios;
@@ -583,6 +608,7 @@ async function slicePureSecondSyllable(
       String(padMs),
       String(minR),
       String(maxR),
+      String(gainDb),
       ffmpegBin,
     ],
     { timeout: 30000 }
@@ -592,7 +618,7 @@ async function slicePureSecondSyllable(
 async function assembleSegmentsToMp3(
   rawSegmentPaths,
   outMp3,
-  { atempo = 1.0, pauseMs = 0, padMs = 80 }
+  { atempo = 1.0, pauseMs = 0, padMs = 80, gainDb = 0.0 }
 ) {
   const ffmpegBin = process.env.FFMPEG_BIN || 'ffmpeg';
   const workDir = join(tmpdir(), `vanvui-asm-${Date.now()}-${Math.random().toString(36).slice(2)}`);
@@ -606,6 +632,9 @@ async function assembleSegmentsToMp3(
       ];
       if (Number.isFinite(atempo) && atempo >= 0.72 && atempo <= 1.25 && Math.abs(atempo - 1.0) > 0.005) {
         filters.push(`atempo=${atempo.toFixed(3)}`);
+      }
+      if (Number.isFinite(gainDb) && Math.abs(gainDb) > 0.05) {
+        filters.push(`volume=${gainDb.toFixed(1)}dB`);
       }
       filters.push('alimiter=limit=0.92:attack=5:release=50');
       await execFileAsync(
@@ -747,7 +776,7 @@ async function synthVbeeSegmentRetry(text, cfg, rawOutMp3) {
   throw lastErr;
 }
 
-async function synthVbeeJob(job, { appId, token, voice, speedOverride, pythonBin }, cacheFile) {
+async function synthVbeeJob(job, { appId, token, voice, speedOverride, gainDb = 0.0, pythonBin }, cacheFile) {
   const segSpeed = Number.isFinite(speedOverride) ? speedOverride : job.vbeeSpeed;
   const workDir = join(tmpdir(), `vanvui-vbee-job-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   mkdirSync(workDir, { recursive: true });
@@ -763,7 +792,7 @@ async function synthVbeeJob(job, { appId, token, voice, speedOverride, pythonBin
         atempo: 1.0,
         padMs: job.padMs,
         sliceRatios: job.sliceRatios,
-        role: job.role || 'teacher',
+        gainDb,
         pythonBin,
       });
     } else {
@@ -771,8 +800,7 @@ async function synthVbeeJob(job, { appId, token, voice, speedOverride, pythonBin
         atempo: 1.0,
         pauseMs: job.pauseMs,
         padMs: job.padMs,
-        role: job.role || 'teacher',
-        pythonBin,
+        gainDb,
       });
     }
   } finally {
@@ -941,82 +969,74 @@ async function runVieNeuEngine(targetJobs, env, cli) {
   };
 }
 
-async function runVbeeEngine(targetJobs, env, cli) {
+async function runVbeeRegion(regionCfg, targetJobs, env, cli) {
   const appId = env.VBEE_APP_ID;
   const token = env.VBEE_API_TOKEN;
   if (!appId || !token) {
     throw new VbeeRejectionError('Missing VBEE_APP_ID or VBEE_API_TOKEN in .env');
   }
   const pythonBin = env.VIENEU_PYTHON && existsSync(env.VIENEU_PYTHON) ? env.VIENEU_PYTHON : 'python3';
-  const teacherVoice = cli.voice || env.VBEE_VOICE_CODE || DEFAULT_TEACHER_VOICE;
-  const buddyVoice = cli.voice || env.VBEE_BUDDY_VOICE_CODE || DEFAULT_BUDDY_VOICE;
+  const voice = regionCfg.voiceCode;
+  const gainDb = regionCfg.gainDb;
   const speedOverride = Number.isFinite(cli.speed) ? cli.speed : null;
-
-  const voiceForJob = (job) => (job.role === 'buddy' ? buddyVoice : teacherVoice);
 
   mkdirSync(CACHE_ROOT, { recursive: true });
   let cachedCount = 0;
   let synthCount = 0;
   let completed = 0;
 
-  const firstJob = targetJobs[0];
-  const firstVoice = voiceForJob(firstJob);
-  const firstSpeed = speedOverride ?? firstJob.vbeeSpeed;
-  const firstCache = cachePathFor('vbee', firstVoice, firstSpeed, '', firstJob, cli.seedBump);
-  if (!cli.forceUncached && existsSync(firstCache) && statSync(firstCache).size >= 800) {
-    cachedCount += 1;
-  } else {
-    console.log(
-      `[vbee] Preflight probe clip 1/${targetJobs.length} (${firstJob.key}) role=${firstJob.role || 'teacher'} voice=${firstVoice} speed=${firstSpeed}...`
-    );
-    await synthVbeeJob(firstJob, { appId, token, voice: firstVoice, speedOverride, pythonBin }, firstCache);
-    synthCount += 1;
-  }
-  const firstOut = resolve(AUDIO_ROOT, `${firstJob.key}.mp3`);
-  mkdirSync(dirname(firstOut), { recursive: true });
-  copyFileSync(firstCache, firstOut);
-  completed = 1;
-
-  const remaining = targetJobs.slice(1);
-  await runPool(remaining, 4, async (job) => {
-    const jobVoice = voiceForJob(job);
+  await runPool(targetJobs, 4, async (job) => {
+    const outPath = resolve(AUDIO_ROOT, regionCfg.id, `${job.key}.mp3`);
     const jobSpeed = speedOverride ?? job.vbeeSpeed;
-    const cacheFile = cachePathFor('vbee', jobVoice, jobSpeed, '', job, cli.seedBump);
-    if (!cli.forceUncached && existsSync(cacheFile) && statSync(cacheFile).size >= 800) {
+    const cacheFile = cachePathFor(`vbee-${regionCfg.id}`, voice, jobSpeed, String(gainDb), job, cli.seedBump);
+
+    if (!cli.forceUncached && existsSync(outPath) && statSync(outPath).size >= 800) {
+      cachedCount += 1;
+    } else if (!cli.forceUncached && existsSync(cacheFile) && statSync(cacheFile).size >= 800) {
+      mkdirSync(dirname(outPath), { recursive: true });
+      copyFileSync(cacheFile, outPath);
       cachedCount += 1;
     } else {
-      await synthVbeeJob(job, { appId, token, voice: jobVoice, speedOverride, pythonBin }, cacheFile);
+      await synthVbeeJob(job, { appId, token, voice, speedOverride, gainDb, pythonBin }, cacheFile);
+      mkdirSync(dirname(outPath), { recursive: true });
+      copyFileSync(cacheFile, outPath);
       synthCount += 1;
     }
-    const outPath = resolve(AUDIO_ROOT, `${job.key}.mp3`);
-    mkdirSync(dirname(outPath), { recursive: true });
-    copyFileSync(cacheFile, outPath);
+
     completed += 1;
     if (completed % 20 === 0 || completed === targetJobs.length) {
-      console.log(`[vbee] progress ${completed}/${targetJobs.length} (synthesized=${synthCount}, cached=${cachedCount})`);
+      console.log(
+        `[vbee:${regionCfg.id}] progress ${completed}/${targetJobs.length} (${regionCfg.voiceName} | synthesized=${synthCount}, reused=${cachedCount})`
+      );
     }
   });
 
-  const voicesMeta = {
-    teacher: {
-      code: teacherVoice,
-      label: teacherVoice === DEFAULT_TEACHER_VOICE ? ROLE_META.teacher.label : teacherVoice,
-      role: ROLE_META.teacher.role,
-    },
-    buddy: {
-      code: buddyVoice,
-      label: buddyVoice === DEFAULT_BUDDY_VOICE ? ROLE_META.buddy.label : buddyVoice,
-      role: ROLE_META.buddy.role,
-    },
-  };
+  return { synthCount, cachedCount };
+}
+
+async function runVbeeEngine(targetJobs, env, cli) {
+  const regionIds =
+    cli.region === 'north' || cli.region === 'south' ? [cli.region] : ['north', 'south'];
+
+  let totalSynth = 0;
+  let totalCached = 0;
+  for (const rid of regionIds) {
+    const cfg = REGIONS[rid];
+    console.log(
+      `[vbee:${rid}] Ensuring ${targetJobs.length} clips for ${cfg.label} (${cfg.voiceName}, gain=${cfg.gainDb >= 0 ? '+' : ''}${cfg.gainDb}dB)...`
+    );
+    const res = await runVbeeRegion(cfg, targetJobs, env, cli);
+    totalSynth += res.synthCount;
+    totalCached += res.cachedCount;
+  }
 
   return {
-    engineLabel: 'vbee-duo-v2',
-    voice: `${voicesMeta.teacher.label} + ${voicesMeta.buddy.label}`,
-    voices: voicesMeta,
-    speed: speedOverride ?? Number(env.VBEE_SPEED || 0.86),
-    synthCount,
-    cachedCount,
+    engineLabel: 'vbee-biregional-v2',
+    voice: `${REGIONS.north.voiceName} (Bắc) + ${REGIONS.south.voiceName} (Nam)`,
+    voices: ROLE_META,
+    speed: Number(env.VBEE_SPEED || 0.86),
+    synthCount: totalSynth,
+    cachedCount: totalCached,
   };
 }
 
@@ -1099,7 +1119,7 @@ function countSyllables(text) {
     .filter(Boolean).length;
 }
 
-async function verifyAllClips(jobs) {
+async function verifyAllClips(jobs, regionId = null) {
   const failures = [];
   const durations = {};
   const byCategory = {};
@@ -1107,9 +1127,12 @@ async function verifyAllClips(jobs) {
   let maxDur = 0;
   let sumDur = 0;
   let totalBytes = 0;
+  const label = regionId ? `verify:${regionId}` : 'verify';
 
   await runPool(jobs, 8, async (job) => {
-    const filePath = resolve(AUDIO_ROOT, `${job.key}.mp3`);
+    const filePath = regionId
+      ? resolve(AUDIO_ROOT, regionId, `${job.key}.mp3`)
+      : resolve(AUDIO_ROOT, `${job.key}.mp3`);
     if (!existsSync(filePath)) {
       failures.push(`${job.key}: missing file`);
       return;
@@ -1151,15 +1174,15 @@ async function verifyAllClips(jobs) {
   const okCount = jobs.length - failures.length;
   const avgDur = okCount > 0 ? sumDur / okCount : 0;
   console.log(
-    `[verify] ${okCount}/${jobs.length} MP3 clips valid | duration min=${minDur === Infinity ? 0 : minDur.toFixed(2)}s avg=${avgDur.toFixed(2)}s max=${maxDur.toFixed(2)}s | total=${(totalBytes / (1024 * 1024)).toFixed(2)} MB`
+    `[${label}] ${okCount}/${jobs.length} MP3 clips valid | duration min=${minDur === Infinity ? 0 : minDur.toFixed(2)}s avg=${avgDur.toFixed(2)}s max=${maxDur.toFixed(2)}s | total=${(totalBytes / (1024 * 1024)).toFixed(2)} MB`
   );
   for (const [cat, stats] of Object.entries(byCategory)) {
     console.log(
-      `  - ${cat.padEnd(9)} | n=${String(stats.count).padStart(2)} | avgDur=${(stats.durSum / stats.count).toFixed(2)}s | avgRate=${(stats.spsSum / stats.count).toFixed(2)} syll/s`
+      `  - ${cat.padEnd(10)} | n=${String(stats.count).padStart(3)} | avgDur=${(stats.durSum / stats.count).toFixed(2)}s | avgRate=${(stats.spsSum / stats.count).toFixed(2)} syll/s`
     );
   }
   if (failures.length > 0) {
-    console.error(`[verify] FAILED (${failures.length}):\n  - ${failures.join('\n  - ')}`);
+    console.error(`[${label}] FAILED (${failures.length}):\n  - ${failures.join('\n  - ')}`);
     return { ok: false, durations };
   }
   return { ok: true, durations };
@@ -1186,8 +1209,9 @@ async function main() {
   const manifestPath = resolve(AUDIO_ROOT, 'manifest.json');
 
   if (cli.verifyOnly) {
-    const { ok } = await verifyAllClips(allJobs);
-    process.exit(ok ? 0 : 1);
+    const northVer = await verifyAllClips(allJobs, 'north');
+    const southVer = await verifyAllClips(allJobs, 'south');
+    process.exit(northVer.ok && southVer.ok ? 0 : 1);
   }
 
   let engine = resolveInitialEngine(cli, env);
@@ -1243,29 +1267,56 @@ async function main() {
     primaryResult = await runEdgeEngine(targetJobs, env);
   }
 
-  const { ok, durations } = await verifyAllClips(allJobs);
+  const northVer = await verifyAllClips(allJobs, 'north');
+  const southVer = await verifyAllClips(allJobs, 'south');
+  const ok = northVer.ok && southVer.ok;
 
-  let existingManifest = null;
-  if (existsSync(manifestPath)) {
-    try {
-      existingManifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
-    } catch {
-      existingManifest = null;
+  if (ok) {
+    for (const legacyDir of ['letters', 'digraphs', 'tones', 'words', 'spell', 'tone-spell', 'rimes', 'praise']) {
+      const p = resolve(AUDIO_ROOT, legacyDir);
+      if (existsSync(p)) rmSync(p, { recursive: true, force: true });
     }
   }
 
   const generatedAt = new Date().toISOString();
-  const primaryEngine = cli.only && existingManifest?.engine ? existingManifest.engine : primaryResult.engineLabel;
-  const primaryVoice = cli.only && existingManifest?.voice ? existingManifest.voice : primaryResult.voice;
-  const voicesMeta = primaryResult.voices || existingManifest?.voices || ROLE_META;
-  const overrides = cli.only ? { ...(existingManifest?.overrides || {}) } : {};
-  if (useHybrid) {
-    Object.assign(overrides, runOverrides);
-  }
+  const primaryEngine = primaryResult.engineLabel;
+  const primaryVoice = primaryResult.voice;
+  const voicesMeta = primaryResult.voices || ROLE_META;
 
   const version = sha1Hex(
-    `${PIPELINE_REV}|${primaryEngine}|${primaryVoice}|${allJobs.length}|${Object.keys(overrides).length}|${generatedAt}`
+    `${PIPELINE_REV}|${primaryEngine}|${primaryVoice}|${allJobs.length}|${generatedAt}`
   ).slice(0, 8);
+
+  const buildRegionManifest = (rid, durs) => {
+    const cfg = REGIONS[rid];
+    const clips = {};
+    for (const job of allJobs) {
+      clips[job.key] = `/audio/${rid}/${job.key}.mp3?v=${version}`;
+    }
+    return {
+      id: cfg.id,
+      label: cfg.label,
+      voiceName: cfg.voiceName,
+      voiceCode: cfg.voiceCode,
+      durations: durs,
+      clips,
+    };
+  };
+
+  const regionsManifest = {
+    north: buildRegionManifest('north', northVer.durations),
+    south: buildRegionManifest('south', southVer.durations),
+  };
+
+  // Top-level default mapping (teacher -> north, praise -> south) for backward compatibility
+  const defaultClips = {};
+  const defaultDurations = {};
+  for (const job of allJobs) {
+    const rid = job.role === 'buddy' ? 'south' : 'north';
+    defaultClips[job.key] = regionsManifest[rid].clips[job.key];
+    defaultDurations[job.key] = regionsManifest[rid].durations[job.key];
+  }
+
   const manifest = {
     generatedAt,
     pipeline: PIPELINE_REV,
@@ -1273,19 +1324,16 @@ async function main() {
     voice: primaryVoice,
     voices: voicesMeta,
     clipCount: allJobs.length,
-    speed: cli.only && existingManifest?.speed ? existingManifest.speed : primaryResult.speed,
+    speed: primaryResult.speed,
     version,
-    ...(Object.keys(overrides).length > 0 ? { overrides } : {}),
-    durations,
-    clips: {},
+    regions: regionsManifest,
+    durations: defaultDurations,
+    clips: defaultClips,
   };
-  for (const job of allJobs) {
-    manifest.clips[job.key] = `/audio/${job.key}.mp3?v=${version}`;
-  }
   writeFileSync(manifestPath, JSON.stringify(manifest, null, 2), 'utf8');
 
   console.log(
-    `Manifest updated -> apps/web/public/audio/manifest.json | engine="${primaryEngine}" | voice="${primaryVoice}" | clips=${allJobs.length} | version=${version} | synthesized=${primaryResult.synthCount}, cached=${primaryResult.cachedCount}`
+    `Manifest updated -> apps/web/public/audio/manifest.json | pipeline="${PIPELINE_REV}" | regions=north+south (${allJobs.length}x2=${allJobs.length * 2} clips) | version=${version} | synthesized=${primaryResult.synthCount}, reused=${primaryResult.cachedCount}`
   );
 
   if (!ok) process.exit(1);

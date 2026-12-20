@@ -33,6 +33,10 @@ const DEFAULT_SETTINGS: ParentSettings = {
   householdId: 'local',
   dailyLimitMinutes: 15,
   audioSpeed: 1.0,
+  teacherRegion: 'north',
+  praiseRegion: 'south',
+  teacherVolume: 1.0,
+  praiseVolume: 1.0,
   showPhoneticHints: true,
   reducedMotion: false,
   updatedAt: new Date().toISOString(),
@@ -52,7 +56,7 @@ function createInitialState(): LocalAppState {
           syncCode: parsed.syncCode ?? null,
           role: parsed.role ?? 'parent',
           profile: parsed.profile ?? null,
-          settings: parsed.settings ?? DEFAULT_SETTINGS,
+          settings: { ...DEFAULT_SETTINGS, ...(parsed.settings ?? {}) },
           mastery: parsed.mastery ?? {},
           sessions: parsed.sessions ?? [],
           pendingSessions: parsed.pendingSessions ?? [],
@@ -132,7 +136,20 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     audioEngine.setMuted(state.muted);
     audioEngine.setRate(state.settings.audioSpeed);
-  }, [state.muted, state.settings.audioSpeed]);
+    audioEngine.setVoicePreferences({
+      teacherRegion: state.settings.teacherRegion,
+      praiseRegion: state.settings.praiseRegion,
+      teacherVolume: state.settings.teacherVolume,
+      praiseVolume: state.settings.praiseVolume,
+    });
+  }, [
+    state.muted,
+    state.settings.audioSpeed,
+    state.settings.teacherRegion,
+    state.settings.praiseRegion,
+    state.settings.teacherVolume,
+    state.settings.praiseVolume,
+  ]);
 
   // Gentle screen-time ticker (checks once per 30s — zero perf overhead)
   useEffect(() => {

@@ -39,6 +39,10 @@ interface SettingsRow {
   household_id: string;
   daily_limit_minutes: number;
   audio_speed: number;
+  teacher_region?: 'north' | 'south';
+  praise_region?: 'north' | 'south';
+  teacher_volume?: number;
+  praise_volume?: number;
   show_phonetic_hints: number;
   reduced_motion: number;
   updated_at: string;
@@ -96,6 +100,10 @@ function mapSettings(row: SettingsRow): ParentSettings {
     householdId: row.household_id,
     dailyLimitMinutes: row.daily_limit_minutes,
     audioSpeed: row.audio_speed,
+    teacherRegion: row.teacher_region === 'south' ? 'south' : 'north',
+    praiseRegion: row.praise_region === 'north' ? 'north' : 'south',
+    teacherVolume: typeof row.teacher_volume === 'number' ? row.teacher_volume : 1.0,
+    praiseVolume: typeof row.praise_volume === 'number' ? row.praise_volume : 1.0,
     showPhoneticHints: row.show_phonetic_hints === 1,
     reducedMotion: row.reduced_motion === 1,
     updatedAt: row.updated_at,
@@ -147,8 +155,8 @@ export class D1Repository implements StorageRepositoryPort {
       this.db
         .prepare(
           `INSERT INTO parent_settings
-            (household_id, daily_limit_minutes, audio_speed, show_phonetic_hints, reduced_motion, updated_at)
-           VALUES (?, 15, ?, 1, 0, ?)`
+            (household_id, daily_limit_minutes, audio_speed, teacher_region, praise_region, teacher_volume, praise_volume, show_phonetic_hints, reduced_motion, updated_at)
+           VALUES (?, 15, ?, 'north', 'south', 1.0, 1.0, 1, 0, ?)`
         )
         .bind(householdId, voiceRate, now),
     ]);
@@ -174,6 +182,10 @@ export class D1Repository implements StorageRepositoryPort {
         householdId,
         dailyLimitMinutes: 15,
         audioSpeed: voiceRate,
+        teacherRegion: 'north',
+        praiseRegion: 'south',
+        teacherVolume: 1.0,
+        praiseVolume: 1.0,
         showPhoneticHints: true,
         reducedMotion: false,
         updatedAt: now,
@@ -217,7 +229,11 @@ export class D1Repository implements StorageRepositoryPort {
         : {
             householdId: household.id,
             dailyLimitMinutes: 15,
-            audioSpeed: 0.88,
+            audioSpeed: 1.0,
+            teacherRegion: 'north',
+            praiseRegion: 'south',
+            teacherVolume: 1.0,
+            praiseVolume: 1.0,
             showPhoneticHints: true,
             reducedMotion: false,
             updatedAt: household.created_at,
@@ -488,6 +504,10 @@ export class D1Repository implements StorageRepositoryPort {
       ...current,
       dailyLimitMinutes: input.dailyLimitMinutes ?? current.dailyLimitMinutes,
       audioSpeed: input.audioSpeed ?? current.audioSpeed,
+      teacherRegion: input.teacherRegion ?? current.teacherRegion,
+      praiseRegion: input.praiseRegion ?? current.praiseRegion,
+      teacherVolume: input.teacherVolume ?? current.teacherVolume,
+      praiseVolume: input.praiseVolume ?? current.praiseVolume,
       showPhoneticHints: input.showPhoneticHints ?? current.showPhoneticHints,
       reducedMotion: input.reducedMotion ?? current.reducedMotion,
       updatedAt: now,
@@ -495,12 +515,16 @@ export class D1Repository implements StorageRepositoryPort {
     await this.db
       .prepare(
         `UPDATE parent_settings
-         SET daily_limit_minutes = ?, audio_speed = ?, show_phonetic_hints = ?, reduced_motion = ?, updated_at = ?
+         SET daily_limit_minutes = ?, audio_speed = ?, teacher_region = ?, praise_region = ?, teacher_volume = ?, praise_volume = ?, show_phonetic_hints = ?, reduced_motion = ?, updated_at = ?
          WHERE household_id = ?`
       )
       .bind(
         next.dailyLimitMinutes,
         next.audioSpeed,
+        next.teacherRegion,
+        next.praiseRegion,
+        next.teacherVolume,
+        next.praiseVolume,
         next.showPhoneticHints ? 1 : 0,
         next.reducedMotion ? 1 : 0,
         now,

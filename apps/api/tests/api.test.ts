@@ -132,11 +132,30 @@ describe('@vanvui/api — HTTP Seam Integration Tests', () => {
     const patchSettings = await app.request(`/api/v1/households/${syncCode}/settings`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ dailyLimitMinutes: 20, audioSpeed: 0.8 }),
+      body: JSON.stringify({
+        dailyLimitMinutes: 20,
+        audioSpeed: 1.0,
+        teacherRegion: 'south',
+        praiseRegion: 'north',
+        teacherVolume: 1.35,
+        praiseVolume: 0.9,
+      }),
     });
     expect(patchSettings.status).toBe(200);
-    const settingsBody = (await patchSettings.json()) as { settings: { dailyLimitMinutes: number } };
+    const settingsBody = (await patchSettings.json()) as {
+      settings: {
+        dailyLimitMinutes: number;
+        teacherRegion: string;
+        praiseRegion: string;
+        teacherVolume: number;
+        praiseVolume: number;
+      };
+    };
     expect(settingsBody.settings.dailyLimitMinutes).toBe(20);
+    expect(settingsBody.settings.teacherRegion).toBe('south');
+    expect(settingsBody.settings.praiseRegion).toBe('north');
+    expect(settingsBody.settings.teacherVolume).toBe(1.35);
+    expect(settingsBody.settings.praiseVolume).toBe(0.9);
 
     const delWordRes = await app.request(`/api/v1/households/${syncCode}/custom-words/${addedWord.word.id}`, {
       method: 'DELETE',

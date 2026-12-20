@@ -6,6 +6,9 @@ export const AvatarIdSchema = z.enum(['ga-nang', 'tho-bong', 'meo-muop', 'cun-co
 
 export const ParentRoleSchema = z.enum(['parent', 'teacher']);
 
+export const VoiceRegionSchema = z.enum(['north', 'south']);
+export type VoiceRegion = z.infer<typeof VoiceRegionSchema>;
+
 export const MasteryItemTypeSchema = z.enum(['letter', 'digraph', 'tone', 'rime', 'word']);
 
 export const CreateHouseholdRequestSchema = z.object({
@@ -89,6 +92,10 @@ export const ParentSettingsSchema = z.object({
   householdId: z.string(),
   dailyLimitMinutes: z.number().int().min(5).max(60),
   audioSpeed: z.number().min(0.65).max(1.15),
+  teacherRegion: VoiceRegionSchema.default('north'),
+  praiseRegion: VoiceRegionSchema.default('south'),
+  teacherVolume: z.number().min(0.2).max(1.5).default(1.0),
+  praiseVolume: z.number().min(0.2).max(1.5).default(1.0),
   showPhoneticHints: z.boolean(),
   reducedMotion: z.boolean(),
   updatedAt: z.string(),
@@ -97,6 +104,10 @@ export const ParentSettingsSchema = z.object({
 export const UpdateParentSettingsRequestSchema = z.object({
   dailyLimitMinutes: z.number().int().min(5).max(60).optional(),
   audioSpeed: z.number().min(0.65).max(1.15).optional(),
+  teacherRegion: VoiceRegionSchema.optional(),
+  praiseRegion: VoiceRegionSchema.optional(),
+  teacherVolume: z.number().min(0.2).max(1.5).optional(),
+  praiseVolume: z.number().min(0.2).max(1.5).optional(),
   showPhoneticHints: z.boolean().optional(),
   reducedMotion: z.boolean().optional(),
 });

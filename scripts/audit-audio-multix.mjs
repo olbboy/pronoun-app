@@ -39,6 +39,7 @@ function sleep(ms) {
 function parseArgs(argv) {
   let category = null;
   let only = null;
+  let region = null;
   let skipMedia = false;
   let mediaOnly = false;
   let directorCheck = false;
@@ -52,6 +53,10 @@ function parseArgs(argv) {
       only = new Set(a.slice('--only='.length).split(',').map((s) => s.trim()).filter(Boolean));
     } else if (a === '--only' && argv[i + 1]) {
       only = new Set(argv[++i].split(',').map((s) => s.trim()).filter(Boolean));
+    } else if (a.startsWith('--region=')) {
+      region = a.slice('--region='.length).trim().toLowerCase();
+    } else if (a === '--region' && argv[i + 1]) {
+      region = argv[++i].trim().toLowerCase();
     } else if (a === '--skip-media') {
       skipMedia = true;
     } else if (a === '--media-only') {
@@ -60,7 +65,14 @@ function parseArgs(argv) {
       directorCheck = true;
     }
   }
-  return { category, only, skipMedia, mediaOnly, directorCheck };
+  return { category, only, region, skipMedia, mediaOnly, directorCheck };
+}
+
+function resolveClipFile(job, regionOverride = null) {
+  const r = regionOverride || (job.role === 'buddy' ? 'south' : 'north');
+  const regionalPath = resolve(AUDIO_ROOT, r, `${job.key}.mp3`);
+  if (existsSync(regionalPath)) return regionalPath;
+  return resolve(AUDIO_ROOT, `${job.key}.mp3`);
 }
 
 function normalizeVi(str) {
@@ -125,7 +137,7 @@ async function runMultix(args, timeoutMs = 120000) {
   throw lastErr;
 }
 
-async function stitchMicroReel(reelId, items, sepSec = 1.1) {
+async function stitchMicroReel(reelId, items, sepSec = 1.1, regionOverride = null) {
   const ffmpegBin = process.env.FFMPEG_BIN || 'ffmpeg';
   const reelDir = join(TMP_DIR, reelId);
   mkdirSync(reelDir, { recursive: true });
@@ -145,7 +157,7 @@ async function stitchMicroReel(reelId, items, sepSec = 1.1) {
 
   const wavs = [];
   for (let i = 0; i < items.length; i++) {
-    const src = resolve(AUDIO_ROOT, `${items[i].key}.mp3`);
+    const src = resolveClipFile(items[i], regionOverride);
     if (!existsSync(src)) throw new Error(`Missing audio file: ${src}`);
     const dst = join(reelDir, `${String(i).padStart(3, '0')}.wav`);
     await execFileAsync(ffmpegBin, ['-y', '-loglevel', 'error', '-i', src, '-ac', '1', '-ar', '24000', dst]);
@@ -285,8 +297,8 @@ function verifyClipTranscript(job, rawHeard) {
   };
 }
 
-async function verifyCategoryMedia(cat, items) {
-  const reelPath = await stitchMicroReel(`media-${cat}`, items, 0.5);
+async function verifyCategoryMedia(cat, items, regionOverride = null) {
+  const reelPath = await stitchMicroReel(`media-${regionOverride || 'default'}-${cat}`, items, 0.5, regionOverride);
   const raw = await runMultix(['media', 'verify', reelPath, '--profile', 'audio', '--json'], 60000);
   const env = parseMultixEnvelope(raw);
   const status = env?.data?.status || 'unknown';
@@ -330,7 +342,7 @@ async function runDirectorCheck(allJobs) {
 }
 
 async function main() {
-  const { category, only, skipMedia, mediaOnly, directorCheck } = parseArgs(process.argv.slice(2));
+  const { category, only, region, skipMedia, mediaOnly, directorCheck } = parseArgs(process.argv.slice(2));
   const allJobs = buildJobs();
   let targetJobs = allJobs;
   if (only) targetJobs = targetJobs.filter((j) => only.has(j.key));
@@ -353,7 +365,7 @@ async function main() {
       byCat.get(j.category).push(j);
     }
     for (const [cat, items] of byCat.entries()) {
-      const m = await verifyCategoryMedia(cat, items);
+      const m = await verifyCategoryMedia(cat, items, region);
       mediaResults.push(m);
       console.log(`  [media-verify] ${cat.padEnd(10)} | status=${m.status} | truePeak=${m.truePeakDbtp} dBTP`);
     }
