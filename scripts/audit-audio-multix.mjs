@@ -173,13 +173,12 @@ function verifyClipTranscript(job, rawHeard) {
 
   if (job.category === 'words') {
     const targetWord = normalizeVi(job.rawWord);
-    const lastHeard = heardTokens[heardTokens.length - 1] || '';
-    if (lastHeard === targetWord) {
-      return { match: true, reason: 'Exact word & tone match' };
+    if (heard === targetWord) {
+      return { match: true, reason: 'Exact pure 1-word & tone match' };
     }
     return {
       match: false,
-      reason: `Expected final word "${targetWord}", blindly heard "${heard}"`,
+      reason: `Expected pure word "${targetWord}", blindly heard "${heard}"`,
     };
   }
 
@@ -343,16 +342,17 @@ async function main() {
       const job = batch[i];
       const heard = typeof arr[i] === 'string' ? arr[i] : '';
       const check = verifyClipTranscript(job, heard);
+      const expectedDisplay = job.category === 'words' ? job.rawWord : job.segments.join(' | ');
       clipResults.push({
         key: job.key,
         category: job.category,
-        expected: job.segments.join(' | '),
+        expected: expectedDisplay,
         heard,
         match: check.match,
         reason: check.reason,
       });
       if (!check.match) {
-        console.log(`  [MISMATCH] ${job.key.padEnd(20)} | expected="${job.segments.join(' | ')}" | heard="${heard}" | ${check.reason}`);
+        console.log(`  [MISMATCH] ${job.key.padEnd(20)} | expected="${expectedDisplay}" | heard="${heard}" | ${check.reason}`);
       }
     }
     console.log(`  [blind-reel ${reelNum}] checked ${Math.min(start + MICRO_REEL_SIZE, targetJobs.length)}/${targetJobs.length}`);

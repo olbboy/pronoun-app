@@ -1,79 +1,106 @@
 {
-  "auditedAt": "2026-12-20T00:51:06.707Z",
+  "auditedAt": "2026-12-20T01:32:09.415Z",
   "mode": "blind-6clip-micro-reel-diacritic-diff",
   "model": "gemini-2.5-flash",
   "clipsAudited": 6,
-  "passedCount": 5,
-  "failedCount": 1,
+  "passedCount": 4,
+  "failedCount": 2,
   "failedKeys": [
-    "words/ca-sac"
+    "tones/hoi",
+    "words/ba-huyen"
   ],
   "mediaVerify": [
+    {
+      "reelId": "letters",
+      "status": "pass",
+      "ok": true,
+      "truePeakDbtp": -7.9
+    },
+    {
+      "reelId": "tones",
+      "status": "pass",
+      "ok": true,
+      "truePeakDbtp": -3.8
+    },
     {
       "reelId": "words",
       "status": "pass",
       "ok": true,
-      "truePeakDbtp": -1.4
+      "truePeakDbtp": -5.7
+    },
+    {
+      "reelId": "spell",
+      "status": "pass",
+      "ok": true,
+      "truePeakDbtp": -3.7
     }
   ],
   "failures": [
     {
-      "key": "words/ca-sac",
-      "category": "words",
-      "expected": "tiếng cá.",
-      "heard": "tiếng bả",
+      "key": "tones/hoi",
+      "category": "tones",
+      "expected": "dấu hỏi | bờ a ba hỏi bả",
+      "heard": "dấu hỏi",
       "match": false,
-      "reason": "Expected final word \"cá\", blindly heard \"tiếng bả\""
-    }
-  ],
-  "results": [
-    {
-      "key": "words/ba",
-      "category": "words",
-      "expected": "tiếng ba.",
-      "heard": "tiếng ba",
-      "match": true,
-      "reason": "Exact word & tone match"
+      "reason": "Expected final toned word \"bả\", blindly heard \"dấu hỏi\""
     },
     {
       "key": "words/ba-huyen",
       "category": "words",
-      "expected": "tiếng bà.",
-      "heard": "tiếng bà",
-      "match": true,
-      "reason": "Exact word & tone match"
-    },
-    {
-      "key": "words/ca-sac",
-      "category": "words",
-      "expected": "tiếng cá.",
-      "heard": "tiếng bả",
+      "expected": "bà",
+      "heard": "bả",
       "match": false,
-      "reason": "Expected final word \"cá\", blindly heard \"tiếng bả\""
+      "reason": "Expected pure word \"bà\", blindly heard \"bả\""
+    }
+  ],
+  "results": [
+    {
+      "key": "letters/o",
+      "category": "letters",
+      "expected": "chữ o",
+      "heard": "chữ o",
+      "match": true,
+      "reason": "Exact match"
     },
     {
-      "key": "words/bo-huyen",
-      "category": "words",
-      "expected": "tiếng bò.",
-      "heard": "tiếng bò",
-      "match": true,
-      "reason": "Exact word & tone match"
+      "key": "tones/hoi",
+      "category": "tones",
+      "expected": "dấu hỏi | bờ a ba hỏi bả",
+      "heard": "dấu hỏi",
+      "match": false,
+      "reason": "Expected final toned word \"bả\", blindly heard \"dấu hỏi\""
     },
     {
-      "key": "words/co-hoi",
+      "key": "words/ba",
       "category": "words",
-      "expected": "tiếng cỏ.",
-      "heard": "tiếng cỏ",
+      "expected": "ba",
+      "heard": "ba",
       "match": true,
-      "reason": "Exact word & tone match"
+      "reason": "Exact pure 1-word & tone match"
     },
     {
-      "key": "words/co-huyen",
+      "key": "words/ba-huyen",
       "category": "words",
-      "expected": "tiếng cờ.",
-      "heard": "tiếng cờ",
+      "expected": "bà",
+      "heard": "bả",
+      "match": false,
+      "reason": "Expected pure word \"bà\", blindly heard \"bả\""
+    },
+    {
+      "key": "spell/bo-huyen",
+      "category": "spell",
+      "expected": "bờ o bo | huyền bò",
+      "heard": "bò",
       "match": true,
-      "reason": "Exact word & tone match"
+      "reason": "Exact spelling target \"bò\" & stutter-free"
+    },
+    {
+      "key": "spell/co-hoi",
+      "category": "spell",
+      "expected": "cờ o co | hỏi cỏ",
+      "heard": "cỏ",
+      "match": true,
+      "reason": "Exact spelling target \"cỏ\" & stutter-free"
     }
   ]
 }
