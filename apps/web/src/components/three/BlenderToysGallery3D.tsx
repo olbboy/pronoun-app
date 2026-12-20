@@ -376,7 +376,7 @@ export function BlenderToysGallery3D() {
   if (!webglReady) {
     return (
       <div className="rounded-3xl border border-amber-200 bg-amber-50/70 p-6 text-center text-sm text-amber-900">
-        Thiết bị chưa bật WebGL cho Bảo tàng Đồ Chơi 3D.
+        Thiết bị đang tắt chế độ đồ họa 3D — bé vẫn có thể học đầy đủ ở Lộ trình và Bàn Ghép Vần nhé!
       </div>
     );
   }
@@ -433,19 +433,19 @@ export function BlenderToysGallery3D() {
             onClick={() => speakToy(selectedToy)}
             className="h-full w-full cursor-grab active:cursor-grabbing"
             role="application"
-            aria-label={`Mô hình 3D Blender ${selectedToy.title} có thể xoay 360 độ`}
+            aria-label={`Mô hình 3D ${selectedToy.title} có thể xoay mọi góc`}
           />
           {loading && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/35 text-sm font-bold text-amber-200">
-              Đang tải mô hình Blender GLB...
+              Đang mở đồ chơi...
             </div>
           )}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 bg-black/25 px-5 py-3 text-xs text-slate-300">
           <span>{selectedToy.hint}</span>
-          <span className="inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-wider text-teal-200">
-            <Sparkles className="h-3 w-3" /> Kéo xoay 360° · Blender 5.2 GLB
+          <span className="inline-flex items-center gap-1 font-display text-[11px] font-bold text-teal-200">
+            <Sparkles className="h-3 w-3" /> Kéo xoay xem mọi góc
           </span>
         </div>
       </div>

@@ -1,10 +1,9 @@
 import { audioEngine } from '@/lib/audio-engine';
 import { getSpellAudioKeyForWord, spellSyllable } from '@vanvui/phonics-engine';
-import { Eye, Sparkles, Sun, Volume2 } from 'lucide-react';
+import { Sparkles, Sun, Volume2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   createRelightSurface,
-  type RelightInspectMode,
   type RelightSurfaceHandle,
 } from './paintRelightEngine';
 
@@ -100,7 +99,6 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
   const engineRef = useRef<RelightSurfaceHandle | null>(null);
 
   const [sceneId, setSceneId] = useState<RelightDioramaSpec['id']>('village');
-  const [inspectMode, setInspectMode] = useState<RelightInspectMode>('lighting');
   const [lightAngle, setLightAngle] = useState<number>(-0.32);
   const [webglOk, setWebglOk] = useState(true);
 
@@ -161,10 +159,10 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
         metal: activeScene.metal,
       })
       .then(() => {
-        engine.setInspectMode(inspectMode);
+        engine.setInspectMode('lighting');
         engine.setLight(lightAngle, 0.26);
       });
-  }, [activeScene, inspectMode, lightAngle]);
+  }, [activeScene, lightAngle]);
 
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
     const stage = stageRef.current;
@@ -208,37 +206,11 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
           })}
         </div>
 
-        {/* MengTo Folvra Surface Map Inspector (Lighting | Depth | Normals | Roughness) */}
         {!compact && (
-          <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-white/15 bg-black/30 p-1">
-            <Eye className="ml-2 mr-1 hidden h-3.5 w-3.5 text-amber-200 sm:block" />
-            {(
-              [
-                { id: 'lighting', label: 'Ánh sáng 3D' },
-                { id: 'depth', label: 'Độ sâu' },
-                { id: 'normal', label: 'Pháp tuyến' },
-                { id: 'roughness', label: 'Độ nhám' },
-              ] as const
-            ).map((m) => (
-              <button
-                key={m.id}
-                type="button"
-                onClick={() => {
-                  audioEngine.playWoodTap(480);
-                  setInspectMode(m.id);
-                  engineRef.current?.setInspectMode(m.id);
-                }}
-                aria-pressed={inspectMode === m.id}
-                className={`min-h-9 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
-                  inspectMode === m.id
-                    ? 'bg-white text-slate-950'
-                    : 'text-white/80 hover:bg-white/15'
-                }`}
-              >
-                {m.label}
-              </button>
-            ))}
-          </div>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-[11px] font-bold text-amber-200">
+            <Sun className="h-3.5 w-3.5" />
+            <span>Di chuyển tay để chiếu nắng ấm</span>
+          </span>
         )}
       </div>
 
@@ -269,8 +241,7 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
         )}
 
         {/* Interactive Glowing Vietnamese Phonetic Hotspots */}
-        {inspectMode === 'lighting' &&
-          activeScene.hotspots.map((spot) => {
+        {activeScene.hotspots.map((spot) => {
             const isSel = activeSpot.word === spot.word;
             return (
               <button

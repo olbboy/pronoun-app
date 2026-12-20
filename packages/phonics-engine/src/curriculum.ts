@@ -195,7 +195,7 @@ export const CURRICULUM_STAGES: readonly LearningStage[] = [
         order: 4,
         kind: 'review',
         sgkBadge: 'Chặng 1 · Ôn tập',
-        title: 'Ôn Tập Ma Trận Chặng 1',
+        title: 'Ôn Tập Bảng Chữ Chặng 1',
         subtitle: 'Ghép bảng c · b · d · đ với o · a · ô · ơ · e · ê',
         focusPhonemes: ['c', 'b', 'd', 'đ'],
         targetWords: ['cá', 'bò', 'dê', 'đỏ'],
@@ -215,7 +215,7 @@ export const CURRICULUM_STAGES: readonly LearningStage[] = [
     ageHint: 'Phù hợp bé 3–5 tuổi',
     accentToken: 'honey',
     guidebookSummary:
-      'Kết hợp mô hình vòng tròn thanh điệu trực quan với âm nhạc marimba giúp bé làm chủ 6 dấu thanh và nhận ra ngay quy tắc chữ k chỉ đi cùng e, ê, i.',
+      'Kết hợp mô hình vòng tròn thanh điệu trực quan với âm thanh lên xuống vui tai giúp bé làm chủ 6 dấu thanh và nhận ra ngay quy tắc chữ k chỉ đi cùng e, ê, i.',
     guidebookTips: [
       'Cho bé dùng tay vạch theo chiều dấu huyền (\\), dấu sắc (/), dấu hỏi (?) kết hợp xem Bi Nắng 3D trượt theo đường cao độ.',
       'Ở bài Ôn tập Chặng 2, chỉ cho bé thấy hàng chữ k chỉ sáng ở 3 ô e, ê, i (ke, kê, ki).',

@@ -164,7 +164,7 @@ export function buildDynamicReviewMatrix(sgk: SgkFullLesson): SynthesisMatrix {
     id: `dyn-matrix-${sgk.id}`,
     title: `Bảng Ghép Âm ${sgk.title}`,
     subtitle: `Chạm các ô ghép âm đầu đã học trong ${sgk.subtitle} để ôn đọc trơn.`,
-    sgkSource: `SGK Tập ${sgk.volume} · Bài ${sgk.lessonNumber} (${sgk.pageRange})`,
+    sgkSource: `Phần ${sgk.volume} · Bài ${sgk.lessonNumber}`,
     mode: 'onset_vowel',
     columns: vowels.map((v) => ({ key: v, label: v })),
     rows: focus.slice(0, 5).map((onset) => {

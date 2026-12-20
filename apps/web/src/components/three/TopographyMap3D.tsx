@@ -562,11 +562,11 @@ export function TopographyMap3D({ compact = false, onSelectStage }: TopographyMa
       {/* Top Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-5">
         <div>
-          <p className="font-mono text-[11px] font-medium uppercase tracking-wider text-teal-200">
-            Bản Đồ Địa Hình Sóng Âm · Chặng 1 → Chặng 6
+          <p className="font-display text-xs font-extrabold uppercase tracking-wider text-teal-200">
+            Bản Đồ 6 Chặng Hành Trình · Chặng 1 → Chặng 6
           </p>
           <p className="text-xs text-slate-300">
-            Chạm vào bất kỳ đỉnh núi hoặc mốc chặng nào để phát sóng âm địa chấn &amp; nghe vần tiêu biểu.
+            Chạm vào từng ngọn núi để nghe từ mẫu và mở chặng học nhé.
           </p>
         </div>
 
@@ -585,7 +585,7 @@ export function TopographyMap3D({ compact = false, onSelectStage }: TopographyMa
             }`}
           >
             <Layers className="h-3.5 w-3.5" />
-            <span>Địa hình 3D</span>
+            <span>Núi nổi 3D</span>
           </button>
           <button
             type="button"
@@ -601,7 +601,7 @@ export function TopographyMap3D({ compact = false, onSelectStage }: TopographyMa
             }`}
           >
             <Compass className="h-3.5 w-3.5" />
-            <span>Đường đồng mức</span>
+            <span>Bản đồ phẳng</span>
           </button>
           <Button
             type="button"
@@ -613,7 +613,7 @@ export function TopographyMap3D({ compact = false, onSelectStage }: TopographyMa
             className="min-h-9 rounded-full border border-amber-300/50 bg-amber-400/20 px-3 text-xs font-bold text-amber-200 hover:bg-amber-300 hover:text-slate-950"
           >
             <Radio className="h-3.5 w-3.5" />
-            <span>Phát sóng âm</span>
+            <span>Gợn sóng</span>
           </Button>
         </div>
       </div>
@@ -623,15 +623,15 @@ export function TopographyMap3D({ compact = false, onSelectStage }: TopographyMa
         <canvas
           ref={canvasRef}
           role="img"
-          aria-label="Bản đồ địa hình sóng âm 3D kết nối 6 chặng học đánh vần tiếng Việt"
+          aria-label="Bản đồ 6 ngọn núi kết nối 6 chặng học đánh vần tiếng Việt"
           className={`block w-full cursor-crosshair touch-pan-y ${
             compact ? 'h-[280px] sm:h-[340px]' : 'h-[340px] sm:h-[440px]'
           }`}
         />
-        <span className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#0d1924]/85 px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-teal-200">
+        <span className="pointer-events-none absolute bottom-3 left-3 rounded-lg bg-[#0d1924]/85 px-2.5 py-1 font-display text-[11px] font-bold text-teal-200">
           {mode === 'relief'
-            ? 'Địa hình nổi · 1.400 hạt sóng âm'
-            : 'Bản đồ đồng mức · Hành trình 6 chặng'}
+            ? 'Núi nổi 3D · 6 chặng học vui'
+            : 'Bản đồ phẳng · Hành trình 6 chặng'}
         </span>
       </div>
 

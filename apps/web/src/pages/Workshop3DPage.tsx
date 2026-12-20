@@ -58,29 +58,29 @@ export function Workshop3DPage() {
   return (
     <AppShell>
       <div className="space-y-6">
-        {/* Header — Editorial 3D Museum & 2.5D Parallax Showcase */}
+        {/* Header — Clean Storybook 3D World Explorer */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <Badge variant="honey">Studio 2.5D &amp; 3D · Nano Banana Parallax + Blender GLB</Badge>
+            <Badge variant="honey">Thế Giới 3D Tương Tác</Badge>
             <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-              Xưởng 3D Nghệ Thuật Vần Vui
+              Khám Phá Ngôi Làng &amp; Đồ Chơi 3D
             </h1>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Khám phá không gian 3 lớp 2.5D Parallax &amp; ánh sáng vật lý WebGL2, thuyền buồm Blender trên 8 lớp sóng biển hoàng hôn, đình làng mái đao cong và bảo tàng 6 món đồ chơi dân gian xoay 360°.
+              Dạo chơi qua làng quê mùa xuân, thuyền buồm trên biển hoàng hôn, đình làng cổ, bộ sưu tập 6 đồ chơi dân gian xoay mọi góc và góc tự tạo tranh nổi từ ảnh của bé.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <Button asChild size="sm" variant="outline" className="min-h-10 rounded-2xl">
+            <Button asChild size="sm" variant="outline" className="min-h-11 rounded-2xl">
               <Link to="/ghep-van">
                 <Box className="h-4 w-4 text-ocean" />
-                <span>Khối gỗ 3D</span>
+                <span>Bàn ghép gỗ</span>
               </Link>
             </Button>
-            <Button asChild size="sm" variant="outline" className="min-h-10 rounded-2xl">
+            <Button asChild size="sm" variant="outline" className="min-h-11 rounded-2xl">
               <Link to="/thanh-dieu">
                 <Music className="h-4 w-4 text-coral" />
-                <span>6 Đồi thanh điệu</span>
+                <span>Đồi 6 dấu thanh</span>
               </Link>
             </Button>
           </div>
@@ -102,7 +102,7 @@ export function Workshop3DPage() {
               className="min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:text-sm"
             >
               <Sparkles className="h-4 w-4 shrink-0" />
-              <span>Thế Giới 2.5D</span>
+              <span>Làng Quê</span>
             </TabsTrigger>
             <TabsTrigger
               value="ocean"
@@ -110,7 +110,7 @@ export function Workshop3DPage() {
               className="min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:text-sm"
             >
               <Waves className="h-4 w-4 shrink-0" />
-              <span>Biển Hoàng Hôn 3D</span>
+              <span>Biển Hoàng Hôn</span>
             </TabsTrigger>
             <TabsTrigger
               value="pavilion"
@@ -118,7 +118,7 @@ export function Workshop3DPage() {
               className="min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:text-sm"
             >
               <Landmark className="h-4 w-4 shrink-0" />
-              <span>Đình Làng 3D</span>
+              <span>Đình Làng</span>
             </TabsTrigger>
             <TabsTrigger
               value="toys"
@@ -126,7 +126,7 @@ export function Workshop3DPage() {
               className="min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:text-sm"
             >
               <Layers className="h-4 w-4 shrink-0" />
-              <span>Đồ Chơi 3D</span>
+              <span>Đồ Chơi</span>
             </TabsTrigger>
             <TabsTrigger
               value="studio"
@@ -134,7 +134,7 @@ export function Workshop3DPage() {
               className="col-span-2 min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:col-span-1 sm:text-sm"
             >
               <Wand2 className="h-4 w-4 shrink-0" />
-              <span>Tự Tạo 2.5D</span>
+              <span>Tạo Tranh</span>
             </TabsTrigger>
           </TabsList>
 
@@ -158,7 +158,7 @@ export function Workshop3DPage() {
                       }`}
                     >
                       <Layers className="h-3.5 w-3.5" />
-                      <span>3 Lớp 2.5D Parallax</span>
+                      <span>Cảnh nhiều lớp</span>
                     </button>
                     <button
                       type="button"
@@ -174,22 +174,22 @@ export function Workshop3DPage() {
                       }`}
                     >
                       <Sun className="h-3.5 w-3.5" />
-                      <span>Soi Ánh Sáng WebGL2</span>
+                      <span>Soi đèn nắng</span>
                     </button>
                   </div>
                   <p className="text-xs font-semibold text-muted-foreground">
                     {visualMode === 'parallax'
-                      ? 'Di chuột hoặc kéo thanh Góc nhìn để xem 3 lớp trong suốt chuyển động tách chiều sâu'
-                      : 'Di chuột để điều khiển ánh nắng vật lý quét qua bản đồ Độ sâu, Pháp tuyến và Độ nhám'}
+                      ? 'Di chuyển hoặc kéo thanh Nghiêng tranh để ngắm từng lớp cảnh chuyển động sống động'
+                      : 'Di chuyển tay để chiếu ánh nắng ấm áp qua từng góc nhỏ trong bức tranh'}
                   </p>
                 </div>
 
                 {visualMode === 'parallax' ? (
-                  <Suspense fallback={<StageLoader label="Đang dựng không gian 3 lớp 2.5D Parallax..." />}>
+                  <Suspense fallback={<StageLoader label="Đang mở cảnh làng quê nhiều lớp..." />}>
                     <ParallaxStoryStage />
                   </Suspense>
                 ) : (
-                  <Suspense fallback={<StageLoader label="Đang bật ánh sáng WebGL2 cho phòng tranh..." />}>
+                  <Suspense fallback={<StageLoader label="Đang bật ánh sáng cho phòng tranh..." />}>
                     <RelightGallery3D />
                   </Suspense>
                 )}
@@ -199,7 +199,7 @@ export function Workshop3DPage() {
 
           <TabsContent value="ocean" className="mt-0">
             {tab === 'ocean' && (
-              <Suspense fallback={<StageLoader label="Đang tạo biển hoàng hôn 8 lớp sóng & thuyền Blender 3D..." />}>
+              <Suspense fallback={<StageLoader label="Đang mở Biển Hoàng Hôn & Thuyền Buồm..." />}>
                 <OceanVoyage3D />
               </Suspense>
             )}
@@ -207,7 +207,7 @@ export function Workshop3DPage() {
 
           <TabsContent value="pavilion" className="mt-0">
             {tab === 'pavilion' && (
-              <Suspense fallback={<StageLoader label="Đang tải mô hình Đình Làng 3D Blender..." />}>
+              <Suspense fallback={<StageLoader label="Đang mở mô hình Đình Làng Cổ..." />}>
                 <PavilionDiorama3D />
               </Suspense>
             )}
@@ -215,7 +215,7 @@ export function Workshop3DPage() {
 
           <TabsContent value="toys" className="mt-0">
             {tab === 'toys' && (
-              <Suspense fallback={<StageLoader label="Đang mở Bảo tàng 6 món đồ chơi 3D Blender..." />}>
+              <Suspense fallback={<StageLoader label="Đang mở góc 6 món đồ chơi dân gian..." />}>
                 <BlenderToysGallery3D />
               </Suspense>
             )}
@@ -223,7 +223,7 @@ export function Workshop3DPage() {
 
           <TabsContent value="studio" className="mt-0">
             {tab === 'studio' && (
-              <Suspense fallback={<StageLoader label="Đang khởi động Xưởng Tự Tạo Sách Sống 2.5D..." />}>
+              <Suspense fallback={<StageLoader label="Đang mở góc Tự Tạo Tranh Nổi..." />}>
                 <BookPageStudio25D />
               </Suspense>
             )}
@@ -237,9 +237,9 @@ export function Workshop3DPage() {
             className="group flex items-center justify-between gap-3 rounded-3xl border border-coral/35 bg-coral-soft/40 p-4 shadow-craft-sm transition hover:border-coral hover:shadow-craft-md"
           >
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-coral">Sách Sống 2.5D</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-coral">Góc Tập Đọc</p>
               <p className="mt-0.5 font-display text-base font-extrabold text-foreground">
-                Trọn bộ 46 trang thơ &amp; câu đố 3 lớp
+                Thơ vui, truyện ngắn &amp; câu đố
               </p>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-coral transition group-hover:translate-x-1" />
@@ -250,9 +250,9 @@ export function Workshop3DPage() {
             className="group flex items-center justify-between gap-3 rounded-3xl border border-border/80 bg-card p-4 shadow-craft-sm transition hover:border-ocean/60 hover:shadow-craft-md"
           >
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-ocean">Bàn Ghép Vần 3D</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-ocean">Bàn Ghép Vần</p>
               <p className="mt-0.5 font-display text-base font-extrabold text-foreground">
-                Chạm khối gỗ ghép 153 vần
+                Chạm khối gỗ ghép chữ vui
               </p>
             </div>
             <ArrowRight className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:translate-x-1 group-hover:text-ocean" />
@@ -263,7 +263,7 @@ export function Workshop3DPage() {
             className="group flex items-center justify-between gap-3 rounded-3xl border border-border/80 bg-card p-4 shadow-craft-sm transition hover:border-coral/60 hover:shadow-craft-md"
           >
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-coral">6 Thanh Điệu 3D</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-coral">Đồi 6 Dấu Thanh</p>
               <p className="mt-0.5 font-display text-base font-extrabold text-foreground">
                 Bi Nắng lăn theo 6 đường dấu
               </p>
@@ -276,9 +276,9 @@ export function Workshop3DPage() {
             className="group flex items-center justify-between gap-3 rounded-3xl border border-border/80 bg-card p-4 shadow-craft-sm transition hover:border-jade/60 hover:shadow-craft-md"
           >
             <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-jade">Lộ Trình 125 Bài</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-jade">Ngôi Làng Học Vần</p>
               <p className="mt-0.5 font-display text-base font-extrabold text-foreground">
-                Bản đồ 6 chặng &amp; sóng âm 3D
+                Lộ trình 6 chặng &amp; 125 bài
               </p>
             </div>
             <Compass className="h-5 w-5 shrink-0 text-muted-foreground transition group-hover:rotate-12 group-hover:text-jade" />

@@ -20,8 +20,9 @@ import {
   type RimeCodaGroup,
   type ToneId,
 } from '@vanvui/phonics-engine';
-import { Box, Sparkles } from 'lucide-react';
+import { Box, Music, Sparkles } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 const Phonics3DStage = lazy(() =>
   import('@/components/three/Phonics3DStage').then((m) => ({ default: m.Phonics3DStage }))
@@ -33,20 +34,20 @@ const CODA_FILTERS: ReadonlyArray<{ id: 'all' | RimeCodaGroup; label: string }> 
   { id: 'all', label: 'Tất cả vần ghép' },
   { id: 'nasal_nm', label: 'Đuôi -n / -m' },
   { id: 'nasal_ngnh', label: 'Đuôi -ng / -nh' },
-  { id: 'checked', label: 'Vần khép (-c/-t/-p/-ch)' },
+  { id: 'checked', label: 'Vần đóng (-c, -t, -p, -ch)' },
   { id: 'offglide', label: 'Đuôi -i/-y/-o/-u' },
 ];
 
 const MAGIC_PRESETS = [
-  { label: 'bò (cơ bản)', onset: 'b', rime: 'o', tone: 'huyen' as ToneId },
+  { label: 'bò (dễ nhất)', onset: 'b', rime: 'o', tone: 'huyen' as ToneId },
   { label: 'c + e → kẻ!', onset: 'c', rime: 'e', tone: 'hoi' as ToneId },
   { label: 'g + ê → ghế!', onset: 'g', rime: 'ê', tone: 'sac' as ToneId },
   { label: 'iêu → yêu!', onset: null, rime: 'iêu', tone: 'ngang' as ToneId },
   { label: 'd + yêu → diều!', onset: 'd', rime: 'yêu', tone: 'huyen' as ToneId },
-  { label: 'giếng (lược i)', onset: 'gi', rime: 'iêng', tone: 'sac' as ToneId },
-  { label: 'quyển (quờ)', onset: 'qu', rime: 'uyên', tone: 'hoi' as ToneId },
-  { label: 'ngoáy (vần oay)', onset: 'ng', rime: 'oay', tone: 'sac' as ToneId },
-  { label: 'khuỷu (vần uyu)', onset: 'kh', rime: 'uyu', tone: 'hoi' as ToneId },
+  { label: 'giếng (g + iêng)', onset: 'gi', rime: 'iêng', tone: 'sac' as ToneId },
+  { label: 'quyển (qu + uyên)', onset: 'qu', rime: 'uyên', tone: 'hoi' as ToneId },
+  { label: 'ngoáy (ng + oay)', onset: 'ng', rime: 'oay', tone: 'sac' as ToneId },
+  { label: 'khuỷu (kh + uyu)', onset: 'kh', rime: 'uyu', tone: 'hoi' as ToneId },
 ];
 
 export function BlendingLabPage() {
@@ -76,27 +77,35 @@ export function BlendingLabPage() {
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <Badge variant="default">Bàn Ghép Vần Montessori 3D</Badge>
+            <Badge variant="default">Bàn Ghép Chữ Gỗ</Badge>
             <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
               Tự do ghép âm, vần và dấu thanh
             </h1>
             <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-              Chạm từng khối gỗ để xem tiếng biến hình 3D, nghe đánh vần từng nhịp và khám phá quy tắc chính tả Tiếng Việt.
+              Chạm từng khối chữ để ghép thành tiếng mới, nghe đánh vần từng nhịp và khám phá mẹo chính tả.
             </p>
           </div>
-          <Button
-            type="button"
-            variant={show3D ? 'honey' : 'outline'}
-            size="sm"
-            onClick={() => {
-              audioEngine.playWoodTap(500);
-              setShow3D((v) => !v);
-            }}
-            className="min-h-11 shrink-0 rounded-2xl"
-          >
-            <Box className="h-4 w-4" />
-            <span>{show3D ? 'Đang bật Khối Gỗ 3D' : 'Bật Khối Gỗ 3D'}</span>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button asChild size="sm" variant="outline" className="min-h-11 rounded-2xl">
+              <Link to="/thanh-dieu">
+                <Music className="h-4 w-4 text-coral" />
+                <span>Đồi 6 Dấu Thanh</span>
+              </Link>
+            </Button>
+            <Button
+              type="button"
+              variant={show3D ? 'honey' : 'outline'}
+              size="sm"
+              onClick={() => {
+                audioEngine.playWoodTap(500);
+                setShow3D((v) => !v);
+              }}
+              className="min-h-11 shrink-0 rounded-2xl"
+            >
+              <Box className="h-4 w-4" />
+              <span>{show3D ? 'Ẩn Khối Gỗ 3D' : 'Hiện Khối Gỗ 3D'}</span>
+            </Button>
+          </div>
         </div>
 
         {/* Live 3D Carved Wood Block Joinery Stage */}
@@ -201,9 +210,9 @@ export function BlendingLabPage() {
                   audioEngine.playWoodTap(360);
                   setOnset(null);
                 }}
-                className="min-h-9 rounded-xl border border-border px-3 font-display text-xs font-bold text-muted-foreground hover:bg-muted cursor-pointer"
+                className="min-h-10 rounded-xl border border-border px-3 font-display text-xs font-bold text-muted-foreground hover:bg-muted cursor-pointer"
               >
-                {onset === null ? 'Đang khuyết âm đầu' : 'Bỏ âm đầu'}
+                {onset === null ? 'Không dùng âm đầu' : 'Bỏ âm đầu'}
               </button>
             </div>
 
@@ -341,7 +350,7 @@ export function BlendingLabPage() {
 
               <TabsContent value="rare">
                 <p className="mb-2.5 text-xs font-semibold text-muted-foreground">
-                  18 vần mở rộng có âm đệm o và u:
+                  Các vần ít gặp hơn để bé khám phá thêm:
                 </p>
                 <div className="grid max-h-[380px] grid-cols-3 gap-2 overflow-y-auto pr-1 sm:grid-cols-4">
                   {rareRimes.map((r) => (

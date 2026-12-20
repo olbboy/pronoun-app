@@ -1045,7 +1045,7 @@ export function Phonics3DStage({
             )}
           >
             <Box className="h-3.5 w-3.5 text-coral" />
-            <span>Xưởng Gỗ 3D</span>
+            <span>Khối Gỗ 3D</span>
           </span>
           {autoFixedNote ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-bamboo/90 px-3 py-1 font-display text-[11px] font-bold text-white shadow-sm">
@@ -1098,7 +1098,7 @@ export function Phonics3DStage({
               className="min-h-11 rounded-2xl px-3.5 text-xs font-extrabold shadow-craft-sm"
             >
               <Eye className="h-4 w-4" />
-              <span>Xoay 360°</span>
+              <span>Xoay khối</span>
             </Button>
           </div>
         </div>

@@ -418,25 +418,25 @@ export function LivingBookPageStage({
 
   const trackBadgeLabel =
     page.sourceTrack === 'scan_decomposed'
-      ? 'Tách Tự Động từ 1 Ảnh'
+      ? 'Tranh nhiều lớp'
       : page.sourceTrack === 'modular_biome'
-        ? 'Thế Giới Bài Học 2.5D'
-        : '3 Lớp Nghệ Thuật';
+        ? 'Tranh bài học'
+        : 'Tranh nghệ thuật';
 
   return (
     <div
       className={`overflow-hidden rounded-[1.75rem] border border-border/80 bg-[#141a1d] text-white shadow-craft-lg ${className}`}
     >
-      {/* Top Controls Bar: Track Provenance + 3-Layer Inspector + Bokeh / Atmosphere / Relight */}
+      {/* Top Controls Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#182024] px-3.5 py-2.5 sm:px-4">
         <div className="flex flex-wrap items-center gap-2">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/15 px-3 py-1 text-[11px] font-extrabold text-amber-200 ring-1 ring-amber-300/30">
             <Sparkles className="h-3.5 w-3.5" />
-            <span>Trang Sách Sống 2.5D · {trackBadgeLabel}</span>
+            <span>Tranh sống động · {trackBadgeLabel}</span>
           </span>
           {calmFocusMode && (
             <span className="inline-flex items-center rounded-full bg-teal-300/15 px-2.5 py-1 text-[11px] font-bold text-teal-200">
-              Chế độ êm mắt khi tìm vần
+              Giảm chuyển động để dễ tìm chữ
             </span>
           )}
         </div>
@@ -546,7 +546,7 @@ export function LivingBookPageStage({
               : 'repeating-conic-gradient(#1c252f 0% 25%, #273340 0% 50%) 50% / 28px 28px',
         }}
         role="application"
-        aria-label={`Trang sách sống 2.5D: ${page.title}`}
+        aria-label={`Tranh sống động: ${page.title}`}
       >
         {/* PLANE 1: z-scene (Opaque / Disocclusion-Healed Background World) */}
         <div
@@ -724,7 +724,7 @@ export function LivingBookPageStage({
 
         <label className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold text-amber-100">
           <MoveHorizontal className="h-4 w-4 shrink-0 text-amber-300" />
-          <span className="whitespace-nowrap">Góc nhìn 2.5D</span>
+          <span className="whitespace-nowrap">Nghiêng tranh</span>
           <input
             type="range"
             min={-100}
@@ -732,7 +732,7 @@ export function LivingBookPageStage({
             value={sliderX}
             onChange={(e) => handleSliderChange(Number(e.target.value))}
             className="h-9 w-24 cursor-pointer accent-amber-300 sm:w-28"
-            aria-label="Di chuyển góc nhìn 3 lớp 2.5D của trang sách"
+            aria-label="Nghiêng góc nhìn tranh sống động"
           />
         </label>
       </div>

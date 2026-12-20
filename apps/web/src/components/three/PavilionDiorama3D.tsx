@@ -519,7 +519,7 @@ export function PavilionDiorama3D() {
   if (!webglReady) {
     return (
       <div className="rounded-3xl border border-amber-200 bg-amber-50/70 p-6 text-center text-sm text-amber-900">
-        Thiết bị chưa bật WebGL cho Đình Làng 3D.
+        Thiết bị đang tắt chế độ đồ họa 3D — bé vẫn có thể học đầy đủ ở Lộ trình và Bàn Ghép Vần nhé!
       </div>
     );
   }
@@ -578,15 +578,15 @@ export function PavilionDiorama3D() {
           ref={hostRef}
           className="h-full w-full cursor-grab active:cursor-grabbing"
           role="application"
-          aria-label="Mô hình Đình Làng 3D điêu khắc bằng Blender với mái ngói cong, cầu đỏ và cây hoa đào"
+          aria-label="Mô hình Đình Làng 3D với mái ngói cong, cầu đỏ và cây hoa đào"
         />
         {loading && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/45 text-sm font-bold text-amber-200 backdrop-blur-xs">
-            Đang tải Đình Làng 3D Blender...
+            Đang mở Đình Làng Cổ...
           </div>
         )}
-        <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-white/15 bg-slate-950/65 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-amber-200 backdrop-blur-md">
-          Kéo xoay 360° &amp; Phóng to · Blender 5.2 GLB + Nano Banana PBR
+        <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-white/15 bg-slate-950/65 px-3 py-1 font-display text-[11px] font-bold text-amber-200 backdrop-blur-md">
+          Kéo xoay &amp; phóng to · Chạm từ bên dưới để nghe đánh vần
         </span>
       </div>
 

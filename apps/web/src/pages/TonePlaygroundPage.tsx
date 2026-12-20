@@ -54,12 +54,12 @@ export function TonePlaygroundPage() {
     <AppShell>
       <div className="space-y-6">
         <div>
-          <Badge variant="honey">Sân Chơi 6 Thanh Điệu</Badge>
+          <Badge variant="honey">Đồi 6 Dấu Thanh</Badge>
           <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-            Nhìn thấy âm thanh lên xuống của 6 dấu thanh
+            Nghe 6 dấu thanh lên xuống thật vui
           </h1>
           <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-            Chạm từng đường cong để nghe giai điệu marimba mô phỏng cao độ và xem nghĩa của tiếng thay đổi kỳ diệu ra sao.
+            Chạm từng dấu thanh để nghe âm điệu lên xuống và xem nghĩa của tiếng thay đổi kỳ diệu thế nào nhé.
           </p>
         </div>
 

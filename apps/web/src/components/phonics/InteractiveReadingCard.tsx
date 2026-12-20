@@ -165,7 +165,7 @@ export function InteractiveReadingCard({ passage, onCompleteActivity }: Interact
             <div>
               <div className="flex flex-wrap items-center gap-2">
                 <Badge variant={passage.kind === 'riddle' ? 'honey' : 'jade'}>{kindLabel}</Badge>
-                {livingPage ? <Badge variant="default">Sách Sống 2.5D</Badge> : null}
+                {livingPage ? <Badge variant="default">Tranh sống động</Badge> : null}
               </div>
               <h2 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
                 {passage.title}

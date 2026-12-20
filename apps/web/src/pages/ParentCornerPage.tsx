@@ -1,4 +1,5 @@
 import { AppShell } from '@/components/layout/AppShell';
+import { getBuddyMeta } from '@/components/phonics/IllustrationCard';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -137,7 +138,7 @@ export function ParentCornerPage() {
       toast.success('Đã đồng bộ tiến độ gia đình thành công!');
       setSyncInput('');
     } else {
-      toast.error('Không tìm thấy Mã gia đình này trên máy chủ Cloudflare D1.');
+      toast.error('Không tìm thấy Mã gia đình này. Ba mẹ kiểm tra lại mã giúp nhé.');
     }
   }
 
@@ -196,6 +197,8 @@ export function ParentCornerPage() {
     );
   }
 
+  const buddy = getBuddyMeta(state.profile?.avatarId);
+
   return (
     <AppShell>
       <div className="space-y-6">
@@ -206,7 +209,7 @@ export function ParentCornerPage() {
               Theo dõi hành trình đánh vần của bé {state.profile?.displayName ?? ''}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Không quảng cáo · Không thu thập email/SĐT · Đồng bộ miễn phí trên Cloudflare D1.
+              Không quảng cáo · Không thu thập email/SĐT · Đồng bộ trực tuyến an toàn bằng Mã gia đình.
             </p>
           </div>
 
@@ -214,13 +217,42 @@ export function ParentCornerPage() {
             <RefreshCw className={cn('h-4 w-4', syncStatus === 'syncing' && 'animate-spin')} />
             <span>
               {syncStatus === 'synced'
-                ? 'Đã đồng bộ Cloudflare'
+                ? 'Đã đồng bộ'
                 : syncStatus === 'offline'
                   ? 'Chế độ ngoại tuyến'
                   : 'Đồng bộ ngay'}
             </span>
           </Button>
         </div>
+
+        {/* Child Profile Summary & Switcher (Previously Missing!) */}
+        <Card className="flex flex-col items-start justify-between gap-4 border border-border/80 bg-card p-4 shadow-craft-sm sm:flex-row sm:items-center sm:p-5">
+          <div className="flex items-center gap-3.5">
+            <img
+              src={buddy.image}
+              alt={buddy.name}
+              className="h-14 w-14 shrink-0 rounded-2xl object-cover outline outline-1 -outline-offset-1 outline-black/10"
+            />
+            <div>
+              <p className="font-display text-base font-extrabold text-foreground">
+                {state.profile
+                  ? `Hồ sơ đang học: Bé ${state.profile.displayName} (${state.profile.ageYears} tuổi)`
+                  : 'Chưa tạo hồ sơ riêng cho bé'}
+              </p>
+              <p className="text-xs font-semibold text-muted-foreground">
+                Bạn đồng hành: {buddy.name} · Nhịp học:{' '}
+                {state.curriculumTrack === 'sgk_full'
+                  ? 'Chuẩn bị Lớp 1 (125 bài)'
+                  : 'Làm quen 3–5 tuổi (23 bài)'}
+              </p>
+            </div>
+          </div>
+          <Button asChild variant="outline" size="sm" className="shrink-0 rounded-xl">
+            <Link to="/bat-dau">
+              {state.profile ? 'Đổi / tạo hồ sơ bé khác' : 'Tạo hồ sơ cho bé'}
+            </Link>
+          </Button>
+        </Card>
 
         {/* Mindvalley-inspired 4 KPI Stat Cards (tabular-nums, non-color-only) */}
         <div className="grid grid-cols-2 gap-3.5 lg:grid-cols-4">
@@ -342,18 +374,19 @@ export function ParentCornerPage() {
           </Card>
         </div>
 
-        {/* Mastery Heatmap: 29 Letters + 11 Digraphs (Ô 9 non-color-only encoding with level numbers) */}
+        {/* Mastery Heatmap: 29 Letters + 11 Digraphs (Clear Human Labels + Non-Color-Only Encoding) */}
         <Card>
           <CardHeader>
-            <CardTitle>Bản đồ Mức làm chủ 29 Chữ cái & 11 Phụ âm ghép</CardTitle>
+            <CardTitle>Bản đồ Mức làm chủ 29 Chữ cái &amp; 11 Phụ âm ghép</CardTitle>
             <CardDescription>
-              Mức 0: chưa luyện · Mức 1–2: đang làm quen · Mức 3–5: đã nắm chắc (hiển thị cả số mức độ lẫn màu sắc).
+              Mới (chưa học) · Quen (đang làm quen) · Thuộc (đã nắm chắc) — hiển thị rõ cả chữ lẫn màu.
             </CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="grid grid-cols-5 gap-2 sm:grid-cols-10">
               {[...LETTER_CATALOG.map((l) => l.letter), ...DIGRAPH_CATALOG.map((d) => d.digraph)].map((symbol) => {
                 const box = state.mastery[symbol]?.box ?? 0;
+                const statusLabel = box >= 3 ? 'Thuộc' : box >= 1 ? 'Quen' : 'Mới';
                 return (
                   <div
                     key={symbol}
@@ -367,7 +400,7 @@ export function ParentCornerPage() {
                     )}
                   >
                     <span className="font-display text-base font-extrabold leading-tight">{symbol}</span>
-                    <span className="text-[10px] font-bold tabular-nums">M{box}</span>
+                    <span className="text-[10px] font-bold">{statusLabel}</span>
                   </div>
                 );
               })}
@@ -465,9 +498,9 @@ export function ParentCornerPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Bảo vệ mắt, Giọng đọc & Đồng bộ Mã gia đình</CardTitle>
+              <CardTitle>Bảo vệ mắt, Giọng đọc &amp; Đồng bộ Mã gia đình</CardTitle>
               <CardDescription>
-                Cài đặt được lưu đồng bộ miễn phí trên Cloudflare D1 theo Mã gia đình ẩn danh.
+                Cài đặt được đồng bộ trực tuyến an toàn theo Mã gia đình ẩn danh, không cần đăng nhập.
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
@@ -506,7 +539,7 @@ export function ParentCornerPage() {
                       Giọng đọc Vùng miền &amp; Âm lượng riêng biệt
                     </p>
                     <p className="text-xs text-muted-foreground">
-                      Chọn giọng Miền Bắc (Ngọc Huyền 2.0) hoặc Miền Nam (Thanh Mai Pro) và chỉnh âm lượng độc lập tới 150%.
+                      Chọn giọng Miền Bắc (Cô Huyền) hoặc Miền Nam (Cô Mai) và chỉnh âm lượng độc lập tới 150%.
                     </p>
                   </div>
                   <Badge variant="bamboo">Bắc · Nam</Badge>
@@ -531,8 +564,8 @@ export function ParentCornerPage() {
                   <div className="grid grid-cols-2 gap-2">
                     {(
                       [
-                        ['north', 'Miền Bắc · Ngọc Huyền 2.0'],
-                        ['south', 'Miền Nam · Thanh Mai Pro'],
+                        ['north', 'Miền Bắc · Cô Huyền'],
+                        ['south', 'Miền Nam · Cô Mai'],
                       ] as const
                     ).map(([region, label]) => (
                       <button
@@ -596,8 +629,8 @@ export function ParentCornerPage() {
                   <div className="grid grid-cols-2 gap-2">
                     {(
                       [
-                        ['north', 'Miền Bắc · Ngọc Huyền 2.0'],
-                        ['south', 'Miền Nam · Thanh Mai Pro'],
+                        ['north', 'Miền Bắc · Cô Huyền'],
+                        ['south', 'Miền Nam · Cô Mai'],
                       ] as const
                     ).map(([region, label]) => (
                       <button
@@ -643,7 +676,7 @@ export function ParentCornerPage() {
                 </div>
 
                 <Button asChild variant="honey" size="sm" className="w-full sm:w-auto">
-                  <Link to="/kiem-dinh-am-thanh">Mở Phòng Kiểm Định &amp; Thử Giọng</Link>
+                  <Link to="/kiem-dinh-am-thanh">Nghe thử &amp; kiểm tra giọng đọc</Link>
                 </Button>
               </div>
 

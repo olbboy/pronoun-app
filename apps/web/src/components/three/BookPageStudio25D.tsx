@@ -378,10 +378,10 @@ export function BookPageStudio25D() {
           <div>
             <p className="inline-flex items-center gap-1.5 font-display text-sm font-extrabold text-coral">
               <Wand2 className="h-4 w-4" />
-              <span>Xưởng Biến Mọi Ảnh Trang Sách Thành Sách Sống 2.5D (Xử lý ngay trên máy, 100% riêng tư)</span>
+              <span>Tạo Tranh Nổi Từ Ảnh Của Bé (Xử lý ngay trên máy, hoàn toàn riêng tư)</span>
             </p>
             <p className="mt-0.5 text-xs text-muted-foreground">
-              Tải ảnh chụp hoặc tranh minh họa bất kỳ — hệ thống tự tách thành 3 lớp chiều sâu trong dưới 1 giây, gắn chữ kẹp Z2 và thêm điểm chạm đánh vần Vbee.
+              Chọn ảnh chụp hoặc tranh vẽ bất kỳ — máy tự tạo tranh nhiều lớp ngay trên thiết bị và gắn từ nghe đánh vần, không gửi ảnh ra ngoài.
             </p>
           </div>
 
@@ -423,14 +423,14 @@ export function BookPageStudio25D() {
         {/* Title, Atmosphere & Hotspot Pin Controls */}
         <div className="mt-4 grid gap-3 border-t border-border/70 pt-4 sm:grid-cols-2 lg:grid-cols-3">
           <label className="space-y-1">
-            <span className="text-xs font-bold text-muted-foreground">Tiêu đề kẹp chiều sâu (tầng Z2)</span>
+            <span className="text-xs font-bold text-muted-foreground">Tiêu đề trên tranh</span>
             <input
               type="text"
               value={pageTitle}
               maxLength={24}
               onChange={(e) => setPageTitle(e.target.value)}
               placeholder="VD: TRƯỜNG EM"
-              className="h-10 w-full rounded-xl border border-border bg-background px-3 font-display text-sm font-bold text-foreground"
+              className="h-11 w-full rounded-xl border border-border bg-background px-3 font-display text-base font-bold text-foreground"
             />
           </label>
 
@@ -474,7 +474,7 @@ export function BookPageStudio25D() {
           </div>
 
           <div className="space-y-1">
-            <span className="text-xs font-bold text-muted-foreground">Gắn thêm điểm chạm đánh vần lên tranh</span>
+            <span className="text-xs font-bold text-muted-foreground">Gắn từ nghe đánh vần lên tranh</span>
             <div className="flex flex-wrap items-center gap-1.5">
               <input
                 type="text"
@@ -482,13 +482,13 @@ export function BookPageStudio25D() {
                 maxLength={12}
                 onChange={(e) => setDraftWord(e.target.value)}
                 placeholder="Nhập tiếng..."
-                className="h-10 w-24 rounded-xl border border-border bg-background px-2.5 font-display text-sm font-bold text-foreground"
+                className="h-11 w-28 rounded-xl border border-border bg-background px-2.5 font-display text-base font-bold text-foreground"
               />
               <select
                 value={draftPlane}
                 onChange={(e) => setDraftPlane(e.target.value as 'scene' | 'mid' | 'near')}
-                aria-label="Chọn lớp độ sâu"
-                className="h-10 rounded-xl border border-border bg-background px-2 text-xs font-bold text-foreground"
+                aria-label="Chọn vị trí lớp tranh"
+                className="h-11 rounded-xl border border-border bg-background px-2 text-base font-bold text-foreground"
               >
                 <option value="scene">Nền xa</option>
                 <option value="mid">Lớp giữa</option>
@@ -531,7 +531,7 @@ export function BookPageStudio25D() {
             {layers && (
               <span className="ml-auto inline-flex items-center gap-1 text-[11px] font-bold text-bamboo-ink">
                 <Sparkles className="h-3.5 w-3.5" />
-                Tách 3 lớp xong trong {layers.processingMs}ms
+                Đã tạo tranh nổi sẵn sàng
               </span>
             )}
           </div>
@@ -544,11 +544,11 @@ export function BookPageStudio25D() {
         </div>
       )}
 
-      {/* Live 2.5D Preview (with optional Click-to-Pin overlay) */}
+      {/* Live Preview (with optional Click-to-Pin overlay) */}
       <div className="relative">
         {busy || !liveManifest ? (
           <div className="flex aspect-[16/9] items-center justify-center rounded-[1.75rem] border border-border bg-card text-sm font-bold text-muted-foreground">
-            Đang tách ảnh thành 3 lớp chiều sâu 2.5D...
+            Đang tạo tranh nhiều lớp...
           </div>
         ) : (
           <div className="relative">

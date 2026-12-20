@@ -19,8 +19,8 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const WEEK_FILTERS = [
-  { id: 'all', label: 'Tất cả (38)' },
-  { id: 'living25d', label: `Sách Sống 2.5D` },
+  { id: 'all', label: 'Tất cả' },
+  { id: 'living25d', label: 'Tranh sống động' },
   { id: '27', label: 'Chủ đề 1' },
   { id: '28', label: 'Chủ đề 2' },
   { id: '29', label: 'Chủ đề 3' },
@@ -79,16 +79,16 @@ export function ReadingCornerPage() {
         {/* Editorial Heritage Header */}
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <Badge variant="jade">Thư viện Đánh Vần & Đọc Trơn Vần Vui</Badge>
+            <Badge variant="jade">Góc Đọc Thơ &amp; Giải Đố</Badge>
             <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-              Thư Viện 36 Bài Tập Đọc, 8 Câu Đố & Chính Tả
+              Thư Viện Tập Đọc, Câu Đố &amp; Chính Tả
             </h1>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
-              Đầy đủ 36 bài tập đọc theo 7 chủ đề, 8 câu đố dân gian, 6 bộ chính tả điền chữ và 4 bảng tổng ôn vần. Chạm từng tiếng để nghe đánh vần chuẩn Bắc – Nam.
+              Đọc thơ vui, giải câu đố dân gian và chơi điền chữ chính tả. Chạm vào bất kỳ tiếng nào để nghe đánh vần chuẩn Bắc – Nam.
             </p>
           </div>
 
-          <Button asChild variant="bamboo" size="default" className="shrink-0">
+          <Button asChild variant="bamboo" size="default" className="shrink-0 rounded-2xl">
             <Link to="/hoc?track=sgk_full">
               <span>Mở đủ 125 bài học</span>
               <ArrowRight className="h-4 w-4" />
@@ -135,9 +135,11 @@ export function ReadingCornerPage() {
                         : 'border border-border bg-card text-muted-foreground hover:bg-muted hover:text-foreground'
                     )}
                   >
-                    {wf.id === 'living25d'
-                      ? `Sách Sống 2.5D (${readingList.filter((p) => Boolean(getLivingBookPage(p.id))).length})`
-                      : wf.label}
+                    {wf.id === 'all'
+                      ? `Tất cả (${readingList.length})`
+                      : wf.id === 'living25d'
+                        ? `Tranh sống động (${readingList.filter((p) => Boolean(getLivingBookPage(p.id))).length})`
+                        : wf.label}
                   </button>
                 ))}
               </div>
@@ -149,7 +151,7 @@ export function ReadingCornerPage() {
                   onChange={(e) => setSearchText(e.target.value)}
                   placeholder="Tìm tên bài đọc..."
                   aria-label="Tìm kiếm bài tập đọc"
-                  className="h-11 rounded-xl bg-card pl-9 text-sm font-semibold"
+                  className="h-11 rounded-xl bg-card pl-9 text-base font-semibold"
                 />
               </div>
             </div>
@@ -198,7 +200,7 @@ export function ReadingCornerPage() {
                               active ? 'bg-amber-300 text-slate-950' : 'bg-coral-soft text-coral-ink'
                             )}
                           >
-                            2.5D
+                            Nổi
                           </span>
                         ) : null}
                         <span
@@ -242,7 +244,7 @@ export function ReadingCornerPage() {
                     <span>{r.title}</span>
                     {getLivingBookPage(r.id) ? (
                       <span className="rounded-md bg-coral-soft px-1.5 py-0.5 text-[10px] font-extrabold text-coral-ink">
-                        2.5D
+                        Tranh nổi
                       </span>
                     ) : null}
                   </button>
@@ -293,7 +295,7 @@ export function ReadingCornerPage() {
                     : m.id === 'matrix-tap1-bai22'
                       ? 'Bảng 2 · Quy tắc bạn k'
                       : m.id === 'matrix-tap1-bai79'
-                        ? 'Bảng 3 · Ma trận 11×7 vần'
+                        ? 'Bảng 3 · Bảng ghép vần tổng hợp'
                         : 'Bảng 4 · Vần đôi iê / yê';
                 return (
                   <button

@@ -136,7 +136,7 @@ export function OnboardingPage() {
                     Ai đang đồng hành cùng bé?
                   </h1>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Giúp Vần Vui chuẩn bị gợi ý sư phạm phù hợp nhất.
+                    Miễn phí · Không quảng cáo · Không cần tài khoản.
                   </p>
                 </div>
               </div>
@@ -258,7 +258,7 @@ export function OnboardingPage() {
                   Chọn bạn đồng hành cho bé {displayName.trim() || 'yêu'}
                 </h1>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Bạn thú nhỏ sẽ đi cùng bé qua cả 5 chặng đánh vần.
+                  Bạn thú nhỏ sẽ đi cùng bé qua cả 6 chặng học vui.
                 </p>
               </div>
 

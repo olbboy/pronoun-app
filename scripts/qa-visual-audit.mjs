@@ -236,29 +236,29 @@ async function verifyFullStackD1Integration(apiBase) {
 }
 
 const ROUTES = [
-  { slug: 'landing', path: '/', viewports: [[375, 812], [390, 844], [768, 1024], [1440, 900]] },
-  { slug: 'onboarding', path: '/bat-dau', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'learning-map', path: '/hoc', viewports: [[375, 812], [768, 1024], [1440, 900]] },
-  { slug: 'learning-map-sgk', path: '/hoc?track=sgk_full', viewports: [[375, 812], [768, 1024], [1440, 900]] },
-  { slug: 'workshop-parallax', path: '/xuong-3d', viewports: [[375, 812], [768, 1024], [1440, 900]] },
-  { slug: 'workshop-ocean', path: '/xuong-3d', clickSelector: '[data-testid="tab-ocean"]', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'workshop-pavilion', path: '/xuong-3d', clickSelector: '[data-testid="tab-pavilion"]', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'workshop-toys', path: '/xuong-3d', clickSelector: '[data-testid="tab-toys"]', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'workshop-studio', path: '/xuong-3d', clickSelector: '[data-testid="tab-studio"]', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'reading-corner', path: '/tap-doc', viewports: [[375, 812], [768, 1024], [1440, 900]] },
-  { slug: 'reading-td02-trackA', path: '/tap-doc', clickSelector: '[data-testid="reading-td-02"]', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'reading-trang-sang', path: '/tap-doc', clickSelector: '[data-testid="reading-trang-sang"]', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'reading-riddles', path: '/tap-doc', clickSelector: '[data-testid="tab-riddles"]', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'lesson-stage-1-1', path: '/bai-hoc/stage-1-1', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'lesson-stage-5-4', path: '/bai-hoc/stage-5-4', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'lesson-stage-1-review', path: '/bai-hoc/stage-1-review', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'lesson-stage-6-1', path: '/bai-hoc/stage-6-1', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'lesson-sgk-096', path: '/bai-hoc/sgk-096', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'lesson-sgk-121', path: '/bai-hoc/sgk-121', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'blending-lab', path: '/ghep-van', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'tone-playground', path: '/thanh-dieu', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'letter-garden', path: '/kho-chu', viewports: [[375, 812], [1440, 900]] },
-  { slug: 'parent-corner', path: '/phu-huynh', viewports: [[375, 812], [1440, 900]] },
+  { slug: 'landing', path: '/', viewports: [[375, 812], [390, 844], [768, 1024], [820, 1180], [1024, 768], [1440, 900]] },
+  { slug: 'onboarding', path: '/bat-dau', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'learning-map', path: '/hoc', viewports: [[375, 812], [390, 844], [768, 1024], [820, 1180], [1024, 768], [1440, 900]] },
+  { slug: 'learning-map-sgk', path: '/hoc?track=sgk_full', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'workshop-parallax', path: '/xuong-3d', viewports: [[390, 844], [820, 1180], [1024, 768], [1440, 900]] },
+  { slug: 'workshop-ocean', path: '/xuong-3d', clickSelector: '[data-testid="tab-ocean"]', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'workshop-pavilion', path: '/xuong-3d', clickSelector: '[data-testid="tab-pavilion"]', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'workshop-toys', path: '/xuong-3d', clickSelector: '[data-testid="tab-toys"]', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'workshop-studio', path: '/xuong-3d', clickSelector: '[data-testid="tab-studio"]', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'reading-corner', path: '/tap-doc', viewports: [[390, 844], [820, 1180], [1024, 768], [1440, 900]] },
+  { slug: 'reading-td02-trackA', path: '/tap-doc', clickSelector: '[data-testid="reading-td-02"]', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'reading-trang-sang', path: '/tap-doc', clickSelector: '[data-testid="reading-trang-sang"]', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'reading-riddles', path: '/tap-doc', clickSelector: '[data-testid="tab-riddles"]', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'lesson-stage-1-1', path: '/bai-hoc/stage-1-1', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'lesson-stage-5-4', path: '/bai-hoc/stage-5-4', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'lesson-stage-1-review', path: '/bai-hoc/stage-1-review', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'lesson-stage-6-1', path: '/bai-hoc/stage-6-1', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'lesson-sgk-096', path: '/bai-hoc/sgk-096', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'lesson-sgk-121', path: '/bai-hoc/sgk-121', viewports: [[390, 844], [1440, 900]] },
+  { slug: 'blending-lab', path: '/ghep-van', viewports: [[390, 844], [820, 1180], [1024, 768], [1440, 900]] },
+  { slug: 'tone-playground', path: '/thanh-dieu', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'letter-garden', path: '/kho-chu', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'parent-corner', path: '/phu-huynh', viewports: [[390, 844], [820, 1180], [1440, 900]] },
 ];
 
 async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, seedScript, clickSelector = null) {
@@ -362,8 +362,20 @@ async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, se
         const h1Text = h1 ? h1.innerText.trim().slice(0, 60) : '';
 
         const bodyText = document.body.innerText || '';
-        const forbiddenRe = /\\b(SGK|GDPT|1990|1996|2018|#p=19|thuongmaitruongxua|Kết nối tri thức|Bộ GD)\\b|tr\\.\\s*\\d+/gi;
+        const forbiddenRe = /\\b(SGK|GDPT|1990|1996|2018|#p=19|thuongmaitruongxua|Kết nối tri thức|Bộ GD|Blender|Nano Banana|WebGL2?|Parallax|2\\.5D|GLB|PBR|Gerstner|Vbee|Cloudflare|Playpen Sans|Andika|marimba)\\b|tầng Z2|khuyết âm đầu|sóng âm địa chấn|tr\\.\\s*\\d+/gi;
         const sourceLeaks = [...bodyText.matchAll(forbiddenRe)].map((m) => m[0]).slice(0, 8);
+
+        const smallInputs = [...document.querySelectorAll('input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea')]
+          .filter((el) => {
+            const cs = getComputedStyle(el);
+            if (cs.display === 'none' || cs.visibility === 'hidden') return false;
+            return parseFloat(cs.fontSize) < 16;
+          })
+          .map((el) => ({
+            tag: el.tagName.toLowerCase(),
+            fontSize: getComputedStyle(el).fontSize,
+            placeholder: el.getAttribute('placeholder') || el.getAttribute('aria-label') || '',
+          }));
 
         const canvases = [...document.querySelectorAll('canvas')].map((c) => ({
           cssW: Math.round(c.clientWidth),
@@ -381,6 +393,7 @@ async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, se
           totalImgs: imgs.length,
           brokenImgs,
           smallTargets,
+          smallInputs,
           sourceLeaks,
           canvases,
         };
@@ -482,13 +495,14 @@ async function main() {
           res.consoleErrors.length > 0 ||
           res.failedRequests.length > 0 ||
           res.smallTargets.length > 0 ||
+          (res.smallInputs && res.smallInputs.length > 0) ||
           (res.sourceLeaks && res.sourceLeaks.length > 0);
 
         report.results.push({ route: route.path, viewport: `${w}x${h}`, ...res });
         const statusIcon = hasError ? '❌' : '✅';
         const canvasTag = res.canvases?.length ? ` gl=${res.canvases[0].bufW}x${res.canvases[0].bufH}` : '';
         console.log(
-          `${statusIcon} ${route.path.padEnd(20)} ${`${w}x${h}`.padEnd(10)} overflow=${res.overflowPx}px imgs=${res.totalImgs} broken=${res.brokenImgs.length} smallTargets=${res.smallTargets.length} leaks=${res.sourceLeaks?.length ?? 0} netErr=${res.failedRequests.length}${canvasTag} fonts=[${res.loadedFonts.join(',')}]`
+          `${statusIcon} ${route.path.padEnd(20)} ${`${w}x${h}`.padEnd(10)} overflow=${res.overflowPx}px imgs=${res.totalImgs} broken=${res.brokenImgs.length} smallTargets=${res.smallTargets.length} smallInputs=${res.smallInputs?.length ?? 0} leaks=${res.sourceLeaks?.length ?? 0} netErr=${res.failedRequests.length}${canvasTag} fonts=[${res.loadedFonts.join(',')}]`
         );
 
         if (hasError) {
@@ -498,6 +512,7 @@ async function main() {
             overflowPx: res.overflowPx,
             brokenImgs: res.brokenImgs,
             smallTargets: res.smallTargets,
+            smallInputs: res.smallInputs,
             sourceLeaks: res.sourceLeaks,
             consoleErrors: res.consoleErrors,
             failedRequests: res.failedRequests,

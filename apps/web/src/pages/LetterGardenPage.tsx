@@ -17,7 +17,7 @@ import {
   type DigraphEntry,
   type LetterEntry,
 } from '@vanvui/phonics-engine';
-import { Box, Volume2 } from 'lucide-react';
+import { Box, Music, Volume2 } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -64,32 +64,40 @@ export function LetterGardenPage() {
       <div className="space-y-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
-            <Badge variant="ocean">Kho Chữ & 153 Vần Tiếng Việt</Badge>
+            <Badge variant="ocean">Vườn Chữ &amp; Vần Tiếng Việt</Badge>
             <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
-              29 chữ cái, 11 phụ âm ghép & {RIME_CATALOG.length} vần
+              Vườn 29 chữ cái, 11 âm ghép &amp; vần
             </h1>
             <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-              Đối chiếu Chữ in thường – Chữ in hoa và chạm từng thẻ để nghe phát âm rõ ràng, chuẩn mực.
+              Chạm từng thẻ để nghe đọc chuẩn, tập tô nét chữ và xem chữ in hoa trên khối gỗ xoay.
             </p>
           </div>
 
-          <Button asChild variant="default" size="default">
-            <Link to="/hoc">Luyện theo lộ trình</Link>
-          </Button>
+          <div className="flex flex-wrap items-center gap-2">
+            <Button asChild variant="outline" size="default" className="rounded-2xl">
+              <Link to="/thanh-dieu">
+                <Music className="h-4 w-4 text-coral" />
+                <span>Đồi 6 Dấu Thanh</span>
+              </Link>
+            </Button>
+            <Button asChild variant="default" size="default" className="rounded-2xl">
+              <Link to="/hoc">Về Ngôi Làng</Link>
+            </Button>
+          </div>
         </div>
 
-        {/* Interactive 3D Carved Wood Block Inspector (Front = Lowercase, Back = Uppercase on 360° Spin!) */}
+        {/* Interactive 3D Carved Wood Block Inspector */}
         <div className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <span className="inline-flex items-center gap-1.5 font-display text-xs font-extrabold text-muted-foreground">
               <Box className="h-4 w-4 text-coral" />
-              <span>Khối gỗ 3D đang xem: “{showcaseBlock.text}” (xoay 360° xem mặt chữ hoa “{showcaseBlock.backText}”)</span>
+              <span>Khối chữ đang xem: “{showcaseBlock.text}” · Bấm Xoay khối để xem mặt chữ hoa “{showcaseBlock.backText}”</span>
             </span>
           </div>
           <Suspense
             fallback={
               <div className="flex h-[240px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground">
-                Đang dựng khối chữ gỗ 3D...
+                Đang mở khối chữ gỗ...
               </div>
             }
           >
@@ -103,7 +111,7 @@ export function LetterGardenPage() {
                 subText: showcaseBlock.subText,
                 palette: showcaseBlock.palette,
               }}
-              meaningHint={`Chạm khối gỗ “${showcaseBlock.text}” hoặc bấm Xoay 360° để xem mặt chữ hoa “${showcaseBlock.backText}”!`}
+              meaningHint={`Chạm khối gỗ “${showcaseBlock.text}” hoặc bấm Xoay khối để xem mặt chữ hoa “${showcaseBlock.backText}”!`}
               heightClassName="h-[240px] sm:h-[280px]"
               onBlockTap={() => {
                 audioEngine.playWoodTap(520);

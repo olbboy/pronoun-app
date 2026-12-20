@@ -285,8 +285,8 @@ export function LessonPage() {
 
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
-      {/* Mobbin Duolingo Single-Question Header: X exit + Segmented Progress + Speaker */}
-      <header className="sticky top-0 z-20 border-b border-border/70 bg-background/94 backdrop-blur-md">
+      {/* Single-Question Header: X exit + Segmented Progress */}
+      <header className="sticky top-0 z-20 border-b border-border/70 bg-background/94 pt-[env(safe-area-inset-top)] backdrop-blur-md">
         <div className="mx-auto flex h-16 max-w-3xl items-center gap-3 px-4 sm:px-6">
           <Button
             type="button"
@@ -346,9 +346,9 @@ export function LessonPage() {
         ) : current?.kind === 'matrix_review' ? (
           <div className="space-y-6">
             <div className="text-center">
-              <Badge variant="ocean">Ôn Tập Bảng Ghép</Badge>
+              <Badge variant="ocean">Bảng Ghép Vần</Badge>
               <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
-                Chạm tối thiểu {current.minExplorations} ô chữ trong bảng để ôn ghép âm nhé!
+                Bé chạm {current.minExplorations} ô chữ trong bảng để nghe ghép tiếng nhé!
               </h1>
             </div>
 
@@ -671,7 +671,7 @@ export function LessonPage() {
           </div>
         ) : current?.kind === 'word_story' ? (
           <div className="space-y-6 text-center">
-            <Badge variant="plum">Bước 5 · Truyện Tranh Từ Vựng 2.5D</Badge>
+            <Badge variant="plum">Bước 5 · Tranh Từ Vựng Sống Động</Badge>
 
             <Card className="mx-auto max-w-2xl overflow-hidden p-4 sm:p-6">
               <Suspense

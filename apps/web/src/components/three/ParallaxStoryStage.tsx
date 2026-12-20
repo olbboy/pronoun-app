@@ -412,7 +412,7 @@ export function ParallaxStoryStage({
               : 'repeating-conic-gradient(#1c252f 0% 25%, #273340 0% 50%) 50% / 28px 28px',
         }}
         role="application"
-        aria-label={`${activeScene.title} — Không gian 3 lớp 2.5D Parallax tương tác`}
+        aria-label={`${activeScene.title} — Không gian tranh nhiều lớp tương tác`}
       >
         {/* PLANE 1: z-scene (Opaque Background World) */}
         <div
@@ -557,7 +557,7 @@ export function ParallaxStoryStage({
               </span>
               <span className="text-xs font-bold text-white/75">({activeSpot.label})</span>
               <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2 py-0.5 text-[10px] font-bold text-teal-200">
-                <Sparkles className="h-3 w-3" /> 3 Lớp 2.5D Parallax
+                <Sparkles className="h-3 w-3" /> Tranh nhiều lớp
               </span>
             </div>
             <p className="truncate text-xs text-slate-300">{activeSpot.hint}</p>
@@ -566,7 +566,7 @@ export function ParallaxStoryStage({
 
         <label className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/5 px-3 py-1 text-xs font-bold text-amber-100">
           <MoveHorizontal className="h-4 w-4 shrink-0 text-amber-300" />
-          <span className="whitespace-nowrap">Góc nhìn 2.5D</span>
+          <span className="whitespace-nowrap">Nghiêng tranh</span>
           <input
             type="range"
             min={-100}
@@ -574,7 +574,7 @@ export function ParallaxStoryStage({
             value={sliderX}
             onChange={(e) => handleSliderChange(Number(e.target.value))}
             className="h-9 w-24 cursor-pointer accent-amber-300 sm:w-28"
-            aria-label="Di chuyển góc nhìn 3 lớp 2.5D Parallax"
+            aria-label="Nghiêng góc nhìn tranh nhiều lớp"
           />
         </label>
       </div>

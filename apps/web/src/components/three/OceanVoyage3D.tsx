@@ -26,7 +26,7 @@ interface SeaWordItem {
 const SEA_WORDS: readonly SeaWordItem[] = [
   { word: 'thuyền', label: 'Thuyền gỗ', hint: 'Thuyền gỗ đánh vần rẽ sóng ra khơi.', view: 'wide' },
   { word: 'buồm', label: 'Cánh buồm', hint: 'Hai cánh buồm căng gió hoàng hôn.', view: 'bow' },
-  { word: 'sóng', label: 'Sóng biển', hint: '8 lớp sóng biển lấp lánh ánh mặt trời.', view: 'wide' },
+  { word: 'sóng', label: 'Sóng biển', hint: 'Sóng biển lấp lánh ánh mặt trời hoàng hôn.', view: 'wide' },
   { word: 'biển', label: 'Biển rộng', hint: 'Mặt biển mênh mông nối liền chân trời.', view: 'wide' },
   { word: 'đèn', label: 'Đèn lái', hint: 'Đèn lồng ấm áp chiếu sáng khoang thuyền.', view: 'lantern' },
   { word: 'gió', label: 'Gió chiều', hint: 'Gió biển mát rượi đẩy thuyền lướt êm.', view: 'bow' },
@@ -468,7 +468,7 @@ export function OceanVoyage3D() {
   if (!webglReady) {
     return (
       <div className="rounded-3xl border border-amber-200 bg-amber-50/70 p-6 text-center text-sm text-amber-900">
-        Thiết bị chưa bật WebGL2 cho Biển Hoàng Hôn 3D.
+        Thiết bị đang tắt chế độ đồ họa 3D — bé vẫn có thể học đầy đủ ở Lộ trình và Bàn Ghép Vần nhé!
       </div>
     );
   }
@@ -535,15 +535,15 @@ export function OceanVoyage3D() {
           ref={hostRef}
           className="h-full w-full cursor-grab active:cursor-grabbing"
           role="application"
-          aria-label="Thuyền gỗ Blender 3D lướt trên biển hoàng hôn 8 lớp sóng Gerstner"
+          aria-label="Thuyền gỗ 3D lướt trên biển hoàng hôn"
         />
         {loading && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-slate-950/45 text-sm font-bold text-amber-200 backdrop-blur-xs">
-            Đang tải mô hình Thuyền Buồm Blender 3D...
+            Đang mở Thuyền Buồm Biển Hoàng Hôn...
           </div>
         )}
-        <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-white/15 bg-slate-950/65 px-3 py-1 font-mono text-[10px] uppercase tracking-wider text-amber-200 backdrop-blur-md">
-          Kéo xoay 360° · 8 Sóng Gerstner + Thuyền Blender GLB
+        <span className="pointer-events-none absolute bottom-3 left-3 rounded-full border border-white/15 bg-slate-950/65 px-3 py-1 font-display text-[11px] font-bold text-amber-200 backdrop-blur-md">
+          Kéo xoay quanh thuyền · Chạm từ bên dưới để nghe đánh vần
         </span>
       </div>
 
