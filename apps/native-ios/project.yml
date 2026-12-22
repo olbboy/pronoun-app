@@ -1,0 +1,72 @@
+# Xcode project of the native app, generated with XcodeGen:  pnpm native:project
+name: VanVui
+options:
+  bundleIdPrefix: vn.vanvui
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: false
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+packages:
+  VanVuiCore:
+    path: Packages/VanVuiCore
+targets:
+  VanVui:
+    type: application
+    platform: iOS
+    sources:
+      - path: VanVui
+        excludes:
+          - Info.plist
+      # Sound, pictures and painted scenes have one home: the web app's public folder.
+      - path: ../web/public/audio
+        type: folder
+        buildPhase: resources
+      # Sentences only this app says, recorded by scripts/generate-spoken-lines.mjs.
+      - path: Lines
+        type: folder
+        buildPhase: resources
+      - path: ../web/public/illustrations
+        type: folder
+        buildPhase: resources
+      - path: ../web/public/3d/parallax
+        type: folder
+        buildPhase: resources
+      - path: ../web/public/3d/relight
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - package: VanVuiCore
+    info:
+      path: VanVui/Info.plist
+      properties:
+        CFBundleDisplayName: Vần Vui
+        CFBundleDevelopmentRegion: vi
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: vn.vanvui.native
+        PRODUCT_NAME: VanVui
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic

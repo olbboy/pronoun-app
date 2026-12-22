@@ -1,0 +1,8 @@
+# Sinh từ project.yml bằng `pnpm native:project`
+VanVui.xcodeproj/
+
+# Swift Package Manager và Xcode
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
