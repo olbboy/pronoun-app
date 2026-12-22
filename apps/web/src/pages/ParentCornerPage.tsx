@@ -1,4 +1,5 @@
 import { AppShell } from '@/components/layout/AppShell';
+import { isParentUnlocked, ParentGateChallenge } from '@/components/layout/ParentGateChallenge';
 import { getBuddyMeta } from '@/components/phonics/IllustrationCard';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
@@ -9,6 +10,7 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { audioEngine } from '@/lib/audio-engine';
+import { apiConfig, platform } from '@/lib/platform';
 import { useAppStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
 import {
@@ -25,6 +27,7 @@ import {
   Flame,
   Plus,
   RefreshCw,
+  ShieldCheck,
   Star,
   Trash2,
   Volume2,
@@ -57,16 +60,7 @@ export function ParentCornerPage() {
   const [newSentence, setNewSentence] = useState('');
   const [syncInput, setSyncInput] = useState('');
   const [copied, setCopied] = useState(false);
-  const [unlocked, setUnlocked] = useState<boolean>(() => {
-    try {
-      return window.sessionStorage.getItem('vanvui_parent_unlocked') === '1';
-    } catch {
-      return false;
-    }
-  });
-  const [gateAnswer, setGateAnswer] = useState('');
-  const [gateError, setGateError] = useState('');
-  const gateChallenge = useMemo(() => ({ a: 7, b: 5 }), []);
+  const [unlocked, setUnlocked] = useState<boolean>(isParentUnlocked);
 
   const livePreview = useMemo(() => {
     const trimmed = newWord.trim();
@@ -145,52 +139,13 @@ export function ParentCornerPage() {
   if (!unlocked) {
     return (
       <AppShell>
-        <div className="mx-auto max-w-md py-8">
-          <Card className="p-6 sm:p-8">
+        <div className="mx-auto max-w-md py-8 short:max-w-2xl short:py-2">
+          <Card className="p-6 sm:p-8 short:p-5">
             <Badge variant="ocean">Cổng Ba Mẹ</Badge>
-            <h1 className="mt-2 font-display text-2xl font-extrabold text-foreground">
-              Xác nhận người lớn
+            <h1 className="mb-3 mt-2 font-display text-2xl font-extrabold text-foreground">
+              Dành cho người lớn
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground">
-              Để tránh bé vô tình đổi cài đặt, ba mẹ giải phép tính nhỏ bên dưới nhé.
-            </p>
-            <div className="mt-4 rounded-2xl bg-muted/70 p-4 text-center">
-              <p className="font-display text-3xl font-extrabold tabular-nums text-foreground">
-                {gateChallenge.a} + {gateChallenge.b} = ?
-              </p>
-            </div>
-            <form
-              className="mt-4 space-y-3"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (Number(gateAnswer.trim()) === gateChallenge.a + gateChallenge.b) {
-                  try {
-                    window.sessionStorage.setItem('vanvui_parent_unlocked', '1');
-                  } catch {
-                    // ignore
-                  }
-                  setUnlocked(true);
-                } else {
-                  setGateError('Kết quả chưa đúng, ba mẹ thử lại nhé.');
-                }
-              }}
-            >
-              <Input
-                type="number"
-                inputMode="numeric"
-                placeholder="Nhập kết quả..."
-                value={gateAnswer}
-                onChange={(e) => {
-                  setGateAnswer(e.target.value);
-                  setGateError('');
-                }}
-                aria-label="Đáp án mở Góc Ba Mẹ"
-              />
-              {gateError ? <p className="text-sm font-semibold text-coral-ink">{gateError}</p> : null}
-              <Button type="submit" variant="ocean" size="lg" className="w-full">
-                Mở Góc Ba Mẹ
-              </Button>
-            </form>
+            <ParentGateChallenge onPassed={() => setUnlocked(true)} />
           </Card>
         </div>
       </AppShell>
@@ -205,24 +160,28 @@ export function ParentCornerPage() {
         <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
           <div>
             <Badge variant="ocean">Góc Ba Mẹ · Đã mở khóa</Badge>
-            <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground">
+            <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground short:mt-1 short:text-xl">
               Theo dõi hành trình đánh vần của bé {state.profile?.displayName ?? ''}
             </h1>
             <p className="mt-1 text-sm text-muted-foreground">
-              Không quảng cáo · Không thu thập email/SĐT · Đồng bộ trực tuyến an toàn bằng Mã gia đình.
+              {apiConfig.syncAvailable
+                ? 'Không quảng cáo · Không thu thập email/SĐT · Đồng bộ trực tuyến an toàn bằng Mã gia đình.'
+                : 'Không quảng cáo · Không cần tài khoản · Mọi tiến độ của bé chỉ lưu trên máy này.'}
             </p>
           </div>
 
-          <Button type="button" variant="outline" size="sm" onClick={() => void flushSync()}>
-            <RefreshCw className={cn('h-4 w-4', syncStatus === 'syncing' && 'animate-spin')} />
-            <span>
-              {syncStatus === 'synced'
-                ? 'Đã đồng bộ'
-                : syncStatus === 'offline'
-                  ? 'Chế độ ngoại tuyến'
-                  : 'Đồng bộ ngay'}
-            </span>
-          </Button>
+          {apiConfig.syncAvailable ? (
+            <Button type="button" variant="outline" size="sm" onClick={() => void flushSync()}>
+              <RefreshCw className={cn('h-4 w-4', syncStatus === 'syncing' && 'animate-spin')} />
+              <span>
+                {syncStatus === 'synced'
+                  ? 'Đã đồng bộ'
+                  : syncStatus === 'offline'
+                    ? 'Chế độ ngoại tuyến'
+                    : 'Đồng bộ ngay'}
+              </span>
+            </Button>
+          ) : null}
         </div>
 
         {/* Child Profile Summary & Switcher (Previously Missing!) */}
@@ -498,9 +457,15 @@ export function ParentCornerPage() {
 
           <Card>
             <CardHeader>
-              <CardTitle>Bảo vệ mắt, Giọng đọc &amp; Đồng bộ Mã gia đình</CardTitle>
+              <CardTitle>
+                {apiConfig.syncAvailable
+                  ? 'Bảo vệ mắt, Giọng đọc & Đồng bộ Mã gia đình'
+                  : 'Bảo vệ mắt & Giọng đọc'}
+              </CardTitle>
               <CardDescription>
-                Cài đặt được đồng bộ trực tuyến an toàn theo Mã gia đình ẩn danh, không cần đăng nhập.
+                {apiConfig.syncAvailable
+                  ? 'Cài đặt được đồng bộ trực tuyến an toàn theo Mã gia đình ẩn danh, không cần đăng nhập.'
+                  : 'Cài đặt có hiệu lực ngay và được lưu trên máy này.'}
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-5">
@@ -675,9 +640,12 @@ export function ParentCornerPage() {
                   </div>
                 </div>
 
-                <Button asChild variant="honey" size="sm" className="w-full sm:w-auto">
-                  <Link to="/kiem-dinh-am-thanh">Nghe thử &amp; kiểm tra giọng đọc</Link>
-                </Button>
+                {/* The voice audit bench is an internal web tool; its route does not exist in the app shell. */}
+                {platform.isNative ? null : (
+                  <Button asChild variant="honey" size="sm" className="w-full sm:w-auto">
+                    <Link to="/kiem-dinh-am-thanh">Nghe thử &amp; kiểm tra giọng đọc</Link>
+                  </Button>
+                )}
               </div>
 
               {/* Voice speed */}
@@ -713,35 +681,48 @@ export function ParentCornerPage() {
                 />
               </div>
 
-              {/* Family Sync Code */}
-              <div className="rounded-2xl border border-ocean/25 bg-ocean-soft/50 p-4">
-                <div className="flex flex-wrap items-center justify-between gap-3">
+              {/* Family Sync Code — or, in a build with no server, a plain statement of where data lives */}
+              {apiConfig.syncAvailable ? (
+                <div className="rounded-2xl border border-ocean/25 bg-ocean-soft/50 p-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ocean-ink">
+                        <Cloud className="h-4 w-4" /> Mã gia đình ẩn danh
+                      </p>
+                      <p className="mt-1 whitespace-nowrap font-display text-2xl font-extrabold tracking-wider text-foreground">
+                        {state.syncCode ?? 'Chưa khởi tạo'}
+                      </p>
+                    </div>
+                    <Button type="button" variant="outline" size="sm" onClick={() => void handleCopyCode()}>
+                      {copied ? <Check className="h-4 w-4 text-bamboo" /> : <Copy className="h-4 w-4" />}
+                      <span>{copied ? 'Đã chép' : 'Sao chép'}</span>
+                    </Button>
+                  </div>
+
+                  <form onSubmit={handleRestoreSubmit} className="mt-3 flex gap-2">
+                    <Input
+                      placeholder="VD: GA-4829"
+                      value={syncInput}
+                      onChange={(e) => setSyncInput(e.target.value.toUpperCase())}
+                      aria-label="Nhập Mã gia đình để khôi phục"
+                    />
+                    <Button type="submit" variant="ocean" size="sm" className="shrink-0">
+                      Tải về
+                    </Button>
+                  </form>
+                </div>
+              ) : (
+                <div className="flex items-start gap-3 rounded-2xl border border-bamboo/25 bg-bamboo-soft/50 p-4">
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-bamboo-ink" />
                   <div>
-                    <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ocean-ink">
-                      <Cloud className="h-4 w-4" /> Mã gia đình ẩn danh
-                    </p>
-                    <p className="mt-1 whitespace-nowrap font-display text-2xl font-extrabold tracking-wider text-foreground">
-                      {state.syncCode ?? 'Chưa khởi tạo'}
+                    <p className="font-display text-sm font-extrabold text-foreground">Chỉ lưu trên máy này</p>
+                    <p className="mt-0.5 text-sm text-muted-foreground">
+                      Tên, tuổi và tiến độ của bé nằm trên chiếc máy này. Ứng dụng không gửi dữ liệu của bé đi
+                      đâu và chạy được khi không có mạng.
                     </p>
                   </div>
-                  <Button type="button" variant="outline" size="sm" onClick={() => void handleCopyCode()}>
-                    {copied ? <Check className="h-4 w-4 text-bamboo" /> : <Copy className="h-4 w-4" />}
-                    <span>{copied ? 'Đã chép' : 'Sao chép'}</span>
-                  </Button>
                 </div>
-
-                <form onSubmit={handleRestoreSubmit} className="mt-3 flex gap-2">
-                  <Input
-                    placeholder="VD: GA-4829"
-                    value={syncInput}
-                    onChange={(e) => setSyncInput(e.target.value.toUpperCase())}
-                    aria-label="Nhập Mã gia đình để khôi phục"
-                  />
-                  <Button type="submit" variant="ocean" size="sm" className="shrink-0">
-                    Tải về
-                  </Button>
-                </form>
-              </div>
+              )}
             </CardContent>
           </Card>
         </div>

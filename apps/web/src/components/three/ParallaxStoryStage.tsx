@@ -2,6 +2,8 @@ import { audioEngine } from '@/lib/audio-engine';
 import { getSpellAudioKeyForWord, spellSyllable } from '@vanvui/phonics-engine';
 import { Eye, Layers, MoveHorizontal, SlidersHorizontal, Sparkles, Volume2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDeviceTilt } from '@/lib/platform/use-device-tilt';
+import { TiltToggle } from './TiltToggle';
 
 export type ParallaxLayerFilter = 'all' | 'scene' | 'mid' | 'near';
 
@@ -128,6 +130,10 @@ export function ParallaxStoryStage({
   }, [activeScene]);
 
   const targetRef = useRef({ x: 0, y: 0, scroll: 0 });
+
+  /** Restarts the easing loop after the pointer, the slider or device tilt moved the target. */
+
+  const wakeRef = useRef<() => void>(() => {});
   const currentRef = useRef({ x: 0, y: 0, scroll: 0 });
   const activeSceneRef = useRef(activeScene);
   activeSceneRef.current = activeScene;
@@ -224,6 +230,8 @@ export function ParallaxStoryStage({
       rafId = window.requestAnimationFrame(tick);
     }
 
+    wakeRef.current = wake;
+
     const onScroll = () => {
       if (!scrollDriven || !containerRef.current) return;
       const r = containerRef.current.getBoundingClientRect();
@@ -259,11 +267,21 @@ export function ParallaxStoryStage({
 
     return () => {
       disposed = true;
+      wakeRef.current = () => {};
       if (rafId) window.cancelAnimationFrame(rafId);
       io.disconnect();
       if (scrollDriven) window.removeEventListener('scroll', onScroll);
     };
   }, [scrollDriven, sceneId]);
+
+  // iPhone / iPad: tilting the device turns the layered scene like a window you look through.
+  const tilt = useDeviceTilt(
+    useCallback((v: { x: number; y: number }) => {
+      targetRef.current.x = v.x;
+      targetRef.current.y = v.y * 0.7;
+      wakeRef.current();
+    }, [])
+  );
 
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
     if (e.pointerType === 'touch') return;
@@ -276,15 +294,14 @@ export function ParallaxStoryStage({
     targetRef.current.x = Math.max(-1, Math.min(1, nx));
     targetRef.current.y = Math.max(-1, Math.min(1, ny));
     setSliderX(Math.round(nx * 100));
-    // Wake animation smoothly
-    window.dispatchEvent(new Event('scroll'));
+    wakeRef.current();
   }
 
   function handlePointerLeave() {
     targetRef.current.x = 0;
     targetRef.current.y = 0;
     setSliderX(0);
-    window.dispatchEvent(new Event('scroll'));
+    wakeRef.current();
   }
 
   function handleSliderChange(val: number) {
@@ -293,7 +310,7 @@ export function ParallaxStoryStage({
     targetRef.current.y = 0;
     const cur = currentRef.current;
     cur.x = val / 100;
-    window.dispatchEvent(new Event('scroll'));
+    wakeRef.current();
     // Immediate direct sync for crisp keyboard/touch scrubbing
     const spec = activeScene;
     const [midOx, midOy] = spec.midBaseOffset ?? [0, 0];
@@ -583,6 +600,8 @@ export function ParallaxStoryStage({
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center gap-2">
+        <TiltToggle status={tilt.status} onStart={tilt.start} onStop={tilt.stop} />
         <label className="flex items-center gap-2.5 rounded-2xl border border-border/75 bg-card px-3 py-1 font-display text-xs font-bold text-foreground shadow-craft-sm">
           <MoveHorizontal className="h-4 w-4 shrink-0 text-coral" />
           <span className="whitespace-nowrap">Nghiêng tranh</span>
@@ -596,6 +615,7 @@ export function ParallaxStoryStage({
             aria-label="Nghiêng góc nhìn tranh nhiều lớp"
           />
         </label>
+        </div>
       </div>
     </div>
   );

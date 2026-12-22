@@ -1,6 +1,37 @@
 @import "tailwindcss";
 
+/*
+ * Window-shape variants. They react to the space the app really has, never to a device name,
+ * so iPhone on its side, iPad Split View and a narrow desktop window all get the right layout.
+ *   short:  a wide but low window (iPhone held sideways) where vertical space is the scarce one.
+ *   native: running inside the iOS app shell (set on <html data-shell="native"> before first paint).
+ */
+@custom-variant short {
+  @media (orientation: landscape) and (max-height: 500px) {
+    @slot;
+  }
+}
+/* A tall tablet (iPad upright, iPad Pro 13" either way): room to make a single-focus screen bigger. */
+@custom-variant roomy {
+  @media (min-width: 800px) and (min-height: 1000px) {
+    @slot;
+  }
+}
+@custom-variant native (&:where([data-shell="native"] *));
+@custom-variant standalone (&:where([data-shell="native"] *, [data-shell="pwa"] *));
+
 :root {
+  /* Safe-area insets (notch, Dynamic Island, home indicator, rounded corners) */
+  --sat: env(safe-area-inset-top, 0px);
+  --sar: env(safe-area-inset-right, 0px);
+  --sab: env(safe-area-inset-bottom, 0px);
+  --sal: env(safe-area-inset-left, 0px);
+  /* Width of the iPadOS window controls (close / minimise / arrange) at the top-left of a resizable
+     window. The native shell measures it and writes it here; everywhere else it stays 0. */
+  --wc-left: 0px;
+  /* Width of the side rail that replaces the bottom dock in a short landscape window */
+  --rail-w: 5rem;
+
   /* Sunlit Montessori Paper & Warm Ink (OKLCH) */
   --background: oklch(0.986 0.011 85);
   --foreground: oklch(0.235 0.025 55);
@@ -434,6 +465,32 @@
 .vv-actor-breathe {
   transform-origin: bottom center;
   animation: vv-actor-breathe 3.8s ease-in-out infinite;
+}
+
+/*
+ * iOS app shell: the page must feel like an app surface, not a web document.
+ * No text-selection loupe or link-preview callout on a long press (children hold their finger down),
+ * no rubber-band on the document, no accidental image drag. Text inputs stay selectable for parents.
+ */
+:where([data-shell="native"]) body {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+:where([data-shell="native"]) :is(input, textarea, [contenteditable="true"]) {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+:where([data-shell="native"]) img {
+  -webkit-user-drag: none;
+}
+
+/* Soft fade at both ends of a horizontally scrolling strip, hinting that more sits off-screen */
+@utility scroll-fade-x {
+  mask-image: linear-gradient(to right, transparent 0, black 18px, black calc(100% - 18px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0, black 18px, black calc(100% - 18px), transparent 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

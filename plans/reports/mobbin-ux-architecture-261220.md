@@ -40,3 +40,23 @@ AppShell (Desktop Left Rail + Mobile 4-Tab Bottom Bar + Top Status Strip)
     ├── CustomFamilyWordForm (Live SGK phonetic preview -> Cloudflare D1)
     └── FamilySyncAndLimitsCard (Sync Code copy/restore + 10/15/20/30m screen-time cap)
 ```
+
+---
+
+## Bổ sung 22/12/2026 — Tham khảo Mobbin cho bản iPhone và iPad
+
+Ba lượt tra luồng (nền tảng iOS, mỗi lượt lấy 3 luồng) phục vụ bản port iOS. Mobbin là thư viện ảnh chụp màn hình và luồng thao tác của các ứng dụng đã phát hành.
+
+| Câu tra | Luồng Mobbin trả về | Điều đã áp dụng vào Vần Vui |
+|---|---|---|
+| "kids learning app parental gate" | Duolingo ABC: "Unlocking a level", "Accounts", "Locking a level" | Cổng Phụ Huynh hỏi bằng chữ số viết thành chữ và bàn phím số trên màn hình, thay phép tính cố định 7 + 5. Thành phần dùng chung `ParentGateChallenge.tsx`, luật ở `apps/web/src/lib/parent-gate.ts`. |
+| "kids education app home screen choosing an activity" | Duolingo ABC: "Selecting a learning path"; Brilliant: "Home" | Màn Bản đồ học trên điện thoại chỉ giữ một lời mời chính ("Chơi bài tiếp theo") và con đường các bài; ba hàng nút lọc của người lớn gom sau một nút. |
+| "language learning app lesson complete celebration" | Duolingo: "Completing a lesson"; Ultrahuman: "Marking as completed" | Giữ dải phản hồi trượt lên ở đáy màn với một nút "Tiếp tục"; thêm rung theo từng phản hồi và để ô đáp án đúng giữ sáng. |
+
+Kiến trúc thành phần rút ra cho việc mở rộng:
+
+- **Vỏ ứng dụng một chỗ** (`AppShell.tsx`): một danh sách điểm đến, ba cách trình bày theo cỡ màn (dock đáy, thanh bên khi iPhone nằm ngang, thanh bên rộng trên máy bàn). Thêm điểm đến mới là thêm một dòng vào danh sách.
+- **Lớp nền tảng** (`apps/web/src/lib/platform/`): mọi khác biệt giữa trình duyệt, PWA và vỏ iOS nằm ở đây; trang không biết mình đang chạy ở đâu.
+- **Bài học là chuỗi bước độc lập** (`LessonPage.tsx`): mỗi kiểu bước tự lo phần thân, dùng chung thanh tiến độ và dải phản hồi; phóng to cho máy tính bảng làm một lần ở khung ngoài.
+
+Giới hạn: chỉ tra ba câu, mỗi câu ba luồng; chưa tra riêng mẫu iPad (Mobbin chủ yếu có ảnh iPhone). Phần bố cục iPad dựa vào Hướng dẫn giao diện của Apple, ghi ở `plans/research_notes/Port Vần Vui sang iOS/thiet-ke-ipad-iphone.md`.

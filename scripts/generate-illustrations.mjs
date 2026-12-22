@@ -7,6 +7,11 @@
  *   - 46 Tập đọc & Câu đố (READING_PASSAGES: rd-*)
  *   - 36 Missing & Reused WORD_BANK words (word-*)
  *   - 3 World Destination Landmarks (world-reading, world-tones, world-workshop)
+ *   - 5 Mascot poses (mascot-ga-*) and 8 riddle hint covers (riddle-*, never the answer),
+ *     and 8 toy cards (toy-*) for the picture strip in the native app,
+ *     and 3 roadside plants (journey-*) that open as the child finishes a stage,
+ *     and 6 wide village scenes (lesson-*, 1344 x 896) that stand behind the exercises,
+ *     with 3 loose pieces the child plays with there (play-*, cut out by cut-out-journey.py)
  *
  * Usage:
  *   node scripts/generate-illustrations.mjs --only=ethics-dd-01,story-tr-01
@@ -30,6 +35,10 @@ const OUT_DIR = resolve(ROOT, 'apps/web/public/illustrations');
 
 const MASTER_STYLE =
   "Warm Vietnamese children's picture book matte gouache and soft watercolor illustration, sunlit cream paper background (#FFFBF2), joyful expressive rounded character shapes, warm coral red, honey gold, jade green, and soft sky blue pastel palette, charming handcrafted storybook brushstrokes, centered clear focal composition readable even as a small square thumbnail, gentle timeless aesthetic for ages 3 to 6. Strictly NO text, NO letters, NO words, NO numbers, NO speech bubbles, NO watermarks, NO frames or borders.";
+
+// Scenes and objects only: MASTER_STYLE's "character shapes" and "ages 3 to 6" make the model add children.
+const SCENERY_STYLE =
+  "Warm Vietnamese picture book matte gouache and soft watercolor painting of scenery and objects only, uninhabited, quiet and empty, sunlit cream paper background (#FFFBF2), soft rounded shapes, warm coral red, honey gold, jade green, and soft sky blue pastel palette, handcrafted storybook brushstrokes, centered clear focal composition readable even as a small square thumbnail. Strictly NO text, NO letters, NO numbers, NO watermarks, NO frames or borders.";
 
 const MODELS = [
   'gemini-2.5-flash-image',
@@ -703,6 +712,201 @@ export const ILLUSTRATION_BRIEFS = [
   },
 
   // ================= 3 WORLD DESTINATION LANDMARKS =================
+  // ================= GÀ NẮNG: CÁC TƯ THẾ =================
+  {
+    key: 'mascot-ga-chi',
+    group: 'mascot',
+    prompt: 'A single chubby round yellow baby chick character with fluffy feathers, small tuft of feathers on top of the head, rosy pink cheeks, small orange beak, orange feet and a coral red knotted neckerchief, full body, alone on plain empty cream paper with only a tiny soft ground shadow, standing and stretching one wing out straight to the side to point at something, looking that way, eager open-beak smile.',
+  },
+  {
+    key: 'mascot-ga-nghe',
+    group: 'mascot',
+    prompt: 'A single chubby round yellow baby chick character with fluffy feathers, small tuft of feathers on top of the head, rosy pink cheeks, small orange beak, orange feet and a coral red knotted neckerchief, full body, alone on plain empty cream paper with only a tiny soft ground shadow, standing and tilting its head, one wing cupped beside its head to listen carefully, eyes looking up, curious small smile.',
+  },
+  {
+    key: 'mascot-ga-vui',
+    group: 'mascot',
+    prompt: 'A single chubby round yellow baby chick character with fluffy feathers, small tuft of feathers on top of the head, rosy pink cheeks, small orange beak, orange feet and a coral red knotted neckerchief, full body, alone on plain empty cream paper with only a tiny soft ground shadow, jumping high in the air with both wings raised, eyes closed in happy arcs, beak wide open cheering, a few small pieces of colorful confetti around.',
+  },
+  {
+    key: 'mascot-ga-dong-vien',
+    group: 'mascot',
+    prompt: 'A single chubby round yellow baby chick character with fluffy feathers, small tuft of feathers on top of the head, rosy pink cheeks, small orange beak, orange feet and a coral red knotted neckerchief, full body, alone on plain empty cream paper with only a tiny soft ground shadow, standing with both wings held together in front of its chest, warm gentle encouraging smile, kind big open eyes looking at the viewer.',
+  },
+  {
+    key: 'mascot-ga-ngu',
+    group: 'mascot',
+    prompt: 'A single chubby round yellow baby chick character with fluffy feathers, small tuft of feathers on top of the head, rosy pink cheeks, small orange beak, orange feet and a coral red knotted neckerchief, full body, alone on plain empty cream paper with only a tiny soft ground shadow, curled up asleep sitting on the ground with closed eyes, head resting on its folded wing, peaceful tiny smile.',
+  },
+  // ================= TRANH GỢI Ý CÂU ĐỐ (không vẽ đáp án) =================
+  {
+    key: 'riddle-chu-heo',
+    group: 'riddle-hints',
+    style: SCENERY_STYLE,
+    prompt: 'An empty little farm pen with a low bamboo fence and a thatched roof: a cosy bed of golden straw with a big round hollow pressed in the middle, a long wooden feeding trough full of orange pumpkin chunks and green vegetables, a round brown mud puddle in front.',
+  },
+  {
+    key: 'riddle-cai-tay',
+    group: 'riddle-hints',
+    style: SCENERY_STYLE,
+    prompt: 'Still life on a wooden school desk: an open lined notebook with one messy dark blue ink smudge on its white page, beside it one small candy in a twisted striped wrapper and one small round white sticky rice cake on a green banana leaf.',
+  },
+  {
+    key: 'riddle-but-chi',
+    group: 'riddle-hints',
+    style: SCENERY_STYLE,
+    prompt: 'One small pile of thin curly brown wood shavings, long spiral ribbons of pale wood, and a sprinkle of grey dust, seen up close.',
+  },
+  {
+    key: 'riddle-con-trau',
+    group: 'riddle-hints',
+    style: SCENERY_STYLE,
+    prompt: 'Landscape of a wide flooded green rice paddy under a sunny sky, a trail of deep round hoof prints across the brown mud in front, a coil of thick rope hanging on a bamboo post.',
+  },
+  {
+    key: 'riddle-con-ong',
+    group: 'riddle-hints',
+    style: SCENERY_STYLE,
+    prompt: 'Still life of a small clay pot dripping with golden honey, surrounded by big bright pink and yellow blossoms, botanical painting.',
+  },
+  {
+    key: 'riddle-ga-trong',
+    group: 'riddle-hints',
+    style: SCENERY_STYLE,
+    prompt: 'Landscape of a big golden sunrise glowing behind the red tiled roofs of a quiet Vietnamese village, pink morning clouds and thin mist over the fields.',
+  },
+  {
+    key: 'riddle-luoi-cay',
+    group: 'riddle-hints',
+    style: SCENERY_STYLE,
+    prompt: 'Landscape of a brown field with long straight parallel furrows of freshly turned soil running to the horizon, a bowl of steaming white rice in the foreground.',
+  },
+  {
+    key: 'riddle-hon-gach',
+    group: 'riddle-hints',
+    style: SCENERY_STYLE,
+    prompt: 'A smooth rounded mud oven shaped like a dome with a warm orange fire glowing inside its opening and soft smoke rising from the top, a heap of wet red clay beside it.',
+  },
+  {
+    key: 'toy-chong',
+    group: 'toy-cards',
+    style: SCENERY_STYLE,
+    prompt: 'A four-bladed paper pinwheel on a bamboo stick with coral red, honey yellow, sky blue and jade green blades, one single large object filling the picture.',
+  },
+  {
+    key: 'toy-trong',
+    group: 'toy-cards',
+    style: SCENERY_STYLE,
+    prompt: 'A round coral red Vietnamese festival drum with a cream drumhead and two wooden sticks, one single large object filling the picture.',
+  },
+  {
+    key: 'toy-den',
+    group: 'toy-cards',
+    style: SCENERY_STYLE,
+    prompt: 'A golden five-pointed star lantern with a coral red frame and a red tassel, one single large object filling the picture.',
+  },
+  {
+    key: 'toy-thuyen',
+    group: 'toy-cards',
+    style: SCENERY_STYLE,
+    prompt: 'A little wooden sampan boat with a woven round canopy and one cream sail on soft blue water, one single large object filling the picture.',
+  },
+  {
+    key: 'toy-chuong',
+    group: 'toy-cards',
+    style: SCENERY_STYLE,
+    prompt: 'A golden bronze temple bell hanging from a small wooden stand, one single large object filling the picture.',
+  },
+  {
+    key: 'toy-dieu',
+    group: 'toy-cards',
+    style: SCENERY_STYLE,
+    prompt: 'A paper kite flying in a pale blue sky with white clouds: a wide curved wing like a bird, cream paper with coral red tips over thin bamboo ribs, a string going down and two long jade ribbon tails, one single large object filling the picture.',
+  },
+  {
+    key: 'toy-tau-buom',
+    group: 'toy-cards',
+    style: SCENERY_STYLE,
+    prompt: 'A big wooden Vietnamese sailing junk with two cream ribbed sails on soft teal waves, one single large object filling the picture.',
+  },
+  {
+    key: 'toy-dinh-lang',
+    group: 'toy-cards',
+    style: SCENERY_STYLE,
+    prompt: 'A Vietnamese village communal house with a curved coral red tile roof, a red arched bridge and a pink peach blossom tree, one single large object filling the picture.',
+  },
+  {
+    key: 'lesson-garden',
+    group: 'lesson-scene',
+    style: SCENERY_STYLE,
+    prompt: 'A country flower garden with coral, pink and honey yellow daisies on tall stems on both sides, low bamboo fence behind, soft green leaves. Wide storybook landscape seen from a child eye level. The upper half of the picture is only pale empty cream sky; everything painted stays low, in the bottom half, with a calm open meadow foreground.',
+  },
+  {
+    key: 'lesson-pond',
+    group: 'lesson-scene',
+    style: SCENERY_STYLE,
+    prompt: 'A calm village lotus pond seen close from its grassy bank. Clear turquoise blue water with gentle ripples fills the whole lower half of the picture from the left edge to the right edge, wide open empty water in the middle, no fish. A few small lotus leaves and one pink lotus only at the far left and far right edges. Behind the water a low row of round grey stones, soft green grass and a banana plant at one side. Wide storybook landscape. The upper third of the picture is only pale empty cream sky.',
+  },
+  {
+    key: 'lesson-hill',
+    group: 'lesson-scene',
+    style: SCENERY_STYLE,
+    prompt: 'Soft rounded green hills with a small kite far away, rice terraces, a big leafy tree at the right edge. Wide storybook landscape seen from a child eye level. The upper half of the picture is only pale empty cream sky; everything painted stays low, in the bottom half, with a calm open meadow foreground.',
+  },
+  {
+    key: 'lesson-pavilion',
+    group: 'lesson-scene',
+    style: SCENERY_STYLE,
+    prompt: 'A small Vietnamese village communal pavilion with curved red tile roof standing at the left edge, wooden steps, areca palms, brick path. Wide storybook landscape seen from a child eye level. The upper half of the picture is only pale empty cream sky; everything painted stays low, in the bottom half, with a calm open meadow foreground.',
+  },
+  {
+    key: 'lesson-workshop',
+    group: 'lesson-scene',
+    style: SCENERY_STYLE,
+    prompt: 'A small wooden toy maker house with red tile roof at the right edge, a low wooden bench with a paper star lantern, a bamboo pinwheel and a small drum on the grass. Wide storybook landscape seen from a child eye level. The upper half of the picture is only pale empty cream sky; everything painted stays low, in the bottom half, with a calm open meadow foreground.',
+  },
+  {
+    key: 'lesson-bridge',
+    group: 'lesson-scene',
+    style: SCENERY_STYLE,
+    prompt: 'A small curved wooden bridge over a narrow stream in the middle, bamboo grove at the left edge, small rocks, water lilies. Wide storybook landscape seen from a child eye level. The upper half of the picture is only pale empty cream sky; everything painted stays low, in the bottom half, with a calm open meadow foreground.',
+  },
+  {
+    key: 'play-leaf',
+    group: 'lesson-piece',
+    style: SCENERY_STYLE,
+    prompt: 'One single large round lotus leaf floating flat, seen from the side and slightly above so it looks like a wide oval, fresh green with soft pale veins from the centre and a slightly raised rim, one small notch. One single object in the middle on plain empty cream paper, no water, no flower, no shadow.',
+  },
+  {
+    key: 'play-koi',
+    group: 'lesson-piece',
+    style: SCENERY_STYLE,
+    prompt: 'One single happy orange and white koi carp leaping, whole body seen from the side and curved like an arch, head on the right pointing down, tail on the left, big friendly eye, fins spread. One single object in the middle on plain empty cream paper, no water, no splash, no drops, no shadow.',
+  },
+  {
+    key: 'play-kite',
+    group: 'lesson-piece',
+    style: SCENERY_STYLE,
+    prompt: 'One single simple diamond shaped paper kite, coral red and honey yellow with a wooden cross and two green ribbon tails hanging down at the left, seen from the front. One single object in the middle on plain empty cream paper, no sky, no clouds, no string, no shadow.',
+  },
+  {
+    key: 'journey-sprout',
+    group: 'journey',
+    style: SCENERY_STYLE,
+    prompt: 'One tiny young plant sprout with two small fresh green leaves in a small tuft of short grass, one single object in the middle on plain empty cream paper.',
+  },
+  {
+    key: 'journey-bud',
+    group: 'journey',
+    style: SCENERY_STYLE,
+    prompt: 'One small low flower clump: green leaves and three closed coral pink flower buds on short stems, in a small tuft of short grass, one single object in the middle on plain empty cream paper.',
+  },
+  {
+    key: 'journey-bloom',
+    group: 'journey',
+    style: SCENERY_STYLE,
+    prompt: 'One small low flower clump in full bloom: seven wide open coral red, pink and honey yellow daisy flowers on short stems with lush green leaves, in a small tuft of short grass, one single object in the middle on plain empty cream paper.',
+  },
   {
     key: 'world-reading',
     group: 'world',
@@ -779,7 +983,7 @@ function parseCli(argv) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function generateSingleImage(brief, keys, startKeyIdx) {
-  const fullPrompt = `${brief.prompt} ${MASTER_STYLE}`;
+  const fullPrompt = `${brief.prompt} ${brief.style ?? MASTER_STYLE}`;
   let lastErr = 'unknown error';
 
   for (let mIdx = 0; mIdx < MODELS.length; mIdx++) {

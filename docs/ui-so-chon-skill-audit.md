@@ -55,3 +55,88 @@ Mọi màn hình, tính năng và vòng kiểm định giao diện trong **Vần
 | 11 | Content & copy | **2/2** | 100% Tiếng Việt tự nhiên chuẩn sư phạm SGK GDPT 2018; toàn bộ ví dụ, quy tắc chính tả (`c/k`, `g/gh`, `giếng`, `quyển`) và câu ngữ cảnh đều có thật. |
 | 12 | Craft details | **2/2** | Favicon Bé Gà Nắng, PWA manifest, `tabular-nums` cho mọi chỉ số, đường cong thanh điệu kèm điểm vàng nắng, 135 file âm thanh neural & 20 tranh gouache gốc. |
 | | **TỔNG ĐIỂM** | **24/24** | **ĐẠT CHUẨN AWWWARDS / WEBBY / FWA** |
+
+---
+
+## 3. Vòng rà iPhone và iPad (22/12/2026)
+
+Phạm vi: bản port iOS (xem `docs/adr/0005-ios-capacitor-shell.md`). Công cụ: `pnpm qa:ios` (Chromium có giả lập chạm, năm cỡ màn 393×852, 852×393, 820×1180, 1180×820, 590×820, 25 trang) và chạy thật trong trình giả lập iPhone 17 và iPad Pro 11 inch. Ảnh nằm trong `qa-artifacts/ios-round-*`.
+
+### Dòng sổ chọn skill cho từng phần
+
+| Phần | Dòng sổ |
+|---|---|
+| Vỏ ứng dụng co giãn (dock đáy, thanh bên khi iPhone nằm ngang, vùng an toàn) | `Sổ chọn skill: ô 5 (Dựng hoặc thiết kế lại một màn) → Không dùng skill. Bằng chứng: skill cao nhất 16,00, không skill 15,33 trên 18 yêu cầu đạt.` |
+| Cổng Phụ Huynh mới (ba chữ số viết bằng chữ, bàn phím số) | `Sổ chọn skill: ô 5 (Dựng hoặc thiết kế lại một màn) → Không dùng skill. Bằng chứng: như trên.` Mẫu tham khảo: Duolingo ABC tra qua Mobbin. |
+| Rà 25 trang ở năm cỡ màn | `Sổ chọn skill: ô 1 (Rà một màn ứng dụng) → Không dùng skill. Bằng chứng: skill cao nhất 12,00, không skill 12,00 trên 12 lỗi tìm đúng.` |
+| Chi tiết: ô đáp án đúng giữ sáng, giữ chỗ dòng "bỏ qua", mờ mép hàng thẻ | `Sổ chọn skill: ô 3 (Đánh bóng chi tiết) → Không dùng skill. Bằng chứng: skill cao nhất 9,33, không skill 9,67 trên 14 lỗi đã sửa.` |
+| Số đo trên điện thoại và máy tính bảng | `Sổ chọn skill: ô 7 (Web trên điện thoại, trợ năng và hiệu năng đo được) → Không dùng skill. Bằng chứng: không skill 14,00/14 và 26,33/27.` |
+| Sáu cảnh WebGL trong vỏ iOS, nghiêng máy | `Sổ chọn skill: ô 11 (Web 3D) → Không dùng skill. Bằng chứng: không skill đạt trần 10, 10, 10 trên 10 lỗi đã sửa.` Skill 3D của mengto được đọc làm tài liệu kỹ thuật theo yêu cầu của Leo. |
+
+### Các lượt và kết quả
+
+| Lượt | Kết quả tự động | Việc tìm ra bằng mắt và đã sửa |
+|---|---|---|
+| iOS 0 (trước khi sửa giao diện) | 125 đạt, 0 trượt | iPhone nằm ngang: thanh trên và dock ăn hơn nửa màn. `/hoc` trên điện thoại có ba hàng nút của người lớn, bài đầu nằm dưới mép. `/xuong-3d`: năm thẻ xuống ba hàng. |
+| iOS 1 | 110 đạt, 15 trượt | 15 mục trượt là một lỗi do chính bản port gây ra: ép mất ngữ cảnh WebGL trên khung vẽ còn nằm trên trang làm hỏng sân khấu 3D ở `/ghep-van`, `/thanh-dieu`, `/kho-chu` trong chế độ phát triển. Đã sửa có kiểm thử. iPhone nằm ngang: phần mở đầu trang đẩy nội dung xuống dưới mép; nhãn "Biển Hoàng Hôn" xuống hai dòng. |
+| iOS 1b (ba trang 3D) | 15 đạt, 0 trượt | — |
+| iOS 2 | 125 đạt, 0 trượt | iPad dọc 820: bài học phóng 1,2 lần làm "cái ca" xuống dòng trong ô; hạ còn 1,15. |
+| iOS 2b (ba bài học) | 15 đạt, 0 trượt | Bước ghép tiếng: nút Kiểm tra bị gỡ khi bé làm đúng khiến cụm khối chữ nhảy khoảng 55 điểm; đổi sang ẩn giữ chỗ. |
+
+### Lỗi chỉ lộ ra khi chạy trong trình giả lập
+
+1. Bước làm quen đè lên thanh trạng thái và đảo Dynamic Island → thêm khoảng vùng an toàn.
+2. Nhãn thanh bên bị cắt ("Ghép v...") → thanh bên rộng 5rem.
+3. Góc Ba Mẹ hiện nút "Đồng bộ ngay" và thẻ Mã gia đình dù ứng dụng iOS không có máy chủ → ẩn, thay bằng thẻ "Chỉ lưu trên máy này".
+4. Hộp thoại Cổng Phụ Huynh tô viền phím "1" khi mở, trông như gợi ý → không tự lấy tiêu điểm.
+5. iPad: bàn phím tự bật ở bước đặt tên, che bốn lựa chọn tuổi → chỉ tự lấy tiêu điểm trên máy có bàn phím thật.
+6. Bài Nghe và Chọn: chọn đúng thì cả ba ô đều mờ → ô đúng giữ sáng.
+7. Bài tô chữ: tô đủ nét thì dòng "bỏ qua" biến mất, khung vẽ trượt khoảng 45 điểm dưới ngón tay → giữ chỗ cho dòng đó.
+
+### Rà mã độc lập sau vòng giao diện
+
+Một tác tử rà mã (`ak-engineer:code-reviewer`) đọc toàn bộ thay đổi mà không được cho biết kết luận của người làm. Nó nêu 2 lỗi nghiêm trọng, 5 lỗi quan trọng và 9 mục nhỏ; từng mục đã được đối chiếu lại với mã trước khi sửa.
+
+| Mục | Tình trạng |
+|---|---|
+| Nghiêng máy ở Cảnh nhiều lớp không làm gì | Đã sửa, kiểm trên trình duyệt (6/6 lớp chuyển động khi di chuột). Nghiêng thật chưa kiểm. |
+| Bé mở được camera không qua cổng, thiếu khoá quyền camera | Đã sửa: cổng trước nút tải ảnh, thêm `NSCameraUsageDescription`. Kiểm trên giả lập iPad: bấm nút thì hiện cổng, bấm đúng ba số thì bảng chọn ảnh của hệ thống mở ngay (`qa-artifacts/simulator/ipad-doc-cong-phu-huynh-truoc-tai-anh.png`). Giả lập không có camera nên mục chụp ảnh chưa kiểm. |
+| Nút chết "Nghe thử & kiểm tra giọng đọc" trong iOS | Đã ẩn trong vỏ iOS. |
+| Đọc sao lưu lỗi một lần thì tiến độ bị ghi đè | Đã sửa, có 2 kiểm thử viết trước. |
+| Cảnh 3D tối đi sau khi ngữ cảnh đồ hoạ được trả lại | Đã sửa bằng cách dựng lại cảnh; kiểm bằng ép mất ngữ cảnh trên Chromium. |
+| Ánh sáng nhảy khi iPad nằm ngang qua phương đứng | Đã sửa, có kiểm thử. |
+| Cổng Phụ Huynh yếu với trẻ đã biết đọc | Chưa đổi; để Leo quyết (DEC-114). |
+| Mục nhỏ: hai nút dưới 56 điểm, kiểu rung, hàng chờ đồng bộ, QA lọc rỗng, iOS 16.0–16.3 | Đã sửa cả năm. |
+| Mục nhỏ còn để lại: phụ huynh chưa có công tắc tắt rung trong ứng dụng; CORS chấp nhận mọi `*.pages.dev` và `*.workers.dev` (có từ trước) | Chưa sửa. |
+
+Cổng chất lượng cuối chạy lại sau các sửa này (22/12/2026): ma trận iPhone và iPad vòng 3 đạt 125 trên 125 mục (25 trang × 5 cỡ màn, `qa-artifacts/ios-round-3/report.json`); ma trận web vòng 4 đạt 72 trên 72 mục (18 trang × 4 cỡ màn, `qa-artifacts/round-4/report.json`) cùng 6 phép kiểm D1; riêng trang Khám phá 3D chạy lại sau khi rút nhãn thẻ "Biển" (vòng 3b: 25 trên 25, vòng 4b: 12 trên 12); 58 kiểm thử tự động đạt (17 + 5 + 36); bản dựng Xcode cho giả lập không cảnh báo.
+
+Đính chính: các vòng iOS trước đây ghi "126 mục" là đếm nhầm một dòng tổng kết; số đúng trong tệp báo cáo là 125.
+
+### Đối chiếu với chuẩn giải thưởng
+
+Awwwards chấm Thiết kế 40%, Dễ dùng 30%, Sáng tạo 20%, Nội dung 10% (nguồn: `plans/research_notes/Port Vần Vui sang iOS/thiet-ke-ipad-iphone.md`). Bảng dưới là tự đánh giá của người làm, chưa có giám khảo độc lập hay trẻ em dùng thử.
+
+| Tiêu chí | Tình trạng trên iPhone và iPad | Còn thiếu |
+|---|---|---|
+| Thiết kế | Một ngôn ngữ hình ảnh ở cả năm cỡ màn; không tràn ngang, không ảnh hỏng, đúng hai họ chữ trên 126 mục kiểm. | Biểu tượng ứng dụng sinh từ ảnh 560 điểm ảnh, cần tranh gốc. |
+| Dễ dùng | Mọi nút chạm đạt ngưỡng của công cụ QA; iPhone nằm ngang và iPad dọc có bố cục riêng; cổng phụ huynh không dùng bàn phím hệ thống. | Chưa đo trên máy thật; chưa có trẻ 3–6 tuổi dùng thử; chưa rà VoiceOver trong vỏ iOS. |
+| Sáng tạo | Nghiêng máy điều khiển ánh nắng và lớp tranh; rung theo từng phản hồi. | Cả hai chưa kiểm trên máy thật. |
+| Nội dung | Không đổi so với bản web đã rà ở mục 2. | — |
+
+
+
+## Bản native iOS (SwiftUI) — 22/12/2026
+
+Sổ chọn skill không có ô đo cho giao diện SwiftUI gốc, nên mọi thành phần của bản native được làm "như thường" và soi bằng mắt trên giả lập. Các dòng dưới chỉ ghi điều tôi đã tự nhìn thấy; chỗ chưa nhìn thì ghi rõ.
+
+| Thành phần | Đã nhìn trên | Kết quả | Còn thiếu |
+|---|---|---|---|
+| Làng (bản đồ, thẻ nhắc nghỉ mắt) | iPhone 17 Pro dọc; iPad Pro 11 dọc và ngang | Hai cột khi rộng, một cột khi hẹp; tranh đã tách nền giấy. | Tranh ô thế giới còn nhỏ trên iPad. |
+| Bài học (6 dạng bài, màn chúc mừng) | iPhone 17 Pro dọc và ngang; iPad Pro 11 ngang (bài tô) | Đi hết bài `stage-1-1`; ghép vần và tô chữ chia hai cột khi nằm ngang; "Bài tiếp theo" mở bài mới với trạng thái mới. | Bài thơ sau khi sửa cắt dòng chưa chụp lại. |
+| Vườn chữ, Dấu thanh, Ghép vần | iPhone 17 Pro dọc; Vườn chữ thêm iPad dọc | Kéo cầu trượt không treo; "Đố con" mở được; `c` + `oa` ra "quà" kèm lời giải thích. | Chưa nghe âm thanh; trang chi tiết chữ chưa tự tô thử. |
+| Tập đọc | iPhone 17 Pro dọc | Bốn kệ; chạm tiếng "Hoạch" hiện đánh vần và sao; thanh "Nghe cô đọc" có nền riêng, không đè chữ; bìa chính tả không còn cắt chữ (chưa chụp lại sau sửa). | Truyện kể, đạo đức, chính tả chưa mở từng cuốn; iPad chưa nhìn. |
+| Góc Ba Mẹ và Cổng Phụ Huynh | iPhone 17 Pro dọc và ngang | Cổng nằm ngang vừa khít, nay cuộn được; hai cột khi rộng. | Chưa thử xoá dữ liệu. |
+| Khám phá (3 khu) | iPhone 17 Pro dọc; iPad Pro 11 dọc (xưởng đồ chơi) | Mô hình RealityKit hiện; soi đèn tìm được "cầu"; tranh nổi có thẻ từ. | Chưa đo khung hình trên máy thật; nghiêng máy chưa kiểm; iPhone nằm ngang chưa nhìn. |
+
+Chung cho cả bản native: chưa có máy thật, chưa có trẻ dùng thử, chưa rà VoiceOver và Giảm chuyển động bằng cách bật thật, chưa nghe âm thanh. Kiểm thử tự động: 45 kiểm thử Swift và 19 kiểm thử lõi đánh vần đạt.

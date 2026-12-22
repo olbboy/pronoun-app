@@ -118,6 +118,8 @@ export interface BlendAutoFix {
     | 'ng_to_ngh'
     | 'ngh_to_ng'
     | 'q_to_qu'
+    | 'c_to_qu'
+    | 'qu_o_elision'
     | 'ie_to_ye'
     | 'ye_to_ie'
     | 'qu_u_elision';

@@ -9,8 +9,9 @@ import type {
   ParentSettings,
   UpdateParentSettingsRequest,
 } from '@vanvui/shared-contracts';
+import { apiConfig } from './platform';
 
-const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined) ?? '';
+const API_BASE = apiConfig.baseUrl;
 
 export interface HouseholdBundleResponse {
   household: {
@@ -25,6 +26,10 @@ export interface HouseholdBundleResponse {
 }
 
 async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
+  if (!apiConfig.syncAvailable) {
+    // Native shell built without a server URL: stay local, never hit capacitor://localhost/api.
+    throw new Error('Đồng bộ đang tắt trên thiết bị này.');
+  }
   const res = await fetch(`${API_BASE}${path}`, {
     ...init,
     headers: {

@@ -1,5 +1,6 @@
 import { TONE_CATALOG, type ToneId } from '@vanvui/phonics-engine';
 import type { VoiceRegion } from '@vanvui/shared-contracts';
+import { haptics, onAppLifecycle } from './platform';
 
 export interface VoiceRoleMeta {
   code: string;
@@ -8,7 +9,7 @@ export interface VoiceRoleMeta {
 }
 
 export interface AudioSectionTiming {
-  kind: 'title' | 'panel' | 'chapter' | 'takeaway' | 'moral';
+  kind: 'title' | 'panel' | 'chapter' | 'takeaway' | 'moral' | 'line';
   number: number;
   start: number;
   end: number;
@@ -132,6 +133,20 @@ class PhonicsAudioEngine {
       this.ensureVoiceElement();
       void this.loadManifest();
       this.bindIosUnlockGesture();
+      onAppLifecycle((event) => (event === 'pause' ? this.stopAll() : this.handleAppResume()));
+    }
+  }
+
+  /**
+   * Returning from the Home Screen, a phone call or Siri: iOS may have reset the audio session and
+   * suspended the AudioContext. Re-arm both; if the resume needs a gesture, the next tap's SFX call
+   * resumes it.
+   */
+  private handleAppResume() {
+    this.activatePlaybackAudioSession();
+    const ctx = this.audioCtx;
+    if (ctx && ctx.state !== 'running') {
+      void ctx.resume().catch(() => {});
     }
   }
 
@@ -395,6 +410,8 @@ class PhonicsAudioEngine {
 
   /** Soft wooden Montessori tap sound (only schedules when AudioContext is running) */
   playWoodTap(pitchHz = 440) {
+    // Touch feedback is independent of the sound switch.
+    haptics.tap();
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -419,6 +436,9 @@ class PhonicsAudioEngine {
 
   /** Bright rising 2-note wooden glockenspiel pop for joyful tile interactions */
   playSparklePop() {
+    // Touch feedback is independent of the sound switch. A light tick: the stronger patterns are
+    // kept for a right answer and a finished lesson.
+    haptics.select();
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -446,6 +466,8 @@ class PhonicsAudioEngine {
 
   /** Soft playful retry nudge (gentle cue, never harsh) */
   playGentleBoing() {
+    // Touch feedback is independent of the sound switch.
+    haptics.retry();
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;
@@ -471,6 +493,8 @@ class PhonicsAudioEngine {
 
   /** Joyful celebration arpeggio */
   playCelebrationChime() {
+    // Touch feedback is independent of the sound switch.
+    haptics.celebrate();
     if (this.muted) return;
     const ctx = this.ensureContext();
     if (!ctx) return;

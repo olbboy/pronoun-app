@@ -5,6 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Progress } from '@/components/ui/progress';
 import { audioEngine } from '@/lib/audio-engine';
+import { apiConfig, platform } from '@/lib/platform';
 import { useAppStore } from '@/lib/store';
 import { cn } from '@/lib/utils';
 import type { AvatarId } from '@vanvui/shared-contracts';
@@ -18,6 +19,9 @@ const AGE_OPTIONS = [
   { age: 5, title: '5 tuổi', note: 'Phụ âm ghép & tập tô chữ' },
   { age: 6, title: '6 tuổi', note: 'Vần ghép & tự tin vào lớp 1' },
 ] as const;
+
+const HAS_HARDWARE_KEYBOARD =
+  typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
 export function OnboardingPage() {
   const { onboardChild, restoreBySyncCode } = useAppStore();
@@ -63,8 +67,8 @@ export function OnboardingPage() {
   }
 
   return (
-    <div className="min-h-dvh bg-background bg-paper-dots px-4 py-6 sm:px-6 sm:py-10">
-      <div className="mx-auto max-w-xl">
+    <div className="min-h-dvh bg-background bg-paper-dots pb-[max(1.5rem,var(--sab))] pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] pt-[max(1.5rem,calc(var(--sat)+0.5rem))] sm:pb-10 sm:pl-[max(1.5rem,var(--sal))] sm:pr-[max(1.5rem,var(--sar))] sm:pt-[max(2.5rem,calc(var(--sat)+0.5rem))] short:pt-[max(0.75rem,var(--sat))]">
+      <div className="mx-auto w-full max-w-xl">
         {/* Top Progress Header (Mobbin Duolingo ABC Onboarding) */}
         <div className="flex items-center gap-4">
           {step > 1 && !restoreMode ? (
@@ -77,13 +81,13 @@ export function OnboardingPage() {
             >
               <ArrowLeft className="h-5 w-5" />
             </Button>
-          ) : (
+          ) : platform.shell === 'browser' ? (
             <Button asChild variant="outline" size="icon" aria-label="Về trang chủ">
               <Link to="/">
                 <ArrowLeft className="h-5 w-5" />
               </Link>
             </Button>
-          )}
+          ) : null /* inside the app there is no landing page to go back to */}
 
           <div className="flex-1">
             <Progress value={restoreMode ? 100 : (step / 3) * 100} />
@@ -188,13 +192,15 @@ export function OnboardingPage() {
                   <span>Tiếp tục</span>
                   <ArrowRight className="h-5 w-5" />
                 </Button>
-                <button
-                  type="button"
-                  onClick={() => setRestoreMode(true)}
-                  className="min-h-11 text-sm font-bold text-ocean-ink underline-offset-4 hover:underline cursor-pointer"
-                >
-                  Đã có Mã gia đình trên máy khác? Đồng bộ tại đây
-                </button>
+                {apiConfig.syncAvailable ? (
+                  <button
+                    type="button"
+                    onClick={() => setRestoreMode(true)}
+                    className="min-h-11 text-sm font-bold text-ocean-ink underline-offset-4 hover:underline cursor-pointer"
+                  >
+                    Đã có Mã gia đình trên máy khác? Đồng bộ tại đây
+                  </button>
+                ) : null}
               </div>
             </div>
           ) : step === 2 ? (
@@ -216,7 +222,16 @@ export function OnboardingPage() {
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   maxLength={24}
-                  autoFocus
+                  /* A touch keyboard would cover the age choices and the Continue button, so the field
+                     only takes focus by itself where there is a real keyboard. */
+                  autoFocus={HAS_HARDWARE_KEYBOARD}
+                  enterKeyHint="done"
+                  autoCapitalize="words"
+                  autoComplete="off"
+                  autoCorrect="off"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') e.currentTarget.blur();
+                  }}
                 />
               </div>
 

@@ -172,4 +172,20 @@ describe('@vanvui/api — HTTP Seam Integration Tests', () => {
     });
     expect(res.status).toBe(400);
   });
+
+  it('answers CORS for the native iOS shell origin but not for an unknown site', async () => {
+    const app = createApiApp({
+      repo: new MemoryRepository(),
+      allowedOrigins: ['https://vanvui.example'],
+    });
+    const nativeRes = await app.request('/api/v1/health', {
+      headers: { Origin: 'capacitor://localhost' },
+    });
+    expect(nativeRes.headers.get('access-control-allow-origin')).toBe('capacitor://localhost');
+
+    const strangerRes = await app.request('/api/v1/health', {
+      headers: { Origin: 'https://evil.example' },
+    });
+    expect(strangerRes.headers.get('access-control-allow-origin')).toBe('https://vanvui.example');
+  });
 });

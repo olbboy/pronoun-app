@@ -8,6 +8,7 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { disposeObject3D } from './wildlifeRigs';
+import { releaseRenderer, watchContextLoss } from '@/lib/platform/webgl-guard';
 
 export type MuseumToyId = 'chuong' | 'trong' | 'den' | 'chong' | 'dieu' | 'thuyen';
 
@@ -357,6 +358,20 @@ export function BlenderToysGallery3D() {
     loadToy(MUSEUM_TOYS[0]!);
     wake();
 
+    // iOS drops the oldest WebGL context when memory runs short or the app is backgrounded:
+    // stop the loop while it is gone and repaint as soon as it comes back.
+    const stopContextWatch = watchContextLoss(renderer.domElement, {
+      onLost: () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      },
+      onRestored: () => {
+        lastMs = 0;
+        updateSize();
+        wake();
+      },
+    });
+
     return () => {
       disposed = true;
       loadToyRef.current = null;
@@ -369,7 +384,8 @@ export function BlenderToysGallery3D() {
       cache.clear();
       envRt.dispose();
       disposeObject3D(scene);
-      renderer.dispose();
+      stopContextWatch();
+      releaseRenderer(renderer);
     };
   }, []);
 

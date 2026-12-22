@@ -34,6 +34,10 @@ export function createApiApp(deps: AppDependencies) {
         if (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) {
           return origin;
         }
+        // Native iOS shell (Capacitor serves the bundled app from this fixed origin)
+        if (origin === 'capacitor://localhost') {
+          return origin;
+        }
         if (origin.endsWith('.workers.dev') || origin.endsWith('.pages.dev')) {
           return origin;
         }

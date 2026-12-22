@@ -11,6 +11,7 @@ import {
   Waves,
 } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
+import { RemountOnContextRestore } from '@/components/three/RemountOnContextRestore';
 
 const ParallaxStoryStage = lazy(() =>
   import('@/components/three/ParallaxStoryStage').then((m) => ({ default: m.ParallaxStoryStage })),
@@ -55,10 +56,10 @@ export function Workshop3DPage() {
         {/* Clean Storybook 3D World Explorer Header (Zero duplicate dock links!) */}
         <div>
           <Badge variant="honey">Thế Giới 3D Tương Tác</Badge>
-          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl short:mt-1 short:text-xl">
             Khám Phá Ngôi Làng &amp; Đồ Chơi 3D
           </h1>
-          <p className="mt-0.5 max-w-2xl text-sm text-muted-foreground">
+          <p className="mt-0.5 max-w-2xl text-sm text-muted-foreground short:hidden">
             Chạm vào từng cảnh vật trong làng quê, biển hoàng hôn, đình làng và đồ chơi dân gian để nghe đánh vần.
           </p>
         </div>
@@ -72,45 +73,47 @@ export function Workshop3DPage() {
           }}
           className="space-y-5"
         >
-          <TabsList className="grid h-auto w-full grid-cols-2 gap-1.5 rounded-2xl bg-secondary/75 p-1.5 sm:grid-cols-5">
+          {/* One row of five at every width: on a phone each scene is an icon over a short name */}
+          <TabsList className="grid h-auto w-full grid-cols-5 gap-1 rounded-2xl bg-secondary/75 p-1.5 sm:gap-1.5">
             <TabsTrigger
               value="parallax"
               data-testid="tab-parallax"
-              className="min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:text-sm"
+              className="min-h-14 flex-col gap-1 rounded-xl px-1 py-1.5 text-[11px] font-extrabold leading-none sm:min-h-11 sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm"
             >
-              <Sparkles className="h-4 w-4 shrink-0" />
+              <Sparkles className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
               <span>Làng Quê</span>
             </TabsTrigger>
             <TabsTrigger
               value="ocean"
               data-testid="tab-ocean"
-              className="min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:text-sm"
+              className="min-h-14 flex-col gap-1 rounded-xl px-1 py-1.5 text-[11px] font-extrabold leading-none sm:min-h-11 sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm"
             >
-              <Waves className="h-4 w-4 shrink-0" />
-              <span>Biển Hoàng Hôn</span>
+              <Waves className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
+              <span className="lg:hidden short:inline!">Biển</span>
+              <span className="hidden lg:inline short:hidden!">Biển Hoàng Hôn</span>
             </TabsTrigger>
             <TabsTrigger
               value="pavilion"
               data-testid="tab-pavilion"
-              className="min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:text-sm"
+              className="min-h-14 flex-col gap-1 rounded-xl px-1 py-1.5 text-[11px] font-extrabold leading-none sm:min-h-11 sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm"
             >
-              <Landmark className="h-4 w-4 shrink-0" />
+              <Landmark className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
               <span>Đình Làng</span>
             </TabsTrigger>
             <TabsTrigger
               value="toys"
               data-testid="tab-toys"
-              className="min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:text-sm"
+              className="min-h-14 flex-col gap-1 rounded-xl px-1 py-1.5 text-[11px] font-extrabold leading-none sm:min-h-11 sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm"
             >
-              <Layers className="h-4 w-4 shrink-0" />
+              <Layers className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
               <span>Đồ Chơi</span>
             </TabsTrigger>
             <TabsTrigger
               value="studio"
               data-testid="tab-studio"
-              className="col-span-2 min-h-11 gap-1.5 rounded-xl px-3 py-2 text-xs font-extrabold sm:col-span-1 sm:text-sm"
+              className="min-h-14 flex-col gap-1 rounded-xl px-1 py-1.5 text-[11px] font-extrabold leading-none sm:min-h-11 sm:flex-row sm:gap-1.5 sm:px-3 sm:py-2 sm:text-sm"
             >
-              <Wand2 className="h-4 w-4 shrink-0" />
+              <Wand2 className="h-5 w-5 shrink-0 sm:h-4 sm:w-4" />
               <span>Tạo Tranh</span>
             </TabsTrigger>
           </TabsList>
@@ -177,7 +180,9 @@ export function Workshop3DPage() {
           <TabsContent value="ocean" className="mt-0">
             {tab === 'ocean' && (
               <Suspense fallback={<StageLoader label="Đang mở Biển Hoàng Hôn & Thuyền Buồm..." />}>
-                <OceanVoyage3D />
+                <RemountOnContextRestore>
+                  <OceanVoyage3D />
+                </RemountOnContextRestore>
               </Suspense>
             )}
           </TabsContent>
@@ -185,7 +190,9 @@ export function Workshop3DPage() {
           <TabsContent value="pavilion" className="mt-0">
             {tab === 'pavilion' && (
               <Suspense fallback={<StageLoader label="Đang mở mô hình Đình Làng Cổ..." />}>
-                <PavilionDiorama3D />
+                <RemountOnContextRestore>
+                  <PavilionDiorama3D />
+                </RemountOnContextRestore>
               </Suspense>
             )}
           </TabsContent>
@@ -193,7 +200,9 @@ export function Workshop3DPage() {
           <TabsContent value="toys" className="mt-0">
             {tab === 'toys' && (
               <Suspense fallback={<StageLoader label="Đang mở góc 6 món đồ chơi dân gian..." />}>
-                <BlenderToysGallery3D />
+                <RemountOnContextRestore>
+                  <BlenderToysGallery3D />
+                </RemountOnContextRestore>
               </Suspense>
             )}
           </TabsContent>

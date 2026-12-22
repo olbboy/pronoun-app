@@ -193,16 +193,16 @@ export function ReadingCornerPage() {
         {/* Compact Picture-Book Library Header */}
         <div>
           <Badge variant="jade">Góc Tập Đọc &amp; Kể Chuyện</Badge>
-          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+          <h1 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl short:mt-1 short:text-xl">
             Thư Viện Sách Tranh, Bé Ngoan &amp; Truyện Kể
           </h1>
-          <p className="mt-0.5 text-sm text-muted-foreground">
+          <p className="mt-0.5 text-sm text-muted-foreground short:hidden">
             Đọc thơ vui, học 15 bài bé ngoan, nghe 34 truyện cổ tích và chạm bất kỳ chữ nào để đánh vần.
           </p>
         </div>
 
         <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
-          <div className="no-scrollbar -mx-4 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:px-0">
+          <div className="no-scrollbar max-sm:scroll-fade-x -mx-4 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:px-0">
             <TabsList className="inline-flex w-max min-w-full justify-start gap-1.5 lg:w-auto lg:min-w-0">
               <TabsTrigger value="poems" className="shrink-0 gap-1.5 px-3.5 text-xs sm:text-sm">
                 <BookOpenText className="h-4 w-4 shrink-0" />

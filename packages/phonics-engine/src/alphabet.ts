@@ -16,7 +16,7 @@ export const LETTER_CATALOG: readonly LetterEntry[] = [
     exampleWord: 'cá',
     exampleGloss: 'con cá bơi dưới nước',
     illustrationKey: 'ca',
-    traceStrokes: ['M 66 36 C 58 24 32 24 28 50 C 26 72 52 78 66 64', 'M 68 28 L 68 74'],
+    traceStrokes: ['M 66 36 C 58 24 32 24 28 50 C 26 72 52 78 66 64', 'M 68 28 L 68 64 C 68 75 76 76 81 68'],
     traceStart: [66, 36],
   },
   {
@@ -29,7 +29,7 @@ export const LETTER_CATALOG: readonly LetterEntry[] = [
     stage: 4,
     exampleWord: 'cặp',
     exampleGloss: 'chiếc cặp đi học',
-    traceStrokes: ['M 66 42 C 58 30 32 30 28 54 C 26 74 52 80 66 68', 'M 68 34 L 68 78', 'M 38 16 Q 50 26 62 16'],
+    traceStrokes: ['M 66 42 C 58 30 32 30 28 54 C 26 74 52 80 66 68', 'M 68 34 L 68 68 C 68 79 76 80 81 72', 'M 38 16 Q 50 26 62 16'],
     traceStart: [66, 42],
   },
   {
@@ -43,7 +43,7 @@ export const LETTER_CATALOG: readonly LetterEntry[] = [
     exampleWord: 'cây',
     exampleGloss: 'cây xanh tỏa bóng mát',
     illustrationKey: 'tre',
-    traceStrokes: ['M 66 42 C 58 30 32 30 28 54 C 26 74 52 80 66 68', 'M 68 34 L 68 78', 'M 38 22 L 50 12 L 62 22'],
+    traceStrokes: ['M 66 42 C 58 30 32 30 28 54 C 26 74 52 80 66 68', 'M 68 34 L 68 68 C 68 79 76 80 81 72', 'M 38 22 L 50 12 L 62 22'],
     traceStart: [66, 42],
   },
   {
@@ -178,7 +178,7 @@ export const LETTER_CATALOG: readonly LetterEntry[] = [
     stage: 3,
     exampleWord: 'kẻ',
     exampleGloss: 'kẻ ô vuông ngay ngắn',
-    traceStrokes: ['M 32 16 L 32 82', 'M 66 36 L 34 58 L 68 82'],
+    traceStrokes: ['M 32 16 L 32 82', 'M 66 36 L 34 58 L 54 77 C 61 84 70 82 74 74'],
     traceStart: [32, 16],
   },
   {
@@ -191,7 +191,7 @@ export const LETTER_CATALOG: readonly LetterEntry[] = [
     stage: 2,
     exampleWord: 'lá',
     exampleGloss: 'chiếc lá xanh rì rào',
-    traceStrokes: ['M 48 16 L 48 76 C 48 82 56 84 62 80'],
+    traceStrokes: ['M 50 16 L 50 82'],
     traceStart: [48, 16],
   },
   {
@@ -392,7 +392,7 @@ export const LETTER_CATALOG: readonly LetterEntry[] = [
     stage: 3,
     exampleWord: 'yếm',
     exampleGloss: 'chiếc yếm xinh của em bé',
-    traceStrokes: ['M 28 34 L 50 68', 'M 72 34 L 40 90'],
+    traceStrokes: ['M 32 34 L 32 54 C 32 72 60 72 66 56', 'M 68 34 L 68 76 C 68 93 42 94 34 84'],
     traceStart: [28, 34],
   },
 ] as const;

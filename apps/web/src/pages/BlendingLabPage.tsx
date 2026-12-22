@@ -22,6 +22,7 @@ import {
 } from '@vanvui/phonics-engine';
 import { Box, Sparkles } from 'lucide-react';
 import { lazy, Suspense, useMemo, useState } from 'react';
+import { RemountOnContextRestore } from '@/components/three/RemountOnContextRestore';
 
 const Phonics3DStage = lazy(() =>
   import('@/components/three/Phonics3DStage').then((m) => ({ default: m.Phonics3DStage }))
@@ -73,7 +74,7 @@ export function BlendingLabPage() {
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <Badge variant="default">Bàn Ghép Chữ Gỗ</Badge>
-            <h1 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl">
+            <h1 className="mt-1.5 font-display text-2xl font-extrabold text-foreground sm:text-3xl short:mt-1 short:text-xl">
               Ghép âm, vần và dấu thanh
             </h1>
           </div>
@@ -94,41 +95,43 @@ export function BlendingLabPage() {
 
         {/* Live 3D Carved Wood Block Joinery Stage */}
         {show3D ? (
-          <Suspense
-            fallback={
-              <div className="flex h-[280px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground sm:h-[340px]">
-                Đang dựng khối gỗ 3D...
-              </div>
-            }
-          >
-            <Phonics3DStage
-              onset={onset}
-              rime={rime}
-              tone={tone}
-              resultWord={result.valid ? result.word : `${onset ?? ''}${rime}`}
-              spellingDisplay={result.valid ? result.spelling.displayText : ''}
-              meaningHint={result.valid ? result.autoFixed?.kidExplanation || 'Chạm từng khối gỗ để nghe đánh vần!' : result.kidHint}
-              autoFixedNote={result.valid ? result.autoFixed?.kidExplanation ?? null : null}
-              heightClassName="h-[280px] sm:h-[340px]"
-              onBlockTap={(part) => {
-                audioEngine.playWoodTap(520);
-                if (part === 'result' && result.valid) {
-                  const sp = spellSyllable(result.word);
-                  void audioEngine.playClipOrSpeak(getSpellAudioKeyForWord(result.word), sp.ttsText);
-                } else if (part === 'onset' && onset) {
-                  const dg = DIGRAPH_CATALOG.find((d) => d.digraph === onset);
-                  const lt = LETTER_CATALOG.find((l) => l.letter === onset);
-                  if (dg) void audioEngine.playClipOrSpeak(`digraphs/${dg.id}`, dg.isolatedSpeech);
-                  else if (lt) void audioEngine.playClipOrSpeak(`letters/${lt.id}`, lt.isolatedSpeech);
-                } else if (part === 'rime') {
-                  void audioEngine.playClipOrSpeak(getRimeAudioKey(rime), rime);
-                } else if (part === 'tone') {
-                  const tm = TONE_CATALOG.find((t) => t.id === tone);
-                  if (tm) void audioEngine.playClipOrSpeak(`tones/${tone}`, tm.name);
-                }
-              }}
-            />
-          </Suspense>
+          <RemountOnContextRestore>
+            <Suspense
+              fallback={
+                <div className="flex h-[280px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground sm:h-[340px]">
+                  Đang dựng khối gỗ 3D...
+                </div>
+              }
+            >
+              <Phonics3DStage
+                onset={onset}
+                rime={rime}
+                tone={tone}
+                resultWord={result.valid ? result.word : `${onset ?? ''}${rime}`}
+                spellingDisplay={result.valid ? result.spelling.displayText : ''}
+                meaningHint={result.valid ? result.autoFixed?.kidExplanation || 'Chạm từng khối gỗ để nghe đánh vần!' : result.kidHint}
+                autoFixedNote={result.valid ? result.autoFixed?.kidExplanation ?? null : null}
+                heightClassName="h-[280px] sm:h-[340px]"
+                onBlockTap={(part) => {
+                  audioEngine.playWoodTap(520);
+                  if (part === 'result' && result.valid) {
+                    const sp = spellSyllable(result.word);
+                    void audioEngine.playClipOrSpeak(getSpellAudioKeyForWord(result.word), sp.ttsText);
+                  } else if (part === 'onset' && onset) {
+                    const dg = DIGRAPH_CATALOG.find((d) => d.digraph === onset);
+                    const lt = LETTER_CATALOG.find((l) => l.letter === onset);
+                    if (dg) void audioEngine.playClipOrSpeak(`digraphs/${dg.id}`, dg.isolatedSpeech);
+                    else if (lt) void audioEngine.playClipOrSpeak(`letters/${lt.id}`, lt.isolatedSpeech);
+                  } else if (part === 'rime') {
+                    void audioEngine.playClipOrSpeak(getRimeAudioKey(rime), rime);
+                  } else if (part === 'tone') {
+                    const tm = TONE_CATALOG.find((t) => t.id === tone);
+                    if (tm) void audioEngine.playClipOrSpeak(`tones/${tone}`, tm.name);
+                  }
+                }}
+              />
+            </Suspense>
+          </RemountOnContextRestore>
         ) : null}
 
         {/* Sticky Live Blending Result Stage */}

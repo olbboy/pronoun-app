@@ -115,7 +115,7 @@ def main():
         for idx, brief in enumerate(pending, 1):
             key = brief["key"]
             out_webp = OUT_DIR / f"{key}.webp"
-            prompt = f"{brief['prompt']} {master_style}"
+            prompt = f"{brief['prompt']} {brief.get('style') or master_style}"
             seed = (zlib.crc32(key.encode("utf-8")) + args.seed_offset * 9973) & 0x7FFFFFFF
 
             ts = time.time()

@@ -19,6 +19,7 @@
  */
 
 import { execFile } from 'node:child_process';
+import { addLineTimings } from './time-reading-lines.mjs';
 import { createHash } from 'node:crypto';
 import {
   copyFileSync,
@@ -74,6 +75,9 @@ export const REGIONS = {
     speedOverrides: { ethics: 0.80, stories: 0.86 },
   },
 };
+
+/** The northern voice leaves out the rime "ưi" without a tone mark, so the southern one says it. */
+export const NORTH_CANNOT_SAY = /(?<!\p{L})\p{L}*ưi(?!\p{L})/iu;
 
 const ROLE_META = {
   teacher: {
@@ -196,6 +200,28 @@ const PRAISE = [
   ['finish-3', 'Chúc mừng bé yêu! Gà Nắng tự hào về bé quá đi thôi!'],
 ];
 
+/** Spoken instructions for children who cannot read yet; keys match `GuideLine` in the native app. */
+const GUIDES = [
+  ['home', 'Bé muốn chơi ở đâu nào? Chạm vào một nơi trên bản đồ nhé!'],
+  ['rest', 'Hôm nay bé học giỏi lắm! Mình cho mắt nghỉ một chút nhé!'],
+  ['anchor', 'Bé chạm vào từng bậc để nghe nhé!'],
+  ['listen', 'Bé nghe rồi chạm vào ô đúng nhé!'],
+  ['blend', 'Bé chọn âm đầu, rồi chọn vần để ghép thành tiếng nhé!'],
+  ['tone', 'Bé nghe thật kỹ, rồi chọn dấu thanh nhé!'],
+  ['trace', 'Bé đặt ngón tay vào chấm số một, rồi tô theo nét chữ nhé!'],
+  ['word', 'Mình cùng nghe từ mới nhé!'],
+  ['matrix', 'Bé chạm vào từng ô để nghe nhé!'],
+  ['poem', 'Bé chạm vào nút có hình cái loa để nghe cô đọc nhé!'],
+  ['letter-garden', 'Bé chạm vào một chữ để nghe và tô nhé!'],
+  ['blend-lab', 'Bé chọn âm đầu, chọn vần, rồi chọn dấu thanh nhé!'],
+  ['tone-garden', 'Bé chạm vào cầu trượt để nghe dấu thanh nhé!'],
+  ['tone-guess', 'Bé nghe rồi đoán dấu thanh nhé!'],
+  ['reading', 'Bé chọn một cuốn sách để đọc cùng cô nhé!'],
+  ['toys', 'Bé chạm vào đồ chơi để nghe tên nhé!'],
+  ['relight', 'Bé kéo ngọn đèn đi tìm đồ vật nhé!'],
+  ['stage', 'Bé kéo bức tranh để nhìn quanh, rồi chạm vào chữ để nghe nhé!'],
+];
+
 const PACING_PROFILES = {
   letters: { vieneuAtempo: 0.88, vbeeSpeed: 0.84, pauseMs: 0, padMs: 80 },
   digraphs: { vieneuAtempo: 0.88, vbeeSpeed: 0.84, pauseMs: 0, padMs: 80 },
@@ -208,6 +234,7 @@ const PACING_PROFILES = {
   ethics: { vieneuAtempo: 0.90, vbeeSpeed: 0.88, pauseMs: 280, padMs: 100 },
   stories: { vieneuAtempo: 0.92, vbeeSpeed: 0.90, pauseMs: 260, padMs: 100 },
   praise: { vieneuAtempo: 0.94, vbeeSpeed: 0.96, pauseMs: 0, padMs: 80 },
+  guide: { vieneuAtempo: 0.94, vbeeSpeed: 0.92, pauseMs: 0, padMs: 80 },
 };
 
 export function buildJobs() {
@@ -388,6 +415,16 @@ function chunkLongSegments(lines, maxChars = 220, mergeShort = false) {
       ...PACING_PROFILES.stories,
     });
   }
+  for (const [id, text] of GUIDES) {
+    jobs.push({
+      key: `guide/${id}`,
+      category: 'guide',
+      role: 'teacher',
+      text,
+      segments: [text],
+      ...PACING_PROFILES.guide,
+    });
+  }
   for (const [id, text] of PRAISE) {
     jobs.push({
       key: `praise/${id}`,
@@ -553,7 +590,7 @@ async function computeActiveRmsGainDb(wavPath, targetDbfs = -17.0, pythonBin = '
   }
 }
 
-async function probeAudio(filePath) {
+export async function probeAudio(filePath) {
   const ffprobeBin = process.env.FFPROBE_BIN || 'ffprobe';
   const { stdout } = await execFileAsync(
     ffprobeBin,
@@ -672,10 +709,10 @@ async function slicePureSecondSyllable(
   );
 }
 
-async function assembleSegmentsToMp3(
+export async function assembleSegmentsToMp3(
   rawSegmentPaths,
   outMp3,
-  { atempo = 1.0, pauseMs = 0, padMs = 80, gainDb = 0.0, timedSegments = null }
+  { atempo = 1.0, pauseMs = 0, padMs = 80, gainDb = 0.0, timedSegments = null, bitrate = '96k', keepPauses = false }
 ) {
   const ffmpegBin = process.env.FFMPEG_BIN || 'ffmpeg';
   const workDir = join(tmpdir(), `vanvui-asm-${Date.now()}-${Math.random().toString(36).slice(2)}`);
@@ -685,8 +722,10 @@ async function assembleSegmentsToMp3(
     const segDurations = [];
     for (let i = 0; i < rawSegmentPaths.length; i++) {
       const cleanWav = join(workDir, `seg_${i}.wav`);
+      // `keepPauses` trims the two ends only, so a line of several sentences still breathes.
+      const trimStart = 'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03';
       const filters = [
-        'silenceremove=start_periods=1:start_threshold=-48dB:start_silence=0.03:stop_periods=-1:stop_threshold=-48dB:stop_silence=0.08',
+        keepPauses ? `${trimStart},areverse,${trimStart},areverse` : `${trimStart}:stop_periods=-1:stop_threshold=-48dB:stop_silence=0.08`,
       ];
       if (Number.isFinite(atempo) && atempo >= 0.72 && atempo <= 1.25 && Math.abs(atempo - 1.0) > 0.005) {
         filters.push(`atempo=${atempo.toFixed(3)}`);
@@ -770,7 +809,7 @@ async function assembleSegmentsToMp3(
     for (const file of sequence) args.push('-i', file);
     const filterComplex = `${sequence.map((_, i) => `[${i}:a]`).join('')}concat=n=${sequence.length}:v=0:a=1[out]`;
     mkdirSync(dirname(outMp3), { recursive: true });
-    args.push('-filter_complex', filterComplex, '-map', '[out]', '-c:a', 'libmp3lame', '-b:a', '96k', outMp3);
+    args.push('-filter_complex', filterComplex, '-map', '[out]', '-c:a', 'libmp3lame', '-b:a', bitrate, outMp3);
     await execFileAsync(ffmpegBin, args, { timeout: 120000 });
 
     return timedSegments ? { sections: [...sectionMap.values()] } : null;
@@ -779,7 +818,7 @@ async function assembleSegmentsToMp3(
   }
 }
 
-async function runPool(items, concurrency, fn) {
+export async function runPool(items, concurrency, fn) {
   let idx = 0;
   async function worker() {
     while (idx < items.length) {
@@ -790,7 +829,7 @@ async function runPool(items, concurrency, fn) {
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, () => worker()));
 }
 
-class VbeeRejectionError extends Error {
+export class VbeeRejectionError extends Error {
   constructor(message, code = null) {
     super(message);
     this.name = 'VbeeRejectionError';
@@ -853,7 +892,32 @@ async function synthVbeeSegment(text, { appId, token, voice, speed }, rawOutMp3)
   throw new Error(`Vbee poll timeout for "${text.slice(0, 40)}"`);
 }
 
-async function synthVbeeSegmentRetry(text, cfg, rawOutMp3) {
+/**
+ * Rimes the southern voice hurries through when it reads the three tiếng in one breath: "ai" came
+ * out clipped, "ay" ran into the tiếng before it, "ua" sounded like "oa". These readings were put
+ * together from its own tiếng said apart, with even pauses, and are used in place of a new one.
+ * "uơ" only comes out as one clear glide in a sentence, so that tiếng is cut whole from "Đọc là
+ * uơ." (speed 0.75), the reading the owner of the project picked by ear; Short tiếng said
+ * alone lost their end ("voi" took 0.2 s), so they come from "Đọc là …" in the same way.
+ */
+const SOUTH_READINGS = new Set([
+  'a i ai', 'a i ay', 'u nờ un', 'u a ua',
+  'u ơ uơ', 'hờ uơ huơ', 'thờ uơ thuơ', 'hỏi thuở',
+  'huơ', 'voi', 'khuyên',
+  'hươu', 'bênh', 'cánh', 'huynh', 'me', 'kiêu', 'tằm', 'chanh', 'tầng',
+  'pô', 'chín', 'tay', 'cân', 'kênh', 'chong', 'cây', 'ta', 'hùm',
+]);
+
+/** The prepared reading of `text`, if there is one. Its pauses must survive the assembly. */
+export function preparedReading(text, voice) {
+  const said = text.replace(/\.$/, '');
+  if (voice !== REGIONS.south.voiceCode || !SOUTH_READINGS.has(said)) return undefined;
+  return resolve(dirname(fileURLToPath(import.meta.url)), 'voice-fixes', `south-${said.replaceAll(' ', '-')}.mp3`);
+}
+
+export async function synthVbeeSegmentRetry(text, cfg, rawOutMp3) {
+  const prepared = preparedReading(text, cfg.voice);
+  if (prepared) return copyFileSync(prepared, rawOutMp3);
   const backoffs = [1500, 3000, 6000];
   let lastErr = null;
   for (let attempt = 0; attempt <= backoffs.length; attempt++) {
@@ -899,6 +963,7 @@ async function synthVbeeJob(job, { appId, token, voice, speedOverride, gainDb = 
         padMs: job.padMs,
         gainDb,
         timedSegments: job.timedSegments || null,
+        keepPauses: job.segments.some((text) => preparedReading(text, voice)),
       });
       if (asmRes?.sections) {
         writeFileSync(`${cacheFile}.timings.json`, JSON.stringify(asmRes.sections), 'utf8');
@@ -1077,8 +1142,6 @@ async function runVbeeRegion(regionCfg, targetJobs, env, cli) {
     throw new VbeeRejectionError('Missing VBEE_APP_ID or VBEE_API_TOKEN in .env');
   }
   const pythonBin = env.VIENEU_PYTHON && existsSync(env.VIENEU_PYTHON) ? env.VIENEU_PYTHON : 'python3';
-  const voice = regionCfg.voiceCode;
-  const gainDb = regionCfg.gainDb;
   const speedOverride = Number.isFinite(cli.speed) ? cli.speed : null;
 
   mkdirSync(CACHE_ROOT, { recursive: true });
@@ -1088,9 +1151,11 @@ async function runVbeeRegion(regionCfg, targetJobs, env, cli) {
 
   await runPool(targetJobs, 4, async (job) => {
     const outPath = resolve(AUDIO_ROOT, regionCfg.id, `${job.key}.mp3`);
-    const regionalDefaultSpeed = regionCfg.speedOverrides?.[job.category] ?? job.vbeeSpeed;
+    const speaker = job.segments.some((text) => NORTH_CANNOT_SAY.test(text)) ? REGIONS.south : regionCfg;
+    const { voiceCode: voice, gainDb } = speaker;
+    const regionalDefaultSpeed = speaker.speedOverrides?.[job.category] ?? job.vbeeSpeed;
     const jobSpeed = speedOverride ?? regionalDefaultSpeed;
-    const cacheFile = cachePathFor(`vbee-${regionCfg.id}`, voice, jobSpeed, String(gainDb), job, cli.seedBump);
+    const cacheFile = cachePathFor(`vbee-${speaker.id}`, voice, jobSpeed, String(gainDb), job, cli.seedBump);
 
     if (!cli.forceUncached && existsSync(outPath) && statSync(outPath).size >= 800) {
       cachedCount += 1;
@@ -1439,6 +1504,7 @@ async function main() {
     north: buildRegionManifest('north', northVer.durations),
     south: buildRegionManifest('south', southVer.durations),
   };
+  addLineTimings(regionsManifest, allJobs.filter((job) => job.category === 'readings'));
 
   // Top-level default mapping (teacher -> north, praise -> south) for backward compatibility
   const defaultClips = {};

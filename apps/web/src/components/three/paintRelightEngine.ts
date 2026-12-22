@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { releaseRenderer, watchContextLoss } from '@/lib/platform/webgl-guard';
 
 export type RelightInspectMode = 'lighting' | 'depth' | 'normal' | 'roughness';
 
@@ -189,6 +190,13 @@ export function createRelightSurface(canvas: HTMLCanvasElement): RelightSurfaceH
   const cachedTextures = new Map<string, THREE.Texture>();
   let ready = false;
   let disposed = false;
+  // The painting is drawn on demand, so a restored context needs one explicit repaint.
+  const stopContextWatch = watchContextLoss(canvas, {
+    onLost: () => {},
+    onRestored: () => {
+      if (!disposed && ready) renderNow();
+    },
+  });
   let loadToken = 0;
 
   function makeTexture(img: HTMLImageElement, isPaint: boolean): THREE.Texture {
@@ -262,7 +270,8 @@ export function createRelightSurface(canvas: HTMLCanvasElement): RelightSurfaceH
       cachedTextures.clear();
       geometry.dispose();
       material.dispose();
-      renderer.dispose();
+      stopContextWatch();
+      releaseRenderer(renderer);
     },
   };
 }

@@ -40,7 +40,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="bg-world-canvas flex min-h-dvh flex-col text-foreground">
       {/* Floating Translucent World Top HUD (safe-area-inset-top ready for iPhone/iPad) */}
-      <header className="sticky top-0 z-30 px-3 pt-[max(0.6rem,env(safe-area-inset-top))] sm:px-6">
+      {/* Left padding also clears the iPadOS window controls (--wc-left) and, in a short landscape
+          window, the side rail. There the bar scrolls away with the page: height is the scarce axis. */}
+      <header className="sticky top-0 z-30 pl-[max(0.75rem,var(--sal),var(--wc-left))] pr-[max(0.75rem,var(--sar))] pt-[max(0.6rem,var(--sat))] sm:pl-[max(1.5rem,var(--sal),var(--wc-left))] sm:pr-[max(1.5rem,var(--sar))] short:static short:pl-[calc(max(0.5rem,var(--sal))+var(--rail-w)+0.75rem)] short:pt-[max(0.5rem,var(--sat))]">
         <div className="world-glass mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full px-2 py-1.5 sm:px-3.5 sm:py-2">
           {/* Left: Buddy Home Pill + Quiet Portal Link */}
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
@@ -68,7 +70,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Link
               to="/"
               aria-label="Về trang giới thiệu Vần Vui"
-              className="hidden min-h-10 min-w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:inline-flex"
+              className="hidden min-h-10 min-w-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground md:inline-flex standalone:hidden!"
             >
               <Home className="h-4 w-4" />
             </Link>
@@ -121,7 +123,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Gentle Eye-Rest Reminder */}
       {screenTimeReached ? (
-        <div className="mx-auto w-full max-w-6xl px-4 pt-3 sm:px-6">
+        <div className="mx-auto w-full max-w-6xl pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] pt-3 sm:pl-[max(1.5rem,var(--sal))] sm:pr-[max(1.5rem,var(--sar))] short:pl-[calc(max(0.5rem,var(--sal))+var(--rail-w)+0.75rem)]">
           <div className="flex flex-col items-start justify-between gap-3 rounded-3xl border border-honey/45 bg-honey-soft/95 px-4 py-3.5 shadow-craft-sm sm:flex-row sm:items-center">
             <div className="flex items-center gap-3">
               <Sparkles className="h-5 w-5 shrink-0 text-coral" />
@@ -137,16 +139,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       ) : null}
 
       {/* Full-Width Adaptive World Canvas */}
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-32 pt-4 sm:px-6 sm:pb-32 sm:pt-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 pb-32 pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] pt-4 sm:pl-[max(1.5rem,var(--sal))] sm:pr-[max(1.5rem,var(--sar))] sm:pt-6 short:pb-[max(1.25rem,var(--sab))] short:pl-[calc(max(0.5rem,var(--sal))+var(--rail-w)+0.75rem)] short:pt-3">
         {children}
       </main>
 
       {/* Unified Floating World Dock (Mobile 5-slot + iPad/Desktop 6-slot Glass Dock) */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 px-3 pb-[max(0.65rem,env(safe-area-inset-bottom))] pt-2">
-        {/* Mobile (< 640px): 5 Kid-First Landmarks, generous touch targets */}
+      {/* Short landscape window (iPhone on its side): the dock turns into a side rail on the left,
+          so the low screen keeps its full height for the lesson. */}
+      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 pb-[max(0.65rem,var(--sab))] pl-[max(0.75rem,var(--sal))] pr-[max(0.75rem,var(--sar))] pt-2 short:inset-x-auto short:inset-y-0 short:left-0 short:flex short:items-center short:py-[max(0.5rem,var(--sab))] short:pl-[max(0.5rem,var(--sal))] short:pr-0">
+        {/* Phone (< 640px) and short landscape: 5 Kid-First Landmarks, generous touch targets */}
         <nav
           aria-label="Thanh khám phá Ngôi Làng"
-          className="world-glass pointer-events-auto mx-auto grid max-w-md grid-cols-5 gap-1 rounded-[28px] p-1.5 sm:hidden"
+          className="world-glass pointer-events-auto mx-auto grid max-w-md grid-cols-5 gap-1 rounded-[28px] p-1.5 sm:hidden short:mx-0 short:grid! short:w-(--rail-w) short:max-w-none short:grid-cols-1 short:rounded-[26px]"
         >
           {MOBILE_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -159,7 +163,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => audioEngine.playWoodTap(490)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center gap-1 rounded-[22px] px-1 font-display text-[11px] font-extrabold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] active:scale-[0.96] select-none',
+                  'flex min-h-14 flex-col items-center justify-center gap-1 rounded-[22px] px-1 font-display text-[11px] font-extrabold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] active:scale-[0.96] select-none short:gap-0.5 short:rounded-[20px] short:text-[10px]',
                   active ? accent.activePill : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                 )}
               >
@@ -173,7 +177,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* iPad Portrait/Landscape & Desktop (>= 640px): Centered iPadOS 6-Landmark Glass Dock */}
         <nav
           aria-label="Thanh điều hướng Ngôi Làng"
-          className="world-glass pointer-events-auto mx-auto hidden w-fit max-w-[calc(100vw-2rem)] grid-cols-6 gap-1.5 rounded-[30px] p-2 sm:grid"
+          className="world-glass pointer-events-auto mx-auto hidden w-fit max-w-[calc(100vw-2rem)] grid-cols-6 gap-1.5 rounded-[30px] p-2 sm:grid short:hidden!"
         >
           {FULL_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;

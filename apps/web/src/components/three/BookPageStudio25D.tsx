@@ -14,6 +14,8 @@ import type {
   LivingBookHotspot,
   LivingBookPageManifest,
 } from '@/data/livingBookPages';
+import { isParentUnlocked } from '@/components/layout/ParentGateChallenge';
+import { ParentGateDialog } from '@/components/layout/ParentGateDialog';
 import { LivingBookPageStage } from './LivingBookPageStage';
 
 interface SlicedLayers {
@@ -123,6 +125,9 @@ async function sliceImageClientSide(srcUrl: string): Promise<SlicedLayers> {
 
 export function BookPageStudio25D() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
+  // Choosing a photo opens the system picker (and, on iPhone and iPad, the camera): adults only.
+  const [gateOpen, setGateOpen] = useState(false);
+  const openPhotoPicker = () => fileInputRef.current?.click();
 
   const [sourceUrl, setSourceUrl] = useState<string>(SAMPLE_PAGES[0]!.src);
   const [pageTitle, setPageTitle] = useState<string>(SAMPLE_PAGES[0]!.title);
@@ -266,9 +271,13 @@ export function BookPageStudio25D() {
               onChange={handleFileUpload}
               className="hidden"
             />
+            <ParentGateDialog open={gateOpen} onOpenChange={setGateOpen} onUnlocked={openPhotoPicker} />
             <button
               type="button"
-              onClick={() => fileInputRef.current?.click()}
+              onClick={() => {
+                if (isParentUnlocked()) openPhotoPicker();
+                else setGateOpen(true);
+              }}
               className="inline-flex min-h-10 items-center gap-2 rounded-2xl bg-primary px-4 py-2 font-display text-xs font-extrabold text-primary-foreground shadow-sm transition hover:opacity-95 cursor-pointer"
             >
               <Upload className="h-4 w-4" />
