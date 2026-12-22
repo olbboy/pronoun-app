@@ -22,7 +22,7 @@
 - `pnpm build` — Build packages và production bundles (`web` + `api` dry-run).
 - `pnpm dev:api` — Chạy Cloudflare Worker + D1 cục bộ (port `8787`).
 - `pnpm dev:web` — Chạy Vite Frontend dev server (port `5173`).
-- `pnpm qa:visual` — Chạy kiểm thử tự động đa độ rộng màn hình (375, 390, 768, 1440px) bằng Chromium.
+- `pnpm qa:visual` — Chạy kiểm thử tự động đa độ rộng màn hình (375, 390, 768, 820, 1024, 1440px) bằng Chromium.
 - `pnpm qa:ios` — Cùng bộ kiểm thử trên ma trận iPhone và iPad (393×852, 852×393, 820×1180, 1180×820, 590×820, có giả lập chạm).
 - `pnpm build:ios` — Dựng web ở chế độ `ios` rồi chép sang dự án Xcode (`cap sync ios`); `pnpm ios:open` mở Xcode.
 - `pnpm native:engine` — Đóng gói lại lõi đánh vần cho bản native (bắt buộc sau mỗi thay đổi ở `packages/phonics-engine`); `pnpm native:test` kiểm gói còn mới rồi chạy kiểm thử Swift; `pnpm native:open` sinh dự án và mở Xcode; `pnpm native:tokens`, `pnpm native:fonts` sinh lại bảng màu và phông.
@@ -39,6 +39,14 @@
 - Bố cục theo cỡ và tư thế, không theo tên máy: dùng biến thể `short:` (iPhone nằm ngang), `roomy:` (iPad dọc), `native:`/`standalone:` (vỏ ứng dụng) và biến vùng an toàn `--sat/--sar/--sab/--sal` trong `apps/web/src/index.css`.
 - Bản native dùng thành phần trong `apps/native-ios/VanVui/DesignSystem/` (`Palette`, `CraftButtonStyle`, `TileButtonStyle`, `craftCard`, `KidScreen`), không tự đặt màu hay phông; bố cục theo `verticalSizeClass` và bề rộng, không theo tên máy; mỗi màn mở thẳng được bằng `-seed`, `-route`, `-step` để kiểm.
 - Không gọi máy chủ bên thứ ba từ giao diện (phông chữ, phân tích, quảng cáo); trang và thành phần không nhập thẳng `@capacitor/*` mà đi qua `@/lib/platform`.
+
+## Quy trình riêng của dự án
+
+Quy trình chung ở `~/.claude/workflows/` vẫn áp dụng. Trong dự án này, các điểm sau thay cho quy định tương ứng ở đó:
+
+- **Giao việc cho tác tử phụ** (thay các bước "delegate to…" và "Spawn…" trong `primary-workflow.md`): mặc định làm trực tiếp trong phiên. Chỉ gọi tác tử phụ khi việc chia được thành các mảng lớn, độc lập, mỗi mảng cần tìm hiểu rộng, vì mỗi tác tử phải dựng lại bối cảnh từ đầu và báo cáo của nó còn phải đọc lại. Sáu giai đoạn, thứ tự và các cổng kiểm giữ nguyên.
+- **Rà soát** (giữ như quy trình chung): vẫn gọi `code-reviewer` sau mỗi thay đổi lớn, và vẫn chạy rà soát phản biện cùng quét bảo mật ở giai đoạn Harden.
+- **Bản tổng quan `plan.md`** (thay giới hạn 80 dòng trong `plan-format.md`): đọc lướt là thấy các giai đoạn, trạng thái và phụ thuộc chính; chi tiết nằm ở file của từng giai đoạn.
 
 ## Agent skills
 
