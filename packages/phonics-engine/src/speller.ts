@@ -82,7 +82,7 @@ export function splitSyllable(word: string): {
   // Rule 2: `qu` is a single compound onset `quờ` (quạt = qu + at, quyển = qu + uyên, quê = qu + ê)
   if (base.startsWith('qu')) {
     const rest = base.slice(2);
-    if (['y', 'yên', 'yêt', 'yêu', 'ya'].includes(rest)) {
+    if (['y', 'yên', 'yêt', 'yêu', 'ya', 'yt', 'ynh', 'ych', 'yu'].includes(rest)) {
       return {
         onset: 'qu',
         rime: `u${rest}`,
@@ -232,8 +232,20 @@ export function blendSyllable(onset: string | null, rime: string, tone: ToneId):
   let effectiveOnset = onset ? onset.normalize('NFC').trim().toLowerCase() : '';
   let autoFixed: BlendAutoFix | undefined;
   const startsFront = FRONT_VOWEL_TRIGGERS.has(firstVowelLetter(cleanRime));
+  // A rounded glide (âm đệm) before the main vowel: oa, oă, oe, uâ, uê, uy, uơ. After the /k/ sound
+  // it is written "u" and the onset is written "q": quả, quê, quý. Rimes such as ua, uô, oi, ong
+  // start with their main vowel and are not affected.
+  const startsWithGlide = /^(o[aăe]|u[âêyơ])/.test(cleanRime);
 
-  if (effectiveOnset === 'q') {
+  if ((effectiveOnset === 'c' || effectiveOnset === 'k') && startsWithGlide) {
+    autoFixed = {
+      originalOnset: effectiveOnset,
+      fixedOnset: 'qu',
+      ruleCode: 'c_to_qu',
+      kidExplanation: `Trước vần "${cleanRime}" ta không viết "${effectiveOnset}" mà viết "qu" (quả, quê, quý) bé nhé!`,
+    };
+    effectiveOnset = 'qu';
+  } else if (effectiveOnset === 'q') {
     effectiveOnset = 'qu';
     autoFixed = {
       originalOnset: 'q',
@@ -318,6 +330,22 @@ export function blendSyllable(onset: string | null, rime: string, tone: ToneId):
   // Handle `gi` + `i...` and `qu` + `u...` orthographic elision when combining
   if (effectiveOnset === 'gi' && surfaceRime.startsWith('i')) {
     surfaceRime = surfaceRime.slice(1);
+  } else if (effectiveOnset === 'qu' && /^o[aăe]/.test(surfaceRime)) {
+    surfaceRime = surfaceRime.slice(1);
+    autoFixed = autoFixed ?? {
+      originalOnset: `qu + ${cleanRime}`,
+      fixedOnset: `qu${surfaceRime}`,
+      ruleCode: 'qu_o_elision',
+      kidExplanation:
+        'Âm đầu "qu" đã có sẵn chữ "u" tròn môi rồi nên không viết thêm chữ "o" nữa bé nhé (qua, que)!',
+    };
+  } else if (effectiveOnset === 'qu' && /^(u(?![âêyơ])|oo)/.test(surfaceRime)) {
+    // "qu" already carries the rounded glide: it never meets a rime whose main vowel is u or oo.
+    return {
+      valid: false,
+      reason: 'invalid_combination',
+      kidHint: `Âm "qu" không đi với vần "${cleanRime}" đâu. Bé thử âm "c" xem nhé!`,
+    };
   } else if (effectiveOnset === 'qu' && surfaceRime.startsWith('u') && surfaceRime.length > 1) {
     surfaceRime = surfaceRime.slice(1);
     autoFixed = autoFixed ?? {

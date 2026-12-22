@@ -138,6 +138,52 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
     }
   });
 
+  it('writes the /k/ sound as "qu" before a rounded glide, so no blend comes out as "coa" or "quoa"', () => {
+    const cases: Array<[string, string, Parameters<typeof blendSyllable>[2], string]> = [
+      ['c', 'oa', 'ngang', 'qua'],
+      ['k', 'oa', 'hoi', 'quả'],
+      ['qu', 'oa', 'ngang', 'qua'],
+      ['q', 'oe', 'ngang', 'que'],
+      ['c', 'oan', 'ngang', 'quan'],
+      ['c', 'oăng', 'ngang', 'quăng'],
+      ['c', 'uê', 'ngang', 'quê'],
+      ['c', 'uy', 'sac', 'quý'],
+      ['c', 'uân', 'ngang', 'quân'],
+    ];
+    for (const [onset, rime, tone, word] of cases) {
+      const result = blendSyllable(onset, rime, tone);
+      expect(result.valid, `${onset} + ${rime}`).toBe(true);
+      if (result.valid) {
+        expect(result.word, `${onset} + ${rime}`).toBe(word);
+        expect(result.autoFixed?.kidExplanation, `${onset} + ${rime}`).toContain('qu');
+      }
+    }
+    const coa = blendSyllable('c', 'oa', 'ngang');
+    if (coa.valid) expect(coa.autoFixed?.ruleCode).toBe('c_to_qu');
+
+    // Rimes where o/u is the main vowel, not a glide, keep "c".
+    for (const [rime, word] of [['ua', 'cua'], ['uôi', 'cuôi'], ['oi', 'coi'], ['ong', 'cong'], ['ung', 'cung']] as const) {
+      const result = blendSyllable('c', rime, 'ngang');
+      expect(result.valid && result.word, `c + ${rime}`).toBe(word);
+    }
+    // Other onsets keep the glide.
+    const hoa = blendSyllable('h', 'oa', 'ngang');
+    expect(hoa.valid && hoa.word).toBe('hoa');
+  });
+
+  it('spells "qu" words whose rime starts with the glide u: quýt is uyt, quỳnh is uynh', () => {
+    expect(spellSyllable('quýt').rime).toBe('uyt');
+    expect(spellSyllable('quỳnh').rime).toBe('uynh');
+    expect(spellSyllable('quỵch').rime).toBe('uych');
+    expect(spellSyllable('quy').rime).toBe('uy');
+    const blended = blendSyllable('c', 'uynh', 'huyen');
+    expect(blended.valid && blended.word).toBe('quỳnh');
+    if (blended.valid) expect(blended.spelling.rime).toBe('uynh');
+    expect(blendSyllable('qu', 'um', 'ngang').valid).toBe(false);
+    expect(blendSyllable('qu', 'oong', 'ngang').valid).toBe(false);
+    expect(blendSyllable('qu', 'uyên', 'ngang')).toMatchObject({ valid: true, word: 'quyên' });
+  });
+
   it('rejects non-sắc/nặng tones on checked rimes with a helpful kid hint', () => {
     const invalid = blendSyllable('c', 'ăp', 'huyen');
     expect(invalid.valid).toBe(false);
@@ -472,6 +518,12 @@ describe('@vanvui/phonics-engine — SGK Tiếng Việt 1 GDPT 2018 Seam', () =>
       expect(readingIllus.has(p.illustrationKey!)).toBe(false);
       readingIllus.add(p.illustrationKey!);
     }
+
+    // Every riddle also has its own hint cover (never the answer): do-em-<x> -> riddle-<x>.webp
+    const missingHints = READING_PASSAGES.filter((p) => p.kind === 'riddle')
+      .map((p) => p.id.replace('do-em-', 'riddle-'))
+      .filter((key) => !validIllustrations.has(key));
+    expect(missingHints).toEqual([]);
 
     // 54/54 Word Bank items: unique bespoke on-disk WebP per word
     const wordIllus = new Set<string>();
