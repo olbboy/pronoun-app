@@ -1,0 +1,3 @@
+// Nhóm ký tên là của từng máy nên không nằm trong kho mã.
+// Tạo Signing.local.xcconfig cạnh tệp này với một dòng:  DEVELOPMENT_TEAM = <mã nhóm>
+#include? "Signing.local.xcconfig"
