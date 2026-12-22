@@ -5,6 +5,8 @@
  *
  * Usage:
  *   node scripts/qa-visual-audit.mjs [--round 1] [--web http://127.0.0.1:4173] [--api http://127.0.0.1:8787]
+ *   node scripts/qa-visual-audit.mjs --matrix ios [--only /hoc,/ghep-van]
+ *     (every route at iPhone portrait/landscape + iPad portrait/landscape/Split View, touch emulated)
  *
  * Exit code 0 = ALL integration, console, network, overflow, font, image & touch-target checks PASS!
  */
@@ -23,12 +25,16 @@ function parseArgs(argv) {
     web: 'http://127.0.0.1:4173',
     api: 'http://127.0.0.1:8787',
     out: null,
+    matrix: 'default',
+    only: null,
   };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === '--round') opts.round = argv[++i] ?? '1';
     else if (argv[i] === '--web') opts.web = argv[++i] ?? opts.web;
     else if (argv[i] === '--api') opts.api = argv[++i] ?? opts.api;
     else if (argv[i] === '--out') opts.out = argv[++i] ?? opts.out;
+    else if (argv[i] === '--matrix') opts.matrix = argv[++i] ?? opts.matrix;
+    else if (argv[i] === '--only') opts.only = (argv[++i] ?? '').split(',').filter(Boolean);
   }
   return opts;
 }
@@ -263,7 +269,19 @@ const ROUTES = [
   { slug: 'parent-corner', path: '/phu-huynh', viewports: [[390, 844], [820, 1180], [1440, 900]] },
 ];
 
-async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, seedScript, clickSelector = null) {
+/**
+ * iOS device matrix (CSS px): iPhone 17 portrait + landscape, iPad (A16) portrait + landscape,
+ * and an iPad landscape half-width Split View / Stage Manager window.
+ */
+const IOS_VIEWPORTS = [
+  [393, 852],
+  [852, 393],
+  [820, 1180],
+  [1180, 820],
+  [590, 820],
+];
+
+async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, seedScript, clickSelector = null, touch = false) {
   const [width, height] = viewport;
   const consoleErrors = [];
   const failedRequests = [];
@@ -286,7 +304,12 @@ async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, se
 
   await cdp.send(
     'Emulation.setDeviceMetricsOverride',
-    { width, height, deviceScaleFactor: 2, mobile: width < 768 },
+    { width, height, deviceScaleFactor: 2, mobile: touch ? true : width < 768 },
+    sessionId
+  );
+  await cdp.send(
+    'Emulation.setTouchEmulationEnabled',
+    touch ? { enabled: true, maxTouchPoints: 5 } : { enabled: false },
     sessionId
   );
 
@@ -429,7 +452,10 @@ async function auditPageInBrowser(cdp, sessionId, url, viewport, outShotPath, se
 
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
-  const outDir = opts.out ? resolve(opts.out) : resolve(ROOT, `qa-artifacts/round-${opts.round}`);
+  const iosMatrix = opts.matrix === 'ios';
+  const outDir = opts.out
+    ? resolve(opts.out)
+    : resolve(ROOT, `qa-artifacts/${iosMatrix ? 'ios-' : ''}round-${opts.round}`);
   mkdirSync(outDir, { recursive: true });
 
   console.log(`\n=== [1/2] Live Full-Stack Cloudflare D1 Integration (${opts.api}) ===`);
@@ -476,8 +502,12 @@ async function main() {
     `;
 
     let seededOnce = false;
-    for (const route of ROUTES) {
-      for (const vp of route.viewports) {
+    const routes = opts.only ? ROUTES.filter((r) => opts.only.includes(r.path) || opts.only.includes(r.slug)) : ROUTES;
+    if (routes.length === 0) {
+      throw new Error(`--only matched no route: ${opts.only.join(', ')}`);
+    }
+    for (const route of routes) {
+      for (const vp of iosMatrix ? IOS_VIEWPORTS : route.viewports) {
         const [w, h] = vp;
         const shotPath = join(outDir, `${route.slug}-${w}x${h}.png`);
         const res = await auditPageInBrowser(
@@ -487,7 +517,8 @@ async function main() {
           vp,
           shotPath,
           !seededOnce ? seedJs : null,
-          route.clickSelector ?? null
+          route.clickSelector ?? null,
+          iosMatrix
         );
         seededOnce = true;
 

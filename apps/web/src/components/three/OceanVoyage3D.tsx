@@ -13,6 +13,7 @@ import {
   createWaves,
 } from './ocean.js';
 import { disposeObject3D } from './wildlifeRigs';
+import { releaseRenderer, watchContextLoss } from '@/lib/platform/webgl-guard';
 
 type OceanViewId = 'wide' | 'bow' | 'lantern';
 
@@ -446,6 +447,21 @@ export function OceanVoyage3D() {
     renderOneFrame(0.016);
     wake();
 
+    // iOS drops the oldest WebGL context when memory runs short or the app is backgrounded:
+    // stop the loop while it is gone and repaint as soon as it comes back.
+    const stopContextWatch = watchContextLoss(renderer.domElement, {
+      onLost: () => {
+        if (rafId) window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      },
+      onRestored: () => {
+        lastMs = 0;
+        updateSize();
+        renderOneFrame(0.016);
+        wake();
+      },
+    });
+
     return () => {
       disposed = true;
       cameraMoveRef.current = null;
@@ -461,7 +477,8 @@ export function OceanVoyage3D() {
       envRt.dispose();
       disposeObject3D(scene);
       disposeObject3D(skyCubeScene);
-      renderer.dispose();
+      stopContextWatch();
+      releaseRenderer(renderer);
     };
   }, []);
 

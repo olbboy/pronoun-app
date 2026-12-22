@@ -1,7 +1,8 @@
-import { AppStoreProvider } from '@/lib/store';
+import { markAppReady, platform } from '@/lib/platform';
+import { AppStoreProvider, useAppStore } from '@/lib/store';
 import { LandingPage } from '@/pages/LandingPage';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { lazy, Suspense } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Toaster } from 'sonner';
 
@@ -60,6 +61,24 @@ function RouteFallback() {
   );
 }
 
+/**
+ * `/` is the public landing page in a browser tab. Inside the iOS app or an installed PWA a child
+ * goes straight to onboarding (first run) or the learning village.
+ */
+function EntryRoute() {
+  const { state } = useAppStore();
+  const target = platform.entryRoute(Boolean(state.profile));
+  return target ? <Navigate to={target} replace /> : <LandingPage />;
+}
+
+/** Sits inside the Suspense boundary, so its effect runs only once a real screen has committed. */
+function ReadySignal() {
+  useEffect(() => {
+    markAppReady();
+  }, []);
+  return null;
+}
+
 export function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -67,7 +86,7 @@ export function App() {
         <BrowserRouter>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
-              <Route path="/" element={<LandingPage />} />
+              <Route path="/" element={<EntryRoute />} />
               <Route path="/bat-dau" element={<OnboardingPage />} />
               <Route path="/hoc" element={<LearningMapPage />} />
               <Route path="/bai-hoc/:lessonId" element={<LessonPage />} />
@@ -79,9 +98,13 @@ export function App() {
               <Route path="/truyen-ke" element={<Navigate to="/tap-doc?tab=stories" replace />} />
               <Route path="/xuong-3d" element={<Workshop3DPage />} />
               <Route path="/phu-huynh" element={<ParentCornerPage />} />
-              <Route path="/kiem-dinh-am-thanh" element={<AudioAuditStudioPage />} />
+              {/* Internal audio QA studio: never shipped inside the App Store build */}
+              {platform.isNative ? null : (
+                <Route path="/kiem-dinh-am-thanh" element={<AudioAuditStudioPage />} />
+              )}
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
+            <ReadySignal />
           </Suspense>
         </BrowserRouter>
         <Toaster position="top-center" richColors />

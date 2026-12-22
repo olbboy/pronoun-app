@@ -15,6 +15,7 @@ import {
 } from '@vanvui/phonics-engine';
 import { Volume2 } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
+import { RemountOnContextRestore } from '@/components/three/RemountOnContextRestore';
 
 const ToneRollercoaster3D = lazy(() =>
   import('@/components/three/ToneRollercoaster3D').then((m) => ({ default: m.ToneRollercoaster3D }))
@@ -55,10 +56,10 @@ export function TonePlaygroundPage() {
       <div className="space-y-6">
         <div>
           <Badge variant="honey">Đồi 6 Dấu Thanh</Badge>
-          <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
+          <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl short:mt-1 short:text-xl">
             Nghe 6 dấu thanh lên xuống thật vui
           </h1>
-          <p className="mt-1 text-sm text-muted-foreground sm:text-base">
+          <p className="mt-1 text-sm text-muted-foreground sm:text-base short:hidden">
             Chạm từng dấu thanh để nghe âm điệu lên xuống và xem nghĩa của tiếng thay đổi kỳ diệu thế nào nhé.
           </p>
         </div>
@@ -86,20 +87,22 @@ export function TonePlaygroundPage() {
         </div>
 
         {/* 3D Sculpted Wooden Tone Rollercoaster */}
-        <Suspense
-          fallback={
-            <div className="flex h-[280px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground sm:h-[330px]">
-              Đang chuẩn bị Đồi Thanh Điệu 3D...
-            </div>
-          }
-        >
-          <ToneRollercoaster3D
-            baseSyllable={base}
-            activeTone={toneId}
-            heightClassName="h-[260px] sm:h-[330px]"
-            onSelectTone={handleSelectTone}
-          />
-        </Suspense>
+        <RemountOnContextRestore>
+          <Suspense
+            fallback={
+              <div className="flex h-[280px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground sm:h-[330px]">
+                Đang chuẩn bị Đồi Thanh Điệu 3D...
+              </div>
+            }
+          >
+            <ToneRollercoaster3D
+              baseSyllable={base}
+              activeTone={toneId}
+              heightClassName="h-[260px] sm:h-[330px]"
+              onSelectTone={handleSelectTone}
+            />
+          </Suspense>
+        </RemountOnContextRestore>
 
         {/* Signature Acoustic Pitch Hill Stage */}
         <Card className="overflow-hidden p-4 sm:p-8">

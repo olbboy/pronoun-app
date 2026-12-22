@@ -25,6 +25,7 @@ import {
   type ConstructionPart,
   type WoodBlockAssembly,
 } from './woodenBlockGeometry';
+import { releaseRenderer } from '@/lib/platform/webgl-guard';
 
 export interface Phonics3DStageProps {
   onset?: string | null;
@@ -983,7 +984,7 @@ export function Phonics3DStage({
       dimQuadGeo.dispose();
       dimMat.dispose();
       envTex.dispose();
-      renderer.dispose();
+      releaseRenderer(renderer);
       apiRef.current = null;
     };
   }, []);

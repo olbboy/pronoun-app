@@ -20,6 +20,7 @@ import {
 import { Box, Music, Volume2 } from 'lucide-react';
 import { lazy, Suspense, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { RemountOnContextRestore } from '@/components/three/RemountOnContextRestore';
 
 const Phonics3DStage = lazy(() =>
   import('@/components/three/Phonics3DStage').then((m) => ({ default: m.Phonics3DStage }))
@@ -65,10 +66,10 @@ export function LetterGardenPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <Badge variant="ocean">Vườn Chữ &amp; Vần Tiếng Việt</Badge>
-            <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl">
+            <h1 className="mt-2 font-display text-3xl font-extrabold text-foreground sm:text-4xl short:mt-1 short:text-xl">
               Vườn 29 chữ cái, 11 âm ghép &amp; vần
             </h1>
-            <p className="mt-1 text-sm text-muted-foreground sm:text-base">
+            <p className="mt-1 text-sm text-muted-foreground sm:text-base short:hidden">
               Chạm từng thẻ để nghe đọc chuẩn, tập tô nét chữ và xem chữ in hoa trên khối gỗ xoay.
             </p>
           </div>
@@ -94,31 +95,33 @@ export function LetterGardenPage() {
               <span>Khối chữ đang xem: “{showcaseBlock.text}” · Bấm Xoay khối để xem mặt chữ hoa “{showcaseBlock.backText}”</span>
             </span>
           </div>
-          <Suspense
-            fallback={
-              <div className="flex h-[240px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground">
-                Đang mở khối chữ gỗ...
-              </div>
-            }
-          >
-            <Phonics3DStage
-              rime={showcaseBlock.text}
-              tone="ngang"
-              resultWord={showcaseBlock.text}
-              singleBlock={{
-                text: showcaseBlock.text,
-                backText: showcaseBlock.backText,
-                subText: showcaseBlock.subText,
-                palette: showcaseBlock.palette,
-              }}
-              meaningHint={`Chạm khối gỗ “${showcaseBlock.text}” hoặc bấm Xoay khối để xem mặt chữ hoa “${showcaseBlock.backText}”!`}
-              heightClassName="h-[240px] sm:h-[280px]"
-              onBlockTap={() => {
-                audioEngine.playWoodTap(520);
-                void audioEngine.playClipOrSpeak(showcaseBlock.audioKey, showcaseBlock.speechText);
-              }}
-            />
-          </Suspense>
+          <RemountOnContextRestore>
+            <Suspense
+              fallback={
+                <div className="flex h-[240px] items-center justify-center rounded-3xl border border-border/80 bg-[#f6efe2] font-display text-sm font-bold text-muted-foreground">
+                  Đang mở khối chữ gỗ...
+                </div>
+              }
+            >
+              <Phonics3DStage
+                rime={showcaseBlock.text}
+                tone="ngang"
+                resultWord={showcaseBlock.text}
+                singleBlock={{
+                  text: showcaseBlock.text,
+                  backText: showcaseBlock.backText,
+                  subText: showcaseBlock.subText,
+                  palette: showcaseBlock.palette,
+                }}
+                meaningHint={`Chạm khối gỗ “${showcaseBlock.text}” hoặc bấm Xoay khối để xem mặt chữ hoa “${showcaseBlock.backText}”!`}
+                heightClassName="h-[240px] sm:h-[280px]"
+                onBlockTap={() => {
+                  audioEngine.playWoodTap(520);
+                  void audioEngine.playClipOrSpeak(showcaseBlock.audioKey, showcaseBlock.speechText);
+                }}
+              />
+            </Suspense>
+          </RemountOnContextRestore>
         </div>
 
         <Tabs defaultValue="letters">

@@ -2,10 +2,12 @@ import { audioEngine } from '@/lib/audio-engine';
 import { getSpellAudioKeyForWord, spellSyllable } from '@vanvui/phonics-engine';
 import { Sparkles, Sun, Volume2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDeviceTilt } from '@/lib/platform/use-device-tilt';
 import {
   createRelightSurface,
   type RelightSurfaceHandle,
 } from './paintRelightEngine';
+import { TiltToggle } from './TiltToggle';
 
 export interface RelightHotspot {
   word: string;
@@ -36,8 +38,8 @@ const DIORAMAS: readonly RelightDioramaSpec[] = [
     hotspots: [
       { word: 'nhà', label: 'Đình gỗ', xPct: 37, yPct: 45, hint: 'Ngôi đình gỗ mái ngói cong ấm áp.' },
       { word: 'cầu', label: 'Cầu đỏ', xPct: 67, yPct: 68, hint: 'Cây cầu đỏ bắc qua dòng suối trong.' },
-      { word: 'chim', label: 'Chim nhỏ', xPct: 69, yPct: 57, hint: 'Chú chim nhỏ hót vang trên thành cầu.' },
-      { word: 'bướm', label: 'Bướm vàng', xPct: 21, yPct: 18, hint: 'Chú bướm vàng bay bên cành hoa đào.' },
+      { word: 'hoa', label: 'Hoa đào', xPct: 22, yPct: 12, hint: 'Cành hoa đào nở hồng bên mái đình.' },
+      { word: 'núi', label: 'Núi xanh', xPct: 72, yPct: 16, hint: 'Dãy núi xanh ôm lấy ruộng bậc thang.' },
       { word: 'suối', label: 'Suối xanh', xPct: 52, yPct: 86, hint: 'Dòng suối trong vắt lấp lánh đá cuội.' },
     ],
   },
@@ -47,14 +49,14 @@ const DIORAMAS: readonly RelightDioramaSpec[] = [
     shortTitle: 'Xưởng Đồ Chơi',
     subtitle: 'Soi ánh sáng vàng lên chuông đồng chạm khắc, đèn ông sao, trống hội và thuyền gỗ.',
     basePath: '/3d/relight/diorama-workshop',
-    metal: 1,
+    metal: 0,
     hotspots: [
       { word: 'chuông', label: 'Chuông đồng', xPct: 15, yPct: 48, hint: 'Tiếng chuông đồng ngân vang thật trong.' },
       { word: 'đèn', label: 'Đèn ông sao', xPct: 33, yPct: 47, hint: 'Chiếc đèn ông sao năm cánh tỏa sáng.' },
       { word: 'trống', label: 'Trống hội', xPct: 48, yPct: 66, hint: 'Tiếng trống hội rộn ràng ngày xuân.' },
-      { word: 'chong', label: 'Chong chóng', xPct: 63, yPct: 44, hint: 'Cánh chong chóng bốn màu quay tít.' },
+      { word: 'chong', label: 'Chong chóng', xPct: 61, yPct: 40, hint: 'Cánh chong chóng nhiều màu quay tít.' },
       { word: 'thuyền', label: 'Thuyền gỗ', xPct: 79, yPct: 73, hint: 'Con thuyền gỗ căng buồm ra khơi.' },
-      { word: 'diều', label: 'Diều sáo', xPct: 77, yPct: 26, hint: 'Cánh diều sáo với đôi ống sáo đồng.' },
+      { word: 'diều', label: 'Diều sáo', xPct: 77, yPct: 26, hint: 'Cánh diều giấy dựng bên vách gỗ.' },
     ],
   },
   {
@@ -66,7 +68,7 @@ const DIORAMAS: readonly RelightDioramaSpec[] = [
     metal: 0,
     hotspots: [
       { word: 'diều', label: 'Diều sáo', xPct: 63, yPct: 35, hint: 'Cánh diều sáo no gió bay cao.' },
-      { word: 'nhà', label: 'Chòi gỗ', xPct: 27, yPct: 74, hint: 'Chòi gỗ ấm ánh đèn lồng giữa đồi cỏ.' },
+      { word: 'nhà', label: 'Chòi gỗ', xPct: 27, yPct: 74, hint: 'Chòi gỗ nhỏ nằm giữa đồi cỏ.' },
       { word: 'núi', label: 'Núi xanh', xPct: 20, yPct: 44, hint: 'Dãy núi xanh trùng điệp trong mây chiều.' },
       { word: 'hoa', label: 'Hoa cỏ', xPct: 15, yPct: 86, hint: 'Những bông hoa vàng rung rinh trong gió.' },
     ],
@@ -77,7 +79,7 @@ const DIORAMAS: readonly RelightDioramaSpec[] = [
     shortTitle: 'Vịnh Trăng',
     subtitle: 'Di chuyển nguồn sáng để thấy ánh vàng lướt trên cánh buồm, hoa đăng và mặt vịnh.',
     basePath: '/3d/relight/diorama-moon-bay',
-    metal: 1,
+    metal: 0,
     hotspots: [
       { word: 'thuyền', label: 'Thuyền buồm', xPct: 35, yPct: 62, hint: 'Thuyền gỗ có khoang đèn lồng ấm áp.' },
       { word: 'buồm', label: 'Cánh buồm', xPct: 35, yPct: 33, hint: 'Hai cánh buồm căng gió giữa vịnh đêm.' },
@@ -100,7 +102,20 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
 
   const [sceneId, setSceneId] = useState<RelightDioramaSpec['id']>('village');
   const [lightAngle, setLightAngle] = useState<number>(-0.32);
+  const lightRef = useRef({ x: -0.32, y: 0.26 });
   const [webglOk, setWebglOk] = useState(true);
+
+  /** Single entry point for every way of moving the sun: finger, slider or tilting the device. */
+  const moveLight = useCallback((x: number, y: number) => {
+    lightRef.current = { x, y };
+    setLightAngle(Number(x.toFixed(2)));
+    engineRef.current?.setLight(x, y);
+  }, []);
+
+  // iPhone / iPad: tilt the device like a hand mirror and the sunlight slides across the painting.
+  const tilt = useDeviceTilt(
+    useCallback((v: { x: number; y: number }) => moveLight(v.x, -v.y), [moveLight])
+  );
 
   const activeScene = DIORAMAS.find((d) => d.id === sceneId) ?? DIORAMAS[0]!;
   const [activeSpot, setActiveSpot] = useState<RelightHotspot>(activeScene.hotspots[0]!);
@@ -160,9 +175,9 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
       })
       .then(() => {
         engine.setInspectMode('lighting');
-        engine.setLight(lightAngle, 0.26);
+        engine.setLight(lightRef.current.x, lightRef.current.y);
       });
-  }, [activeScene, lightAngle]);
+  }, [activeScene]);
 
   function handlePointerMove(e: React.PointerEvent<HTMLDivElement>) {
     const stage = stageRef.current;
@@ -172,8 +187,7 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
     if (!rect.width || !rect.height) return;
     const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
     const ny = 1 - ((e.clientY - rect.top) / rect.height) * 2;
-    setLightAngle(Number(nx.toFixed(2)));
-    engine.setLight(nx, ny);
+    moveLight(nx, ny);
   }
 
   return (
@@ -209,7 +223,9 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
         {!compact && (
           <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-[11px] font-bold text-amber-200">
             <Sun className="h-3.5 w-3.5" />
-            <span>Di chuyển tay để chiếu nắng ấm</span>
+            <span>
+              {tilt.status === 'active' ? 'Nghiêng máy để soi nắng ấm' : 'Di chuyển tay để chiếu nắng ấm'}
+            </span>
           </span>
         )}
       </div>
@@ -291,6 +307,8 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
           </div>
         </div>
 
+        <div className="flex flex-wrap items-center gap-2">
+        <TiltToggle status={tilt.status} onStart={tilt.start} onStop={tilt.stop} tone="dark" />
         {/* Light Direction Control (works on mobile & keyboard too!) */}
         <label className="flex items-center gap-2.5 rounded-2xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-bold text-amber-100">
           <Sun className="h-4 w-4 shrink-0 text-amber-300" />
@@ -300,15 +318,12 @@ export function RelightGallery3D({ compact = false, className = '' }: RelightGal
             min={-100}
             max={100}
             value={Math.round(lightAngle * 100)}
-            onChange={(e) => {
-              const v = Number(e.target.value) / 100;
-              setLightAngle(v);
-              engineRef.current?.setLight(v, 0.28);
-            }}
+            onChange={(e) => moveLight(Number(e.target.value) / 100, 0.28)}
             className="h-9 w-24 cursor-pointer accent-amber-300 sm:w-28"
             aria-label="Điều chỉnh hướng ánh sáng 3D"
           />
         </label>
+        </div>
       </div>
     </div>
   );

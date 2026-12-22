@@ -15,12 +15,16 @@
     <title>Vần Vui — Thế Giới Học Đánh Vần Tiếng Việt cho Bé 3–6 Tuổi</title>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Andika:ital,wght@0,400;0,700;1,400&family=Playpen+Sans:wght@500;600;700;800&display=swap&subset=vietnamese"
-      rel="stylesheet"
-    />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="color-scheme" content="light" />
+    <!-- Paints the paper colour before any bundle loads, so the native launch screen hands over without a white flash -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #fdfbf6;
+      }
+    </style>
   </head>
   <body class="bg-background text-foreground antialiased selection:bg-coral-soft selection:text-foreground">
     <div id="root"></div>

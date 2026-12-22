@@ -208,7 +208,7 @@ export function LessonPage() {
   if (finished) {
     const starsEarned = mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1;
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-background bg-paper-dots px-4 py-10">
+      <div className="flex min-h-dvh items-center justify-center bg-background bg-paper-dots pb-[max(2.5rem,var(--sab))] pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] pt-[max(2.5rem,var(--sat))] short:py-[max(1rem,var(--sab))]">
         <Card className="w-full max-w-lg p-7 text-center sm:p-10">
           <img
             src={buddy.image}
@@ -286,8 +286,8 @@ export function LessonPage() {
   return (
     <div className="flex min-h-dvh flex-col bg-background text-foreground">
       {/* Single-Question Header: X exit + Segmented Progress */}
-      <header className="sticky top-0 z-20 border-b border-border/70 bg-background/94 pt-[env(safe-area-inset-top)] backdrop-blur-md">
-        <div className="mx-auto flex h-16 max-w-3xl items-center gap-3 px-4 sm:px-6">
+      <header className="sticky top-0 z-20 border-b border-border/70 bg-background/94 pt-(--sat) backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-3xl items-center gap-3 pl-[max(1rem,var(--sal),var(--wc-left))] pr-[max(1rem,var(--sar))] sm:pl-[max(1.5rem,var(--sal),var(--wc-left))] sm:pr-[max(1.5rem,var(--sar))] short:h-13">
           <Button
             type="button"
             variant="outline"
@@ -314,7 +314,7 @@ export function LessonPage() {
       </header>
 
       {/* Main Single-Focus Exercise Viewport */}
-      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center px-4 pb-36 pt-6 sm:px-6">
+      <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col justify-center pb-36 pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] pt-6 sm:pl-[max(1.5rem,var(--sal))] sm:pr-[max(1.5rem,var(--sar))] short:max-w-5xl short:pt-4 roomy:[zoom:1.15]">
         {current?.kind === 'sgk_anchor' ? (
           <div className="space-y-6">
             <SgkAnchorBoard
@@ -367,17 +367,17 @@ export function LessonPage() {
               }}
             />
 
-            {matrixExplored < current.minExplorations && feedback.kind !== 'correct' ? (
-              <div className="text-center">
-                <button
-                  type="button"
-                  onClick={() => void handleNext()}
-                  className="min-h-11 text-sm font-bold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline cursor-pointer"
-                >
-                  Chuyển sang câu luyện tập tiếp theo →
-                </button>
-              </div>
-            ) : null}
+            {/* Kept in the layout after the last cell: the board must not jump while it is being tapped. */}
+            <div className="text-center">
+              <button
+                type="button"
+                disabled={matrixExplored >= current.minExplorations || feedback.kind === 'correct'}
+                onClick={() => void handleNext()}
+                className="min-h-11 text-sm font-bold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline cursor-pointer disabled:invisible"
+              >
+                Chuyển sang câu luyện tập tiếp theo →
+              </button>
+            </div>
           </div>
         ) : current?.kind === 'poem_reading' ? (
           <div className="space-y-6">
@@ -421,7 +421,8 @@ export function LessonPage() {
                 className="h-20 w-20 rounded-3xl object-cover shadow-craft-sm outline outline-1 -outline-offset-1 outline-black/10"
               />
               <Badge variant="ocean">Bước 1 · Nghe & Chọn</Badge>
-              <h1 className="font-display text-2xl font-extrabold sm:text-3xl">{current.promptText}</h1>
+              {/* Câu đề của lõi gọi tên đáp án; in ra thì bài nghe thành bài nhìn chữ cho giống. */}
+              <h1 className="font-display text-2xl font-extrabold sm:text-3xl">Bé nghe rồi chạm vào ô đúng nhé!</h1>
               <Button
                 type="button"
                 variant="honey"
@@ -442,7 +443,12 @@ export function LessonPage() {
                   sublabel={state.settings.showPhoneticHints ? opt.hint : undefined}
                   roleType={opt.role}
                   size="xl"
-                  className={cn(wiggleKey === opt.value && 'animate-wiggle')}
+                  selected={feedback.kind === 'correct' && opt.value === current.targetValue}
+                  className={cn(
+                    wiggleKey === opt.value && 'animate-wiggle',
+                    /* The right answer stays lit while the other choices step back. */
+                    opt.value === current.targetValue && 'disabled:opacity-100'
+                  )}
                   disabled={feedback.kind === 'correct'}
                   onClick={() => {
                     if (opt.value === current.targetValue) {
@@ -565,21 +571,20 @@ export function LessonPage() {
               </div>
             ) : null}
 
-            {feedback.kind !== 'correct' ? (
-              <div className="flex justify-center">
-                <Button
-                  type="button"
-                  size="kid"
-                  variant="default"
-                  disabled={!pickOnset || !pickRime}
-                  onClick={handleCheckBlend}
-                  className={cn(wiggleKey === 'blend-check' && 'animate-wiggle')}
-                >
-                  <Sparkles className="h-5 w-5" />
-                  <span>Kiểm tra tiếng vừa ghép</span>
-                </Button>
-              </div>
-            ) : null}
+            {/* Hidden, not removed, once the syllable is right: the blocks must not jump at the moment of success. */}
+            <div className={cn('flex justify-center', feedback.kind === 'correct' && 'invisible')}>
+              <Button
+                type="button"
+                size="kid"
+                variant="default"
+                disabled={!pickOnset || !pickRime || feedback.kind === 'correct'}
+                onClick={handleCheckBlend}
+                className={cn(wiggleKey === 'blend-check' && 'animate-wiggle')}
+              >
+                <Sparkles className="h-5 w-5" />
+                <span>Kiểm tra tiếng vừa ghép</span>
+              </Button>
+            </div>
           </div>
         ) : current?.kind === 'tone_match' ? (
           <div className="space-y-7 text-center">
@@ -652,22 +657,23 @@ export function LessonPage() {
               }}
             />
 
-            {!traceDone && feedback.kind !== 'correct' ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setTraceDone(true);
-                  triggerCorrect(
-                    `Bé đã làm quen nét chữ "${current.letter.letter}" xong rồi!`,
-                    current.letter.letter,
-                    'letter'
-                  );
-                }}
-                className="min-h-11 text-sm font-bold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline cursor-pointer"
-              >
-                Bé 3 tuổi có thể bỏ qua bước tô nét để sang truyện tranh →
-              </button>
-            ) : null}
+            {/* Stays in the layout once the letter is traced: taking it out would re-centre the
+                screen and slide the canvas away from under the finger that is still drawing. */}
+            <button
+              type="button"
+              disabled={traceDone || feedback.kind === 'correct'}
+              onClick={() => {
+                setTraceDone(true);
+                triggerCorrect(
+                  `Bé đã làm quen nét chữ "${current.letter.letter}" xong rồi!`,
+                  current.letter.letter,
+                  'letter'
+                );
+              }}
+              className="min-h-11 text-sm font-bold text-muted-foreground underline-offset-4 hover:text-foreground hover:underline cursor-pointer disabled:invisible"
+            >
+              Bé 3 tuổi có thể bỏ qua bước tô nét để sang truyện tranh →
+            </button>
           </div>
         ) : current?.kind === 'word_story' ? (
           <div className="space-y-6 text-center">
@@ -725,7 +731,7 @@ export function LessonPage() {
         <div
           role="status"
           className={cn(
-            'fixed inset-x-0 bottom-0 z-30 border-t-2 px-4 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-craft-lg transition-transform duration-200',
+            'fixed inset-x-0 bottom-0 z-30 border-t-2 py-4 pb-[max(1rem,var(--sab))] pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] shadow-craft-lg transition-transform duration-200 short:py-2.5',
             feedback.kind === 'correct'
               ? 'border-bamboo/35 bg-bamboo-soft text-bamboo-ink'
               : 'border-honey/45 bg-honey-soft text-honey-ink'

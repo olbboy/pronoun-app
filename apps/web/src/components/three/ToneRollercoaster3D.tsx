@@ -14,6 +14,7 @@ import {
   type LightingMood,
 } from './woodShaderEngine';
 import { createBeveledWoodBlock, createSparkBurstSystem } from './woodenBlockGeometry';
+import { releaseRenderer } from '@/lib/platform/webgl-guard';
 
 export interface ToneRollercoaster3DProps {
   baseSyllable: string;
@@ -381,7 +382,7 @@ export function ToneRollercoaster3D({
       marbleGeo.dispose();
       marbleMat.dispose();
       envTex.dispose();
-      renderer.dispose();
+      releaseRenderer(renderer);
       rebuildRef.current = null;
     };
   }, []);

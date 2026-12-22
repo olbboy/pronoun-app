@@ -10,6 +10,7 @@ import type {
 } from '@vanvui/shared-contracts';
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { apiClient } from './api-client';
+import { apiConfig } from './platform';
 import { audioEngine } from './audio-engine';
 
 const STORAGE_KEY = 'vanvui_state_v1';
@@ -202,6 +203,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     }) => {
       const now = new Date().toISOString();
       try {
+        if (!apiConfig.syncAvailable) {
+          // Local-only shell (iOS build without a server URL): the child's name never leaves the device.
+          throw new Error('sync unavailable');
+        }
         setSyncStatus('syncing');
         const bundle = await apiClient.createHousehold(input);
         const profile = bundle.profiles[0]!;
@@ -338,7 +343,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
           : null;
 
         activeProfileId = nextProfile?.id ?? null;
-        queuedSessions = [...prev.pendingSessions, sessionEvent];
+        // Bounded: with sync off (the iOS default) nothing ever drains this queue.
+        queuedSessions = [...prev.pendingSessions, sessionEvent].slice(-200);
 
         return {
           ...prev,

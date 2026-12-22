@@ -35,6 +35,7 @@ import {
   Mountain,
   Play,
   Search,
+  SlidersHorizontal,
   Sparkles,
   Star,
   Volume2,
@@ -119,6 +120,7 @@ export function LearningMapPage() {
   const [sgkQuery, setSgkQuery] = useState('');
   const [openSectionId, setOpenSectionId] = useState<string>('sec-1');
   const [showTopo3D, setShowTopo3D] = useState(false);
+  const [showPathTools, setShowPathTools] = useState(false);
 
   const trackParam = searchParams.get('track');
   useEffect(() => {
@@ -211,14 +213,14 @@ export function LearningMapPage() {
           className="pointer-events-none absolute inset-0 bg-gradient-to-r from-card/96 via-card/88 to-card/65"
         />
 
-        <div className="relative flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-6">
+        <div className="relative flex flex-col justify-between gap-4 p-4 sm:flex-row sm:items-center sm:p-6 short:p-3.5">
           <div className="flex items-center gap-3.5 sm:gap-4">
             <div className="relative shrink-0">
               <img
                 src={buddy.image}
                 alt={buddy.name}
                 loading="eager"
-                className="h-16 w-16 rounded-[20px] object-cover outline outline-1 -outline-offset-1 outline-black/10 shadow-craft-md sm:h-18 sm:w-18"
+                className="h-16 w-16 rounded-[20px] object-cover outline outline-1 -outline-offset-1 outline-black/10 shadow-craft-md sm:h-18 sm:w-18 short:h-14 short:w-14"
               />
               <button
                 type="button"
@@ -236,7 +238,7 @@ export function LearningMapPage() {
                   ? `Chuẩn bị Lớp 1 · ${sgkCompletedTotal}/125 bài`
                   : 'Ngôi Làng Vần Vui · 6 Chặng'}
               </Badge>
-              <h1 className="mt-1 font-display text-xl font-extrabold text-foreground sm:text-2xl md:text-3xl">
+              <h1 className="mt-1 font-display text-xl font-extrabold text-foreground sm:text-2xl md:text-3xl short:text-xl">
                 {state.profile
                   ? `Chào bé ${state.profile.displayName}! Hôm nay chơi gì nào?`
                   : 'Chào mừng đến Ngôi Làng Vần Vui!'}
@@ -264,12 +266,12 @@ export function LearningMapPage() {
 
       {/* 2. Unified Compact Control Strip (Track Switcher + Filter + 3D Mountain Map — Zero Vertical Bloat!) */}
       <div className="mt-4 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex items-center gap-2">
           {/* Segmented Track Pill Toggle */}
           <div
             role="group"
             aria-label="Chọn nhịp học phù hợp độ tuổi"
-            className="inline-flex w-full items-center gap-1 rounded-2xl border border-border/75 bg-card p-1 shadow-craft-sm sm:w-auto"
+            className="inline-flex min-w-0 flex-1 items-center gap-1 rounded-2xl border border-border/75 bg-card p-1 shadow-craft-sm sm:w-auto sm:flex-initial"
           >
             <button
               type="button"
@@ -283,7 +285,9 @@ export function LearningMapPage() {
               )}
             >
               <Sparkles className="h-3.5 w-3.5 shrink-0" />
-              <span>Mầm non (23 bài)</span>
+              <span>
+                Mầm non<span className="hidden sm:inline short:hidden"> (23 bài)</span>
+              </span>
             </button>
 
             <button
@@ -298,12 +302,38 @@ export function LearningMapPage() {
               )}
             >
               <BookOpenText className="h-3.5 w-3.5 shrink-0" />
-              <span>Lớp 1 (125 bài)</span>
+              <span>
+                Lớp 1<span className="hidden sm:inline short:hidden"> (125 bài)</span>
+              </span>
             </button>
           </div>
+
+          {/* Phone only: the grown-up filters fold behind one quiet button, so the first screen
+              belongs to the child (greeting, one big Play button, the path). */}
+          <Button
+            type="button"
+            size="icon"
+            variant={showPathTools ? 'honey' : 'outline'}
+            className="h-14 w-14 shrink-0 rounded-2xl sm:hidden short:inline-flex!"
+            onClick={() => {
+              audioEngine.playWoodTap(520);
+              setShowPathTools((v) => !v);
+            }}
+            aria-expanded={showPathTools}
+            aria-controls="path-tools"
+            aria-label={showPathTools ? 'Ẩn bộ lọc và bản đồ núi' : 'Mở bộ lọc và bản đồ núi'}
+          >
+            <SlidersHorizontal className="h-5 w-5" />
+          </Button>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
+        <div
+          id="path-tools"
+          className={cn(
+            'flex-wrap items-center justify-between gap-2 sm:justify-end',
+            showPathTools ? 'flex' : 'hidden sm:flex short:hidden!'
+          )}
+        >
           <Tabs value={volumeFilter} onValueChange={(v) => setVolumeFilter(v as VolumeFilter)}>
             <TabsList className="grid w-full grid-cols-3 sm:inline-flex sm:w-auto">
               <TabsTrigger value="all" className="whitespace-nowrap px-2 text-xs sm:px-3.5">
