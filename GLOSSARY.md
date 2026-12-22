@@ -15,12 +15,17 @@ Chỉ định nghĩa khái niệm miền nghiệp vụ (giáo dục tiền tiể
 | **Đánh vần** | Phonetic Spelling | Quá trình trẻ tách và ráp lần lượt các thành phần của tiếng theo chuẩn SGK Tiếng Việt 1: đánh vần vần (nếu vần ≥ 2 chữ cái) rồi ráp `âm đầu + vần → tiếng không dấu + thanh điệu → tiếng hoàn chỉnh`. | đọc vẹt, đánh máy |
 | **Quy tắc chính tả** | Orthography Rule | Luật kết hợp chữ viết bắt buộc trong Tiếng Việt (`k/gh/ngh` đi trước `e, ê, i`; `c/g/ng` đi trước các nguyên âm còn lại; lược `i` sau `gi` trong `giếng/gì/gìn`; `qu` luôn đi kèm `u`; giới hạn dấu thanh của vần khép). | luật ngữ pháp |
 | **Chặng học** | Learning Stage | Một trong 5 giai đoạn phát triển năng lực đọc nối tiếp nhau cho trẻ 3–6 tuổi, sắp xếp theo trình tự sư phạm SGK *Kết nối tri thức*. | chương trình, khóa |
+| **Hành trình** | Journey | Quãng đường bé đã đi trên bản đồ làng: Gà Nắng đứng ở **Bài học nhỏ** kế tiếp, mỗi **Chặng học** có một khóm cây mọc từ mầm, ra nụ rồi nở hoa khi xong chặng. | tiến trình, bản đồ tiến độ |
 | **Bài học nhỏ** | Micro-Lesson | Phiên tương tác ngắn (45–90 giây) tập trung vào 1–2 âm/vần hoặc một nhóm tiếng quen thuộc qua nhiều giác quan (nghe, ghép, tô, đọc trong ngữ cảnh). | bài thi, kiểm tra |
 | **Bàn Ghép Vần** | Blending Stage | Không gian tương tác mở cho phép trẻ tự chọn và ráp khối âm đầu, khối vần và thanh điệu để nghe đánh vần tức thì và khám phá quy tắc chính tả. | bộ gõ, trình soạn thảo |
 | **Mức làm chủ** | Mastery Level | Độ thành thạo hiện tại của bé đối với một chữ cái, phụ âm ghép, vần hoặc thanh điệu, quyết định nhịp lặp lại ôn tập phù hợp. | điểm số, xếp hạng |
 | **Hồ sơ bé** | Child Profile | Danh tính học tập ẩn danh của một trẻ (tên gọi ở nhà, độ tuổi 3–6, bạn đồng hành, chuỗi ngày, tổng sao), không thu thập thông tin định danh cá nhân nhạy cảm. | tài khoản, user |
 | **Mã gia đình** | Family Sync Code | Mã ngắn thân thiện (ví dụ `GA-4829`) giúp phụ huynh đồng bộ tiến độ học của các bé giữa nhiều thiết bị mà không cần đăng ký email hay mật khẩu. | mật khẩu, mã OTP |
 | **Cổng Phụ Huynh** | Parent Gate | Bước xác nhận nhẹ dành riêng cho người lớn nhằm ngăn trẻ 3–6 tuổi vô tình chạm vào cài đặt, thống kê hoặc danh sách từ gia đình. | màn đăng nhập, khóa trẻ em |
+| **Chỉ lưu trên máy** | Local-only Mode | Cách chạy trong đó tên, tuổi và tiến độ của bé chỉ nằm trên chiếc máy đang dùng, không gửi lên máy chủ và không có **Mã gia đình**; là mặc định của ứng dụng iPhone và iPad. | chế độ ngoại tuyến, offline mode |
+| **Nghiêng máy** | Device Tilt | Cách chơi trong đó bé nghiêng điện thoại hoặc máy tính bảng để ánh nắng và các lớp tranh chuyển động theo tay; người lớn phải bấm bật trước. | lắc máy, con quay |
+| **Âm đệm** | Glide | Âm tròn môi đứng trước âm chính trong vần, viết bằng `o` hoặc `u` (`hoa`, `quê`, `huy`); sau âm đầu /k/ thì tiếng viết bằng `qu` và âm đệm không viết thêm `o` (`qua`, không phải `coa` hay `quoa`). | nguyên âm đôi, âm giữa |
+| **Nhắc nghỉ mắt** | Rest Reminder | Lời nhắc nhẹ hiện ra khi bé đã học đủ số phút mỗi ngày do ba mẹ đặt; bé bấm "Con biết rồi" là ẩn, ứng dụng không khoá. | khoá màn hình, hết giờ |
 
 ## Quan hệ miền nghiệp vụ
 
@@ -29,3 +34,5 @@ Chỉ định nghĩa khái niệm miền nghiệp vụ (giáo dục tiền tiể
 - Một **Chặng học** gồm nhiều **Bài học nhỏ** có thứ tự sư phạm; hoàn thành một **Bài học nhỏ** sẽ cập nhật **Mức làm chủ** cho từng chữ cái/vần xuất hiện trong bài.
 - Một **Mã gia đình** có thể quản lý nhiều **Hồ sơ bé** (ví dụ anh 5 tuổi và em 3 tuổi dùng chung máy tính bảng gia đình).
 - Mọi thao tác cài đặt thời lượng màn hình, tốc độ giọng đọc và thêm từ gia đình đều nằm sau **Cổng Phụ Huynh**.
+- **Âm đệm** thuộc về **Vần**; **Quy tắc chính tả** về `qu` chỉ áp dụng khi vần có **Âm đệm**, không áp dụng cho vần mở đầu bằng âm chính (`cua`, `cong`).
+- Khi ứng dụng chạy ở cách **Chỉ lưu trên máy**, **Hồ sơ bé** không có **Mã gia đình** và mọi lời mời đồng bộ đều được ẩn.
