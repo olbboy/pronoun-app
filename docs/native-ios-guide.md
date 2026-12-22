@@ -53,6 +53,7 @@ Lấy bằng `@Environment(AppModel.self) private var model`.
 
 - `swift test` trong `apps/native-ios/Packages/VanVuiCore` — kiểm thử lõi.
 - `xcodegen generate` trong `apps/native-ios`, rồi mở `VanVui.xcodeproj`, hoặc dùng `xcodebuild`.
+- Chạy trên máy thật: ghi `DEVELOPMENT_TEAM = <mã nhóm>` vào `apps/native-ios/Signing.local.xcconfig` (không đưa vào kho). Dự án sinh lại vẫn giữ nhóm này.
 - Tham số mở máy cho kiểm thử: `-seed fresh` (lần đầu), `-seed learner` (bé Na, 4 tuổi, đã học 5 bài), `-route <tên>` với tên là `letterGarden`, `blendLab`, `toneGarden`, `reading`, `discover`, `parents` hoặc `lesson:<mã bài>`; `-seed tired` (đã chơi quá giới hạn phút, hiện thẻ nhắc nghỉ mắt); `-seed almost` (còn một bài là xong Chặng 1), `-seed milestone` (vừa xong Chặng 1), `-walk` (diễn lại bước đi của Gà Nắng sau bài gần nhất); `-step <n>` mở thẳng bài tập thứ n của bài học được mở (chỉ áp dụng một lần). Riêng bản gỡ lỗi: `-open <chữ hoặc mã sách>` (Vườn chữ, Tập đọc), `-shelf stories|morals|drills` (Tập đọc), `-zone`, `-item`, `-hour` (Khám phá). Chạy có `-seed` không đụng tới tệp tiến độ thật.
 - Sinh lại tài nguyên: `node scripts/native-engine-bundle.mjs`, `node scripts/native-fonts.mjs`, `node scripts/native-design-tokens.mjs`, `blender -b --python scripts/native-3d-assets.py`.
 

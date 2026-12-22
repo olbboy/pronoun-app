@@ -6,3 +6,6 @@ VanVui.xcodeproj/
 .swiftpm/
 DerivedData/
 xcuserdata/
+
+# Nhóm ký tên của máy này
+Signing.local.xcconfig
