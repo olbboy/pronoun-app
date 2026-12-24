@@ -10,6 +10,8 @@ struct KidScreen<Content: View, Trailing: View>: View {
     var scrolls = true
     /// Spoken when the screen opens, and again when the child taps the title.
     var guide: GuideLine?
+    /// False for a place that paints its own scene behind the page.
+    var onPaper = true
     @ViewBuilder var trailing: () -> Trailing
     @ViewBuilder var content: () -> Content
 
@@ -64,7 +66,7 @@ struct KidScreen<Content: View, Trailing: View>: View {
                     .arrival(after: 0.07)
             }
         }
-        .background(PaperBackground(accent: accent))
+        .background { if onPaper { PaperBackground(accent: accent) } }
     }
 
     private var heading: some View {
@@ -86,6 +88,12 @@ struct KidScreen<Content: View, Trailing: View>: View {
             if guide != nil { SpeakerBadge(accent: accent, size: Metrics.touch) }
         }
     }
+}
+
+extension View {
+    /// For a page of a `KidScreen` that scrolls by itself: it runs on under the home indicator
+    /// instead of being cut off above it.
+    func reachesBottomEdge() -> some View { padding(.bottom, -12).ignoresSafeArea(.container, edges: .bottom) }
 }
 
 /// How a destination settles in after the push: the title first, then the page rising a little
@@ -113,8 +121,8 @@ extension View {
 }
 
 extension KidScreen where Trailing == EmptyView {
-    init(title: String, subtitle: String? = nil, accent: Accent = .coral, scrolls: Bool = true, guide: GuideLine? = nil, @ViewBuilder content: @escaping () -> Content) {
-        self.init(title: title, subtitle: subtitle, accent: accent, scrolls: scrolls, guide: guide, trailing: { EmptyView() }, content: content)
+    init(title: String, subtitle: String? = nil, accent: Accent = .coral, scrolls: Bool = true, guide: GuideLine? = nil, onPaper: Bool = true, @ViewBuilder content: @escaping () -> Content) {
+        self.init(title: title, subtitle: subtitle, accent: accent, scrolls: scrolls, guide: guide, onPaper: onPaper, trailing: { EmptyView() }, content: content)
     }
 }
 

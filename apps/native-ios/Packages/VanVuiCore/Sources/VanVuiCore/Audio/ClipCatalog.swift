@@ -37,6 +37,7 @@ public enum GuideLine: String, CaseIterable, Sendable {
     case anchor, listen, blend, tone, trace, word, matrix, poem
     case letterGarden = "letter-garden", blendLab = "blend-lab", toneGarden = "tone-garden", toneGuess = "tone-guess"
     case reading, toys, relight, stage
+    case poemField = "poem-field", poemBeat = "poem-beat", poemRecall = "poem-recall"
 
     public var clipKey: String { "guide/\(rawValue)" }
 }

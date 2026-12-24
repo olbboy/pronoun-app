@@ -68,6 +68,7 @@ struct ParentsScreen: View {
     private var settingsColumn: some View {
         SettingsSection()
         GuideSection()
+        OldPoemsSection()
         PrivacySection()
     }
 }

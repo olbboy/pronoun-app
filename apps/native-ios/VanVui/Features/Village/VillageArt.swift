@@ -35,7 +35,7 @@ enum VillageArt {
     func labelsAbove(_ place: Route) -> Bool {
         switch self {
         case .portrait, .tallScene: place == .toneGarden
-        case .landscape: place == .blendLab
+        case .landscape: [.blendLab, .toneGarden].contains(place)
         case .wideScene: [.letterGarden, .blendLab, .toneGarden].contains(place)
         }
     }
@@ -48,22 +48,47 @@ enum VillageArt {
         case (.portrait, .toneGarden): CGRect(x: 270, y: 28, width: 410, height: 190)
         case (.portrait, .reading): CGRect(x: 40, y: 392, width: 270, height: 200)
         case (.portrait, .discover): CGRect(x: 460, y: 400, width: 240, height: 190)
+        case (.portrait, .poemField): CGRect(x: 40, y: 130, width: 355, height: 200)
         case (.landscape, .letterGarden): CGRect(x: 28, y: 205, width: 250, height: 215)
         case (.landscape, .blendLab): CGRect(x: 262, y: 208, width: 275, height: 140)
         case (.landscape, .toneGarden): CGRect(x: 480, y: 28, width: 330, height: 178)
         case (.landscape, .reading): CGRect(x: 785, y: 112, width: 320, height: 215)
         case (.landscape, .discover): CGRect(x: 760, y: 365, width: 330, height: 260)
+        // No rice field in this one: the kite itself is the place, high over the flowers.
+        case (.landscape, .poemField): CGRect(x: 24, y: 0, width: 250, height: 150)
         case (.tallScene, .letterGarden): CGRect(x: 70, y: 970, width: 300, height: 230)
         case (.tallScene, .blendLab): CGRect(x: 520, y: 912, width: 325, height: 190)
-        case (.tallScene, .toneGarden): CGRect(x: 450, y: 285, width: 380, height: 225)
+        case (.tallScene, .toneGarden): CGRect(x: 450, y: 325, width: 380, height: 190)
         case (.tallScene, .reading): CGRect(x: 75, y: 660, width: 300, height: 235)
         case (.tallScene, .discover): CGRect(x: 545, y: 640, width: 270, height: 215)
+        case (.tallScene, .poemField): CGRect(x: 20, y: 425, width: 335, height: 190)
         case (.wideScene, .letterGarden): CGRect(x: 70, y: 522, width: 300, height: 215)
         case (.wideScene, .blendLab): CGRect(x: 425, y: 515, width: 325, height: 178)
-        case (.wideScene, .toneGarden): CGRect(x: 435, y: 170, width: 420, height: 205)
+        case (.wideScene, .toneGarden): CGRect(x: 435, y: 236, width: 420, height: 150)
         case (.wideScene, .reading): CGRect(x: 905, y: 235, width: 290, height: 230)
         case (.wideScene, .discover): CGRect(x: 880, y: 570, width: 290, height: 240)
+        case (.wideScene, .poemField): CGRect(x: 40, y: 265, width: 325, height: 200)
         default: .zero
+        }
+    }
+
+    /// Where today's kite flies over the rice field, and how wide it is.
+    var kite: (at: CGPoint, width: CGFloat) {
+        switch self {
+        case .portrait: (CGPoint(x: 205, y: 116), 112)
+        case .landscape: (CGPoint(x: 149, y: 66), 104)
+        case .tallScene: (CGPoint(x: 262, y: 415), 112)
+        case .wideScene: (CGPoint(x: 262, y: 262), 112)
+        }
+    }
+
+    /// Where the kite's string is tied, in the field below it.
+    var kitePeg: CGPoint {
+        switch self {
+        case .portrait: CGPoint(x: 120, y: 250)
+        case .landscape: CGPoint(x: 60, y: 235)
+        case .tallScene: CGPoint(x: 165, y: 520)
+        case .wideScene: CGPoint(x: 165, y: 380)
         }
     }
 
@@ -79,7 +104,7 @@ enum VillageArt {
     private static func points(_ pairs: [(CGFloat, CGFloat)]) -> [CGPoint] { pairs.map { CGPoint(x: $0.0, y: $0.1) } }
 
     private static let portraitRoad = JourneyRoad(
-        through: points([(500, 985), (486, 930), (448, 878), (390, 845), (335, 812), (310, 775), (330, 730), (385, 680), (437, 632),
+        through: points([(458, 975), (464, 928), (446, 878), (390, 845), (335, 812), (310, 775), (330, 730), (385, 680), (437, 632),
                          (460, 585), (450, 535), (420, 487), (370, 480), (330, 462), (298, 415), (302, 360), (345, 322), (425, 294), (520, 280), (606, 274)]),
         beds: points([(548, 905), (395, 772), (452, 728), (512, 660), (382, 575), (368, 400), (428, 350), (660, 322)])
     )

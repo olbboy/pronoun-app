@@ -1,7 +1,7 @@
 import SwiftUI
 import VanVuiCore
 
-/// Home: the village. One clear next step, five places to play, and the whole learning path.
+/// Home: the village. One clear next step, six places to play, and the whole learning path.
 struct VillageScreen: View {
     @Environment(AppModel.self) private var model
     @State private var gateOpen = false
@@ -49,7 +49,7 @@ struct VillageScreen: View {
                                 header
                                 RestCard()
                                 ContinueCard()
-                                // What the header and the lesson card leave: all five places show without scrolling.
+                                // What the header and the lesson card leave: all six places show without scrolling.
                                 VillageMap(art: .portrait, space: .height(max(380, proxy.size.height - 232)))
                             }
                             LearningPath()
@@ -71,7 +71,7 @@ struct VillageScreen: View {
     }
 
     /// One row on the painted sky, so the rainbow stays in view. The rest card hangs under the
-    /// greeting, over the rice field, the one part of the village that opens nothing.
+    /// greeting, over Đồng Thơ, which can wait until after the rest.
     private func greeting(width: CGFloat) -> some View {
         HStack(alignment: .top, spacing: 16) {
             VStack(alignment: .leading, spacing: 14) {

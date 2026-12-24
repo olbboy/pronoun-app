@@ -29,6 +29,9 @@ public final class PhonicsEngine: Sendable {
         public let moralLessons: [MoralLesson]
         public let synthesisMatrices: [SynthesisMatrix]
         public let spellingDrills: [SpellingDrillSet]
+        public let poems: [Poem]
+        public let poemBeds: [PoemBed]
+        public let oldPoemBooks: [OldPoemBook]
         public let tonePlaygroundBases: [String]
         public let tonePlaygroundExtra: [TonePlaygroundSyllable]
     }
@@ -60,6 +63,9 @@ public final class PhonicsEngine: Sendable {
             moralLessons: E.getMoralLessons(),
             synthesisMatrices: E.getSynthesisMatrices(),
             spellingDrills: E.getSpellingDrills(),
+            poems: E.POEMS,
+            poemBeds: E.POEM_BEDS,
+            oldPoemBooks: E.OLD_POEM_BOOKS,
             tonePlaygroundBases: E.TONE_PLAYGROUND_BASES,
             tonePlaygroundExtra: E.getTonePlaygroundExtraSyllables()
           });

@@ -83,6 +83,8 @@ struct RootView: View {
         case .toneGarden: ToneGardenScreen()
         case .reading: ReadingScreen()
         case .discover: DiscoverScreen()
+        case .poemField: PoemFieldScreen()
+        case let .poem(id): PoemScreen(poemId: id).id(id)
         case .parents: ParentsScreen()
         }
     }
