@@ -1,5 +1,6 @@
 import { AppShell } from '@/components/layout/AppShell';
 import { getBuddyMeta } from '@/components/phonics/IllustrationCard';
+import { PoemOfTheDayCard } from '@/components/poems/PoemOfTheDayCard';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -263,6 +264,9 @@ export function LearningMapPage() {
           </Button>
         </div>
       </section>
+
+      {/* The phone dock has no room for Đồng Thơ, so today's poem is its way in. */}
+      <PoemOfTheDayCard className="mt-3 sm:hidden short:flex" />
 
       {/* 2. Unified Compact Control Strip (Track Switcher + Filter + 3D Mountain Map — Zero Vertical Bloat!) */}
       <div className="mt-4 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">

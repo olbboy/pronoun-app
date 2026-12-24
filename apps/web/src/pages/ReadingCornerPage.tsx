@@ -4,6 +4,7 @@ import { MoralLessonCard } from '@/components/phonics/MoralLessonCard';
 import { SpellingDrillCard } from '@/components/phonics/SpellingDrillCard';
 import { StoryTaleCard } from '@/components/phonics/StoryTaleCard';
 import { SynthesisMatrixBoard } from '@/components/phonics/SynthesisMatrixBoard';
+import { PoemOfTheDayCard } from '@/components/poems/PoemOfTheDayCard';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -200,6 +201,8 @@ export function ReadingCornerPage() {
             Đọc thơ vui, học 15 bài bé ngoan, nghe 34 truyện cổ tích và chạm bất kỳ chữ nào để đánh vần.
           </p>
         </div>
+
+        <PoemOfTheDayCard className="sm:w-fit sm:pr-6" />
 
         <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-4">
           <div className="no-scrollbar max-sm:scroll-fade-x -mx-4 overflow-x-auto px-4 pb-0.5 sm:mx-0 sm:px-0">
