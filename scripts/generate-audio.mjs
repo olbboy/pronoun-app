@@ -19,7 +19,7 @@
  */
 
 import { execFile } from 'node:child_process';
-import { addLineTimings } from './time-reading-lines.mjs';
+import { addLineTimings, READ_BY_LINE } from './time-reading-lines.mjs';
 import { createHash } from 'node:crypto';
 import {
   copyFileSync,
@@ -36,6 +36,7 @@ import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import {
   MORAL_LESSONS,
+  POEMS,
   READING_PASSAGES,
   RIME_CATALOG,
   STORY_TALES,
@@ -43,6 +44,7 @@ import {
   buildMoralLessonAudioScript,
   buildStoryTaleAudioScript,
   getTonePlaygroundExtraSyllables,
+  poemClips,
   spellSyllable,
   toRimeAudioSlug,
 } from '../packages/phonics-engine/src/index.ts';
@@ -220,6 +222,9 @@ const GUIDES = [
   ['toys', 'Bé chạm vào đồ chơi để nghe tên nhé!'],
   ['relight', 'Bé kéo ngọn đèn đi tìm đồ vật nhé!'],
   ['stage', 'Bé kéo bức tranh để nhìn quanh, rồi chạm vào chữ để nghe nhé!'],
+  ['poem-field', 'Bé chạm vào một cánh diều để nghe thơ nhé!'],
+  ['poem-beat', 'Cô đọc một câu, rồi bé gõ trống theo nhịp câu ấy nhé!'],
+  ['poem-recall', 'Có tiếng đang trốn trong bài thơ. Bé nghe rồi tìm nhé!'],
 ];
 
 const PACING_PROFILES = {
@@ -231,6 +236,7 @@ const PACING_PROFILES = {
   'tone-spell': { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 360, padMs: 80 },
   rimes: { vieneuAtempo: 0.88, vbeeSpeed: 0.86, pauseMs: 0, padMs: 80 },
   readings: { vieneuAtempo: 0.90, vbeeSpeed: 0.88, pauseMs: 280, padMs: 100 },
+  poems: { vieneuAtempo: 0.90, vbeeSpeed: 0.88, pauseMs: 320, padMs: 100 },
   ethics: { vieneuAtempo: 0.90, vbeeSpeed: 0.88, pauseMs: 280, padMs: 100 },
   stories: { vieneuAtempo: 0.92, vbeeSpeed: 0.90, pauseMs: 260, padMs: 100 },
   praise: { vieneuAtempo: 0.94, vbeeSpeed: 0.96, pauseMs: 0, padMs: 80 },
@@ -388,6 +394,11 @@ function chunkLongSegments(lines, maxChars = 220, mergeShort = false) {
       segments,
       ...PACING_PROFILES.readings,
     });
+  }
+  for (const poem of POEMS) {
+    for (const { key, lines } of poemClips(poem)) {
+      jobs.push({ key, category: 'poems', role: 'teacher', text: lines.join(' '), segments: lines, ...PACING_PROFILES.poems });
+    }
   }
   for (const lesson of MORAL_LESSONS) {
     const timedSegments = buildMoralLessonAudioScript(lesson);
@@ -1323,7 +1334,7 @@ async function verifyAllClips(jobs, regionId = null) {
             ? 0.40
             : 0.45;
       const maxAllowed =
-        job.category === 'readings' || job.category === 'ethics' || job.category === 'stories'
+        job.category === 'readings' || job.category === 'poems' || job.category === 'ethics' || job.category === 'stories'
           ? 360.0
           : 12.0;
       if (info.codec !== 'mp3') {
@@ -1504,7 +1515,7 @@ async function main() {
     north: buildRegionManifest('north', northVer.durations),
     south: buildRegionManifest('south', southVer.durations),
   };
-  addLineTimings(regionsManifest, allJobs.filter((job) => job.category === 'readings'));
+  addLineTimings(regionsManifest, allJobs.filter((job) => READ_BY_LINE.has(job.category)));
 
   // Top-level default mapping (teacher -> north, praise -> south) for backward compatibility
   const defaultClips = {};

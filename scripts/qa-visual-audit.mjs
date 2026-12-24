@@ -266,7 +266,14 @@ const ROUTES = [
   { slug: 'blending-lab', path: '/ghep-van', viewports: [[390, 844], [820, 1180], [1024, 768], [1440, 900]] },
   { slug: 'tone-playground', path: '/thanh-dieu', viewports: [[390, 844], [820, 1180], [1440, 900]] },
   { slug: 'letter-garden', path: '/kho-chu', viewports: [[390, 844], [820, 1180], [1440, 900]] },
-  { slug: 'parent-corner', path: '/phu-huynh', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'poem-field', path: '/dong-tho', viewports: [[375, 812], [390, 844], [768, 1024], [820, 1180], [1024, 768], [1440, 900]] },
+  { slug: 'poem-field-la', path: '/dong-tho?tuoi=5-6', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'poem-listen', path: '/dong-tho/dung-dang', viewports: [[375, 812], [390, 844], [820, 1180], [1024, 768], [1440, 900]] },
+  { slug: 'poem-listen-long', path: '/dong-tho/oc-sen-di-hoc', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'poem-beat', path: '/dong-tho/trong-dam', clickSelector: '[data-testid="way-nhip"]', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'poem-recall', path: '/dong-tho/thang-bom', clickSelector: '[data-testid="way-nho"]', viewports: [[390, 844], [820, 1180], [1440, 900]] },
+  { slug: 'parent-corner', path: '/phu-huynh', allowedSources: ['1990'], // the year of a book on the parents' poem shelf
+    viewports: [[390, 844], [820, 1180], [1440, 900]] },
 ];
 
 /**
@@ -521,6 +528,7 @@ async function main() {
           iosMatrix
         );
         seededOnce = true;
+        res.sourceLeaks = (res.sourceLeaks ?? []).filter((leak) => !route.allowedSources?.includes(leak));
 
         const hasError =
           res.overflowPx > 0 ||
@@ -573,6 +581,8 @@ async function main() {
     process.exit(1);
   }
   console.log('\n🎉 ALL visual, mobile, font, asset, touch-target & D1 integration checks PASSED!');
+  // Kept-alive connections would hold the process open for minutes.
+  process.exit(0);
 }
 
 main().catch((err) => {

@@ -907,6 +907,149 @@ export const ILLUSTRATION_BRIEFS = [
     style: SCENERY_STYLE,
     prompt: 'One small low flower clump in full bloom: seven wide open coral red, pink and honey yellow daisy flowers on short stems with lush green leaves, in a small tuft of short grass, one single object in the middle on plain empty cream paper.',
   },
+  // ================= 24 BÀI THƠ (POEMS): never name the poem in a prompt, the model paints it as lettering =================
+  {
+    key: 'poem-dung-dang',
+    group: 'poems',
+    prompt: 'Three happy Vietnamese toddlers walking hand in hand along a sunny village path, swinging their arms, a small brown goat, a green toad and a golden hen walking beside them.',
+  },
+  {
+    key: 'poem-keo-cua',
+    group: 'poems',
+    prompt: 'A smiling young father sits cross-legged on a straw mat with his laughing toddler daughter safely in his lap, his arms around her, gently rocking side to side together, two small empty rice bowls and a smooth round wooden log beside them.',
+  },
+  {
+    key: 'poem-chi-chi',
+    group: 'poems',
+    prompt: 'A smiling mother holding out one open hand flat, and a laughing little boy touching the middle of her palm with one pointing finger, sitting close together on a straw mat, a small red toy horse beside them.',
+  },
+  {
+    key: 'poem-nu-na',
+    group: 'poems',
+    prompt: 'Four cheerful Vietnamese toddlers sitting side by side on a mat with their clean pink bare feet stretched forward in a row, a small red drum and little paper flags beside them.',
+  },
+  {
+    key: 'poem-lay-troi',
+    group: 'poems',
+    prompt: 'A joyful child in a leaf hat raising both open hands to soft rain falling over a green rice field, a brown water buffalo and a bowl of steaming white rice, big friendly rain cloud.',
+  },
+  {
+    key: 'poem-con-cong',
+    group: 'poems',
+    prompt: 'One proud blue and green peacock dancing on a mossy tree branch, its large round tail fully spread like a fan, big green leaves around.',
+  },
+  {
+    key: 'poem-mua-ti-tach',
+    group: 'poems',
+    prompt: 'One happy little green frog jumping with wide open arms in a puddle, big soft raindrops, a tiny yellow bird sheltering under a leaf.',
+  },
+  {
+    key: 'poem-ga-goi-mat-troi',
+    group: 'poems',
+    prompt: 'One red and golden rooster in clean side profile crowing with an open beak on top of a round straw stack, one single green tail behind it, a big smiling rising sun, a small country house and a green tree, early morning.',
+  },
+  {
+    key: 'poem-con-voi',
+    group: 'poems',
+    prompt: 'One cute round grey baby elephant walking to the right, trunk stretched out in front, small tail behind, on soft green grass.',
+  },
+  {
+    key: 'poem-con-meo',
+    group: 'poems',
+    prompt: 'One orange striped cat hugging the trunk of a tall areca palm tree, the trunk is thin, perfectly straight, smooth pale grey green with many rings, a small tuft of feathery leaves at the very top and one drooping bunch of many tiny egg shaped green and orange nuts just under the leaves, a little grey mouse with a small shopping basket walking away at the foot of the tree.',
+  },
+  {
+    key: 'poem-ba-cong',
+    group: 'poems',
+    prompt: 'A kind old grandmother with silver hair and a bent back walking with a bamboo cane under rain, a small pink shrimp and a tiny blue prawn holding a big green lotus leaf over her like an umbrella.',
+  },
+  {
+    key: 'poem-ganh-ganh',
+    group: 'poems',
+    prompt: 'A little girl running happily with a bamboo shoulder pole and two round baskets, one full of firewood and one full of white sticky rice, small green mountains behind.',
+  },
+  {
+    key: 'poem-ong-giang',
+    group: 'poems',
+    prompt: 'A big round golden smiling full moon floating low above a small village yard at dusk, a low wooden table with a bowl of sticky rice, a clay pot and a square green leaf wrapped rice cake.',
+  },
+  {
+    key: 'poem-tha-dieu',
+    group: 'poems',
+    prompt: 'A child standing on a golden rice field looking up, flying a large diamond shaped coral red kite with long tails high in a wide pale blue sky.',
+  },
+  {
+    key: 'poem-den-dom-dom',
+    group: 'poems',
+    prompt: 'One small slender firefly insect with a long dark brown body, two folded dark brown wings along its back, thin antennae, a friendly smiling face, and only the tip of its tail shining bright yellow like a little lantern, flying at night above a round pond, a snail asleep on a green leaf at the grassy edge, white jasmine flowers, soft deep blue evening sky.',
+    // The model leaves a paper margin around a night sky; this share of each side is cut off.
+    trim: 0.11,
+  },
+  {
+    key: 'poem-tham-ba',
+    group: 'poems',
+    prompt: 'A smiling grandmother sitting on a porch step fanning her grandchild with a paper fan, a bunch of yellow bananas hanging from the eaves, an orange cat and a brown hen in the sunny yard.',
+  },
+  {
+    key: 'poem-thang-bom',
+    group: 'poems',
+    prompt: 'A cheerful barefoot village boy in simple brown clothes holding a big palm leaf fan and laughing, facing a stout rich old Vietnamese village landlord who wears a round black turban wrapped around his hair, a thin black moustache with a small goatee and a long dark purple brocade tunic with white trousers, the landlord offers a small ball of white sticky rice on a green leaf, water buffaloes far behind.',
+  },
+  {
+    key: 'poem-trong-dam',
+    group: 'poems',
+    prompt: 'One big open pure white lotus flower, all petals snowy white with soft pale green shading, a ring of bright golden yellow stamens around a plain yellow seed pod without any face, rising above wide green lotus leaves in a calm blue pond under a soft light blue sky that fills the whole picture, seen up close, two small white buds.',
+  },
+  {
+    key: 'poem-con-kien',
+    group: 'poems',
+    prompt: 'One small friendly red ant with big eyes walking along a short broken banyan tree branch and looking at its cut end, big round leaves.',
+  },
+  {
+    key: 'poem-trau-oi',
+    group: 'poems',
+    prompt: 'A gentle farmer patting the head of a big kind grey water buffalo beside a wooden plough in a wet green rice field at sunrise.',
+  },
+  {
+    key: 'poem-cay-dong',
+    group: 'poems',
+    prompt: 'A farmer in a conical hat ploughing a rice field with a water buffalo under a bright noon sun, and in front one full white bowl of shining cooked rice.',
+  },
+  {
+    key: 'poem-ve-trai-cay',
+    group: 'poems',
+    prompt: 'A cheerful group of fruit with small smiling faces: a bunch of round pinkish red lychees with green leaves, one golden pineapple, one striped green watermelon, one very large oval pale green jackfruit with fine small bumps on its skin, one bunch of yellow bananas.',
+  },
+  {
+    key: 'poem-trang-di-cung-em',
+    group: 'poems',
+    prompt: 'A smiling grandmother and a little girl holding hands, walking together across a wide bamboo bridge with handrails at night, the girl carrying a small round paper lantern, a big soft yellow full moon just above them, calm blue evening sky.',
+  },
+  {
+    key: 'poem-oc-sen-di-hoc',
+    group: 'poems',
+    prompt: 'One smiling snail with a tiny school backpack on its spiral shell crawling across a dewy green field, a yellow butterfly flying beside it, a small red roofed school far away.',
+  },
+  {
+    key: 'poem-field-wide',
+    group: 'poem-field',
+    style: SCENERY_STYLE,
+    size: [1344, 896],
+    prompt: 'Wide open landscape: a very large empty pale cream and soft blue sky filling the upper three quarters, a low band of golden ripe rice field with green paths and one small clump of bamboo at the far left along the bottom, tiny far hills, no kites, no birds, no people, no houses.',
+  },
+  {
+    key: 'poem-field-tall',
+    group: 'poem-field',
+    style: SCENERY_STYLE,
+    size: [896, 1344],
+    prompt: 'Tall open landscape painted to every edge of the sheet, without any margin or frame: a very large empty pale cream and soft blue sky filling the upper three quarters, a low band of golden ripe rice field with green paths and one small clump of bamboo at the far left along the bottom, tiny far hills, no kites, no birds, no people, no houses.',
+  },
+  {
+    key: 'poem-drum',
+    group: 'poem-field',
+    style: SCENERY_STYLE,
+    prompt: 'One single round Vietnamese red lacquer festival drum seen from the front and slightly above, large cream drum skin on top, golden studs around the rim, on a low wooden stand. One single object in the middle on plain empty cream paper, no sticks, no shadow.',
+  },
   {
     key: 'world-reading',
     group: 'world',
