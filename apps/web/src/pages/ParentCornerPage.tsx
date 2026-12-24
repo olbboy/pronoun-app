@@ -1,4 +1,5 @@
 import { AppShell } from '@/components/layout/AppShell';
+import { OldPoemShelf } from '@/components/parent/OldPoemShelf';
 import { isParentUnlocked, ParentGateChallenge } from '@/components/layout/ParentGateChallenge';
 import { getBuddyMeta } from '@/components/phonics/IllustrationCard';
 import { Link } from 'react-router-dom';
@@ -726,6 +727,8 @@ export function ParentCornerPage() {
             </CardContent>
           </Card>
         </div>
+
+        <OldPoemShelf />
       </div>
     </AppShell>
   );

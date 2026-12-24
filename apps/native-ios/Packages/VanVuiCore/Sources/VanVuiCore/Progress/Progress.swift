@@ -86,6 +86,8 @@ public struct ProgressState: Codable, Equatable, Sendable {
     public var mastery: [String: MasteryState] = [:]
     public var completedLessons: [String: Int] = [:]
     public var sessions: [SessionRecord] = []
+    /// Ways of playing finished for each poem, in the order the bows were tied.
+    public var poemWays: [String: [PoemWay]] = [:]
 
     public init() {}
 
@@ -98,6 +100,9 @@ public struct ProgressState: Codable, Equatable, Sendable {
         mastery = try box.decodeIfPresent([String: MasteryState].self, forKey: .mastery) ?? [:]
         completedLessons = try box.decodeIfPresent([String: Int].self, forKey: .completedLessons) ?? [:]
         sessions = try box.decodeIfPresent([SessionRecord].self, forKey: .sessions) ?? []
+        // A way this version does not know is dropped; it must never make the whole file unreadable.
+        let ways = try box.decodeIfPresent([String: [String]].self, forKey: .poemWays) ?? [:]
+        poemWays = ways.mapValues { $0.compactMap(PoemWay.init(rawValue:)) }
     }
 
     public var totalStars: Int { completedLessons.values.reduce(0, +) }

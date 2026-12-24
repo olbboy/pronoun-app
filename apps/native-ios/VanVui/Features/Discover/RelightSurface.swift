@@ -18,17 +18,20 @@ nonisolated struct RelightPlate: Sendable {
         let folder = Bundle.main.bundleURL.appending(path: "relight")
         let layers = ["", "-normal", "-depth", "-roughness"].compactMap { suffix -> Pixels? in
             let url = folder.appending(path: "diorama-\(name)\(suffix).webp")
-            guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
-            let options: [CFString: Any] = [
-                kCGImageSourceCreateThumbnailFromImageAlways: true,
-                kCGImageSourceShouldCacheImmediately: true,
-                // The maps are smooth; half the pixels are plenty and save memory.
-                kCGImageSourceThumbnailMaxPixelSize: suffix.isEmpty ? 1600 : 960,
-            ]
-            guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
-            return pixels(image)
+            // The maps are smooth; half the pixels are plenty and save memory.
+            return decode(url, maxPixel: suffix.isEmpty ? 1600 : 960)
         }
         return layers.count == 4 ? RelightPlate(layers: layers) : nil
+    }
+
+    static func decode(_ url: URL, maxPixel: Int) -> Pixels? {
+        guard let source = CGImageSourceCreateWithURL(url as CFURL, nil) else { return nil }
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceShouldCacheImmediately: true,
+            kCGImageSourceThumbnailMaxPixelSize: maxPixel,
+        ]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary).flatMap(pixels)
     }
 
     /// Draws into an sRGB buffer so the stored numbers reach the shader unchanged.

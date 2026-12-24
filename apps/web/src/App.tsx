@@ -27,6 +27,10 @@ const LetterGardenPage = lazy(() =>
 const ReadingCornerPage = lazy(() =>
   import('@/pages/ReadingCornerPage').then((m) => ({ default: m.ReadingCornerPage }))
 );
+const PoemFieldPage = lazy(() =>
+  import('@/pages/PoemFieldPage').then((m) => ({ default: m.PoemFieldPage }))
+);
+const PoemPage = lazy(() => import('@/pages/PoemPage').then((m) => ({ default: m.PoemPage })));
 const ParentCornerPage = lazy(() =>
   import('@/pages/ParentCornerPage').then((m) => ({ default: m.ParentCornerPage }))
 );
@@ -94,6 +98,8 @@ export function App() {
               <Route path="/thanh-dieu" element={<TonePlaygroundPage />} />
               <Route path="/kho-chu" element={<LetterGardenPage />} />
               <Route path="/tap-doc" element={<ReadingCornerPage />} />
+              <Route path="/dong-tho" element={<PoemFieldPage />} />
+              <Route path="/dong-tho/:poemId" element={<PoemPage />} />
               <Route path="/dao-duc" element={<Navigate to="/tap-doc?tab=ethics" replace />} />
               <Route path="/truyen-ke" element={<Navigate to="/tap-doc?tab=stories" replace />} />
               <Route path="/xuong-3d" element={<Workshop3DPage />} />

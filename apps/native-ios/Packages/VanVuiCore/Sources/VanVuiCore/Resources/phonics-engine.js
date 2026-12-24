@@ -26,6 +26,9 @@ var VanVuiEngine = (() => {
     DIGRAPH_CATALOG: () => DIGRAPH_CATALOG,
     LETTER_CATALOG: () => LETTER_CATALOG,
     MORAL_LESSONS: () => MORAL_LESSONS,
+    OLD_POEM_BOOKS: () => OLD_POEM_BOOKS,
+    POEMS: () => POEMS,
+    POEM_BEDS: () => POEM_BEDS,
     READING_PASSAGES: () => READING_PASSAGES,
     RIME_CATALOG: () => RIME_CATALOG,
     SGK_125_LESSONS: () => SGK_125_LESSONS,
@@ -46,6 +49,7 @@ var VanVuiEngine = (() => {
     computeNextMastery: () => computeNextMastery,
     findLessonById: () => findLessonById,
     findMoralLessonById: () => findMoralLessonById,
+    findPoemById: () => findPoemById,
     findReadingPassageById: () => findReadingPassageById,
     findSgkLessonById: () => findSgkLessonById,
     findSgkLessonByNumber: () => findSgkLessonByNumber,
@@ -58,6 +62,7 @@ var VanVuiEngine = (() => {
     getLetterCatalog: () => getLetterCatalog,
     getMoralLessons: () => getMoralLessons,
     getReadingPassages: () => getReadingPassages,
+    getRecommendedPoemBand: () => getRecommendedPoemBand,
     getRecommendedStartStage: () => getRecommendedStartStage,
     getRimeAudioKey: () => getRimeAudioKey,
     getRimeCatalog: () => getRimeCatalog,
@@ -70,6 +75,9 @@ var VanVuiEngine = (() => {
     getToneCatalog: () => getToneCatalog,
     getTonePlaygroundExtraSyllables: () => getTonePlaygroundExtraSyllables,
     isCheckedToken: () => isCheckedToken,
+    poemClips: () => poemClips,
+    poemsInBand: () => poemsInBand,
+    rhymes: () => rhymes,
     searchSgkLessons: () => searchSgkLessons,
     spellRime: () => spellRime,
     spellSyllable: () => spellSyllable,
@@ -7624,6 +7632,646 @@ var VanVuiEngine = (() => {
   ];
   function findMoralLessonById(id) {
     return MORAL_LESSONS.find((m) => m.id === id);
+  }
+
+  // packages/phonics-engine/src/old-poem-books.ts
+  var OLD_POEM_BOOKS = [
+    { title: "Anh \u0111om \u0111\xF3m", author: "V\xF5 Qu\u1EA3ng", publisher: "NXB Kim \u0110\u1ED3ng", year: 1970 },
+    { title: "B\xE0i ca tr\xE1i \u0111\u1EA5t", author: "\u0110\u1ECBnh H\u1EA3i", publisher: "NXB Kim \u0110\u1ED3ng", year: 1984 },
+    { title: "B\xF4ng h\u1ED3ng \u0111\u1ECF", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1970 },
+    { title: "C\xE1i b\u1ED1ng c\xE1i bang", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1977 },
+    { title: "C\xE1i g\u01B0\u01A1ng c\xF3 ph\xE9p", author: "V\u0169 Ng\u1ECDc B\xECnh, Ng\xF4 Qu\xE2n Mi\u1EC7n", publisher: "NXB Kim \u0110\u1ED3ng", year: 1974 },
+    { title: "C\xE1nh c\u1EEDa nh\u1EDB b\xE0", author: "\u0110o\xE0n Th\u1ECB Lam Luy\u1EBFn", publisher: "NXB Kim \u0110\u1ED3ng", year: 1990 },
+    { title: "C\xE1nh \xE9n m\xF9a xu\xE2n", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1970 },
+    { title: "C\xE1nh v\xF5ng", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1983 },
+    { title: "Chim g\u1ECDi m\xF9a", author: "Quang Huy", publisher: "NXB Kim \u0110\u1ED3ng", year: 1977 },
+    { title: "Con y\xEAu m\u1EB9", author: "Xu\xE2n Qu\u1EF3nh", publisher: "NXB Kim \u0110\u1ED3ng", year: 2001 },
+    { title: "C\xF2ng con t\xECm m\u1EB9", author: "Nguy\u1EC5n Ng\u1ECDc H\u01B0ng", publisher: "NXB Kim \u0110\u1ED3ng", year: 1995 },
+    { title: "D\xF2ng s\xF4ng tr\u01B0\u1EDBc c\u1EEDa", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1982 },
+    { title: "Gi\xF3 th\u01A1m \u0111\u1ED3ng c\u1ECF", author: "Nguy\u1EC5n Bao, V\xF5 V\u0103n Tr\u1EF1c", publisher: "NXB Kim \u0110\u1ED3ng", year: 1981 },
+    { title: "G\u1EEDi gi\xF3 v\u1EC1 cho n\u1ED9i", author: "Kh\xE1nh Chi", publisher: "NXB Kim \u0110\u1ED3ng", year: 1980 },
+    { title: "H\u1EA1t m\u01B0a xanh", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB M\u0103ng Non", year: 1987 },
+    { title: "Hoa m\u01A1", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1975 },
+    { title: "Hoa n\xE0o \u0111\u1EB9p nh\u1EA5t", author: "Minh T\xE2m, V\u0103n Bi\xEAn", publisher: "NXB Kim \u0110\u1ED3ng", year: 1969 },
+    { title: "Hoa xoan", author: "Tr\u1EA7n Nguy\xEAn \u0110\xE0o", publisher: "NXB Kim \u0110\u1ED3ng", year: 1976 },
+    { title: "Khi b\xE9 Hoa ra \u0111\u1EDDi", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1984 },
+    { title: "L\u1EDDi ru c\u1EE7a m\u1EB9", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1980 },
+    { title: "M\xE1i nh\xE0 d\u01B0\u1EDBi b\xF3ng c\xE2y", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1983 },
+    { title: "M\u01B0a m\xF9a h\u1EA1", author: "Nguy\u1EC5n Vi\u1EBFt B\xEDnh", publisher: "NXB Kim \u0110\u1ED3ng", year: 1979 },
+    { title: "Nh\u1EEFng ng\u01B0\u1EDDi b\u1EA1n im l\u1EB7ng", author: "Ph\u1EA1m H\u1ED5", publisher: "NXB Kim \u0110\u1ED3ng", year: 1984 },
+    { title: "\xD4ng v\xE0 ch\xE1u", author: "T\xFA M\u1EE1", publisher: "NXB Kim \u0110\u1ED3ng", year: 1975 },
+    { title: "Qu\u1EA3 \u0111\u1ECF", author: "V\xF5 Qu\u1EA3ng", publisher: "NXB Kim \u0110\u1ED3ng", year: 1983 },
+    { title: "B\xF3ng m\xE2y", author: "Thanh H\xE0o", publisher: "NXB Kim \u0110\u1ED3ng", year: 1978 },
+    { title: "C\xE1 b\u01A1i trong m\u1EB7t tr\u1EDDi", author: "Tr\u1EA7n H\u1ED3ng Th\u1EAFng", publisher: "Ban v\u0103n h\xF3a th\xF4ng tin Th\u1EA1nh Tr\u1ECB - H\u1EADu Giang", year: 1983 },
+    { title: "C\xE2y ch\u0103m l\xE0m", author: "Nguy\u1EC5n V\u0103n Ch\u01B0\u01A1ng, V\u0169 Xu\xE2n H\u01B0\u01A1ng", publisher: "NXB \u0110\u1ED3ng Nai", year: 1982 },
+    { title: "Chim g\xF5 ki\u1EBFn", author: null, publisher: "NXB Kim \u0110\u1ED3ng", year: 1972 },
+    { title: "Ch\xFA b\xF2 t\xECm b\u1EA1n", author: "Ph\u1EA1m H\u1ED5", publisher: "NXB Kim \u0110\u1ED3ng", year: 1970 },
+    { title: "Ch\xFA ng\u1EF1a bay", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1968 },
+    { title: "Ch\xFA ng\u1EF1a m\xE3 sao", author: "B\u1EBF Ki\u1EBFn Qu\u1ED1c", publisher: "NXB Kim \u0110\u1ED3ng", year: 1979 },
+    { title: "C\u1ED1c m\xF2 c\xF2 x\u01A1i", author: "Nguy\u1EC5n \u0110\xECnh Qu\u1EA3ng", publisher: "NXB Kim \u0110\u1ED3ng", year: 2003 },
+    { title: "\u0110\u1ED9i n\xF3n cho c\xE2y", author: "Nguy\u1EC5n Khoa \u0110\u0103ng", publisher: "H\u1ED9i v\u0103n ngh\u1EC7 Ki\xEAn Giang", year: 1985 },
+    { title: "\u0110\xF4i tai m\xE8o", author: "Tr\u1EA7n Thanh \u0110\u1ECBch", publisher: "NXB Kim \u0110\u1ED3ng", year: 1975 },
+    { title: "Hai b\xE0n tay em", author: "Huy C\u1EADn", publisher: "NXB Kim \u0110\u1ED3ng", year: 1969 },
+    { title: "Hoa m\u01B0\u1EDDi gi\u1EDD", author: "Ho\xE0ng Minh Ch\xE2u", publisher: "NXB Kim \u0110\u1ED3ng", year: 1970 },
+    { title: "H\u01B0\u01A1ng c\u1ED1m", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1975 },
+    { title: "M\u1EA7m b\xE9", author: "Ng\xF4 Vi\u1EBFt Dinh", publisher: "NXB Kim \u0110\u1ED3ng", year: 1974 },
+    { title: "M\u0103ng tre", author: "V\xF5 Qu\u1EA3ng", publisher: "NXB Kim \u0110\u1ED3ng", year: 1971 },
+    { title: "Sen l\xEAn", author: "Xu\xE2n Ho\xE0i, Nguy\u1EC5n H\u1EEFu T\xECnh, Tr\u01B0\u01A1ng V\u0129nh Tu\u1EA5n", publisher: "NXB Kim \u0110\u1ED3ng", year: 1985 },
+    { title: "Th\u01A1 vi\u1EBFt cho con", author: "T\u1EBF Hanh", publisher: "NXB Kim \u0110\u1ED3ng", year: 1974 },
+    { title: "Ti\u1EBFng h\xF3t", author: "V\u0169 Ng\u1ECDc B\xECnh", publisher: "NXB Kim \u0110\u1ED3ng", year: 1970 },
+    { title: "Trang s\xE1ch trung thu", author: "Xu\xE2n T\u1EEDu", publisher: "NXB Kim \u0110\u1ED3ng", year: 1970 },
+    { title: "Tr\xE2u l\xE1 \u0111a", author: "L\u1EEF Huy Nguy\xEAn", publisher: "NXB Kim \u0110\u1ED3ng", year: 1975 },
+    { title: "Th\u01A1 Tr\u1EA7n \u0110\u0103ng Khoa", author: "Tr\u1EA7n \u0110\u0103ng Khoa", publisher: "NXB Kim \u0110\u1ED3ng", year: 1970 },
+    { title: "Ti\u1EBFng ch\xEDch ch\xF2e", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1969 },
+    { title: "Ti\u1EBFng tr\u1ED1ng tr\u01B0\u1EDDng", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB H\xE0 N\u1ED9i", year: 1977 },
+    { title: "Tr\u0103ng c\u1EE7a b\xE9", author: "Nhi\u1EC1u t\xE1c gi\u1EA3", publisher: "NXB Kim \u0110\u1ED3ng", year: 1983 }
+  ];
+
+  // packages/phonics-engine/src/poems-data.ts
+  var NEW = "Th\u01A1 m\u1EDBi c\u1EE7a V\u1EA7n Vui";
+  var DANG_ANH_TU = "theo \u0110\u1EB7ng Anh T\xFA, \u0110\u1ED3ng dao Vi\u1EC7t Nam, NXB V\u0103n ho\xE1 Th\xF4ng tin, 2009";
+  var TAN_GIA_LINH = "theo T\u1EA7n Gia Linh, \u0110\u1ED3ng dao Vi\u1EC7t Nam, NXB Gi\xE1o d\u1EE5c, 2004";
+  var POEM_SOURCES = [
+    // ───────────── Mầm · 3–4 tuổi ─────────────
+    {
+      id: "dung-dang",
+      title: "Dung d\u0103ng dung d\u1EBB",
+      band: "3-4",
+      origin: "dong_dao",
+      source: "\u0110\u1ED3ng dao, b\u1EA3n ph\u1ED5 bi\u1EBFn",
+      lines: [
+        "Dung d\u0103ng / dung d\u1EBB,",
+        "D\u1EAFt tr\u1EBB / \u0111i ch\u01A1i.",
+        "\u0110\u1EBFn ng\xF5 / nh\xE0 tr\u1EDDi,",
+        "L\u1EA1y c\u1EADu / l\u1EA1y m\u1EE3,",
+        "Cho ch\xE1u / v\u1EC1 qu\xEA,",
+        "Cho d\xEA* / \u0111i h\u1ECDc,",
+        "Cho c\xF3c / \u1EDF nh\xE0,",
+        "Cho g\xE0* / b\u1EDBi b\u1EBFp.",
+        "X\xEC x\xE0 / x\xEC x\u1EE5p,",
+        "Ng\u1ED3i th\u1EE5p* / xu\u1ED1ng \u0111\xE2y."
+      ],
+      artFocus: 0.7,
+      play: "C\u1EA3 nh\xE0 n\u1EAFm tay nhau, v\u1EEBa \u0111i v\u1EEBa \u0111ung \u0111\u01B0a theo nh\u1ECBp. \u0110\u1EBFn ti\u1EBFng \u201Cth\u1EE5p\u201D th\xEC bu\xF4ng tay ra, ai n\u1EA5y t\u1EF1 ng\u1ED3i x\u1ED5m xu\u1ED1ng.",
+      talk: "Con mu\u1ED1n d\u1EAFt b\u1EA1n n\xE0o \u0111i ch\u01A1i c\xF9ng?"
+    },
+    {
+      id: "keo-cua",
+      title: "K\xE9o c\u01B0a l\u1EEBa x\u1EBB",
+      band: "3-4",
+      origin: "dong_dao",
+      source: `\u0110\u1ED3ng dao, ${TAN_GIA_LINH}`,
+      lines: ["K\xE9o c\u01B0a / l\u1EEBa x\u1EBB,", "\xD4ng th\u1EE3 / n\xE0o kh\u1ECFe*", "V\u1EC1 \u0103n / c\u01A1m vua.", "\xD4ng th\u1EE3 / n\xE0o thua*", "V\u1EC1 b\xFA / t\xED m\u1EB9."],
+      artFocus: 0.17,
+      play: "B\xE9 ng\u1ED3i trong l\xF2ng, ba m\u1EB9 \u0111\u1EE1 hai c\u1EB3ng tay b\xE9, \u0111\u01B0a t\u1EDBi \u0111\u01B0a lui th\u1EADt nh\u1EB9 theo nh\u1ECBp. \u0110\u1EEBng gi\u1EADt hay k\xE9o c\u1ED5 tay b\xE9 nh\xE9.",
+      talk: "\u0102n c\u01A1m xong kh\u1ECFe r\u1ED3i, con mu\u1ED1n l\xE0m vi\u1EC7c g\xEC?"
+    },
+    {
+      id: "chi-chi",
+      title: "Chi chi ch\xE0nh ch\xE0nh",
+      band: "3-4",
+      origin: "dong_dao",
+      source: "\u0110\u1ED3ng dao, gh\xE9p t\u1EEB hai d\u1ECB b\u1EA3n ph\u1ED5 bi\u1EBFn",
+      lines: [
+        "Chi chi / ch\xE0nh ch\xE0nh,",
+        "C\xE1i \u0111anh / th\u1ED5i l\u1EEDa,",
+        "Con ng\u1EF1a* / \u0111\u1EE9t c\u01B0\u01A1ng,",
+        "Tam v\u01B0\u01A1ng / ng\u0169 \u0111\u1EBF,",
+        "C\u1EA5p k\u1EBF* / \u0111i t\xECm,",
+        "H\xFA tim* / b\u1EAFt \u1EADp!"
+      ],
+      artFocus: 0.13,
+      play: "Ba m\u1EB9 x\xF2e b\xE0n tay, b\xE9 \u0111\u1EB7t m\u1ED9t ng\xF3n tay v\xE0o gi\u1EEFa. \u0110\u1EBFn ti\u1EBFng \u201C\u1EADp\u201D, ba m\u1EB9 n\u1EAFm tay l\u1EA1i, b\xE9 r\xFAt ng\xF3n tay ra th\u1EADt nhanh.",
+      talk: "Con r\xFAt tay nhanh nh\u01B0 con g\xEC?"
+    },
+    {
+      id: "nu-na",
+      title: "Nu na nu n\u1ED1ng",
+      band: "3-4",
+      origin: "dong_dao",
+      source: `\u0110\u1ED3ng dao, ${DANG_ANH_TU}`,
+      lines: [
+        "Nu na / nu n\u1ED1ng,",
+        "\u0110\xE1nh tr\u1ED1ng* / ph\u1EA5t c\u1EDD.",
+        "M\u1EDF cu\u1ED9c / thi \u0111ua,",
+        "Thi ch\xE2n / \u0111\u1EB9p \u0111\u1EBD.",
+        "Ch\xE2n ai / s\u1EA1ch s\u1EBD*,",
+        "G\xF3t \u0111\u1ECF / h\u1ED3ng h\xE0o,",
+        "Kh\xF4ng b\u1EA9n / t\xED n\xE0o*,",
+        "\u0110\u01B0\u1EE3c v\xE0o / \u0111\xE1nh tr\u1ED1ng."
+      ],
+      artFocus: 0.58,
+      play: "C\u1EA3 nh\xE0 ng\u1ED3i du\u1ED7i ch\xE2n th\xE0nh h\xE0ng. M\u1ED7i nh\u1ECBp ch\u1EA1m v\xE0o m\u1ED9t b\xE0n ch\xE2n. H\u1EBFt b\xE0i ch\u1EA1m v\xE0o ch\xE2n ai th\xEC ch\xE2n \u1EA5y co l\u1EA1i.",
+      talk: "H\xF4m nay con \u0111\xE3 r\u1EEDa ch\xE2n s\u1EA1ch ch\u01B0a n\xE0o?"
+    },
+    {
+      id: "lay-troi",
+      title: "L\u1EA1y tr\u1EDDi m\u01B0a xu\u1ED1ng",
+      band: "3-4",
+      origin: "dong_dao",
+      source: "\u0110\u1ED3ng dao, b\u1EA3n ph\u1ED5 bi\u1EBFn (tr\xEDch)",
+      lines: [
+        "L\u1EA1y tr\u1EDDi / m\u01B0a xu\u1ED1ng,",
+        "L\u1EA5y n\u01B0\u1EDBc / t\xF4i u\u1ED1ng*,",
+        "L\u1EA5y ru\u1ED9ng / t\xF4i c\xE0y,",
+        "L\u1EA5y \u0111\u1EA7y / b\xE1t c\u01A1m,",
+        "L\u1EA5y r\u01A1m* / \u0111un b\u1EBFp,",
+        "L\u1EA5y n\u1EBFp* / n\u1EA5u x\xF4i."
+      ],
+      artFocus: 0.78,
+      play: "Gi\u01A1 hai tay l\xEAn tr\u1EDDi g\u1ECDi m\u01B0a r\u1ED3i h\u1EA1 xu\u1ED1ng nh\u01B0 m\u01B0a r\u01A1i. Sau \u0111\xF3 gi\u1EA3 l\xE0m u\u1ED1ng n\u01B0\u1EDBc, c\xE0y ru\u1ED9ng, b\u01B0ng b\xE1t c\u01A1m.",
+      talk: "Tr\u1EDDi m\u01B0a th\xEC nh\u1EEFng ai vui?"
+    },
+    {
+      id: "con-cong",
+      title: "Con c\xF4ng hay m\xFAa",
+      band: "3-4",
+      origin: "dong_dao",
+      source: `\u0110\u1ED3ng dao, ${DANG_ANH_TU} (tr\xEDch)`,
+      lines: [
+        "Con c\xF4ng / hay m\xFAa,",
+        "N\xF3 m\xFAa / l\xE0m sao?",
+        "N\xF3 r\u1EE5t / c\u1ED5 v\xE0o,",
+        "N\xF3 x\xF2e / c\xE1nh ra.",
+        "N\xF3 \u0111\u1EADu / c\xE0nh \u0111a*,",
+        "N\xF3 k\xEAu / r\xEDu r\xEDt.",
+        "N\xF3 \u0111\u1EADu / c\xE0nh m\xEDt*,",
+        "N\xF3 k\xEAu / v\u1ECBt ch\xE8.",
+        "N\xF3 \u0111\u1EADu / c\xE0nh tre*,",
+        "N\xF3 k\xEAu / b\xE8 mu\u1ED1ng."
+      ],
+      artFocus: 0.6,
+      play: "B\xE9 l\xE0m con c\xF4ng: r\u1EE5t c\u1ED5, x\xF2e hai tay l\xE0m c\xE1nh, r\u1ED3i \u0111\u1EE9ng m\u1ED9t ch\xE2n nh\u01B0 \u0111ang \u0111\u1EADu tr\xEAn c\xE0nh.",
+      talk: "Con th\xEDch m\xFAa gi\u1ED1ng con v\u1EADt n\xE0o?"
+    },
+    {
+      id: "mua-ti-tach",
+      title: "M\u01B0a t\xED t\xE1ch",
+      band: "3-4",
+      origin: "new",
+      source: NEW,
+      lines: [
+        "M\u01B0a / t\xED t\xE1ch,",
+        "\u01AF\u1EDBt / l\xE1 me.",
+        "Chim / n\xE9p h\xE8*,",
+        "K\xEAu / ch\xEDch ch\xEDch.",
+        "\u1EBEch / r\u1EA5t th\xEDch*,",
+        "Nh\u1EA3y / ra s\xE2n,",
+        "R\u1EEDa / \u0111\xF4i ch\xE2n*,",
+        "C\u01B0\u1EDDi / \u1ED9p \u1ED9p."
+      ],
+      artFocus: 0.53,
+      play: "G\xF5 nh\u1EB9 hai ng\xF3n tay l\xEAn b\xE0n l\xE0m ti\u1EBFng m\u01B0a. \u0110\u1EBFn c\xE2u con \u1EBFch th\xEC c\u1EA3 hai c\xF9ng nh\u1EA3y m\u1ED9t c\xE1i.",
+      talk: "M\u01B0a r\u01A1i l\xEAn m\xE1i nh\xE0 m\xECnh k\xEAu nh\u01B0 th\u1EBF n\xE0o?"
+    },
+    {
+      id: "ga-goi-mat-troi",
+      title: "G\xE0 g\u1ECDi m\u1EB7t tr\u1EDDi",
+      band: "3-4",
+      origin: "new",
+      source: NEW,
+      lines: [
+        "\xD2 \xF3 / o o!",
+        "G\xE0 g\u1ECDi / m\u1EB7t tr\u1EDDi.",
+        "B\xE9 \u01A1i, / d\u1EADy nh\xE9,",
+        "Khe kh\u1EBD / g\u1EA5p ch\u0103n.",
+        "Kh\u0103n* lau / s\u1EA1ch m\u1EB7t,",
+        "V\u1EAFt l\u1EA1i / l\xEAn d\xE2y.",
+        "C\xE2y* khoe / l\xE1 m\u1EDBi,",
+        "N\u1EAFng t\u1EDBi* / \u0111\u1EA7y s\xE2n."
+      ],
+      artFocus: 0.3,
+      play: "\u0110\u1ECDc v\xE0o bu\u1ED5i s\xE1ng: khum tay g\xE1y \xF2 \xF3 o, r\u1ED3i l\xE0m theo t\u1EEBng c\xE2u, g\u1EA5p ch\u0103n, lau m\u1EB7t, m\u1EDF c\u1EEDa \u0111\xF3n n\u1EAFng.",
+      talk: "S\xE1ng nay con l\xE0m vi\u1EC7c g\xEC \u0111\u1EA7u ti\xEAn?"
+    },
+    // ───────────── Chồi · 4–5 tuổi ─────────────
+    {
+      id: "con-voi",
+      title: "Con v\u1ECFi con voi",
+      band: "4-5",
+      origin: "dong_dao",
+      source: `\u0110\u1ED3ng dao, ${DANG_ANH_TU}`,
+      lines: [
+        "Con v\u1ECFi / con voi,",
+        "C\xE1i v\xF2i* / \u0111i tr\u01B0\u1EDBc.",
+        "Hai ch\xE2n tr\u01B0\u1EDBc / \u0111i tr\u01B0\u1EDBc,",
+        "Hai ch\xE2n sau / \u0111i sau.",
+        "C\xF2n c\xE1i \u0111u\xF4i / \u0111i sau r\u1ED1t.",
+        "T\xF4i xin / k\u1EC3 n\u1ED1t*",
+        "C\xE1i chuy\u1EC7n / con voi."
+      ],
+      artFocus: 0.55,
+      play: "M\u1ED9t tay b\xE9 l\xE0m v\xF2i voi vung v\u1EA9y, b\u01B0\u1EDBc hai ch\xE2n theo nh\u1ECBp. \u0110\u1EBFn \u201Cc\xE1i \u0111u\xF4i\u201D th\xEC ngo\xE1i l\u1EA1i sau l\u01B0ng.",
+      talk: "N\u1EBFu c\xF3 m\u1ED9t c\xE1i v\xF2i, con s\u1EBD l\xE0m g\xEC?"
+    },
+    {
+      id: "con-meo",
+      title: "Con m\xE8o tr\xE8o c\xE2y cau",
+      band: "4-5",
+      origin: "ca_dao",
+      source: `Ca dao, ${DANG_ANH_TU}`,
+      lines: [
+        "Con m\xE8o / m\xE0 tr\xE8o* / c\xE2y cau,",
+        "H\u1ECFi th\u0103m / ch\xFA chu\u1ED9t / \u0111i \u0111\xE2u / v\u1EAFng nh\xE0.",
+        "Ch\xFA chu\u1ED9t / \u0111i ch\u1EE3 / \u0111\xE0ng xa*,",
+        "Mua m\u1EAFm / mua mu\u1ED1i / gi\u1ED7 cha* / con m\xE8o."
+      ],
+      artFocus: 0.9,
+      play: "Hai b\xE0n tay b\xE9 l\xE0m ch\xE2n m\xE8o, tr\xE8o d\u1EA7n t\u1EEB \u0111\u1EA7u g\u1ED1i l\xEAn vai ba m\u1EB9. \u0110\u1ECDc t\u1EDBi \u201Cv\u1EAFng nh\xE0\u201D th\xEC gi\u1EA5u tay ra sau l\u01B0ng.",
+      talk: "Theo con, ch\xFA chu\u1ED9t \u0111i ch\u1EE3 th\u1EADt hay \u0111ang tr\u1ED1n?"
+    },
+    {
+      id: "ba-cong",
+      title: "B\xE0 c\xF2ng \u0111i ch\u1EE3",
+      band: "4-5",
+      origin: "ca_dao",
+      source: `Ca dao, ${DANG_ANH_TU}`,
+      lines: [
+        "B\xE0 c\xF2ng / \u0111i ch\u1EE3 / tr\u1EDDi m\u01B0a,",
+        "C\xE1i t\xF4m / c\xE1i t\xE9p / \u0111i \u0111\u01B0a* / b\xE0 c\xF2ng.",
+        "\u0110\u01B0a b\xE0 / \u0111\u1EBFn qu\xE3ng / \u0111\u01B0\u1EDDng \u0111\xF4ng,",
+        "\u0110\u01B0a b\xE0 / v\xE0o t\u1EADn / ng\xF5 trong / nh\xE0 b\xE0.",
+        "Ti\u1EC1n b\xE0 / trong t\xFAi / r\u01A1i ra*,",
+        "T\xE9p, t\xF4m / nh\u1EB7t \u0111\u01B0\u1EE3c / tr\u1EA3 b\xE0* / mua rau."
+      ],
+      artFocus: 0.63,
+      play: "\u0110\xF3ng k\u1ECBch: ba m\u1EB9 l\xE0m b\xE0 c\xF2ng, b\xE9 l\xE0m c\xE1i t\xF4m d\u1EAFt tay b\xE0 qua \u0111\u01B0\u1EDDng r\u1ED3i nh\u1EB7t ti\u1EC1n tr\u1EA3 b\xE0.",
+      talk: "V\xEC sao t\xF4m v\xE0 t\xE9p tr\u1EA3 l\u1EA1i ti\u1EC1n cho b\xE0?"
+    },
+    {
+      id: "ganh-ganh",
+      title: "G\xE1nh g\xE1nh g\u1ED3ng g\u1ED3ng",
+      band: "4-5",
+      origin: "dong_dao",
+      source: "\u0110\u1ED3ng dao, theo \u0110\u1EB7ng Thu Qu\u1EF3nh, Tuy\u1EC3n ch\u1ECDn truy\u1EC7n, th\u01A1, c\xE2u \u0111\u1ED1 m\u1EABu gi\xE1o, NXB Gi\xE1o d\u1EE5c, 2004 (tr\xEDch)",
+      lines: [
+        "G\xE1nh g\xE1nh / g\u1ED3ng g\u1ED3ng,",
+        "G\xE1nh s\xF4ng* / g\xE1nh n\xFAi,",
+        "G\xE1nh c\u1EE7i / g\xE1nh c\xE0nh,",
+        "Ta ch\u1EA1y / cho nhanh*",
+        "V\u1EC1 x\xE2y / nh\xE0 b\u1EBFp,",
+        "N\u1EA5u n\u1ED3i / c\u01A1m n\u1EBFp*,",
+        "Chia ra / n\u0103m ph\u1EA7n:",
+        "M\u1ED9t ph\u1EA7n / cho m\u1EB9,",
+        "M\u1ED9t ph\u1EA7n / cho cha,",
+        "M\u1ED9t ph\u1EA7n / cho b\xE0*,",
+        "M\u1ED9t ph\u1EA7n / cho ch\u1ECB,",
+        "M\u1ED9t ph\u1EA7n / cho anh."
+      ],
+      artFocus: 0.5,
+      play: "B\xE9 qu\xE0ng kh\u0103n qua vai l\xE0m quang g\xE1nh, v\u1EEBa \u0111i v\u1EEBa nh\xFAn. \u0110\u1EBFn \u201Cn\u0103m ph\u1EA7n\u201D th\xEC x\xF2e tay \u0111\u1EBFm t\u1EEBng ng\u01B0\u1EDDi.",
+      talk: "Con s\u1EBD chia ph\u1EA7n x\xF4i cho nh\u1EEFng ai?"
+    },
+    {
+      id: "ong-giang",
+      title: "\xD4ng Gi\u1EB3ng \xF4ng Gi\u0103ng",
+      band: "4-5",
+      origin: "dong_dao",
+      source: "\u0110\u1ED3ng dao, theo chuy\xEAn trang \u0111\u1ED3ng dao \xF4ng Gi\u0103ng c\u1EE7a b\xE1o Nh\xE2n D\xE2n (tr\xEDch)",
+      lines: [
+        "\xD4ng Gi\u1EB3ng / \xF4ng Gi\u0103ng,",
+        "Xu\u1ED1ng ch\u01A1i / nh\xE0 t\xF4i,",
+        "C\xF3 b\u1EA7u / c\xF3 b\u1EA1n,",
+        "C\xF3 b\xE1t / c\u01A1m x\xF4i*,",
+        "C\xF3 n\u1ED3i* / c\u01A1m n\u1EBFp,",
+        "C\xF3 t\u1EC7p* / b\xE1nh ch\u01B0ng."
+      ],
+      artFocus: 0.92,
+      play: "M\u1ED9t t\u1ED1i c\xF3 tr\u0103ng, c\xF9ng b\xE9 ra s\xE2n ho\u1EB7c ng\u1ED3i sau c\u1EEDa s\u1ED5 \u0111\xE3 \u0111\xF3ng, v\u1EABy tay m\u1EDDi tr\u0103ng xu\u1ED1ng ch\u01A1i, m\u1ED7i c\xE2u m\u1EDDi m\u1ED9t m\xF3n.",
+      talk: "N\u1EBFu \xF4ng tr\u0103ng xu\u1ED1ng nh\xE0 m\xECnh, con m\u1EDDi \xF4ng \u0103n g\xEC?"
+    },
+    {
+      id: "tha-dieu",
+      title: "Th\u1EA3 di\u1EC1u",
+      band: "4-5",
+      origin: "new",
+      source: NEW,
+      lines: [
+        "Gi\xF3 \u01A1i, / gi\xF3 \u01A1i,",
+        "\u0110\u1EBFn \u0111\xE2y / ch\u01A1i v\u1EDBi!",
+        "Di\u1EC1u em / \u0111ang \u0111\u1EE3i*",
+        "Tr\xEAn c\xE1nh / \u0111\u1ED3ng l\xE0ng.",
+        "Th\u1EA3 s\u1EE3i / d\xE2y v\xE0ng*,",
+        "Di\u1EC1u bay / cao t\xEDt,",
+        "Nh\u1ECF b\u1EB1ng / h\u1EA1t m\xEDt*.",
+        "Gi\u1EEFa tr\u1EDDi / m\xEAnh m\xF4ng,",
+        "Em \u0111\u1EE9ng / em tr\xF4ng*."
+      ],
+      artFocus: 0.83,
+      play: "B\xE9 dang tay l\xE0m di\u1EC1u, ch\u1EA1y v\xF2ng tr\xF2n. Ba m\u1EB9 c\u1EA7m \u201Cd\xE2y\u201D g\u1ECDi di\u1EC1u l\xEAn cao, xu\u1ED1ng th\u1EA5p.",
+      talk: "T\u1EEB tr\xEAn cao, con di\u1EC1u nh\xECn th\u1EA5y nh\u1EEFng g\xEC?"
+    },
+    {
+      id: "den-dom-dom",
+      title: "\u0110\xE8n \u0111om \u0111\xF3m",
+      band: "4-5",
+      origin: "new",
+      source: NEW,
+      lines: [
+        "\u0110om \u0111\xF3m / b\xE9 x\xEDu",
+        "C\xF3 chi\u1EBFc / \u0111\xE8n con,",
+        "Soi cho / \u1ED1c ng\u1EE7",
+        "B\xEAn b\u1EDD / ao tr\xF2n*.",
+        "Soi cho / ch\u1ECB gi\xF3",
+        "\u0110i kh\u1EBD / qua c\u1EA7u,",
+        "Soi hoa / nh\xE0i n\u1EDF",
+        "Th\u01A1m su\u1ED1t / \u0111\xEAm th\xE2u*.",
+        "Tr\u1EDDi v\u1EEBa / h\u1EEDng s\xE1ng,",
+        "\u0110\xE8n t\u1EAFt / l\xFAc n\xE0o,",
+        "\u0110om \u0111\xF3m / n\u1EB1m ng\u1EE7",
+        "M\u01A1 th\xE0nh / ng\xF4i sao*."
+      ],
+      artFocus: 0.3,
+      play: "T\u1EAFt b\u1EDBt \u0111\xE8n, b\xE9 c\u1EA7m \u0111\xE8n pin nh\u1ECF \u0111i soi cho g\u1EA5u b\xF4ng, \u0111\xF4i d\xE9p, ch\u1EADu c\xE2y. C\xE2u cu\u1ED1i th\xEC t\u1EAFt \u0111\xE8n v\xE0 n\u1EB1m xu\u1ED1ng.",
+      talk: "Con c\xF3 m\u1ED9t chi\u1EBFc \u0111\xE8n con, con s\u1EBD soi cho ai?"
+    },
+    {
+      id: "tham-ba",
+      title: "Th\u0103m b\xE0",
+      band: "4-5",
+      origin: "new",
+      source: NEW,
+      lines: [
+        "Cu\u1ED1i tu\u1EA7n / ch\xE1u gh\xE9 / th\u0103m b\xE0,",
+        "Con m\xE8o / ra ng\xF5, / con g\xE0* / ch\u1EA1y theo.",
+        "N\u1EAFng v\xE0ng / r\u01A1i xu\u1ED1ng / trong veo*,",
+        "C\xF3 bu\u1ED3ng / chu\u1ED1i ch\xEDn / c\xF2n treo* / \u0111\u1EA7u h\xE8.",
+        "Ch\xE1u ng\u1ED3i / ch\xE1u h\xE1t / b\xE0 nghe*,",
+        "B\xE0 \u0111\u01B0a / qu\u1EA1t m\xE1t, / ti\u1EBFng ve* / c\u0169ng c\u01B0\u1EDDi."
+      ],
+      artFocus: 0.55,
+      play: "G\u1ECDi \u0111i\u1EC7n cho b\xE0 v\xE0 \u0111\u1ECDc cho b\xE0 nghe, ho\u1EB7c l\u1EA5y qu\u1EA1t gi\u1EA5y, m\u1ED9t ng\u01B0\u1EDDi qu\u1EA1t, m\u1ED9t ng\u01B0\u1EDDi h\xE1t.",
+      talk: "L\u1EA7n t\u1EDBi g\u1EB7p b\xE0, con mu\u1ED1n l\xE0m g\xEC c\xF9ng b\xE0?"
+    },
+    // ───────────── Lá · 5–6 tuổi ─────────────
+    {
+      id: "thang-bom",
+      title: "Th\u1EB1ng B\u1EDDm",
+      band: "5-6",
+      origin: "ca_dao",
+      source: "Ca dao, theo D\u01B0\u01A1ng Qu\u1EA3ng H\xE0m, Vi\u1EC7t Nam thi v\u0103n h\u1EE3p tuy\u1EC3n, 1951",
+      lines: [
+        "Th\u1EB1ng B\u1EDDm / c\xF3 c\xE1i / qu\u1EA1t mo,",
+        "Ph\xFA \xF4ng / xin \u0111\u1ED5i / ba b\xF2*, / ch\xEDn tr\xE2u.",
+        "B\u1EDDm r\u1EB1ng: / B\u1EDDm ch\u1EB3ng / l\u1EA5y tr\xE2u,",
+        "Ph\xFA \xF4ng / xin \u0111\u1ED5i / m\u1ED9t x\xE2u* / c\xE1 m\xE8.",
+        "B\u1EDDm r\u1EB1ng: / B\u1EDDm ch\u1EB3ng / l\u1EA5y m\xE8,",
+        "Ph\xFA \xF4ng / xin \u0111\u1ED5i / m\u1ED9t b\xE8* / g\u1ED7 lim.",
+        "B\u1EDDm r\u1EB1ng: / B\u1EDDm ch\u1EB3ng / l\u1EA5y lim,",
+        "Ph\xFA \xF4ng / xin \u0111\u1ED5i / con chim* / \u0111\u1ED3i m\u1ED3i.",
+        "B\u1EDDm r\u1EB1ng: / B\u1EDDm ch\u1EB3ng / l\u1EA5y m\u1ED3i,",
+        "Ph\xFA \xF4ng / xin \u0111\u1ED5i / n\u1EAFm x\xF4i*, / B\u1EDDm c\u01B0\u1EDDi."
+      ],
+      artFocus: 0.33,
+      play: "Chia vai: m\u1ED9t ng\u01B0\u1EDDi l\xE0m Ph\xFA \xF4ng, m\u1ED9t ng\u01B0\u1EDDi l\xE0m B\u1EDDm c\u1EA7m qu\u1EA1t gi\u1EA5y. B\u1EDDm l\u1EAFc \u0111\u1EA7u b\u1ED1n l\u1EA7n r\u1ED3i c\u01B0\u1EDDi th\u1EADt t\u01B0\u01A1i.",
+      talk: "V\xEC sao B\u1EDDm th\xEDch n\u1EAFm x\xF4i h\u01A1n ba b\xF2, ch\xEDn tr\xE2u?"
+    },
+    {
+      id: "trong-dam",
+      title: "Trong \u0111\u1EA7m g\xEC \u0111\u1EB9p b\u1EB1ng sen",
+      band: "5-6",
+      origin: "ca_dao",
+      source: "Ca dao, b\u1EA3n ph\u1ED5 bi\u1EBFn",
+      lines: [
+        "Trong \u0111\u1EA7m / g\xEC \u0111\u1EB9p / b\u1EB1ng sen,",
+        "L\xE1 xanh / b\xF4ng tr\u1EAFng / l\u1EA1i chen* / nh\u1ECB v\xE0ng.",
+        "Nh\u1ECB v\xE0ng / b\xF4ng tr\u1EAFng / l\xE1 xanh,",
+        "G\u1EA7n b\xF9n / m\xE0 ch\u1EB3ng / h\xF4i tanh* / m\xF9i b\xF9n."
+      ],
+      artFocus: 0.3,
+      play: "Ch\u1EE5m hai b\xE0n tay l\xE0m n\u1EE5 sen, m\u1ED7i c\xE2u n\u1EDF ra th\xEAm m\u1ED9t ch\xFAt, c\xE2u cu\u1ED1i th\xEC x\xF2e h\u1EBFt c\xE1c ng\xF3n.",
+      talk: "Hoa sen m\u1ECDc trong b\xF9n, v\xEC sao v\u1EABn th\u01A1m?"
+    },
+    {
+      id: "con-kien",
+      title: "Con ki\u1EBFn m\xE0 leo c\xE0nh \u0111a",
+      band: "5-6",
+      origin: "ca_dao",
+      source: "Ca dao, theo M\xE3 Giang L\xE2n, T\u1EE5c ng\u1EEF v\xE0 ca dao Vi\u1EC7t Nam, NXB Gi\xE1o d\u1EE5c, 1999",
+      lines: [
+        "Con ki\u1EBFn / m\xE0 leo / c\xE0nh \u0111a,",
+        "Leo ph\u1EA3i / c\xE0nh c\u1ED9c / leo ra* / leo v\xE0o.",
+        "Con ki\u1EBFn / m\xE0 leo / c\xE0nh \u0111\xE0o,",
+        "Leo ph\u1EA3i / c\xE0nh c\u1ED9c / leo v\xE0o* / leo ra."
+      ],
+      artFocus: 0.7,
+      play: "Ng\xF3n tay l\xE0m con ki\u1EBFn b\xF2 d\u1ECDc c\xE1nh tay b\xE9, t\u1EDBi vai th\xEC quay l\u1EA1i. \u0110\u1ECDc nhanh d\u1EA7n xem ai v\u1EA5p tr\u01B0\u1EDBc.",
+      talk: "G\u1EB7p c\xE0nh c\u1EE5t, con ki\u1EBFn n\xEAn l\xE0m g\xEC?"
+    },
+    {
+      id: "trau-oi",
+      title: "Tr\xE2u \u01A1i ta b\u1EA3o tr\xE2u n\xE0y",
+      band: "5-6",
+      origin: "ca_dao",
+      source: "Ca dao, b\u1EA3n ph\u1ED5 bi\u1EBFn (tr\xEDch)",
+      lines: [
+        "Tr\xE2u \u01A1i / ta b\u1EA3o / tr\xE2u n\xE0y,",
+        "Tr\xE2u ra / ngo\xE0i ru\u1ED9ng / tr\xE2u c\xE0y* / v\u1EDBi ta.",
+        "C\u1EA5y c\xE0y / v\u1ED1n nghi\u1EC7p / n\xF4ng gia,",
+        "Ta \u0111\xE2y / tr\xE2u \u0111\u1EA5y* / ai m\xE0 / qu\u1EA3n c\xF4ng."
+      ],
+      artFocus: 0.53,
+      play: "B\xE9 l\xE0m ng\u01B0\u1EDDi n\xF4ng d\xE2n v\u1ED7 vai \u201Ctr\xE2u\u201D l\xE0 ba m\u1EB9, th\u1EE7 th\u1EC9 t\u1EEBng c\xE2u nh\u01B0 n\xF3i v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi b\u1EA1n.",
+      talk: "Con hay r\u1EE7 r\u1EC9 n\xF3i chuy\u1EC7n v\u1EDBi con v\u1EADt hay \u0111\u1ED3 ch\u01A1i n\xE0o?"
+    },
+    {
+      id: "cay-dong",
+      title: "C\xE0y \u0111\u1ED3ng \u0111ang bu\u1ED5i ban tr\u01B0a",
+      band: "5-6",
+      origin: "ca_dao",
+      source: "Ca dao, b\u1EA3n ph\u1ED5 bi\u1EBFn",
+      lines: [
+        "C\xE0y \u0111\u1ED3ng / \u0111ang bu\u1ED5i / ban tr\u01B0a,",
+        "M\u1ED3 h\xF4i / th\xE1nh th\xF3t / nh\u01B0 m\u01B0a* / ru\u1ED9ng c\xE0y.",
+        "Ai \u01A1i / b\u01B0ng b\xE1t / c\u01A1m \u0111\u1EA7y,",
+        "D\u1EBBo th\u01A1m / m\u1ED9t h\u1EA1t, / \u0111\u1EAFng cay* / mu\xF4n ph\u1EA7n."
+      ],
+      artFocus: 0.9,
+      play: "\u0110\u1ECDc tr\u01B0\u1EDBc b\u1EEFa c\u01A1m. M\u1EDDi b\xE9 nh\u1EB7t m\u1ED9t h\u1EA1t c\u01A1m, ng\u1EAFm th\u1EADt k\u1EF9 r\u1ED3i m\u1EDBi \u0103n.",
+      talk: "B\xE1t c\u01A1m c\u1EE7a con \u0111\xE3 \u0111i qua tay nh\u1EEFng ai?"
+    },
+    {
+      id: "ve-trai-cay",
+      title: "V\xE8 tr\xE1i c\xE2y",
+      band: "5-6",
+      origin: "new",
+      source: NEW,
+      lines: [
+        "Nghe v\u1EBB / nghe ve,",
+        "Nghe v\xE8 / tr\xE1i c\xE2y:",
+        "M\xE1 \u0111\u1ECF / h\xE2y h\xE2y*",
+        "L\xE0 ch\xF9m / v\u1EA3i thi\u1EC1u.",
+        "M\u1EDF m\u1EAFt / th\u1EADt nhi\u1EC1u*",
+        "L\xE0 c\xF4 / d\u1EE9a m\u1EADt.",
+        "N\u1EB1m l\u0103n / tr\xEAn \u0111\u1EA5t*",
+        "L\xE0 ch\xFA / d\u01B0a h\u1EA5u.",
+        "\xC1o gai / x\u1EA5u x\u1EA5u",
+        "L\xE0 b\xE1c / m\xEDt dai.",
+        "N\u1EB1m x\u1EBFp / h\xE0ng d\xE0i*",
+        "L\xE0 n\u1EA3i / chu\u1ED1i ti\xEAu.",
+        "B\xE9 \u0103n / m\u1ED7i chi\u1EC1u*",
+        "Da h\u1ED3ng, / m\u1EAFt s\xE1ng."
+      ],
+      artFocus: 0.53,
+      play: "\u0110i ch\u1EE3 ho\u1EB7c m\u1EDF t\u1EE7 l\u1EA1nh, m\u1ED9t ng\u01B0\u1EDDi \u0111\u1ECDc c\xE2u t\u1EA3, ng\u01B0\u1EDDi kia ch\u1EC9 \u0111\xFAng qu\u1EA3. R\u1ED3i th\u1EED ngh\u0129 th\xEAm m\u1ED9t qu\u1EA3 n\u1EEFa.",
+      talk: "Con s\u1EBD t\u1EA3 qu\u1EA3 cam nh\u01B0 th\u1EBF n\xE0o \u0111\u1EC3 c\u1EA3 nh\xE0 \u0111o\xE1n?"
+    },
+    {
+      id: "trang-di-cung-em",
+      title: "Tr\u0103ng \u0111i c\xF9ng em",
+      band: "5-6",
+      origin: "new",
+      source: NEW,
+      lines: [
+        "Em \u0111i, / tr\u0103ng c\u0169ng \u0111i",
+        "Qua c\u1EA7u / tre l\u1EAFt l\u1EBBo.",
+        "Em d\u1EEBng, / tr\u0103ng c\u0169ng d\u1EEBng,",
+        "Ti\u1EBFng em / c\u01B0\u1EDDi trong tr\u1EBBo*.",
+        "Tr\u0103ng soi / ch\xF9m kh\u1EBF ch\xEDn,",
+        "Soi c\u1EA3 / gi\u1EBFng \u0111\u1EA7y sao.",
+        "B\xE0 m\xFAc / l\xEAn m\u1ED9t g\xE1o,",
+        "Tr\u0103ng s\xF3ng s\xE1nh / ng\u1ECDt ng\xE0o*.",
+        "Khuya r\u1ED3i, / tr\u0103ng c\xF3 m\u1ECFi",
+        "Th\xEC v\xE0o / ng\u1EE7 c\xF9ng em.",
+        "Chi\u1EBFu hoa / b\xE0 \u0111\xE3 tr\u1EA3i,",
+        "Gi\xF3 kh\u1EBD kh\xE0ng / bu\xF4ng r\xE8m*."
+      ],
+      artFocus: 0.58,
+      play: "\u0110i d\u1EA1o bu\u1ED5i t\u1ED1i, c\u1EE9 hai c\xE2u l\u1EA1i d\u1EEBng m\u1ED9t l\u1EA7n \u0111\u1EC3 xem tr\u0103ng c\xF3 d\u1EEBng theo kh\xF4ng. \u0110\u1ECDc nh\u1ECF d\u1EA7n \u0111\u1EBFn c\xE2u cu\u1ED1i.",
+      talk: "V\xEC sao con \u0111i \u0111\xE2u tr\u0103ng c\u0169ng \u0111i theo?"
+    },
+    {
+      id: "oc-sen-di-hoc",
+      title: "\u1ED0c s\xEAn \u0111i h\u1ECDc",
+      band: "5-6",
+      origin: "new",
+      source: NEW,
+      lines: [
+        "\u1ED0c s\xEAn / \u0111i h\u1ECDc s\u1EDBm,",
+        "C\xF5ng nh\xE0 / qua c\xE1nh \u0111\u1ED3ng.",
+        "B\u01B0\u1EDBm v\xE0ng / bay l\u1EA1i h\u1ECFi:",
+        "\u201CN\u1EB7ng th\u1EBF, / m\u1EC7t l\u1EAFm kh\xF4ng*?\u201D",
+        "\u1ED0c l\u1EAFc \u0111\u1EA7u / c\u01B0\u1EDDi kh\u1EBD:",
+        "\u201CM\xECnh \u0111i ch\u1EADm / m\xE0 hay!",
+        "Ng\u1EAFm gi\u1ECDt s\u01B0\u01A1ng / tr\xEAn c\u1ECF,",
+        "Nghe s\xE1o h\xF3t / tr\xEAn c\xE2y*.\u201D",
+        "Tr\u1ED1ng tr\u01B0\u1EDDng / v\u1EEBa m\u1EDBi \u0111i\u1EC3m,",
+        "\u1ED0c v\xE0o l\u1EDBp / nh\u1EB9 nh\xE0ng.",
+        "C\xF4 khen: / \u201CCh\xE2n tuy ch\u1EADm",
+        "M\xE0 l\xF2ng th\u1EADt / v\u1EEFng v\xE0ng*!\u201D"
+      ],
+      artFocus: 0.83,
+      play: "Ba ng\u01B0\u1EDDi ba gi\u1ECDng: \u1ED1c n\xF3i th\u1EADt ch\u1EADm, b\u01B0\u1EDBm n\xF3i nhanh, c\xF4 gi\xE1o n\xF3i \u1EA5m \xE1p. \u0110\u1ED5i vai cho nhau.",
+      talk: "C\xF3 vi\u1EC7c g\xEC con l\xE0m ch\u1EADm m\xE0 v\u1EABn l\xE0m \u0111\u01B0\u1EE3c?"
+    }
+  ];
+
+  // packages/phonics-engine/src/poems.ts
+  var POEM_BEDS = [
+    {
+      band: "3-4",
+      name: "M\u1EA7m",
+      ages: "3\u20134 tu\u1ED5i",
+      why: "M\u1ED7i d\xF2ng nhi\u1EC1u nh\u1EA5t b\u1ED1n ti\u1EBFng, b\xE0i n\xE0o c\u0169ng c\xF3 \u0111\u1ED9ng t\xE1c \u0111\u1EC3 b\xE9 v\u1EEBa \u0111\u1ECDc v\u1EEBa ch\u01A1i."
+    },
+    {
+      band: "4-5",
+      name: "Ch\u1ED3i",
+      ages: "4\u20135 tu\u1ED5i",
+      why: "D\xF2ng d\xE0i h\u01A1n, c\xF3 c\xE2u chuy\u1EC7n nh\u1ECF v\xE0 v\u1EA7n r\xF5 \u0111\u1EC3 b\xE9 \u0111o\xE1n ti\u1EBFng ti\u1EBFp theo."
+    },
+    {
+      band: "5-6",
+      name: "L\xE1",
+      ages: "5\u20136 tu\u1ED5i",
+      why: "Ca dao l\u1EE5c b\xE1t v\xE0 th\u01A1 k\u1EC3 chuy\u1EC7n, \u0111\u1EC3 b\xE9 \u0111\u1ECDc thu\u1ED9c c\u1EA3 b\xE0i v\xE0 n\xF3i \u0111i\u1EC1u m\xECnh ngh\u0129."
+    }
+  ];
+  var CHOICES = { "3-4": 2, "4-5": 3, "5-6": 3 };
+  function rhymeKey(said) {
+    return spellSyllable(said).rime.replace(/^o(?=[aăe])/, "").replace(/^u(?=[âêơy])/, "").replace(/^y/, "i").replace("\xE2y", "ay");
+  }
+  function rhymes(a, b) {
+    return a !== b && rhymeKey(a) === rhymeKey(b);
+  }
+  function toWord(text) {
+    return { text, said: text.toLowerCase().replace(/[^\p{L}]/gu, "") };
+  }
+  function readLine(source) {
+    const words = [];
+    const beats = [];
+    const hidden = [];
+    for (const beat of source.split("/")) {
+      const tokens = beat.trim().split(/\s+/);
+      beats.push(tokens.length);
+      for (const token of tokens) {
+        if (token.includes("*")) hidden.push(words.length);
+        words.push(toWord(token.replace("*", "")));
+      }
+    }
+    return { line: { text: words.map((w) => w.text).join(" "), words, beats }, hidden };
+  }
+  function findEcho(lines, line, word) {
+    const answer = lines[line].words[word].said;
+    for (let l = line; l >= 0; l -= 1) {
+      const words = lines[l].words;
+      for (let w = l === line ? word - 1 : words.length - 1; w >= 0; w -= 1) {
+        if (rhymes(words[w].said, answer)) return { line: l, word: w };
+      }
+    }
+    return void 0;
+  }
+  function askAloud(lines, gap, options) {
+    const heard = lines.slice(gap.echo.line, gap.line).map((line) => line.text);
+    const before = lines[gap.line].words.slice(0, gap.word).map((word) => word.text).join(" ");
+    heard.push(before ? `${before}\u2026 g\xEC nh\u1EC9?` : "R\u1ED3i \u0111\u1EBFn ti\u1EBFng g\xEC nh\u1EC9?");
+    const text = heard.map((part, i) => i === 0 || /[.!?…”]$/.test(heard[i - 1]) ? part : part.charAt(0).toLowerCase() + part.slice(1)).join(" ").replace(/[“”]/g, "");
+    return [
+      text.charAt(0).toUpperCase() + text.slice(1),
+      ...options.map((option, i) => i === options.length - 1 ? `hay l\xE0 ${option}?` : `${option},`)
+    ];
+  }
+  function buildPoem(source) {
+    const read = source.lines.map(readLine);
+    const lines = read.map((r) => r.line);
+    const spots = read.flatMap((r, line) => r.hidden.map((word) => ({ line, word })));
+    const answers = spots.map((s) => lines[s.line].words[s.word].said);
+    const pool = [.../* @__PURE__ */ new Set([...answers, ...lines.map((l) => l.words.at(-1).said)])];
+    const gaps = spots.map((spot, index) => {
+      const answer = answers[index];
+      const echo = findEcho(lines, spot.line, spot.word);
+      if (!echo) throw new Error(`Poem "${source.id}": nothing before "${answer}" rhymes with it.`);
+      const others = pool.filter((said) => said.length > 1 && said !== answer && !rhymes(said, answer));
+      const wrong = [];
+      for (let step = 1; wrong.length < CHOICES[source.band] - 1 && step <= pool.length; step += 1) {
+        const said = others[(index + step) % others.length];
+        if (!wrong.includes(said)) wrong.push(said);
+      }
+      const options = [...wrong];
+      options.splice((index + source.title.length) % CHOICES[source.band], 0, answer);
+      return { ...spot, answer, echo, options, ask: askAloud(lines, { ...spot, echo }, options) };
+    });
+    const { lines: _authored, ...rest } = source;
+    return { ...rest, illustrationKey: `poem-${source.id}`, audioKey: `poems/${source.id}`, lines, gaps };
+  }
+  var POEMS = POEM_SOURCES.map(buildPoem);
+  function getRecommendedPoemBand(ageYears) {
+    if (ageYears === void 0 || ageYears < 4) return "3-4";
+    return ageYears < 5 ? "4-5" : "5-6";
+  }
+  function poemsInBand(band) {
+    return POEMS.filter((poem) => poem.band === band);
+  }
+  function findPoemById(id) {
+    return POEMS.find((poem) => poem.id === id);
+  }
+  function poemClips(poem) {
+    return [
+      { key: poem.audioKey, lines: poem.lines.map((line) => line.text) },
+      ...poem.gaps.map((gap, i) => ({ key: `${poem.audioKey}-gap-${i + 1}`, lines: gap.ask })),
+      { key: `${poem.audioKey}-play`, lines: [poem.play] },
+      { key: `${poem.audioKey}-talk`, lines: [poem.talk] }
+    ];
   }
 
   // packages/phonics-engine/src/story-tales-part1.ts

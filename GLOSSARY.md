@@ -26,6 +26,13 @@ Chỉ định nghĩa khái niệm miền nghiệp vụ (giáo dục tiền tiể
 | **Nghiêng máy** | Device Tilt | Cách chơi trong đó bé nghiêng điện thoại hoặc máy tính bảng để ánh nắng và các lớp tranh chuyển động theo tay; người lớn phải bấm bật trước. | lắc máy, con quay |
 | **Âm đệm** | Glide | Âm tròn môi đứng trước âm chính trong vần, viết bằng `o` hoặc `u` (`hoa`, `quê`, `huy`); sau âm đầu /k/ thì tiếng viết bằng `qu` và âm đệm không viết thêm `o` (`qua`, không phải `coa` hay `quoa`). | nguyên âm đôi, âm giữa |
 | **Nhắc nghỉ mắt** | Rest Reminder | Lời nhắc nhẹ hiện ra khi bé đã học đủ số phút mỗi ngày do ba mẹ đặt; bé bấm "Con biết rồi" là ẩn, ứng dụng không khoá. | khoá màn hình, hết giờ |
+| **Đồng Thơ** | Poem Field | Nơi trong làng để bé nghe, gõ nhịp và nhớ thơ thiếu nhi; mỗi **Bài thơ** là một cánh diều. | thư viện thơ, kho thơ |
+| **Bài thơ** | Poem | Một bài đồng dao, ca dao hoặc thơ mới viết cho trẻ, luôn ghi rõ nguồn gốc và thuộc đúng một **Lứa**. | bài hát, đoạn văn |
+| **Lứa** | Age Band | Nhóm tuổi mà bài thơ hợp nhất: Mầm (3–4), Chồi (4–5), Lá (5–6); chỉ là gợi ý, bé mở được cả ba lứa. | cấp độ, lớp |
+| **Nhịp** | Beat | Nhóm 1–4 tiếng đọc liền hơi trong một câu thơ; mỗi nhịp là một tiếng trống. | phách, tempo |
+| **Gieo vần** | Rhyme | Hai tiếng ở hai chỗ trong bài thơ có phần vần giống hoặc gần giống nhau, nghe thuận tai. | trùng âm |
+| **Tiếng trốn** | Hidden Syllable | Tiếng gieo vần được giấu khỏi câu thơ để bé nghe rồi tìm lại. | ô trống, câu hỏi |
+| **Nơ** | Bow | Dấu cho biết bé đã xong một cách chơi (Nghe, Gõ nhịp, Nhớ thơ) của một bài thơ; đủ ba nơ thì diều bay. | sao, điểm |
 
 ## Quan hệ miền nghiệp vụ
 
@@ -36,3 +43,5 @@ Chỉ định nghĩa khái niệm miền nghiệp vụ (giáo dục tiền tiể
 - Mọi thao tác cài đặt thời lượng màn hình, tốc độ giọng đọc và thêm từ gia đình đều nằm sau **Cổng Phụ Huynh**.
 - **Âm đệm** thuộc về **Vần**; **Quy tắc chính tả** về `qu` chỉ áp dụng khi vần có **Âm đệm**, không áp dụng cho vần mở đầu bằng âm chính (`cua`, `cong`).
 - Khi ứng dụng chạy ở cách **Chỉ lưu trên máy**, **Hồ sơ bé** không có **Mã gia đình** và mọi lời mời đồng bộ đều được ẩn.
+- Một **Bài thơ** thuộc đúng một **Lứa**, có ba cách chơi và tối đa ba **Nơ**; **Nơ** không đổi thành sao và không ảnh hưởng **Mức làm chủ**.
+- **Tiếng trốn** luôn là một tiếng **Gieo vần** với một tiếng còn nhìn thấy trong bài.

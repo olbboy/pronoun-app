@@ -11,6 +11,8 @@ enum Route: Hashable {
     case toneGarden
     case reading
     case discover
+    case poemField
+    case poem(String)
     case parents
 }
 
@@ -33,6 +35,15 @@ struct LaunchOptions {
         return 0
     }
 
+    /// The way a poem opens on: `-way nho` in a QA run.
+    static var poemWay: String? {
+        #if DEBUG
+        let arguments = ProcessInfo.processInfo.arguments
+        if let index = arguments.firstIndex(of: "-way"), index + 1 < arguments.count { return arguments[index + 1] }
+        #endif
+        return nil
+    }
+
     init(arguments: [String] = ProcessInfo.processInfo.arguments) {
         func value(after flag: String) -> String? {
             guard let index = arguments.firstIndex(of: flag), index + 1 < arguments.count else { return nil }
@@ -43,9 +54,11 @@ struct LaunchOptions {
         if let name = value(after: "-route") {
             if name.hasPrefix("lesson:") {
                 route = .lesson(String(name.dropFirst("lesson:".count)))
+            } else if name.hasPrefix("poem:") {
+                route = .poem(String(name.dropFirst("poem:".count)))
             } else {
                 route = ["letterGarden": .letterGarden, "blendLab": .blendLab, "toneGarden": .toneGarden,
-                         "reading": .reading, "discover": .discover, "parents": .parents][name]
+                         "reading": .reading, "discover": .discover, "poemField": .poemField, "parents": .parents][name]
             }
         }
     }
@@ -276,6 +289,8 @@ final class AppModel {
         if seed == .tired, let lesson = engine.lessons(for: .preschool).dropFirst(5).first {
             state.recordLesson(id: lesson.id, stars: 3, accuracyPercent: 100, durationSeconds: 16 * 60, words: lesson.targetWords, at: .now)
         }
+        // One bow short of flying, to see the kite's reward after a single game of "Nhớ thơ".
+        if seed == .almost { [PoemWay.nghe, .nhip].forEach { state.finish($0, of: "trong-dam") } }
         return state
     }
 }

@@ -17,6 +17,18 @@
     @slot;
   }
 }
+/* A page that lies in one column: a phone, or any window that is taller than wide. */
+@custom-variant folded {
+  @media (max-width: 47.99rem), (orientation: portrait) {
+    @slot;
+  }
+}
+/* Its counterpart: two columns side by side. */
+@custom-variant spread {
+  @media (min-width: 48rem) and (orientation: landscape) {
+    @slot;
+  }
+}
 @custom-variant native (&:where([data-shell="native"] *));
 @custom-variant standalone (&:where([data-shell="native"] *, [data-shell="pwa"] *));
 
@@ -450,6 +462,69 @@
 
 .vv-sunbeam {
   animation: vv-sunbeam-pulse 7s ease-in-out infinite;
+}
+
+/* Đồng Thơ: a paper kite leaning on the wind, held at the top so the tail swings most */
+@keyframes vv-kite-sway {
+  0%,
+  100% {
+    transform: translate3d(-2px, 2px, 0) rotate(-1.8deg);
+  }
+  50% {
+    transform: translate3d(3px, -5px, 0) rotate(1.8deg);
+  }
+}
+
+.vv-kite {
+  transform-origin: 50% 12%;
+  animation: vv-kite-sway var(--sway-dur, 5.6s) ease-in-out var(--sway-delay, 0s) infinite;
+}
+
+/* The reward of a poem: its kite climbs over the whole screen, then comes to rest in the painting's frame. */
+@keyframes vv-kite-fly {
+  0% {
+    transform: translate3d(-14vw, 100dvh, 0) rotate(-7deg);
+  }
+  45% {
+    transform: translate3d(9vw, 34dvh, 0) rotate(6deg);
+  }
+  100% {
+    transform: translate3d(-3vw, -140dvh, 0) rotate(-3deg);
+  }
+}
+
+@keyframes vv-kite-rest {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 40%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes vv-drum-hit {
+  0% {
+    transform: scale(1);
+  }
+  28% {
+    transform: scale(0.94, 0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes vv-drum-ring {
+  from {
+    transform: scale(0.72);
+    opacity: 0.6;
+  }
+  to {
+    transform: scale(1.22);
+    opacity: 0;
+  }
 }
 
 @keyframes vv-actor-breathe {

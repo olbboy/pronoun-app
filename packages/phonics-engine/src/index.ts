@@ -15,7 +15,15 @@ export type {
   MoralScenario,
   MoralStoryPanel,
   MoralTheme,
+  OldPoemBook,
   PhonemeRole,
+  Poem,
+  PoemBed,
+  PoemClip,
+  PoemGap,
+  PoemLine,
+  PoemOrigin,
+  PoemWord,
   ReadingPassage,
   ReadingQuestion,
   RimeCodaGroup,
@@ -56,6 +64,8 @@ export {
 } from './curriculum.ts';
 export { computeNextMastery, generateLessonExercises } from './mastery.ts';
 export { MORAL_LESSONS, findMoralLessonById } from './ethics-lessons.ts';
+export { OLD_POEM_BOOKS } from './old-poem-books.ts';
+export { POEMS, POEM_BEDS, findPoemById, getRecommendedPoemBand, poemClips, poemsInBand, rhymes } from './poems.ts';
 export {
   READING_PASSAGES,
   SYNTHESIS_MATRICES,

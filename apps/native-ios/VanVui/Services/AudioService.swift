@@ -46,9 +46,9 @@ final class AudioService {
 
     /// Speaks one clip and returns when it has finished, or at once if something newer started.
     /// `fallback` is the text to say when `key` names no clip: its own recording if there is one,
-    /// the system voice otherwise. `start` skips into the clip.
+    /// the system voice otherwise. `start` skips into the clip, `end` stops before the rest of it.
     @discardableResult
-    func speak(_ key: String?, fallback: String? = nil, from start: Double = 0) async -> Bool {
+    func speak(_ key: String?, fallback: String? = nil, from start: Double = 0, until end: Double? = nil) async -> Bool {
         generation += 1
         let token = generation
         stopCurrent()
@@ -65,8 +65,10 @@ final class AudioService {
             self.player = player
             isSpeaking = true
             player.play()
-            try? await Task.sleep(for: .seconds(max(0, player.duration - lead - tail) / settings.audioSpeed))
+            let last = min(player.duration - tail, end ?? .infinity)
+            try? await Task.sleep(for: .seconds(max(0, last - lead) / settings.audioSpeed))
             guard token == generation else { return false }
+            if end != nil { player.stop() }
             isSpeaking = false
             return true
         }
@@ -116,6 +118,7 @@ final class AudioService {
     func pop() { play(.pop) }
     func boing() { play(.boing) }
     func chime() { play(.chime) }
+    func drum(strong: Bool) { play(.drum(strong: strong)) }
 
     /// Sings the pitch contour of a tone, the way the web Tone Playground does.
     func toneContour(_ pitchHz: [Double]) { play(.contour(pitchHz)) }
@@ -130,6 +133,7 @@ final class AudioService {
 final class ToneSynth {
     enum Sound {
         case woodTap, pop, boing, chime
+        case drum(strong: Bool)
         case contour([Double])
     }
 
@@ -192,6 +196,13 @@ final class ToneSynth {
             }
             harmonics = [(1, 1), (2, 0.3), (3, 0.12)]
             volume = 0.24
+        case let .drum(strong):
+            // The skin drops in pitch as it settles; the first beat of a line is the deep one.
+            duration = 0.36
+            pitch = { t in (strong ? 84 : 112) + (strong ? 90 : 104) * exp(-t * 26) }
+            envelope = { t, _ in min(1, t * 400) * exp(-t * 11) }
+            harmonics = [(1, 1), (1.59, 0.35), (2.7, 0.12)]
+            volume = strong ? 0.5 : 0.36
         case let .contour(points):
             guard points.count >= 2 else { return nil }
             duration = 0.62

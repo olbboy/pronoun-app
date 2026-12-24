@@ -1,7 +1,7 @@
 import SwiftUI
 import VanVuiCore
 
-/// The village itself: one painted map whose five places open the five activities.
+/// The village itself: one painted map whose six places open the six activities.
 struct VillageMap: View {
     let art: VillageArt
     /// The whole village in view within this height, or, for the scenes that run to the edges of a
@@ -30,10 +30,11 @@ struct VillageMap: View {
         Place(id: .toneGarden, title: "Dấu thanh", detail: "Sáu thanh lên xuống", accent: .honey),
         Place(id: .reading, title: "Tập đọc", detail: "Thơ, truyện, bài học", accent: .plum),
         Place(id: .discover, title: "Khám phá", detail: "Tranh nổi và đồ chơi 3D", accent: .jade),
+        Place(id: .poemField, title: "Đồng Thơ", detail: "Thả diều và nghe thơ", accent: .coral),
     ]
 
     var body: some View {
-        // No accessibility container around the map: grouping it hid the five buttons from VoiceOver.
+        // No accessibility container around the map: grouping it hid the six buttons from VoiceOver.
         switch space {
         case let .height(limit):
             map
@@ -80,6 +81,7 @@ struct VillageMap: View {
                             .position(x: bed.x * scale, y: (bed.y - 20) * scale)
                             .zIndex(opening == index ? 1 : 0)
                     }
+                    todaysKite(scale: scale)
                     ForEach(places) { place in
                         let frame = art.frame(of: place.id)
                         button(place, labelSize: min(art.coversScreen ? 20 : 17, max(13, 38 * scale)))
@@ -94,6 +96,25 @@ struct VillageMap: View {
             }
             .overlay { if opening != nil { ConfettiView() } }
             .task(id: Moment(atHome: model.path.isEmpty, journey: model.journey)) { await catchUp() }
+    }
+
+    /// The poem of the day flies over the rice field, so the place says what is in it.
+    @ViewBuilder private func todaysKite(scale: CGFloat) -> some View {
+        let poems = model.engine.catalog.poems.filter { $0.band == model.ageBand }
+        if let poem = model.progress.poemOfTheDay(from: poems, on: .now) {
+            let kite = art.kite.at
+            let peg = art.kitePeg
+            // The string runs from behind the kite down to a peg in the field.
+            Path { path in
+                path.move(to: CGPoint(x: kite.x * scale, y: kite.y * scale))
+                path.addQuadCurve(to: CGPoint(x: peg.x * scale, y: peg.y * scale), control: CGPoint(x: kite.x * scale, y: (peg.y - 8) * scale))
+            }
+            .stroke(Palette.foreground.opacity(0.5), style: StrokeStyle(lineWidth: max(1.2, 2.4 * scale), lineCap: .round))
+            .allowsHitTesting(false)
+            PoemKite(poem: poem, done: model.progress.ways(of: poem.id), width: art.kite.width * scale)
+                .position(x: art.kite.at.x * scale, y: art.kite.at.y * scale)
+                .allowsHitTesting(false)
+        }
     }
 
     /// The chick is the child on the road and the guide: tap it to hear what the map is for.

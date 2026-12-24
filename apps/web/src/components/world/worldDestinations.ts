@@ -5,13 +5,14 @@ import {
   Compass,
   Music,
   Sparkles,
+  Wind,
   type LucideIcon,
 } from 'lucide-react';
 
 export type WorldAccent = 'coral' | 'ocean' | 'honey' | 'jade' | 'plum' | 'bamboo';
 
 export interface WorldDestination {
-  id: 'village' | 'blending' | 'tones' | 'reading' | 'letters' | 'explore';
+  id: 'village' | 'blending' | 'tones' | 'reading' | 'poems' | 'letters' | 'explore';
   to: string;
   label: string;
   shortLabel: string;
@@ -23,8 +24,8 @@ export interface WorldDestination {
 }
 
 /**
- * Single Source of Truth for the 6 landmarks of Ngôi Làng Vần Vui.
- * Consumed by AppShell (Mobile 5-slot dock + iPad/Desktop 6-slot dock),
+ * Single Source of Truth for the 7 landmarks of Ngôi Làng Vần Vui.
+ * Consumed by AppShell (Mobile 5-slot dock + iPad/Desktop 7-slot dock),
  * LearningMapPage (Visual Village Landmark Strip), and LandingPage (World Preview Grid).
  */
 export const WORLD_DESTINATIONS: readonly WorldDestination[] = [
@@ -66,11 +67,22 @@ export const WORLD_DESTINATIONS: readonly WorldDestination[] = [
     to: '/tap-doc',
     label: 'Góc Tập Đọc',
     shortLabel: 'Tập đọc',
-    kidSubtitle: 'Thơ vui, bé ngoan & truyện kể',
+    kidSubtitle: 'Tập đọc, bé ngoan & truyện kể',
     artwork: '/illustrations/world-reading.webp',
     accent: 'jade',
     icon: BookOpenText,
     mobileDock: true,
+  },
+  {
+    id: 'poems',
+    to: '/dong-tho',
+    label: 'Cánh Đồng Thơ',
+    shortLabel: 'Đồng thơ',
+    kidSubtitle: 'Thả diều, nghe thơ, gõ nhịp',
+    artwork: '/illustrations/poem-tha-dieu.webp',
+    accent: 'honey',
+    icon: Wind,
+    mobileDock: false,
   },
   {
     id: 'letters',
@@ -154,5 +166,5 @@ export function isDestinationActive(pathname: string, to: string): boolean {
   if (to === '/hoc') {
     return pathname === '/hoc' || pathname.startsWith('/bai-hoc/');
   }
-  return pathname === to;
+  return pathname === to || pathname.startsWith(`${to}/`);
 }

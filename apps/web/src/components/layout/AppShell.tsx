@@ -22,7 +22,14 @@ const FULL_DOCK_ITEMS = getTabletDesktopDockDestinations();
  * Replaces the old fixed 256px SaaS left sidebar with a sunlit storybook canvas,
  * compact translucent top HUD, and centered floating iPadOS/Mobile World Dock.
  */
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  children,
+  dock = true,
+}: {
+  children: React.ReactNode;
+  /** false on a page where the child is busy with a game: the floating dock would lie over it. */
+  dock?: boolean;
+}) {
   const { state, toggleMute, screenTimeReached, dismissScreenTimeReminder, minutesUsedToday } =
     useAppStore();
   const location = useLocation();
@@ -108,7 +115,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               onClick={handleParentNav}
               aria-label="Mở Góc Ba Mẹ"
               className={cn(
-                'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border px-2.5 font-display text-xs font-extrabold transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer sm:px-3.5',
+                'inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-full border px-2 font-display text-xs font-extrabold transition-[background-color,color,border-color,transform] duration-150 ease-[var(--ease-ui)] enabled:active:scale-[0.96] cursor-pointer sm:px-3.5',
                 onParentRoute
                   ? 'border-ocean/40 bg-ocean-soft text-ocean-ink shadow-craft-sm'
                   : 'border-border/75 bg-card/80 text-muted-foreground hover:bg-muted hover:text-foreground'
@@ -139,14 +146,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       ) : null}
 
       {/* Full-Width Adaptive World Canvas */}
-      <main className="mx-auto w-full max-w-6xl flex-1 pb-32 pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] pt-4 sm:pl-[max(1.5rem,var(--sal))] sm:pr-[max(1.5rem,var(--sar))] sm:pt-6 short:pb-[max(1.25rem,var(--sab))] short:pl-[calc(max(0.5rem,var(--sal))+var(--rail-w)+0.75rem)] short:pt-3">
+      <main
+        className={cn(
+          dock ? 'pb-32' : 'pb-[max(2rem,var(--sab))]',
+          'mx-auto w-full max-w-6xl flex-1 pl-[max(1rem,var(--sal))] pr-[max(1rem,var(--sar))] pt-4 sm:pl-[max(1.5rem,var(--sal))] sm:pr-[max(1.5rem,var(--sar))] sm:pt-6 short:pb-[max(1.25rem,var(--sab))] short:pl-[calc(max(0.5rem,var(--sal))+var(--rail-w)+0.75rem)] short:pt-3'
+        )}
+      >
         {children}
       </main>
 
-      {/* Unified Floating World Dock (Mobile 5-slot + iPad/Desktop 6-slot Glass Dock) */}
+      {/* Unified Floating World Dock (Mobile 5-slot + iPad/Desktop 7-slot Glass Dock) */}
       {/* Short landscape window (iPhone on its side): the dock turns into a side rail on the left,
           so the low screen keeps its full height for the lesson. */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-0 z-30 pb-[max(0.65rem,var(--sab))] pl-[max(0.75rem,var(--sal))] pr-[max(0.75rem,var(--sar))] pt-2 short:inset-x-auto short:inset-y-0 short:left-0 short:flex short:items-center short:py-[max(0.5rem,var(--sab))] short:pl-[max(0.5rem,var(--sal))] short:pr-0">
+      <div
+        className={cn(
+          !dock && 'hidden',
+          'pointer-events-none fixed inset-x-0 bottom-0 z-30 pb-[max(0.65rem,var(--sab))] pl-[max(0.75rem,var(--sal))] pr-[max(0.75rem,var(--sar))] pt-2 short:inset-x-auto short:inset-y-0 short:left-0 short:flex short:items-center short:py-[max(0.5rem,var(--sab))] short:pl-[max(0.5rem,var(--sal))] short:pr-0'
+        )}
+      >
         {/* Phone (< 640px) and short landscape: 5 Kid-First Landmarks, generous touch targets */}
         <nav
           aria-label="Thanh khám phá Ngôi Làng"
@@ -154,7 +171,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           {MOBILE_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
-            const active = isDestinationActive(location.pathname, item.to);
+            // Đồng Thơ has no slot here; it is reached from the village, so the village stays lit.
+            const active =
+              isDestinationActive(location.pathname, item.to) ||
+              (item.id === 'village' && isDestinationActive(location.pathname, '/dong-tho'));
             const accent = WORLD_ACCENT_STYLES[item.accent];
             return (
               <Link
@@ -163,21 +183,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => audioEngine.playWoodTap(490)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center gap-1 rounded-[22px] px-1 font-display text-[11px] font-extrabold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] active:scale-[0.96] select-none short:gap-0.5 short:rounded-[20px] short:text-[10px]',
+                  'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[22px] px-0.5 font-display text-[11px] tracking-tight font-extrabold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] active:scale-[0.96] select-none short:gap-0.5 short:rounded-[20px] short:text-[10px]',
                   active ? accent.activePill : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                 )}
               >
                 <Icon className="h-5 w-5 shrink-0" strokeWidth={active ? 2.6 : 2.1} />
-                <span className="max-w-full truncate leading-none">{item.shortLabel}</span>
+                <span className="max-w-full truncate leading-[1.35]">{item.shortLabel}</span>
               </Link>
             );
           })}
         </nav>
 
-        {/* iPad Portrait/Landscape & Desktop (>= 640px): Centered iPadOS 6-Landmark Glass Dock */}
+        {/* iPad Portrait/Landscape & Desktop (>= 640px): Centered iPadOS 7-Landmark Glass Dock */}
         <nav
           aria-label="Thanh điều hướng Ngôi Làng"
-          className="world-glass pointer-events-auto mx-auto hidden w-fit max-w-[calc(100vw-2rem)] grid-cols-6 gap-1.5 rounded-[30px] p-2 sm:grid short:hidden!"
+          className="world-glass pointer-events-auto mx-auto hidden w-fit max-w-[calc(100vw-2rem)] grid-cols-7 gap-1 rounded-[30px] md:gap-1.5 p-2 sm:grid short:hidden!"
         >
           {FULL_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
@@ -190,7 +210,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 onClick={() => audioEngine.playWoodTap(490)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-14 min-w-[92px] flex-col items-center justify-center gap-1 rounded-[22px] px-2.5 font-display text-xs font-extrabold transition-[background-color,color,transform] duration-150 active:scale-[0.96] select-none md:min-w-[106px]',
+                  'flex min-h-14 min-w-[78px] flex-col items-center justify-center gap-1 rounded-[22px] px-2 font-display text-xs font-extrabold transition-[background-color,color,transform] duration-150 active:scale-[0.96] select-none md:min-w-[92px] lg:min-w-[106px]',
                   active
                     ? accent.activePill
                     : 'text-muted-foreground hover:bg-muted/70 hover:text-foreground'

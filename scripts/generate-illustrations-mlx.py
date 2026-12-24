@@ -118,27 +118,33 @@ def main():
             prompt = f"{brief['prompt']} {brief.get('style') or master_style}"
             seed = (zlib.crc32(key.encode("utf-8")) + args.seed_offset * 9973) & 0x7FFFFFFF
 
+            # Most pictures are square and small; a scenery brief may ask for its own size.
+            width, height = brief.get("size", (args.size, args.size))
+
             ts = time.time()
             gen = model.generate_image(
                 seed=seed,
                 prompt=prompt,
                 num_inference_steps=steps,
-                height=args.size,
-                width=args.size,
+                height=height,
+                width=width,
             )
             gen.save(path=tmp_png, overwrite=True)
             del gen
             mx.clear_cache()
             gc.collect()
 
+            trim = brief.get("trim", 0)
+            crop = [str(round(v)) for v in (width * trim, height * trim, width * (1 - 2 * trim), height * (1 - 2 * trim))]
             subprocess.run(
                 [
                     "cwebp",
                     "-quiet",
+                    *(["-crop", *crop] if trim else []),
                     "-q",
                     "84",
                     "-resize",
-                    "640",
+                    str(width if "size" in brief else 640),
                     "0",
                     str(tmp_png),
                     "-o",

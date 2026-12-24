@@ -380,6 +380,11 @@ class PhonicsAudioEngine {
     return this.getClipDurationSync(clipKey);
   }
 
+  /** Names what is playing now. It changes when anything else speaks or everything is stopped. */
+  getVoiceTurn(): number {
+    return this.playToken;
+  }
+
   stopAll() {
     this.playToken += 1;
     if (this.pendingTimer !== null && typeof window !== 'undefined') {
@@ -432,6 +437,36 @@ class PhonicsAudioEngine {
     gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + 0.095);
+  }
+
+  /** A village drum: a low skin note that falls, louder on the first beat of a line */
+  playDrum(strong = false) {
+    haptics.tap();
+    if (this.muted) return;
+    const ctx = this.ensureContext();
+    if (!ctx) return;
+    if (ctx.state !== 'running') {
+      void ctx.resume().catch(() => {});
+      return;
+    }
+    const now = ctx.currentTime;
+    for (const [from, to, level, length] of [
+      [strong ? 168 : 208, strong ? 84 : 112, strong ? 0.42 : 0.28, 0.34],
+      [strong ? 430 : 540, 190, 0.07, 0.07],
+    ] as const) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(from, now);
+      osc.frequency.exponentialRampToValueAtTime(to, now + length * 0.5);
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.linearRampToValueAtTime(level, now + 0.006);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + length);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + length + 0.02);
+    }
   }
 
   /** Bright rising 2-note wooden glockenspiel pop for joyful tile interactions */

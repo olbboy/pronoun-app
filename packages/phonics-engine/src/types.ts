@@ -434,3 +434,70 @@ export type ExerciseItem =
       wordItem: WordItem;
       spelling: SyllableSpelling;
     };
+
+export type PoemOrigin = 'dong_dao' | 'ca_dao' | 'new';
+
+export interface PoemWord {
+  /** As printed, punctuation included. */
+  text: string;
+  /** Lower case without punctuation: what is said aloud and compared. */
+  said: string;
+}
+
+export interface PoemLine {
+  text: string;
+  words: PoemWord[];
+  /** Number of tiếng in each beat; adds up to the length of `words`. */
+  beats: number[];
+}
+
+/** A tiếng that hides in "Nhớ thơ". The child finds it by ear: only the answer rhymes with the echo. */
+export interface PoemGap {
+  line: number;
+  word: number;
+  answer: string;
+  echo: { line: number; word: number };
+  options: string[];
+  /** What the teacher says: the poem up to the hidden tiếng, then one part for each option in order. */
+  ask: string[];
+}
+
+/** One recording: what is said, line by line, so the screen can follow the voice. */
+export interface PoemClip {
+  key: string;
+  lines: string[];
+}
+
+export interface Poem {
+  id: string;
+  title: string;
+  band: AgeBand;
+  origin: PoemOrigin;
+  source: string;
+  illustrationKey: string;
+  /** Which part of the square painting a lower frame keeps: 0 its top, 1 its foot. */
+  artFocus: number;
+  audioKey: string;
+  lines: PoemLine[];
+  gaps: PoemGap[];
+  /** How a grown-up plays the poem with the child, in movements. */
+  play: string;
+  /** One open question to talk about after reading. */
+  talk: string;
+}
+
+export interface PoemBed {
+  band: AgeBand;
+  name: string;
+  ages: string;
+  /** For parents: why these poems suit this age. */
+  why: string;
+}
+
+export interface OldPoemBook {
+  title: string;
+  /** null when the source page names none. */
+  author: string | null;
+  publisher: string;
+  year: number;
+}

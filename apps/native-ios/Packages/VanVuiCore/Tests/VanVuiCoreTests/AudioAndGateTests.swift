@@ -22,7 +22,7 @@ struct ClipCatalogTests {
         #expect(catalog.relativePath(for: "letters/a", region: .north) == "north/letters/a.mp3")
         #expect(catalog.relativePath(for: "letters/a", region: .south) == "south/letters/a.mp3")
         #expect(catalog.relativePath(for: "khong/co", region: .north) == nil)
-        #expect(catalog.clipCount == 457)
+        #expect(catalog.clipCount == 606)
     }
 
     @Test func everyListedClipExistsOnDisk() throws {

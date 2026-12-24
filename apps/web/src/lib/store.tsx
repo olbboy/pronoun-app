@@ -12,6 +12,7 @@ import React, { createContext, useCallback, useContext, useEffect, useMemo, useS
 import { apiClient } from './api-client';
 import { apiConfig } from './platform';
 import { audioEngine } from './audio-engine';
+import { finishWay, type PoemProgress, type PoemWay } from './poem-progress';
 
 const STORAGE_KEY = 'vanvui_state_v1';
 
@@ -25,6 +26,7 @@ interface LocalAppState {
   pendingSessions: CompletedSessionEvent[];
   customWords: CustomWord[];
   completedLessons: Record<string, number>; // lessonId -> best stars (1..3)
+  poemWays: PoemProgress;
   curriculumTrack: CurriculumTrack;
   muted: boolean;
   sessionStartMs: number;
@@ -73,6 +75,7 @@ function createInitialState(): LocalAppState {
           pendingSessions: parsed.pendingSessions ?? [],
           customWords: parsed.customWords ?? [],
           completedLessons: parsed.completedLessons ?? {},
+          poemWays: parsed.poemWays ?? {},
           curriculumTrack: parsed.curriculumTrack === 'sgk_full' ? 'sgk_full' : 'preschool',
           muted: parsed.muted ?? false,
           sessionStartMs: Date.now(),
@@ -93,6 +96,7 @@ function createInitialState(): LocalAppState {
     pendingSessions: [],
     customWords: [],
     completedLessons: {},
+    poemWays: {},
     curriculumTrack: 'preschool',
     muted: false,
     sessionStartMs: Date.now(),
@@ -108,6 +112,7 @@ interface AppStoreValue {
   dismissScreenTimeReminder: () => void;
   toggleMute: () => void;
   setCurriculumTrack: (track: CurriculumTrack) => void;
+  completePoemWay: (poemId: string, way: PoemWay) => void;
   onboardChild: (input: {
     role: 'parent' | 'teacher';
     displayName: string;
@@ -194,6 +199,10 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
     setState((prev) => ({ ...prev, curriculumTrack }));
   }, []);
 
+  const completePoemWay = useCallback((poemId: string, way: PoemWay) => {
+    setState((prev) => ({ ...prev, poemWays: finishWay(prev.poemWays, poemId, way) }));
+  }, []);
+
   const onboardChild = useCallback(
     async (input: {
       role: 'parent' | 'teacher';
@@ -278,6 +287,8 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
         sessions: recentSessions,
         pendingSessions: [],
         completedLessons,
+        // Bows live on this device only: another child's kites are not this child's.
+        poemWays: !prev.profile || prev.profile.id === profile?.id ? prev.poemWays : {},
         lastSyncedAt: new Date().toISOString(),
       }));
       setSyncStatus('synced');
@@ -483,6 +494,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       dismissScreenTimeReminder,
       toggleMute,
       setCurriculumTrack,
+      completePoemWay,
       onboardChild,
       restoreBySyncCode,
       recordLessonCompleted,
@@ -499,6 +511,7 @@ export function AppStoreProvider({ children }: { children: React.ReactNode }) {
       dismissScreenTimeReminder,
       toggleMute,
       setCurriculumTrack,
+      completePoemWay,
       onboardChild,
       restoreBySyncCode,
       recordLessonCompleted,
