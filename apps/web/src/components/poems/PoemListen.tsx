@@ -5,6 +5,7 @@ import { poemClips, type Poem } from '@vanvui/phonics-engine';
 import { Play, Square } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { BreathLine } from './BreathLine';
+import { PoemPicture } from './PoemPicture';
 import { useLineVoice } from './useLineVoice';
 
 interface PoemWayProps {
@@ -20,22 +21,38 @@ export function PoemListen({ poem, onFinish, onProgress }: PoemWayProps) {
   const clip = poemClips(poem)[0]!;
   const lineRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const line = cursor?.line ?? null;
+  const cardRef = useRef<HTMLDivElement>(null);
+  /** The number of the recital being read, 0 when it is one line or silence. The page follows only a recital. */
+  const reciting = useRef(0);
+  const recitals = useRef(0);
 
   useEffect(() => {
     onProgress(line === null ? null : line / Math.max(1, poem.lines.length - 1));
-    if (line === null) return;
+    if (line === null || !reciting.current) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    lineRefs.current[line]?.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' });
+    const behavior = reduced ? 'auto' : 'smooth';
+    // In one column the card comes up whole for the first lines, so nothing above it is cut in half.
+    const folded = window.matchMedia('(max-width: 47.99rem), (orientation: portrait)').matches;
+    if (folded && line < 3) cardRef.current?.scrollIntoView({ block: 'start', behavior });
+    else lineRefs.current[line]?.scrollIntoView({ block: 'nearest', behavior });
   }, [line, onProgress, poem.lines.length]);
 
   async function listen() {
     if (speaking) return stop();
-    if (await say(clip)) onFinish();
+    const mine = ++recitals.current;
+    reciting.current = mine;
+    const heard = await say(clip);
+    if (reciting.current === mine) reciting.current = 0;
+    if (!heard) return;
+    onFinish();
+    // Back to where the new bow is tied.
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    document.getElementById('way-nghe')?.scrollIntoView({ block: 'center', behavior: reduced ? 'auto' : 'smooth' });
   }
 
   return (
-    <div>
-      <Button size="kid" variant={speaking ? 'secondary' : 'ocean'} onClick={() => void listen()} className="w-full text-2xl">
+    <div ref={cardRef} className="scroll-mt-24 max-sm:scroll-mt-[5.75rem]">
+      <Button size="kid" variant={speaking ? 'secondary' : 'ocean'} onClick={() => void listen()} className={cn('w-full text-2xl', speaking && 'border-ocean/40 bg-ocean-soft text-ocean-ink')}>
         {speaking ? <Square className="h-6 w-6 fill-current" /> : <Play className="h-6 w-6 fill-current" />}
         {speaking ? 'Dừng lại' : 'Nghe cô đọc'}
       </Button>
@@ -49,16 +66,23 @@ export function PoemListen({ poem, onFinish, onProgress }: PoemWayProps) {
                 lineRefs.current[index] = node;
               }}
               onClick={() => {
+                reciting.current = 0;
                 audioEngine.playWoodTap(420 + index * 14);
                 void say(clip, index, index);
               }}
               aria-label={`Nghe câu: ${item.text}`}
               className={cn(
-                'flex min-h-14 w-full scroll-my-28 flex-wrap items-center gap-x-[0.32em] rounded-2xl py-1.5 pl-[calc(0.75rem+1.1em)] pr-3 text-left font-sans text-[1.35rem] leading-[1.35] transition-[background-color,color] duration-200 ease-[var(--ease-ui)] cursor-pointer sm:text-[1.6rem]',
+                'flex min-h-16 w-full scroll-my-28 items-center gap-3 rounded-2xl py-1 pl-2 pr-3 text-left font-sans text-[1.35rem] leading-[1.35] transition-[background-color,color] duration-200 ease-[var(--ease-ui)] cursor-pointer sm:text-[1.6rem]',
                 line === index ? 'bg-honey-soft text-foreground' : 'text-foreground/85 [@media(hover:hover)]:hover:bg-muted/70',
-                line !== null && line !== index && 'text-foreground/55'
+                line !== null && line !== index && 'text-foreground/70'
               )}
             >
+              {/* For a child who cannot read yet: this picture lights up and hops with the voice. */}
+              <PoemPicture
+                name={item.picture}
+                className={cn('h-16 w-16 shrink-0 sm:h-20 sm:w-20 transition-transform duration-200 ease-[var(--ease-out-quart)]', line === index && 'scale-115 motion-safe:animate-[vv-line-hop_640ms_ease-in-out_infinite]')}
+              />
+              <span className="flex min-w-0 flex-wrap items-center gap-x-[0.32em] pl-[1.1em]">
               <BreathLine line={item}>
                 {(word, w) => (
                   <span
@@ -72,6 +96,7 @@ export function PoemListen({ poem, onFinish, onProgress }: PoemWayProps) {
                   </span>
                 )}
               </BreathLine>
+              </span>
             </button>
           </li>
         ))}

@@ -26,6 +26,22 @@ struct PoemTests {
         #expect(poem.question(0).lines.count == poem.gaps[0].options.count + 1)
     }
 
+    @Test func eachAgeBringsOneMoreInstrumentAndEachLineItsPicture() throws {
+        let kits: [AgeBand: Set<PoemInstrument>] = Dictionary(grouping: catalog.poems, by: \.band)
+            .mapValues { Set($0.flatMap(\.lines).flatMap(\.strokes)) }
+        #expect(kits.values.map(\.count).sorted() == [1, 2, 3])
+        let poem = try #require(catalog.poems.first { $0.id == "trong-dam" })
+        #expect(poem.lines[0].strokes == [.drum, .woodBlock, .gong])
+        #expect(poem.hideout == "la-sen")
+    }
+
+    /// The paintings are shared with the web; a missing one would show as an empty box.
+    @Test func everyPicturePoemsAskForIsPainted() {
+        let folder = ClipCatalogTests.audioRoot.deletingLastPathComponent().appending(path: "illustrations")
+        let keys = catalog.poems.flatMap { poem in [poem.illustrationKey, "poem-hide-\(poem.hideout)"] + poem.lines.map(\.picture) }
+        for key in Set(keys) { #expect(FileManager.default.fileExists(atPath: folder.appending(path: "\(key).webp").path), "\(key)") }
+    }
+
     @Test(arguments: VoiceRegion.allCases)
     func everyRecordingKnowsWhenEachLineIsRead(region: VoiceRegion) throws {
         let clips = try ClipCatalog(manifestData: Data(contentsOf: ClipCatalogTests.audioRoot.appending(path: "manifest.json")))

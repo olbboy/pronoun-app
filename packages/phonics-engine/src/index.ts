@@ -21,6 +21,8 @@ export type {
   PoemBed,
   PoemClip,
   PoemGap,
+  PoemHideout,
+  PoemInstrument,
   PoemLine,
   PoemOrigin,
   PoemWord,

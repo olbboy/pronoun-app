@@ -25,7 +25,7 @@ export interface WorldDestination {
 
 /**
  * Single Source of Truth for the 7 landmarks of Ngôi Làng Vần Vui.
- * Consumed by AppShell (Mobile 5-slot dock + iPad/Desktop 7-slot dock),
+ * Consumed by AppShell (Mobile 6-slot dock + iPad/Desktop 7-slot dock),
  * LearningMapPage (Visual Village Landmark Strip), and LandingPage (World Preview Grid).
  */
 export const WORLD_DESTINATIONS: readonly WorldDestination[] = [
@@ -82,7 +82,7 @@ export const WORLD_DESTINATIONS: readonly WorldDestination[] = [
     artwork: '/illustrations/poem-tha-dieu.webp',
     accent: 'honey',
     icon: Wind,
-    mobileDock: false,
+    mobileDock: true,
   },
   {
     id: 'letters',

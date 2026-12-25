@@ -11,6 +11,12 @@
     @slot;
   }
 }
+/* So low that the six 56px places of the side rail no longer stand in one column. */
+@custom-variant low {
+  @media (orientation: landscape) and (max-height: 387px) {
+    @slot;
+  }
+}
 /* A tall tablet (iPad upright, iPad Pro 13" either way): room to make a single-focus screen bigger. */
 @custom-variant roomy {
   @media (min-width: 800px) and (min-height: 1000px) {
@@ -109,6 +115,11 @@
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-ui: cubic-bezier(0.23, 1, 0.32, 1);
+}
+@media (orientation: landscape) and (max-height: 387px) {
+  :root {
+    --rail-w: 8.5rem;
+  }
 }
 
 @theme inline {
@@ -480,26 +491,65 @@
   animation: vv-kite-sway var(--sway-dur, 5.6s) ease-in-out var(--sway-delay, 0s) infinite;
 }
 
-/* The reward of a poem: its kite climbs over the whole screen, then comes to rest in the painting's frame. */
-@keyframes vv-kite-fly {
+/* The reward of a poem: string and kite grow out of the chick's hand and swing up into the sky. */
+@keyframes vv-kite-climb {
   0% {
-    transform: translate3d(-14vw, 100dvh, 0) rotate(-7deg);
+    transform: scale(0.08) rotate(38deg);
   }
   45% {
-    transform: translate3d(9vw, 34dvh, 0) rotate(6deg);
+    transform: scale(0.6) rotate(-13deg);
+  }
+  75% {
+    transform: scale(1.04) rotate(5deg);
   }
   100% {
-    transform: translate3d(-3vw, -140dvh, 0) rotate(-3deg);
+    transform: none;
+  }
+}
+
+/* The picture of the line being read hops along with the voice. */
+@keyframes vv-line-hop {
+  50% {
+    transform: translate3d(0, -5px, 0) rotate(-4deg);
+  }
+}
+
+/* Something stirs behind the leaf, the basket, the cloud… and then it moves aside. */
+@keyframes vv-hide-peek {
+  0%,
+  62%,
+  100% {
+    rotate: 0deg;
+  }
+  72% {
+    rotate: -6deg;
+  }
+  84% {
+    rotate: 5deg;
+  }
+}
+
+@keyframes vv-hide-leave {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    rotate: 24deg;
+    scale: 0.8;
   }
 }
 
 @keyframes vv-kite-rest {
   0% {
     opacity: 0;
+    /* Not there to touch either, until it shows. */
+    visibility: hidden;
     transform: translate3d(0, 40%, 0);
   }
   100% {
     opacity: 1;
+    visibility: visible;
     transform: none;
   }
 }

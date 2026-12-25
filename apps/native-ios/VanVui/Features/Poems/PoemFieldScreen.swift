@@ -21,7 +21,7 @@ struct PoemFieldScreen: View {
                         beds
                             .frame(maxWidth: 560)
                             .padding(.top, 4)
-                        kites(columns: columns, width: kiteWidth(in: proxy.size, columns: columns))
+                        kites(columns: columns, width: kiteWidth(in: proxy.size, columns: columns), loose: columns == 4 && !sideways)
                             .padding(.top, 18)
                         parentNote
                             .padding(.top, sideways ? 26 : 34)
@@ -36,11 +36,11 @@ struct PoemFieldScreen: View {
         .background { field }
     }
 
-    /// Two rows of kites fit a tablet in either direction; a phone shows them larger and scrolls.
+    /// Two whole rows of kites fit a tablet in either direction and an upright phone, where a third row peeps in.
     private func kiteWidth(in size: CGSize, columns: Int) -> CGFloat {
         let byWidth = (size.width - CGFloat(columns - 1) * 18) / CGFloat(columns)
-        let byHeight = size.height >= 560 && columns == 4 ? (size.height - 225) / 2 / 1.4 - 30 : 178
-        return min(210, max(112, min(byWidth, byHeight)))
+        let byHeight = size.height < 560 ? (size.height - 170) / 1.4 : columns == 4 ? (size.height - 225) / 2 / 1.4 - 30 : (size.height - 126) / 2 / 1.4 - 62
+        return min(210, max(100, min(byWidth, byHeight)))
     }
 
     private var greeting: String {
@@ -103,7 +103,7 @@ struct PoemFieldScreen: View {
     private static let lean: [Double] = [-5, 4, -2, 6]
     private static let drop: [CGFloat] = [4, 24, 0, 18]
 
-    private func kites(columns: Int, width: CGFloat) -> some View {
+    private func kites(columns: Int, width: CGFloat, loose: Bool) -> some View {
         let today = model.progress.poemOfTheDay(from: poems, on: .now)
         return LazyVGrid(columns: Array(repeating: GridItem(.flexible(), spacing: 14, alignment: .top), count: columns), spacing: 16) {
             ForEach(Array(poems.enumerated()), id: \.element.id) { index, poem in
@@ -117,7 +117,6 @@ struct PoemFieldScreen: View {
                     VStack(spacing: 2) {
                         PoemKite(poem: poem, done: ways, index: index, width: width)
                             .rotationEffect(.degrees(Self.lean[index % 4]), anchor: .top)
-                            .background { FlyingString().stroke(Palette.foreground.opacity(0.2), lineWidth: 1.4) }
                         VStack(spacing: 0) {
                             if isToday {
                                 // The sun marks today's poem for a child who cannot read the words beside it.
@@ -138,7 +137,7 @@ struct PoemFieldScreen: View {
                         .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(isToday ? Palette.honey : .clear, lineWidth: 3))
                         .craftShadow(.small)
                     }
-                    .padding(.top, Self.drop[index % 4])
+                    .padding(.top, Self.drop[index % 4] * (loose ? 2.4 : 1))
                     .contentShape(Rectangle())
                 }
                 .buttonStyle(PressScaleStyle())
@@ -158,19 +157,6 @@ struct PoemFieldScreen: View {
             .padding(.vertical, 10)
             .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Palette.card.opacity(0.9)))
             .frame(maxWidth: 620)
-    }
-}
-
-/// The string of a kite, from behind its sail down past the lower edge of the screen to the child who holds it.
-private nonisolated struct FlyingString: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-        path.move(to: CGPoint(x: rect.midX, y: rect.minY + rect.width * 0.5))
-        path.addQuadCurve(
-            to: CGPoint(x: rect.midX + rect.width * 1.9, y: rect.minY + rect.width * 7),
-            control: CGPoint(x: rect.midX + rect.width * 0.62, y: rect.minY + rect.width * 2.6)
-        )
-        return path
     }
 }
 

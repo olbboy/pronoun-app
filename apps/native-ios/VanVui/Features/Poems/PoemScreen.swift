@@ -74,10 +74,14 @@ private struct PoemRoom: View {
     let session: PoemSession
     @Environment(AppModel.self) private var model
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.horizontalSizeClass) private var horizontalSize
+    @Environment(\.verticalSizeClass) private var verticalSize
 
     /// Room inside a scrolling column for the shadows of its cards.
     private static let margin: CGFloat = 18
     private static let foot: CGFloat = 40
+    private static let topID = "top"
+    private static let cardID = "card"
     private var poem: Poem { session.poem }
     private var bed: PoemBed? { model.engine.catalog.poemBeds.first { $0.band == poem.band } }
 
@@ -97,16 +101,15 @@ private struct PoemRoom: View {
                 } else {
                     page {
                         // A game needs the drum or the choices in reach, so the painting makes room.
-                        painting.frame(height: session.way == .nghe || session.launched ? min(proxy.size.width * 0.78, proxy.size.height * 0.4) : proxy.size.width * (roomy ? 0.56 : 0.54))
+                        painting.frame(height: session.way == .nghe ? min(proxy.size.width * 0.78, proxy.size.height * 0.4) : proxy.size.width * 0.42)
                         ways
-                        if session.launched { nextKite }
                         panel(minHeight: 0)
                         if roomy {
                             HStack(alignment: .top, spacing: 12) { familyParts }
                         } else {
                             family
                         }
-                        if !session.launched { nextKite }
+                        nextKite
                     }
                 }
             }
@@ -114,7 +117,13 @@ private struct PoemRoom: View {
             .reachesBottomEdge()
         }
         .background { MeadowPaper() }
-        .overlay { if session.launched, !reduceMotion { KiteFlight(poem: poem) } }
+        .accessibilityHidden(session.launched)
+        .overlay {
+            if session.launched {
+                LaunchedSky(poem: poem, next: next, close: { withAnimation(.easeOut(duration: 0.25)) { session.land() } }, open: open)
+                    .transition(.opacity)
+            }
+        }
     }
 
     /// A scrolling column that keeps the line being read in view.
@@ -122,6 +131,7 @@ private struct PoemRoom: View {
         ScrollViewReader { scroller in
             ScrollView {
                 VStack(spacing: 20, content: content)
+                    .id(Self.topID)
                     .padding(.top, 6)
                     .padding(.horizontal, Self.margin)
                     .padding(.bottom, Self.foot)
@@ -129,8 +139,23 @@ private struct PoemRoom: View {
             .scrollIndicators(.hidden)
             .padding(.horizontal, -Self.margin)
             .onChange(of: session.cursor?.line) { _, line in
-                guard session.way == .nghe, let line else { return }
-                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { scroller.scrollTo(line, anchor: .center) }
+                guard session.reciting, let line else { return }
+                // The first lines are read with the whole card in view, so nothing above it is cut in half.
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) {
+                    if line < 3 { scroller.scrollTo(Self.cardID, anchor: .top) } else { scroller.scrollTo(line, anchor: .center) }
+                }
+            }
+            .onChange(of: session.recitals) {
+                // Back to where the new bow is tied.
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.5)) { scroller.scrollTo(Self.topID, anchor: .top) }
+            }
+            .onChange(of: session.beatLine) { _, line in
+                guard line != nil, horizontalSize != .regular || verticalSize == .compact else { return }
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { scroller.scrollTo(PoemBeatPanel.kitID, anchor: .bottom) }
+            }
+            .onChange(of: session.gapIndex) { _, index in
+                guard index != nil, horizontalSize != .regular || verticalSize == .compact else { return }
+                withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.35)) { scroller.scrollTo(PoemRecallPanel.optionsID, anchor: .bottom) }
             }
         }
     }
@@ -139,23 +164,14 @@ private struct PoemRoom: View {
         VStack(spacing: 22) {
             painting.aspectRatio(height < 420 ? 1.5 : 1, contentMode: .fit)
             ways
-            // The next kite waits right under the one that has just gone up.
-            if session.launched { nextKite }
             family
-            if !session.launched { nextKite }
+            nextKite
         }
     }
 
     private var painting: some View {
         PoemPainting(poem: poem, journey: session.journey)
-            .overlay {
-                if session.launched {
-                    LaunchedSky(poem: poem)
-                    .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
-                }
-            }
             .clipShape(RoundedRectangle(cornerRadius: Metrics.radiusLarge, style: .continuous))
-            .overlay { if session.launched { ConfettiView() } }
     }
 
     private var ways: some View {
@@ -206,6 +222,7 @@ private struct PoemRoom: View {
         }
         .frame(maxWidth: .infinity, minHeight: max(0, minHeight - 36), alignment: .topLeading)
         .craftCard(padding: 18)
+        .id(Self.cardID)
     }
 
     private var family: some View {
@@ -231,14 +248,19 @@ private struct PoemRoom: View {
         .background(RoundedRectangle(cornerRadius: Metrics.radiusLarge, style: .continuous).fill(fill))
     }
 
+    private var next: Poem? {
+        model.progress.poemOfTheDay(from: model.engine.catalog.poems.filter { $0.band == poem.band && $0.id != poem.id }, on: .now)
+    }
+
+    private func open(_ next: Poem) {
+        model.haptics.tap()
+        session.stop()
+        model.path = model.path.dropLast() + [.poem(next.id)]
+    }
+
     @ViewBuilder private var nextKite: some View {
-        let others = model.engine.catalog.poems.filter { $0.band == poem.band && $0.id != poem.id }
-        if let next = model.progress.poemOfTheDay(from: others, on: .now) {
-            Button {
-                model.haptics.tap()
-                session.stop()
-                model.path = model.path.dropLast() + [.poem(next.id)]
-            } label: {
+        if let next {
+            Button { open(next) } label: {
                 HStack(spacing: 14) {
                     PoemPicture(poem: next, maxPixel: 240)
                         .frame(width: 66, height: 66)
