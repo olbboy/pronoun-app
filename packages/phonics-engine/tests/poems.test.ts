@@ -130,6 +130,23 @@ describe('Đồng Thơ — chữ, nhịp và tiếng trốn', () => {
     for (const poem of POEMS) expect(poem.artFocus > 0 && poem.artFocus < 1, poem.id).toBe(true);
   });
 
+  it('gives every line a small picture, so a child who cannot read can follow by eye', () => {
+    expect(findPoemById('dung-dang')!.lines[5]).toMatchObject({ text: 'Cho dê đi học,', picture: 'mini/con-de' });
+    for (const poem of POEMS) for (const line of poem.lines) expect(line.picture, `${poem.id}: ${line.text}`).toMatch(/^mini\/[a-z-]+$/);
+  });
+
+  it('adds one instrument with each age: drum, then wood block, then a gong on the last beat', () => {
+    expect(findPoemById('dung-dang')!.lines[0]!.strokes).toEqual(['trong', 'trong']);
+    expect(findPoemById('con-meo')!.lines[1]!.strokes).toEqual(['trong', 'mo', 'trong', 'mo']);
+    expect(findPoemById('trong-dam')!.lines[0]!.strokes).toEqual(['trong', 'mo', 'thanh-la']);
+    for (const poem of POEMS) for (const line of poem.lines) expect(line.strokes, `${poem.id}: ${line.text}`).toHaveLength(line.beats.length);
+  });
+
+  it('hides tiếng in a place that belongs to the poem, not in the same place in all of them', () => {
+    expect(findPoemById('trong-dam')!.hideout).toBe('la-sen');
+    for (const bed of POEM_BEDS) expect(new Set(poemsInBand(bed.band).map((p) => p.hideout)).size, bed.name).toBeGreaterThanOrEqual(4);
+  });
+
   it('asks aloud, so a child who cannot read yet can still answer', () => {
     const gap = findPoemById('dung-dang')!.gaps.find((g) => g.answer === 'dê')!;
     const other = gap.options.find((o) => o !== 'dê')!;

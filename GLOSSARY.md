@@ -29,9 +29,12 @@ Chỉ định nghĩa khái niệm miền nghiệp vụ (giáo dục tiền tiể
 | **Đồng Thơ** | Poem Field | Nơi trong làng để bé nghe, gõ nhịp và nhớ thơ thiếu nhi; mỗi **Bài thơ** là một cánh diều. | thư viện thơ, kho thơ |
 | **Bài thơ** | Poem | Một bài đồng dao, ca dao hoặc thơ mới viết cho trẻ, luôn ghi rõ nguồn gốc và thuộc đúng một **Lứa**. | bài hát, đoạn văn |
 | **Lứa** | Age Band | Nhóm tuổi mà bài thơ hợp nhất: Mầm (3–4), Chồi (4–5), Lá (5–6); chỉ là gợi ý, bé mở được cả ba lứa. | cấp độ, lớp |
-| **Nhịp** | Beat | Nhóm 1–4 tiếng đọc liền hơi trong một câu thơ; mỗi nhịp là một tiếng trống. | phách, tempo |
+| **Nhịp** | Beat | Nhóm 1–4 tiếng đọc liền hơi trong một câu thơ; mỗi nhịp là một lần gõ. | phách, tempo |
+| **Nhạc cụ** | Instrument | Thứ bé gõ ở mỗi **Nhịp**: trống; từ lứa Chồi thêm mõ; ở lứa Lá có thanh la khép lại mỗi câu. | đồ chơi, nút |
+| **Hình câu** | Line Picture | Bức hình nhỏ đứng đầu mỗi câu thơ, vẽ một thứ có trong câu, để bé chưa biết đọc dõi theo giọng cô. | biểu tượng, icon |
 | **Gieo vần** | Rhyme | Hai tiếng ở hai chỗ trong bài thơ có phần vần giống hoặc gần giống nhau, nghe thuận tai. | trùng âm |
 | **Tiếng trốn** | Hidden Syllable | Tiếng gieo vần được giấu khỏi câu thơ để bé nghe rồi tìm lại. | ô trống, câu hỏi |
+| **Chỗ trốn** | Hideout | Đồ vật che **Tiếng trốn**, chọn theo cảnh của từng **Bài thơ**: lá sen, giỏ, đèn lồng, nón lá, chum hoặc đám mây. | dấu hỏi, ô che |
 | **Nơ** | Bow | Dấu cho biết bé đã xong một cách chơi (Nghe, Gõ nhịp, Nhớ thơ) của một bài thơ; đủ ba nơ thì diều bay. | sao, điểm |
 
 ## Quan hệ miền nghiệp vụ

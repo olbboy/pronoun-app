@@ -118,7 +118,13 @@ final class AudioService {
     func pop() { play(.pop) }
     func boing() { play(.boing) }
     func chime() { play(.chime) }
-    func drum(strong: Bool) { play(.drum(strong: strong)) }
+    func strike(_ instrument: PoemInstrument, strong: Bool) {
+        switch instrument {
+        case .drum: play(.drum(strong: strong))
+        case .woodBlock: play(.woodBlock)
+        case .gong: play(.gong)
+        }
+    }
 
     /// Sings the pitch contour of a tone, the way the web Tone Playground does.
     func toneContour(_ pitchHz: [Double]) { play(.contour(pitchHz)) }
@@ -133,7 +139,7 @@ final class AudioService {
 final class ToneSynth {
     enum Sound {
         case woodTap, pop, boing, chime
-        case drum(strong: Bool)
+        case drum(strong: Bool), woodBlock, gong
         case contour([Double])
     }
 
@@ -203,6 +209,19 @@ final class ToneSynth {
             envelope = { t, _ in min(1, t * 400) * exp(-t * 11) }
             harmonics = [(1, 1), (1.59, 0.35), (2.7, 0.12)]
             volume = strong ? 0.5 : 0.36
+        case .woodBlock:
+            duration = 0.14
+            pitch = { t in 640 + 120 * exp(-t * 60) }
+            envelope = { t, _ in min(1, t * 600) * exp(-t * 34) }
+            harmonics = [(1, 1), (2.6, 0.28)]
+            volume = 0.4
+        case .gong:
+            // Uneven overtones are what makes metal sound like metal.
+            duration = 1.4
+            pitch = { _ in 520 }
+            envelope = { t, total in min(1, t * 300) * exp(-t * 3.4) * min(1, (total - t) * 12) }
+            harmonics = [(1, 1), (1.51, 0.6), (2.44, 0.42), (3.84, 0.2)]
+            volume = 0.16
         case let .contour(points):
             guard points.count >= 2 else { return nil }
             duration = 0.62

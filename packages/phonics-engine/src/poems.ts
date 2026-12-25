@@ -1,6 +1,6 @@
 import { POEM_SOURCES, type PoemSource } from './poems-data.ts';
 import { spellSyllable } from './speller.ts';
-import type { AgeBand, Poem, PoemBed, PoemClip, PoemGap, PoemLine, PoemWord } from './types.ts';
+import type { AgeBand, Poem, PoemBed, PoemClip, PoemGap, PoemInstrument, PoemLine, PoemWord } from './types.ts';
 
 /** The three beds of Đồng Thơ, named after the classes every kindergarten has. */
 export const POEM_BEDS: readonly PoemBed[] = [
@@ -44,8 +44,17 @@ function toWord(text: string): PoemWord {
   return { text, said: text.toLowerCase().replace(/[^\p{L}]/gu, '') };
 }
 
+/** One more instrument with each age: only the drum, then drum and wood block in turn, then a gong to close the line. */
+function strokesFor(band: AgeBand, beats: number): PoemInstrument[] {
+  return Array.from({ length: beats }, (_, beat) => {
+    if (band === '3-4') return 'trong';
+    if (band === '5-6' && beat === beats - 1) return 'thanh-la';
+    return beat % 2 === 0 ? 'trong' : 'mo';
+  });
+}
+
 /** Reads one authored line: `/` ends a beat, `*` marks a tiếng that hides. */
-function readLine(source: string): { line: PoemLine; hidden: number[] } {
+function readLine(source: string, band: AgeBand, picture: string): { line: PoemLine; hidden: number[] } {
   const words: PoemWord[] = [];
   const beats: number[] = [];
   const hidden: number[] = [];
@@ -57,7 +66,8 @@ function readLine(source: string): { line: PoemLine; hidden: number[] } {
       words.push(toWord(token.replace('*', '')));
     }
   }
-  return { line: { text: words.map((w) => w.text).join(' '), words, beats }, hidden };
+  const text = words.map((w) => w.text).join(' ');
+  return { line: { text, words, beats, strokes: strokesFor(band, beats.length), picture: `mini/${picture}` }, hidden };
 }
 
 function findEcho(lines: PoemLine[], line: number, word: number): PoemGap['echo'] | undefined {
@@ -87,7 +97,9 @@ function askAloud(lines: PoemLine[], gap: Pick<PoemGap, 'line' | 'word' | 'echo'
 }
 
 function buildPoem(source: PoemSource): Poem {
-  const read = source.lines.map(readLine);
+  const pictures = source.pictures.split(' ');
+  if (pictures.length !== source.lines.length) throw new Error(`Poem "${source.id}": ${source.lines.length} lines but ${pictures.length} pictures.`);
+  const read = source.lines.map((line, i) => readLine(line, source.band, pictures[i]!));
   const lines = read.map((r) => r.line);
   const spots = read.flatMap((r, line) => r.hidden.map((word) => ({ line, word })));
   const answers = spots.map((s) => lines[s.line]!.words[s.word]!.said);
@@ -109,7 +121,7 @@ function buildPoem(source: PoemSource): Poem {
     return { ...spot, answer, echo, options, ask: askAloud(lines, { ...spot, echo }, options) };
   });
 
-  const { lines: _authored, ...rest } = source;
+  const { lines: _authored, pictures: _names, ...rest } = source;
   return { ...rest, illustrationKey: `poem-${source.id}`, audioKey: `poems/${source.id}`, lines, gaps };
 }
 

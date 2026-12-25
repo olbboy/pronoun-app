@@ -1,4 +1,4 @@
-import { TONE_CATALOG, type ToneId } from '@vanvui/phonics-engine';
+import { TONE_CATALOG, type PoemInstrument, type ToneId } from '@vanvui/phonics-engine';
 import type { VoiceRegion } from '@vanvui/shared-contracts';
 import { haptics, onAppLifecycle } from './platform';
 
@@ -439,8 +439,11 @@ class PhonicsAudioEngine {
     osc.stop(now + 0.095);
   }
 
-  /** A village drum: a low skin note that falls, louder on the first beat of a line */
-  playDrum(strong = false) {
+  /**
+   * The three instruments of "Gõ nhịp": a drum skin that falls in pitch, a dry wood block, and a small gong
+   * whose uneven overtones ring on. `strong` is the first beat of a line.
+   */
+  playInstrument(kind: PoemInstrument, strong = false) {
     haptics.tap();
     if (this.muted) return;
     const ctx = this.ensureContext();
@@ -449,11 +452,25 @@ class PhonicsAudioEngine {
       void ctx.resume().catch(() => {});
       return;
     }
+    // One sine each: pitch at the hit, pitch it settles on, loudness, seconds it rings.
+    const partials: Record<PoemInstrument, ReadonlyArray<readonly [from: number, to: number, level: number, length: number]>> = {
+      trong: [
+        [strong ? 168 : 208, strong ? 84 : 112, strong ? 0.42 : 0.28, 0.34],
+        [strong ? 430 : 540, 190, 0.07, 0.07],
+      ],
+      mo: [
+        [760, 640, 0.3, 0.11],
+        [1890, 1700, 0.08, 0.05],
+      ],
+      'thanh-la': [
+        [523, 517, 0.16, 1.3],
+        [789, 786, 0.1, 1],
+        [1278, 1275, 0.07, 0.7],
+        [2010, 2005, 0.04, 0.35],
+      ],
+    };
     const now = ctx.currentTime;
-    for (const [from, to, level, length] of [
-      [strong ? 168 : 208, strong ? 84 : 112, strong ? 0.42 : 0.28, 0.34],
-      [strong ? 430 : 540, 190, 0.07, 0.07],
-    ] as const) {
+    for (const [from, to, level, length] of partials[kind]) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'sine';

@@ -449,7 +449,17 @@ export interface PoemLine {
   words: PoemWord[];
   /** Number of tiếng in each beat; adds up to the length of `words`. */
   beats: number[];
+  /** What to strike on each beat, in order. */
+  strokes: PoemInstrument[];
+  /** Key of the small picture at the head of the line, for a child who cannot read yet. */
+  picture: string;
 }
+
+/** Drum, wood block and hand gong. */
+export type PoemInstrument = 'trong' | 'mo' | 'thanh-la';
+
+/** The thing a tiếng hides behind in "Nhớ thơ": lotus leaf, basket, lantern, conical hat, water jar, cloud. */
+export type PoemHideout = 'la-sen' | 'gio' | 'den-long' | 'non-la' | 'chum' | 'may';
 
 /** A tiếng that hides in "Nhớ thơ". The child finds it by ear: only the answer rhymes with the echo. */
 export interface PoemGap {
@@ -480,6 +490,7 @@ export interface Poem {
   audioKey: string;
   lines: PoemLine[];
   gaps: PoemGap[];
+  hideout: PoemHideout;
   /** How a grown-up plays the poem with the child, in movements. */
   play: string;
   /** One open question to talk about after reading. */

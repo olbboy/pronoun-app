@@ -47,8 +47,10 @@ struct PoemKite: View {
         let unit = width / 200
         let flying = done.count == PoemWay.allCases.count
         ZStack(alignment: .topLeading) {
+            // One paper ribbon runs from the sail through all three bows.
             KiteTail()
-                .stroke(Palette.foreground.opacity(0.55), style: StrokeStyle(lineWidth: 2 * unit, lineCap: .round))
+                .stroke(Color(red: 0.24, green: 0.17, blue: 0.1).opacity(0.42), style: StrokeStyle(lineWidth: 8 * unit, lineCap: .round))
+                .overlay(KiteTail().stroke(flying ? Palette.honey : PaperBow.paper, style: StrokeStyle(lineWidth: 5 * unit, lineCap: .round)))
                 .frame(width: width, height: width * 1.4)
             PoemPicture(poem: poem, maxPixel: 480)
                 .frame(width: width, height: width)
@@ -86,94 +88,6 @@ struct PoemPicture: View {
         } else {
             Palette.oceanSoft
         }
-    }
-}
-
-/// The reward of a poem: its kite climbs over the whole screen on its string.
-struct KiteFlight: View {
-    let poem: Poem
-    /// Seconds until the kite has left the screen.
-    static let length = 3.2
-    private static let width: CGFloat = 190
-    @State private var gone = false
-
-    var body: some View {
-        GeometryReader { proxy in
-            PoemKite(poem: poem, done: Set(PoemWay.allCases), width: Self.width)
-                .background(alignment: .top) {
-                    Rectangle().fill(Palette.foreground.opacity(0.45))
-                        .frame(width: 2, height: proxy.size.height * 1.1)
-                        .offset(y: Self.width * 0.6)
-                }
-                .keyframeAnimator(initialValue: CGPoint(x: 0.36, y: 1.25), trigger: gone) { view, at in
-                    view.rotationEffect(.degrees((at.x - 0.5) * 50), anchor: .top)
-                        .position(x: at.x * proxy.size.width, y: at.y * proxy.size.height)
-                } keyframes: { _ in
-                    KeyframeTrack(\.x) {
-                        CubicKeyframe(0.6, duration: Self.length * 0.45)
-                        CubicKeyframe(0.46, duration: Self.length * 0.55)
-                    }
-                    KeyframeTrack(\.y) {
-                        CubicKeyframe(0.5, duration: Self.length * 0.5)
-                        CubicKeyframe(-1.4, duration: Self.length * 0.5)
-                    }
-                }
-                .onAppear { gone = true }
-        }
-        .ignoresSafeArea()
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
-}
-
-/// The sky in the painting's frame after the third bow, where the kite comes to rest.
-struct LaunchedSky: View {
-    let poem: Poem
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    @State private var landed = false
-
-    var body: some View {
-        GeometryReader { proxy in
-            let width = proxy.size.width, height = proxy.size.height
-            let kite = min(width * 0.44, height * 0.5), chick = min(height * 0.42, width * 0.34)
-            let high = CGPoint(x: width * 0.63, y: height * 0.4)
-            let hand = CGPoint(x: width * 0.2 + chick * 0.36, y: height * 0.94 - chick * 0.64)
-            ZStack {
-                Color.clear.overlay(alignment: .bottom) {
-                    if let sky = ImageStore.image("illustrations/poem-field-wide.webp", maxPixel: 1344) {
-                        Image(uiImage: sky).resizable().scaledToFill()
-                    }
-                }
-                Path { path in
-                    path.move(to: hand)
-                    path.addQuadCurve(to: CGPoint(x: high.x, y: high.y - kite * 0.1), control: CGPoint(x: width * 0.44, y: height * 0.76))
-                }
-                .trim(from: 0, to: landed ? 1 : 0)
-                .stroke(Palette.foreground.opacity(0.6), style: StrokeStyle(lineWidth: 2, lineCap: .round))
-                PoemKite(poem: poem, done: Set(PoemWay.allCases), width: kite)
-                    .position(high)
-                    .offset(y: landed || reduceMotion ? 0 : 60)
-                    .opacity(landed ? 1 : 0)
-                Illustration(key: "mascot-ga-vui-cut", maxPixel: 500, meltsIntoPaper: false)
-                    .frame(width: chick, height: chick)
-                    .position(x: width * 0.2, y: height * 0.94 - chick / 2)
-                Text("Diều của con bay rồi!")
-                    .font(.display(20, .heavy, relativeTo: .title3))
-                    .foregroundStyle(Palette.foreground)
-                    .minimumScaleFactor(0.7)
-                    .lineLimit(1)
-                    .padding(.horizontal, 16)
-                    .padding(.vertical, 8)
-                    .background(Capsule().fill(Palette.card.opacity(0.92)))
-                    .frame(maxWidth: width * 0.62)
-                    .position(x: width * 0.65, y: height - 34)
-            }
-            .clipped()
-        }
-        .onAppear {
-            withAnimation(reduceMotion ? nil : .bouncy(duration: 0.7).delay(KiteFlight.length - 0.8)) { landed = true }
-        }
-        .accessibilityElement(children: .combine)
     }
 }
 
@@ -234,7 +148,7 @@ private nonisolated struct KiteTail: Shape {
         let unit = rect.width / 200
         func at(_ x: CGFloat, _ y: CGFloat) -> CGPoint { CGPoint(x: rect.minX + x * unit, y: rect.minY + y * unit) }
         var path = Path()
-        path.move(to: at(100, 194))
+        path.move(to: at(100, 190))
         path.addCurve(to: at(91, 213), control1: at(98, 202), control2: at(89, 206))
         path.addCurve(to: at(109, 236), control1: at(94, 223), control2: at(111, 226))
         path.addCurve(to: at(93, 259), control1: at(107, 246), control2: at(91, 249))

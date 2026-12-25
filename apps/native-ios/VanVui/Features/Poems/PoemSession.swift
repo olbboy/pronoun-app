@@ -11,18 +11,26 @@ final class PoemSession {
     /// The line and tiếng being read; nil when the voice is quiet.
     private(set) var cursor: VoiceSpot?
     private(set) var speaking = false
+    /// The whole poem is being read, so the page follows the voice.
+    private(set) var reciting = false
+    /// Steps when a whole poem has been heard to its end.
+    private(set) var recitals = 0
     /// The third bow was tied just now: the kite takes off.
     private(set) var launched = false
 
     // Gõ nhịp
     private(set) var beatLine: Int?
     private(set) var hits = 0
-    private(set) var strikes = 0
+    private(set) var strikes: [PoemInstrument: Int] = [:]
+    /// Steps for the next instrument when another one was struck, so it can call the hand.
+    private(set) var calls: [PoemInstrument: Int] = [:]
 
     // Nhớ thơ
     private(set) var gapIndex: Int?
     private(set) var found = false
     private(set) var missed: String?
+    /// The choice that has been listened to and waits for a second touch.
+    private(set) var picked: Int?
     private(set) var misses = 0
 
     @ObservationIgnored private let model: AppModel
@@ -53,6 +61,7 @@ final class PoemSession {
     private func settle() {
         cursor = nil
         speaking = false
+        reciting = false
         if beaten { hits = 0 }
         guard found, let gapIndex else { return }
         found = false
@@ -65,7 +74,7 @@ final class PoemSession {
     /// times, with the system voice line by line when there is no recording, and at a silent reading
     /// pace when the sound is off. True when the end was reached.
     @discardableResult
-    private func say(_ clip: PoemClip, lines range: ClosedRange<Int>? = nil) async -> Bool {
+    private func say(_ clip: PoemClip, lines range: ClosedRange<Int>? = nil, reciting whole: Bool = false) async -> Bool {
         run += 1
         let mine = run
         let range = range ?? 0...(clip.lines.count - 1)
@@ -73,6 +82,7 @@ final class PoemSession {
         let timings = model.audio.timings(of: clip.key).filter { $0.kind == "line" }
         following?.cancel()
         speaking = true
+        reciting = whole
         cursor = VoiceSpot(line: range.lowerBound, word: 0)
         var reachedEnd = true
 
@@ -114,6 +124,7 @@ final class PoemSession {
         following?.cancel()
         cursor = nil
         speaking = false
+        reciting = false
         if !reachedEnd { settle() }
         return reachedEnd
     }
@@ -132,7 +143,6 @@ final class PoemSession {
 
     func choose(_ next: PoemWay) {
         guard next != way else { return }
-        launched = false
         stop()
         way = next
         // Waits its turn like any next step, so starting to play at once silences it.
@@ -158,7 +168,7 @@ final class PoemSession {
             if aloud { model.audio.pop() }
             return
         }
-        withAnimation(.bouncy) { launched = true }
+        withAnimation(.easeOut(duration: 0.3)) { launched = true }
         guard aloud else { return }
         model.audio.chime()
         later(.milliseconds(700)) { [self] in Task { await model.audio.praise(.finish) } }
@@ -169,14 +179,20 @@ final class PoemSession {
     func listen() {
         if speaking { return stop() }
         model.haptics.tap()
-        launched = false
-        Task { if await say(poem.reading) { finish(.nghe) } }
+        Task {
+            guard await say(poem.reading, reciting: true) else { return }
+            recitals += 1
+            finish(.nghe)
+        }
     }
 
     func hear(line: Int) {
         model.haptics.tap()
         Task { await say(poem.reading, lines: line...line) }
     }
+
+    /// Back from the sky to the page of the poem.
+    func land() { launched = false }
 
     /// 0 to 1 while the whole poem is read: the sun crosses the painting with the voice.
     var journey: Double? {
@@ -191,6 +207,11 @@ final class PoemSession {
     var beatFinished: Bool { beatLine.map { $0 >= beatLines.count } ?? false }
     private var beaten: Bool { drummed.map { hits >= $0.beats.count } ?? false }
 
+    /// The instruments this poem needs, the drum first.
+    var kit: [PoemInstrument] { PoemInstrument.allCases.filter { kind in beatLines.contains { $0.strokes.contains(kind) } } }
+    /// The instrument of the next beat.
+    var wanted: PoemInstrument? { beaten ? nil : drummed?.strokes[hits] }
+
     func startBeat() { openBeat(0) }
 
     private func openBeat(_ line: Int) {
@@ -200,18 +221,22 @@ final class PoemSession {
             hits = 0
         }
         guard line < beatLines.count else { return finish(.nhip) }
-        launched = false
         Task {
             if await say(poem.reading, lines: line...line) { advanceBeat() }
         }
     }
 
     /// There is no wrong moment to hit, and a child may drum along while the teacher still reads.
-    func hitDrum() {
-        strikes += 1
+    /// Another instrument than the next one still sounds; only the right one moves the line on.
+    func strike(_ instrument: PoemInstrument) {
+        strikes[instrument, default: 0] += 1
         model.haptics.tap()
-        model.audio.drum(strong: hits == 0 || beaten)
-        guard drummed != nil, !beaten else { return }
+        model.audio.strike(instrument, strong: hits == 0 || beaten)
+        guard let wanted else { return }
+        guard instrument == wanted else {
+            calls[wanted, default: 0] += 1
+            return
+        }
         withAnimation(.snappy18) { hits += 1 }
         advanceBeat()
     }
@@ -240,22 +265,34 @@ final class PoemSession {
         Task { await say(poem.question(gapIndex)) }
     }
 
+    /// The first touch of a choice says it and lifts it; touching the lifted one is the answer. A child who
+    /// cannot read may listen to all of them before choosing.
+    func touch(choice index: Int) {
+        guard let gapIndex, let gap, !found, gap.options.indices.contains(index) else { return }
+        guard picked != index else { return answer(gap.options[index]) }
+        nextStep?.cancel()
+        withAnimation(.snappy18) { picked = index }
+        model.haptics.tap()
+        Task { await say(poem.question(gapIndex), lines: (index + 1)...(index + 1)) }
+    }
+
     private func ask(_ index: Int) {
         withAnimation(.snappy18) {
             gapIndex = index
             found = false
             missed = nil
+            picked = nil
         }
         guard index < poem.gaps.count else { return finish(.nho) }
-        launched = false
         Task { await say(poem.question(index)) }
     }
 
-    func answer(_ option: String) {
+    private func answer(_ option: String) {
         guard let gap, let gapIndex, !found else { return }
         nextStep?.cancel()
         guard option == gap.answer else {
             missed = option
+            picked = nil
             withAnimation(.linear(duration: 0.4)) { misses += 1 }
             model.audio.boing()
             model.haptics.retry()

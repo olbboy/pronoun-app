@@ -7711,6 +7711,8 @@ var VanVuiEngine = (() => {
         "X\xEC x\xE0 / x\xEC x\u1EE5p,",
         "Ng\u1ED3i th\u1EE5p* / xu\u1ED1ng \u0111\xE2y."
       ],
+      pictures: "nam-tay doi-dep cong-lang be-cui-chao nha-tranh con-de con-coc con-ga bat-chao be-ngoi",
+      hideout: "gio",
       artFocus: 0.7,
       play: "C\u1EA3 nh\xE0 n\u1EAFm tay nhau, v\u1EEBa \u0111i v\u1EEBa \u0111ung \u0111\u01B0a theo nh\u1ECBp. \u0110\u1EBFn ti\u1EBFng \u201Cth\u1EE5p\u201D th\xEC bu\xF4ng tay ra, ai n\u1EA5y t\u1EF1 ng\u1ED3i x\u1ED5m xu\u1ED1ng.",
       talk: "Con mu\u1ED1n d\u1EAFt b\u1EA1n n\xE0o \u0111i ch\u01A1i c\xF9ng?"
@@ -7722,6 +7724,8 @@ var VanVuiEngine = (() => {
       origin: "dong_dao",
       source: `\u0110\u1ED3ng dao, ${TAN_GIA_LINH}`,
       lines: ["K\xE9o c\u01B0a / l\u1EEBa x\u1EBB,", "\xD4ng th\u1EE3 / n\xE0o kh\u1ECFe*", "V\u1EC1 \u0103n / c\u01A1m vua.", "\xD4ng th\u1EE3 / n\xE0o thua*", "V\u1EC1 b\xFA / t\xED m\u1EB9."],
+      pictures: "cua-go tho-moc mam-com tho-met me-be",
+      hideout: "chum",
       artFocus: 0.17,
       play: "B\xE9 ng\u1ED3i trong l\xF2ng, ba m\u1EB9 \u0111\u1EE1 hai c\u1EB3ng tay b\xE9, \u0111\u01B0a t\u1EDBi \u0111\u01B0a lui th\u1EADt nh\u1EB9 theo nh\u1ECBp. \u0110\u1EEBng gi\u1EADt hay k\xE9o c\u1ED5 tay b\xE9 nh\xE9.",
       talk: "\u0102n c\u01A1m xong kh\u1ECFe r\u1ED3i, con mu\u1ED1n l\xE0m vi\u1EC7c g\xEC?"
@@ -7740,6 +7744,8 @@ var VanVuiEngine = (() => {
         "C\u1EA5p k\u1EBF* / \u0111i t\xECm,",
         "H\xFA tim* / b\u1EAFt \u1EADp!"
       ],
+      pictures: "ngon-tay ngon-lua con-ngua ong-vua kinh-lup u-oa",
+      hideout: "non-la",
       artFocus: 0.13,
       play: "Ba m\u1EB9 x\xF2e b\xE0n tay, b\xE9 \u0111\u1EB7t m\u1ED9t ng\xF3n tay v\xE0o gi\u1EEFa. \u0110\u1EBFn ti\u1EBFng \u201C\u1EADp\u201D, ba m\u1EB9 n\u1EAFm tay l\u1EA1i, b\xE9 r\xFAt ng\xF3n tay ra th\u1EADt nhanh.",
       talk: "Con r\xFAt tay nhanh nh\u01B0 con g\xEC?"
@@ -7760,6 +7766,8 @@ var VanVuiEngine = (() => {
         "Kh\xF4ng b\u1EA9n / t\xED n\xE0o*,",
         "\u0110\u01B0\u1EE3c v\xE0o / \u0111\xE1nh tr\u1ED1ng."
       ],
+      pictures: "ban-chan cai-trong la-co doi-dep chau-nuoc ban-chan xa-phong cai-trong",
+      hideout: "den-long",
       artFocus: 0.58,
       play: "C\u1EA3 nh\xE0 ng\u1ED3i du\u1ED7i ch\xE2n th\xE0nh h\xE0ng. M\u1ED7i nh\u1ECBp ch\u1EA1m v\xE0o m\u1ED9t b\xE0n ch\xE2n. H\u1EBFt b\xE0i ch\u1EA1m v\xE0o ch\xE2n ai th\xEC ch\xE2n \u1EA5y co l\u1EA1i.",
       talk: "H\xF4m nay con \u0111\xE3 r\u1EEDa ch\xE2n s\u1EA1ch ch\u01B0a n\xE0o?"
@@ -7778,6 +7786,8 @@ var VanVuiEngine = (() => {
         "L\u1EA5y r\u01A1m* / \u0111un b\u1EBFp,",
         "L\u1EA5y n\u1EBFp* / n\u1EA5u x\xF4i."
       ],
+      pictures: "may-mua coc-nuoc ruong-lua bat-com bo-rom noi-com",
+      hideout: "chum",
       artFocus: 0.78,
       play: "Gi\u01A1 hai tay l\xEAn tr\u1EDDi g\u1ECDi m\u01B0a r\u1ED3i h\u1EA1 xu\u1ED1ng nh\u01B0 m\u01B0a r\u01A1i. Sau \u0111\xF3 gi\u1EA3 l\xE0m u\u1ED1ng n\u01B0\u1EDBc, c\xE0y ru\u1ED9ng, b\u01B0ng b\xE1t c\u01A1m.",
       talk: "Tr\u1EDDi m\u01B0a th\xEC nh\u1EEFng ai vui?"
@@ -7800,6 +7810,8 @@ var VanVuiEngine = (() => {
         "N\xF3 \u0111\u1EADu / c\xE0nh tre*,",
         "N\xF3 k\xEAu / b\xE8 mu\u1ED1ng."
       ],
+      pictures: "con-cong cong-mua con-cong cong-mua canh-da chim-hot qua-mit con-vit cay-tre rau-muong",
+      hideout: "gio",
       artFocus: 0.6,
       play: "B\xE9 l\xE0m con c\xF4ng: r\u1EE5t c\u1ED5, x\xF2e hai tay l\xE0m c\xE1nh, r\u1ED3i \u0111\u1EE9ng m\u1ED9t ch\xE2n nh\u01B0 \u0111ang \u0111\u1EADu tr\xEAn c\xE0nh.",
       talk: "Con th\xEDch m\xFAa gi\u1ED1ng con v\u1EADt n\xE0o?"
@@ -7820,6 +7832,8 @@ var VanVuiEngine = (() => {
         "R\u1EEDa / \u0111\xF4i ch\xE2n*,",
         "C\u01B0\u1EDDi / \u1ED9p \u1ED9p."
       ],
+      pictures: "may-mua la-me con-chim chim-hot con-ech ech-nhay vung-nuoc con-ech",
+      hideout: "la-sen",
       artFocus: 0.53,
       play: "G\xF5 nh\u1EB9 hai ng\xF3n tay l\xEAn b\xE0n l\xE0m ti\u1EBFng m\u01B0a. \u0110\u1EBFn c\xE2u con \u1EBFch th\xEC c\u1EA3 hai c\xF9ng nh\u1EA3y m\u1ED9t c\xE1i.",
       talk: "M\u01B0a r\u01A1i l\xEAn m\xE1i nh\xE0 m\xECnh k\xEAu nh\u01B0 th\u1EBF n\xE0o?"
@@ -7840,6 +7854,8 @@ var VanVuiEngine = (() => {
         "C\xE2y* khoe / l\xE1 m\u1EDBi,",
         "N\u1EAFng t\u1EDBi* / \u0111\u1EA7y s\xE2n."
       ],
+      pictures: "ga-trong mat-troi be-day cai-chan cai-khan day-phoi mam-cay mat-troi",
+      hideout: "may",
       artFocus: 0.3,
       play: "\u0110\u1ECDc v\xE0o bu\u1ED5i s\xE1ng: khum tay g\xE1y \xF2 \xF3 o, r\u1ED3i l\xE0m theo t\u1EEBng c\xE2u, g\u1EA5p ch\u0103n, lau m\u1EB7t, m\u1EDF c\u1EEDa \u0111\xF3n n\u1EAFng.",
       talk: "S\xE1ng nay con l\xE0m vi\u1EC7c g\xEC \u0111\u1EA7u ti\xEAn?"
@@ -7860,6 +7876,8 @@ var VanVuiEngine = (() => {
         "T\xF4i xin / k\u1EC3 n\u1ED1t*",
         "C\xE1i chuy\u1EC7n / con voi."
       ],
+      pictures: "con-voi voi-voi dau-chan-voi dau-chan-voi duoi-voi quyen-sach con-voi",
+      hideout: "la-sen",
       artFocus: 0.55,
       play: "M\u1ED9t tay b\xE9 l\xE0m v\xF2i voi vung v\u1EA9y, b\u01B0\u1EDBc hai ch\xE2n theo nh\u1ECBp. \u0110\u1EBFn \u201Cc\xE1i \u0111u\xF4i\u201D th\xEC ngo\xE1i l\u1EA1i sau l\u01B0ng.",
       talk: "N\u1EBFu c\xF3 m\u1ED9t c\xE1i v\xF2i, con s\u1EBD l\xE0m g\xEC?"
@@ -7876,7 +7894,9 @@ var VanVuiEngine = (() => {
         "Ch\xFA chu\u1ED9t / \u0111i ch\u1EE3 / \u0111\xE0ng xa*,",
         "Mua m\u1EAFm / mua mu\u1ED1i / gi\u1ED7 cha* / con m\xE8o."
       ],
-      artFocus: 0.9,
+      pictures: "con-meo con-chuot gio-cho hu-mam",
+      hideout: "gio",
+      artFocus: 0.66,
       play: "Hai b\xE0n tay b\xE9 l\xE0m ch\xE2n m\xE8o, tr\xE8o d\u1EA7n t\u1EEB \u0111\u1EA7u g\u1ED1i l\xEAn vai ba m\u1EB9. \u0110\u1ECDc t\u1EDBi \u201Cv\u1EAFng nh\xE0\u201D th\xEC gi\u1EA5u tay ra sau l\u01B0ng.",
       talk: "Theo con, ch\xFA chu\u1ED9t \u0111i ch\u1EE3 th\u1EADt hay \u0111ang tr\u1ED1n?"
     },
@@ -7894,6 +7914,8 @@ var VanVuiEngine = (() => {
         "Ti\u1EC1n b\xE0 / trong t\xFAi / r\u01A1i ra*,",
         "T\xE9p, t\xF4m / nh\u1EB7t \u0111\u01B0\u1EE3c / tr\u1EA3 b\xE0* / mua rau."
       ],
+      pictures: "ba-cu con-tom con-duong nha-tranh dong-tien bo-rau",
+      hideout: "la-sen",
       artFocus: 0.63,
       play: "\u0110\xF3ng k\u1ECBch: ba m\u1EB9 l\xE0m b\xE0 c\xF2ng, b\xE9 l\xE0m c\xE1i t\xF4m d\u1EAFt tay b\xE0 qua \u0111\u01B0\u1EDDng r\u1ED3i nh\u1EB7t ti\u1EC1n tr\u1EA3 b\xE0.",
       talk: "V\xEC sao t\xF4m v\xE0 t\xE9p tr\u1EA3 l\u1EA1i ti\u1EC1n cho b\xE0?"
@@ -7918,6 +7940,8 @@ var VanVuiEngine = (() => {
         "M\u1ED9t ph\u1EA7n / cho ch\u1ECB,",
         "M\u1ED9t ph\u1EA7n / cho anh."
       ],
+      pictures: "quang-ganh nui-song bo-cui be-chay bep-lua noi-com dia-xoi nguoi-me nguoi-cha ba-cu chi-gai anh-trai",
+      hideout: "gio",
       artFocus: 0.5,
       play: "B\xE9 qu\xE0ng kh\u0103n qua vai l\xE0m quang g\xE1nh, v\u1EEBa \u0111i v\u1EEBa nh\xFAn. \u0110\u1EBFn \u201Cn\u0103m ph\u1EA7n\u201D th\xEC x\xF2e tay \u0111\u1EBFm t\u1EEBng ng\u01B0\u1EDDi.",
       talk: "Con s\u1EBD chia ph\u1EA7n x\xF4i cho nh\u1EEFng ai?"
@@ -7936,6 +7960,8 @@ var VanVuiEngine = (() => {
         "C\xF3 n\u1ED3i* / c\u01A1m n\u1EBFp,",
         "C\xF3 t\u1EC7p* / b\xE1nh ch\u01B0ng."
       ],
+      pictures: "ong-trang nha-tranh nam-tay bat-com noi-com banh-chung",
+      hideout: "may",
       artFocus: 0.92,
       play: "M\u1ED9t t\u1ED1i c\xF3 tr\u0103ng, c\xF9ng b\xE9 ra s\xE2n ho\u1EB7c ng\u1ED3i sau c\u1EEDa s\u1ED5 \u0111\xE3 \u0111\xF3ng, v\u1EABy tay m\u1EDDi tr\u0103ng xu\u1ED1ng ch\u01A1i, m\u1ED7i c\xE2u m\u1EDDi m\u1ED9t m\xF3n.",
       talk: "N\u1EBFu \xF4ng tr\u0103ng xu\u1ED1ng nh\xE0 m\xECnh, con m\u1EDDi \xF4ng \u0103n g\xEC?"
@@ -7957,6 +7983,8 @@ var VanVuiEngine = (() => {
         "Gi\u1EEFa tr\u1EDDi / m\xEAnh m\xF4ng,",
         "Em \u0111\u1EE9ng / em tr\xF4ng*."
       ],
+      pictures: "ngon-gio be-chay con-dieu ruong-lua cuon-chi con-dieu hat-mit dam-may be-nhin",
+      hideout: "may",
       artFocus: 0.83,
       play: "B\xE9 dang tay l\xE0m di\u1EC1u, ch\u1EA1y v\xF2ng tr\xF2n. Ba m\u1EB9 c\u1EA7m \u201Cd\xE2y\u201D g\u1ECDi di\u1EC1u l\xEAn cao, xu\u1ED1ng th\u1EA5p.",
       talk: "T\u1EEB tr\xEAn cao, con di\u1EC1u nh\xECn th\u1EA5y nh\u1EEFng g\xEC?"
@@ -7981,7 +8009,9 @@ var VanVuiEngine = (() => {
         "\u0110om \u0111\xF3m / n\u1EB1m ng\u1EE7",
         "M\u01A1 th\xE0nh / ng\xF4i sao*."
       ],
-      artFocus: 0.3,
+      pictures: "con-dom-dom den-dau oc-ngu cai-ao ngon-gio cau-tre hoa-nhai dem-sao mat-troi den-tat dom-dom-ngu ngoi-sao",
+      hideout: "den-long",
+      artFocus: 0.45,
       play: "T\u1EAFt b\u1EDBt \u0111\xE8n, b\xE9 c\u1EA7m \u0111\xE8n pin nh\u1ECF \u0111i soi cho g\u1EA5u b\xF4ng, \u0111\xF4i d\xE9p, ch\u1EADu c\xE2y. C\xE2u cu\u1ED1i th\xEC t\u1EAFt \u0111\xE8n v\xE0 n\u1EB1m xu\u1ED1ng.",
       talk: "Con c\xF3 m\u1ED9t chi\u1EBFc \u0111\xE8n con, con s\u1EBD soi cho ai?"
     },
@@ -7999,6 +8029,8 @@ var VanVuiEngine = (() => {
         "Ch\xE1u ng\u1ED3i / ch\xE1u h\xE1t / b\xE0 nghe*,",
         "B\xE0 \u0111\u01B0a / qu\u1EA1t m\xE1t, / ti\u1EBFng ve* / c\u0169ng c\u01B0\u1EDDi."
       ],
+      pictures: "ba-cu con-ga mat-troi qua-chuoi be-hat quat-mo",
+      hideout: "non-la",
       artFocus: 0.55,
       play: "G\u1ECDi \u0111i\u1EC7n cho b\xE0 v\xE0 \u0111\u1ECDc cho b\xE0 nghe, ho\u1EB7c l\u1EA5y qu\u1EA1t gi\u1EA5y, m\u1ED9t ng\u01B0\u1EDDi qu\u1EA1t, m\u1ED9t ng\u01B0\u1EDDi h\xE1t.",
       talk: "L\u1EA7n t\u1EDBi g\u1EB7p b\xE0, con mu\u1ED1n l\xE0m g\xEC c\xF9ng b\xE0?"
@@ -8022,6 +8054,8 @@ var VanVuiEngine = (() => {
         "B\u1EDDm r\u1EB1ng: / B\u1EDDm ch\u1EB3ng / l\u1EA5y m\u1ED3i,",
         "Ph\xFA \xF4ng / xin \u0111\u1ED5i / n\u1EAFm x\xF4i*, / B\u1EDDm c\u01B0\u1EDDi."
       ],
+      pictures: "quat-mo con-trau bom con-ca bom khuc-go bom con-chim bom nam-xoi",
+      hideout: "gio",
       artFocus: 0.33,
       play: "Chia vai: m\u1ED9t ng\u01B0\u1EDDi l\xE0m Ph\xFA \xF4ng, m\u1ED9t ng\u01B0\u1EDDi l\xE0m B\u1EDDm c\u1EA7m qu\u1EA1t gi\u1EA5y. B\u1EDDm l\u1EAFc \u0111\u1EA7u b\u1ED1n l\u1EA7n r\u1ED3i c\u01B0\u1EDDi th\u1EADt t\u01B0\u01A1i.",
       talk: "V\xEC sao B\u1EDDm th\xEDch n\u1EAFm x\xF4i h\u01A1n ba b\xF2, ch\xEDn tr\xE2u?"
@@ -8038,6 +8072,8 @@ var VanVuiEngine = (() => {
         "Nh\u1ECB v\xE0ng / b\xF4ng tr\u1EAFng / l\xE1 xanh,",
         "G\u1EA7n b\xF9n / m\xE0 ch\u1EB3ng / h\xF4i tanh* / m\xF9i b\xF9n."
       ],
+      pictures: "hoa-sen la-sen nhi-sen bup-sen",
+      hideout: "la-sen",
       artFocus: 0.3,
       play: "Ch\u1EE5m hai b\xE0n tay l\xE0m n\u1EE5 sen, m\u1ED7i c\xE2u n\u1EDF ra th\xEAm m\u1ED9t ch\xFAt, c\xE2u cu\u1ED1i th\xEC x\xF2e h\u1EBFt c\xE1c ng\xF3n.",
       talk: "Hoa sen m\u1ECDc trong b\xF9n, v\xEC sao v\u1EABn th\u01A1m?"
@@ -8054,6 +8090,8 @@ var VanVuiEngine = (() => {
         "Con ki\u1EBFn / m\xE0 leo / c\xE0nh \u0111\xE0o,",
         "Leo ph\u1EA3i / c\xE0nh c\u1ED9c / leo v\xE0o* / leo ra."
       ],
+      pictures: "con-kien canh-cut hoa-dao canh-cut",
+      hideout: "chum",
       artFocus: 0.7,
       play: "Ng\xF3n tay l\xE0m con ki\u1EBFn b\xF2 d\u1ECDc c\xE1nh tay b\xE9, t\u1EDBi vai th\xEC quay l\u1EA1i. \u0110\u1ECDc nhanh d\u1EA7n xem ai v\u1EA5p tr\u01B0\u1EDBc.",
       talk: "G\u1EB7p c\xE0nh c\u1EE5t, con ki\u1EBFn n\xEAn l\xE0m g\xEC?"
@@ -8070,6 +8108,8 @@ var VanVuiEngine = (() => {
         "C\u1EA5y c\xE0y / v\u1ED1n nghi\u1EC7p / n\xF4ng gia,",
         "Ta \u0111\xE2y / tr\xE2u \u0111\u1EA5y* / ai m\xE0 / qu\u1EA3n c\xF4ng."
       ],
+      pictures: "con-trau cai-cay bo-ma non-la",
+      hideout: "non-la",
       artFocus: 0.53,
       play: "B\xE9 l\xE0m ng\u01B0\u1EDDi n\xF4ng d\xE2n v\u1ED7 vai \u201Ctr\xE2u\u201D l\xE0 ba m\u1EB9, th\u1EE7 th\u1EC9 t\u1EEBng c\xE2u nh\u01B0 n\xF3i v\u1EDBi m\u1ED9t ng\u01B0\u1EDDi b\u1EA1n.",
       talk: "Con hay r\u1EE7 r\u1EC9 n\xF3i chuy\u1EC7n v\u1EDBi con v\u1EADt hay \u0111\u1ED3 ch\u01A1i n\xE0o?"
@@ -8086,7 +8126,9 @@ var VanVuiEngine = (() => {
         "Ai \u01A1i / b\u01B0ng b\xE1t / c\u01A1m \u0111\u1EA7y,",
         "D\u1EBBo th\u01A1m / m\u1ED9t h\u1EA1t, / \u0111\u1EAFng cay* / mu\xF4n ph\u1EA7n."
       ],
-      artFocus: 0.9,
+      pictures: "mat-troi giot-nuoc bat-com hat-gao",
+      hideout: "non-la",
+      artFocus: 0.7,
       play: "\u0110\u1ECDc tr\u01B0\u1EDBc b\u1EEFa c\u01A1m. M\u1EDDi b\xE9 nh\u1EB7t m\u1ED9t h\u1EA1t c\u01A1m, ng\u1EAFm th\u1EADt k\u1EF9 r\u1ED3i m\u1EDBi \u0103n.",
       talk: "B\xE1t c\u01A1m c\u1EE7a con \u0111\xE3 \u0111i qua tay nh\u1EEFng ai?"
     },
@@ -8112,6 +8154,8 @@ var VanVuiEngine = (() => {
         "B\xE9 \u0103n / m\u1ED7i chi\u1EC1u*",
         "Da h\u1ED3ng, / m\u1EAFt s\xE1ng."
       ],
+      pictures: "gio-qua gio-qua qua-vai qua-vai qua-dua qua-dua dua-hau dua-hau qua-mit qua-mit qua-chuoi qua-chuoi be-an be-cuoi",
+      hideout: "gio",
       artFocus: 0.53,
       play: "\u0110i ch\u1EE3 ho\u1EB7c m\u1EDF t\u1EE7 l\u1EA1nh, m\u1ED9t ng\u01B0\u1EDDi \u0111\u1ECDc c\xE2u t\u1EA3, ng\u01B0\u1EDDi kia ch\u1EC9 \u0111\xFAng qu\u1EA3. R\u1ED3i th\u1EED ngh\u0129 th\xEAm m\u1ED9t qu\u1EA3 n\u1EEFa.",
       talk: "Con s\u1EBD t\u1EA3 qu\u1EA3 cam nh\u01B0 th\u1EBF n\xE0o \u0111\u1EC3 c\u1EA3 nh\xE0 \u0111o\xE1n?"
@@ -8136,6 +8180,8 @@ var VanVuiEngine = (() => {
         "Chi\u1EBFu hoa / b\xE0 \u0111\xE3 tr\u1EA3i,",
         "Gi\xF3 kh\u1EBD kh\xE0ng / bu\xF4ng r\xE8m*."
       ],
+      pictures: "ong-trang cau-tre be-nhin be-cuoi qua-khe gieng-nuoc gao-nuoc ong-trang trang-ngu be-ngu chieu-hoa rem-cua",
+      hideout: "den-long",
       artFocus: 0.58,
       play: "\u0110i d\u1EA1o bu\u1ED5i t\u1ED1i, c\u1EE9 hai c\xE2u l\u1EA1i d\u1EEBng m\u1ED9t l\u1EA7n \u0111\u1EC3 xem tr\u0103ng c\xF3 d\u1EEBng theo kh\xF4ng. \u0110\u1ECDc nh\u1ECF d\u1EA7n \u0111\u1EBFn c\xE2u cu\u1ED1i.",
       talk: "V\xEC sao con \u0111i \u0111\xE2u tr\u0103ng c\u0169ng \u0111i theo?"
@@ -8160,6 +8206,8 @@ var VanVuiEngine = (() => {
         "C\xF4 khen: / \u201CCh\xE2n tuy ch\u1EADm",
         "M\xE0 l\xF2ng th\u1EADt / v\u1EEFng v\xE0ng*!\u201D"
       ],
+      pictures: "oc-sen ruong-lua buom-vang nha-tranh oc-sen oc-sen giot-suong chim-hot cai-trong truong-lang co-giao trai-tim",
+      hideout: "la-sen",
       artFocus: 0.83,
       play: "Ba ng\u01B0\u1EDDi ba gi\u1ECDng: \u1ED1c n\xF3i th\u1EADt ch\u1EADm, b\u01B0\u1EDBm n\xF3i nhanh, c\xF4 gi\xE1o n\xF3i \u1EA5m \xE1p. \u0110\u1ED5i vai cho nhau.",
       talk: "C\xF3 vi\u1EC7c g\xEC con l\xE0m ch\u1EADm m\xE0 v\u1EABn l\xE0m \u0111\u01B0\u1EE3c?"
@@ -8197,7 +8245,14 @@ var VanVuiEngine = (() => {
   function toWord(text) {
     return { text, said: text.toLowerCase().replace(/[^\p{L}]/gu, "") };
   }
-  function readLine(source) {
+  function strokesFor(band, beats) {
+    return Array.from({ length: beats }, (_, beat) => {
+      if (band === "3-4") return "trong";
+      if (band === "5-6" && beat === beats - 1) return "thanh-la";
+      return beat % 2 === 0 ? "trong" : "mo";
+    });
+  }
+  function readLine(source, band, picture) {
     const words = [];
     const beats = [];
     const hidden = [];
@@ -8209,7 +8264,8 @@ var VanVuiEngine = (() => {
         words.push(toWord(token.replace("*", "")));
       }
     }
-    return { line: { text: words.map((w) => w.text).join(" "), words, beats }, hidden };
+    const text = words.map((w) => w.text).join(" ");
+    return { line: { text, words, beats, strokes: strokesFor(band, beats.length), picture: `mini/${picture}` }, hidden };
   }
   function findEcho(lines, line, word) {
     const answer = lines[line].words[word].said;
@@ -8232,7 +8288,9 @@ var VanVuiEngine = (() => {
     ];
   }
   function buildPoem(source) {
-    const read = source.lines.map(readLine);
+    const pictures = source.pictures.split(" ");
+    if (pictures.length !== source.lines.length) throw new Error(`Poem "${source.id}": ${source.lines.length} lines but ${pictures.length} pictures.`);
+    const read = source.lines.map((line, i) => readLine(line, source.band, pictures[i]));
     const lines = read.map((r) => r.line);
     const spots = read.flatMap((r, line) => r.hidden.map((word) => ({ line, word })));
     const answers = spots.map((s) => lines[s.line].words[s.word].said);
@@ -8251,7 +8309,7 @@ var VanVuiEngine = (() => {
       options.splice((index + source.title.length) % CHOICES[source.band], 0, answer);
       return { ...spot, answer, echo, options, ask: askAloud(lines, { ...spot, echo }, options) };
     });
-    const { lines: _authored, ...rest } = source;
+    const { lines: _authored, pictures: _names, ...rest } = source;
     return { ...rest, illustrationKey: `poem-${source.id}`, audioKey: `poems/${source.id}`, lines, gaps };
   }
   var POEMS = POEM_SOURCES.map(buildPoem);

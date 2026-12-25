@@ -33,6 +33,26 @@ def load_briefs():
     return json.loads(raw)
 
 
+def fit_subject(path, margin=0.05):
+    """Crops the empty paper around a single object, so a picture shown at the size of a coin is all object."""
+    import numpy as np
+    from PIL import Image
+
+    image = Image.open(path).convert("RGB")
+    pixels = np.asarray(image).astype(int)
+    paper = np.median(np.concatenate([pixels[:4].reshape(-1, 3), pixels[-4:].reshape(-1, 3)]), axis=0).astype(int)
+    paint = np.abs(pixels - paper).max(axis=2) > 26
+    rows, columns = (np.where(paint.mean(axis=axis) > 0.006)[0] for axis in (1, 0))
+    if not len(rows) or not len(columns):
+        return
+    side = round(max(rows[-1] - rows[0], columns[-1] - columns[0]) * (1 + 2 * margin))
+    left = (columns[0] + columns[-1] - side) // 2
+    top = (rows[0] + rows[-1] - side) // 2
+    square = Image.new("RGB", (side, side), tuple(paper.tolist()))
+    square.paste(image, (-left, -top))
+    square.save(path)
+
+
 def load_model(model_name: str, quantize: int):
     from mflux.models.common.config.model_config import ModelConfig
 
@@ -92,7 +112,7 @@ def main():
     pending = []
     for b in targets:
         out_webp = OUT_DIR / f"{b['key']}.webp"
-        if args.force or not out_webp.exists() or out_webp.stat().st_size < 4000:
+        if args.force or not out_webp.exists() or out_webp.stat().st_size < 1000:
             pending.append(b)
 
     print(
@@ -115,6 +135,7 @@ def main():
         for idx, brief in enumerate(pending, 1):
             key = brief["key"]
             out_webp = OUT_DIR / f"{key}.webp"
+            out_webp.parent.mkdir(exist_ok=True)
             prompt = f"{brief['prompt']} {brief.get('style') or master_style}"
             seed = (zlib.crc32(key.encode("utf-8")) + args.seed_offset * 9973) & 0x7FFFFFFF
 
@@ -134,6 +155,8 @@ def main():
             mx.clear_cache()
             gc.collect()
 
+            if brief.get("fit"):
+                fit_subject(tmp_png)
             trim = brief.get("trim", 0)
             crop = [str(round(v)) for v in (width * trim, height * trim, width * (1 - 2 * trim), height * (1 - 2 * trim))]
             subprocess.run(
@@ -144,7 +167,7 @@ def main():
                     "-q",
                     "84",
                     "-resize",
-                    str(width if "size" in brief else 640),
+                    str(brief.get("save", width if "size" in brief else 640)),
                     "0",
                     str(tmp_png),
                     "-o",

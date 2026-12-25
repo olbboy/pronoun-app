@@ -28,6 +28,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
+import { POEM_PICTURE_BRIEFS } from './poem-picture-briefs.mjs';
 
 const execFileAsync = promisify(execFile);
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -956,12 +957,12 @@ export const ILLUSTRATION_BRIEFS = [
   {
     key: 'poem-con-meo',
     group: 'poems',
-    prompt: 'One orange striped cat hugging the trunk of a tall areca palm tree, the trunk is thin, perfectly straight, smooth pale grey green with many rings, a small tuft of feathery leaves at the very top and one drooping bunch of many tiny egg shaped green and orange nuts just under the leaves, a little grey mouse with a small shopping basket walking away at the foot of the tree.',
+    prompt: 'One orange striped cat climbing high up a very thin tall areca palm tree, holding the middle of the trunk with all four paws far above the ground, the trunk is slender like a bamboo pole, perfectly straight, smooth green grey with thin rings, a small crown of feathery leaves at the very top and a cluster of many tiny olive sized green nuts under the crown, a little grey mouse with a small shopping basket walking away on the grass below.',
   },
   {
     key: 'poem-ba-cong',
     group: 'poems',
-    prompt: 'A kind old grandmother with silver hair and a bent back walking with a bamboo cane under rain, a small pink shrimp and a tiny blue prawn holding a big green lotus leaf over her like an umbrella.',
+    prompt: 'A kind old grandmother with silver hair in a bun, coral blouse and a gently bent back, walking in soft rain, holding one big round green lotus leaf over her head like an umbrella by its long thin plain smooth green stalk, and one cute orange pink shrimp with a friendly smiling face, small black eyes and long whiskers walking upright beside her and holding her hand.',
   },
   {
     key: 'poem-ganh-ganh',
@@ -981,7 +982,7 @@ export const ILLUSTRATION_BRIEFS = [
   {
     key: 'poem-den-dom-dom',
     group: 'poems',
-    prompt: 'One small slender firefly insect with a long dark brown body, two folded dark brown wings along its back, thin antennae, a friendly smiling face, and only the tip of its tail shining bright yellow like a little lantern, flying at night above a round pond, a snail asleep on a green leaf at the grassy edge, white jasmine flowers, soft deep blue evening sky.',
+    prompt: 'One cute firefly flying to the left at night, side view: a round smiling brown face with two short antennae, a small coral red collar behind the head, a long dark brown beetle body with closed brown wing cases and two see-through wings raised above, six thin legs under the chest, and at the far right end of the body a round tail bulb glowing bright yellow with a soft golden halo, the only light on the insect, above a round blue pond, a little snail asleep on a green leaf at the grassy edge, white jasmine flowers, soft deep blue evening sky with a few stars.',
     // The model leaves a paper margin around a night sky; this share of each side is cut off.
     trim: 0.11,
   },
@@ -1013,12 +1014,12 @@ export const ILLUSTRATION_BRIEFS = [
   {
     key: 'poem-cay-dong',
     group: 'poems',
-    prompt: 'A farmer in a conical hat ploughing a rice field with a water buffalo under a bright noon sun, and in front one full white bowl of shining cooked rice.',
+    prompt: 'A farmer in a conical hat walking behind a wooden plough pulled by one big water buffalo across a wet brown rice field under a bright noon sun, and in the bottom corner one small white bowl of cooked rice on a green banana leaf.',
   },
   {
     key: 'poem-ve-trai-cay',
     group: 'poems',
-    prompt: 'A cheerful group of fruit with small smiling faces: a bunch of round pinkish red lychees with green leaves, one golden pineapple, one striped green watermelon, one very large oval pale green jackfruit with fine small bumps on its skin, one bunch of yellow bananas.',
+    prompt: 'A cheerful group of five kinds of fruit standing side by side, every single fruit has its own small smiling face with two dot eyes and rosy cheeks: a bunch of round pinkish red lychees with green leaves, one golden pineapple, one striped green watermelon, one very large oval pale green jackfruit with fine small bumps on its skin, one bunch of yellow bananas.',
   },
   {
     key: 'poem-trang-di-cung-em',
@@ -1065,6 +1066,9 @@ export const ILLUSTRATION_BRIEFS = [
     group: 'world',
     prompt: 'A charming sunlit wooden Vietnamese toy craft workshop cottage filled with colorful painted wooden blocks, spinning paper pinwheels, tiny sailboat models, and warm craft tools.',
   },
+
+  // ================= HÌNH NHỎ, CHỖ TRỐN VÀ NHẠC CỤ CỦA ĐỒNG THƠ =================
+  ...POEM_PICTURE_BRIEFS,
 ];
 
 function loadApiKeys() {

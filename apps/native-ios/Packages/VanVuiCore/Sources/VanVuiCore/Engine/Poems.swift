@@ -11,11 +11,20 @@ public struct PoemWord: Decodable, Hashable, Sendable {
     public let said: String
 }
 
+/// What is struck in "Gõ nhịp": the drum at three, a wood block from four, a hand gong from five.
+public enum PoemInstrument: String, Decodable, Sendable, CaseIterable {
+    case drum = "trong", woodBlock = "mo", gong = "thanh-la"
+}
+
 public struct PoemLine: Decodable, Hashable, Sendable {
     public let text: String
     public let words: [PoemWord]
     /// Number of tiếng in each beat; adds up to the number of words.
     public let beats: [Int]
+    /// What to strike on each beat, in order.
+    public let strokes: [PoemInstrument]
+    /// The small picture at the head of the line, for a child who cannot read yet.
+    public let picture: String
 
     /// How many tiếng come before the end of a beat that lies nearest the middle: where a long line breaks.
     public var breath: Int {
@@ -71,6 +80,8 @@ public struct Poem: Decodable, Hashable, Sendable, Identifiable {
     public let audioKey: String
     public let lines: [PoemLine]
     public let gaps: [PoemGap]
+    /// The thing a tiếng hides behind in "Nhớ thơ", such as a lotus leaf.
+    public let hideout: String
     /// How a grown-up plays the poem with the child, in movements.
     public let play: String
     /// One open question to talk about after reading.

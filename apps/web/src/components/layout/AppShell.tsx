@@ -155,26 +155,23 @@ export function AppShell({
         {children}
       </main>
 
-      {/* Unified Floating World Dock (Mobile 5-slot + iPad/Desktop 7-slot Glass Dock) */}
+      {/* Unified Floating World Dock (Mobile 6-slot + iPad/Desktop 7-slot Glass Dock) */}
       {/* Short landscape window (iPhone on its side): the dock turns into a side rail on the left,
           so the low screen keeps its full height for the lesson. */}
       <div
         className={cn(
           !dock && 'hidden',
-          'pointer-events-none fixed inset-x-0 bottom-0 z-30 pb-[max(0.65rem,var(--sab))] pl-[max(0.75rem,var(--sal))] pr-[max(0.75rem,var(--sar))] pt-2 short:inset-x-auto short:inset-y-0 short:left-0 short:flex short:items-center short:py-[max(0.5rem,var(--sab))] short:pl-[max(0.5rem,var(--sal))] short:pr-0'
+          'pointer-events-none fixed inset-x-0 bottom-0 z-30 pb-[max(0.65rem,var(--sab))] pl-[max(0.375rem,var(--sal))] pr-[max(0.375rem,var(--sar))] pt-2 short:inset-x-auto short:inset-y-0 short:left-0 short:flex short:items-center short:py-[max(0.5rem,var(--sab))] short:pl-[max(0.5rem,var(--sal))] short:pr-0'
         )}
       >
-        {/* Phone (< 640px) and short landscape: 5 Kid-First Landmarks, generous touch targets */}
+        {/* Phone (< 640px) and short landscape: 6 Kid-First Landmarks; no gaps, so each stays 56px wide on a 360px phone */}
         <nav
           aria-label="Thanh khám phá Ngôi Làng"
-          className="world-glass pointer-events-auto mx-auto grid max-w-md grid-cols-5 gap-1 rounded-[28px] p-1.5 sm:hidden short:mx-0 short:grid! short:w-(--rail-w) short:max-w-none short:grid-cols-1 short:rounded-[26px]"
+          className="world-glass pointer-events-auto mx-auto grid max-w-md grid-cols-6 rounded-[28px] p-1 sm:hidden short:mx-0 short:grid! short:w-(--rail-w) short:max-w-none short:grid-cols-1 low:grid-cols-2! short:rounded-[26px]"
         >
           {MOBILE_DOCK_ITEMS.map((item) => {
             const Icon = item.icon;
-            // Đồng Thơ has no slot here; it is reached from the village, so the village stays lit.
-            const active =
-              isDestinationActive(location.pathname, item.to) ||
-              (item.id === 'village' && isDestinationActive(location.pathname, '/dong-tho'));
+            const active = isDestinationActive(location.pathname, item.to);
             const accent = WORLD_ACCENT_STYLES[item.accent];
             return (
               <Link
@@ -183,7 +180,7 @@ export function AppShell({
                 onClick={() => audioEngine.playWoodTap(490)}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[22px] px-0.5 font-display text-[11px] tracking-tight font-extrabold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] active:scale-[0.96] select-none short:gap-0.5 short:rounded-[20px] short:text-[10px]',
+                  'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[22px] font-display text-[11px] tracking-tight font-extrabold transition-[background-color,color,transform] duration-150 ease-[var(--ease-ui)] active:scale-[0.96] select-none short:gap-0.5 short:rounded-[20px] short:text-[10px]',
                   active ? accent.activePill : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
                 )}
               >

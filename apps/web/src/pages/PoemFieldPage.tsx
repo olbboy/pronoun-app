@@ -16,7 +16,7 @@ const BED_ART: Record<AgeBand, string> = {
 
 // No two neighbours hang at the same height or lean the same way: a sky, not a shelf.
 const LEAN = ['-rotate-5', 'rotate-4', '-rotate-2', 'rotate-6'];
-const DROP = ['translate-y-1', 'translate-y-6 md:translate-y-8', '', 'translate-y-5'];
+const DROP = ['translate-y-1', 'translate-y-6 md:translate-y-14', '', 'translate-y-5 md:translate-y-9'];
 
 /** Đồng Thơ: a rice field under an open sky. Every kite is a poem, and each age has its own sky. */
 export function PoemFieldPage() {
@@ -97,14 +97,11 @@ export function PoemFieldPage() {
                   className="group block rounded-[28px] text-center transition-transform duration-200 ease-[var(--ease-out-quart)] active:scale-[0.97]"
                   aria-label={`${poem.title}, ${done.length} trên 3 chiếc nơ${isToday ? ', bài thơ hôm nay' : ''}`}
                 >
-                  <svg viewBox="0 0 100 400" className="pointer-events-none absolute left-1/2 top-[30%] h-[56rem] w-56 overflow-visible" aria-hidden="true">
-                    <path d="M0 0 Q36 130 150 400" fill="none" stroke="var(--foreground)" strokeOpacity="0.2" strokeWidth="1.4" vectorEffect="non-scaling-stroke" />
-                  </svg>
                   <PoemKite
                     illustrationKey={poem.illustrationKey}
                     done={done}
                     index={index}
-                    className={cn(LEAN[index % 4], "relative mx-auto max-w-[11.5rem] transition-[filter] duration-200 [@media(hover:hover)]:group-hover:brightness-[1.04]")}
+                    className={cn(LEAN[index % 4], "relative mx-auto max-w-[8.75rem] sm:max-w-[11.5rem] transition-[filter] duration-200 [@media(hover:hover)]:group-hover:brightness-[1.04]")}
                   />
                   <span
                     className={cn(

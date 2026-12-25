@@ -8,6 +8,8 @@ const BOWS: Record<PoemWay, { x: number; y: number; turn: number; color: string 
   nho: { x: 93, y: 259, turn: -14, color: 'var(--bamboo)' },
 };
 
+const TAIL = 'M100 190 C98 202 89 206 91 213 C94 223 111 226 109 236 C107 246 91 249 93 259 C95 266 104 268 108 274';
+
 const PAPER = 'oklch(0.96 0.035 85)';
 
 /** Two loops and the knot between them. */
@@ -58,13 +60,11 @@ export function PoemKite({ illustrationKey, done, index = 0, className }: PoemKi
         className="absolute left-0 top-0 aspect-square w-full bg-[oklch(0.96_0.035_85)] object-cover [clip-path:polygon(50%_3%,95%_26%,95%_71%,50%_97%,5%_71%,5%_26%)]"
       />
       <svg viewBox="0 0 200 280" className="absolute inset-0 h-full w-full overflow-visible" aria-hidden="true">
-        <path
-          d="M100 194 C98 202 89 206 91 213 C94 223 111 226 109 236 C107 246 91 249 93 259 C95 266 104 268 108 274"
-          fill="none"
-          stroke="color-mix(in oklch, var(--foreground) 55%, transparent)"
-          strokeWidth="2"
-          strokeLinecap="round"
-        />
+        {/* One paper ribbon runs from the sail through all three bows. */}
+        <g fill="none" strokeLinecap="round">
+          <path d={TAIL} stroke="oklch(0.3 0.03 55 / 0.45)" strokeWidth="8" />
+          <path d={TAIL} stroke={flying ? 'var(--honey)' : PAPER} strokeWidth="5" />
+        </g>
         {/* Rim: a wide paper edge, and a thin line that keeps it apart from the sky */}
         <g fill="none" strokeLinejoin="round">
           <path d="M100 6 L190 52 L190 142 L100 194 L10 142 L10 52 Z" stroke="oklch(0.3 0.03 55 / 0.28)" strokeWidth="11" />

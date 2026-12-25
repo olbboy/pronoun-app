@@ -223,7 +223,7 @@ const GUIDES = [
   ['relight', 'Bé kéo ngọn đèn đi tìm đồ vật nhé!'],
   ['stage', 'Bé kéo bức tranh để nhìn quanh, rồi chạm vào chữ để nghe nhé!'],
   ['poem-field', 'Bé chạm vào một cánh diều để nghe thơ nhé!'],
-  ['poem-beat', 'Cô đọc một câu, rồi bé gõ trống theo nhịp câu ấy nhé!'],
+  ['poem-beat', 'Cô đọc một câu, rồi bé gõ theo hình nhé!'],
   ['poem-recall', 'Có tiếng đang trốn trong bài thơ. Bé nghe rồi tìm nhé!'],
 ];
 
